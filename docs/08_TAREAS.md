@@ -1,0 +1,239 @@
+# 📋 TAREAS — Plan de trabajo y hoja de ruta
+
+> [!NOTE]
+> Se trabaja **una tarea a la vez**: implementar → probar ([07_PLAN_DE_PRUEBAS](07_PLAN_DE_PRUEBAS.md)) → revisar → marcar → siguiente.
+> Cada versión cierra con: README actualizado, número de versión, etiqueta `vX.Y.Z`, subida a `main` e instalador. Ver [04_REGLAS](04_REGLAS.md).
+
+> [!IMPORTANT]
+> **Principio de la ruta:** todo lo nuevo se construye con **Ghostscript** e **ImageMagick**, sin dependencias nuevas. La única excepción es `pdf-lib` (ya incluida desde 1.8.0), solo para ediciones estructurales que **no deben reprocesar** el contenido del PDF (giro de páginas y metadatos). Ver [05_DECISIONES](05_DECISIONES.md) ADR-019.
+
+**Leyenda:** ✅ hecho · ⏳ en curso · 🔜 pendiente · **Esfuerzo:** `S` pequeño · `M` medio · `L` grande
+
+---
+
+## 🗺️ Ruta hasta la 2.0.0
+
+```mermaid
+flowchart LR
+  H["✅ 1.16.1<br/>Base actual"] --> J
+  J["🏁 2.0.0<br/>Consolidación"]
+```
+
+| Versión | Tema | Motor principal | Estado |
+|---|---|---|---|
+| 1.8.0 | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas, Rotar sin pérdida | Ghostscript + ImageMagick | ✅ Publicada |
+| 1.8.1 | 🩹 Estabilización: detección de ImageMagick tras instalarlo | — | ✅ Publicada |
+| 1.8.2 | 🧽 Pulido menor y conteo de páginas en Separar PDF | — | ✅ Publicada |
+| 1.9.0 | 📄 PDF esencial | Ghostscript + pdf-lib | ✅ Publicada |
+| 1.10.0 | 🔎 OCR (texto buscable) | Ghostscript (Tesseract integrado) | ✅ Publicada |
+| 1.11.0 | 🎨 Ajustes de imagen | ImageMagick | ✅ Publicada |
+| 1.12.0 | 🔒 Privacidad y metadatos | ImageMagick + Ghostscript + pdf-lib | ✅ Publicada |
+| 1.13.0 | 📐 Maquetación de PDF | pdf-lib + Ghostscript | ✅ Publicada |
+| 1.14.0 | 🧩 Composición de imágenes | ImageMagick | ✅ Publicada |
+| 1.15.0 | 🧰 Extracción y utilidades | pdf-lib + Ghostscript + ImageMagick | ✅ Publicada |
+| 1.15.1 | ♿ Pulido: accesibilidad, estabilidad y arranque | — | ✅ Publicada |
+| 1.16.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, ayuda y buscador | pdf-lib + Ghostscript | ✅ Publicada |
+| 1.16.1 | 🔤 Fuentes en Editar PDF, Google Fonts corregido y mejoras de Firmar | pdf-lib + fontkit + ImageMagick | ✅ Publicada |
+| 2.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
+
+---
+
+## 📜 Historial publicado
+
+- ✅ **1.5.0** Herramientas de imagen (convertir, recortar, redimensionar, comprimir, quitar fondo)
+- ✅ **1.5.1** Mejoras de flujo y calidad
+- ✅ **1.6.0** Testar con avance guardado
+- ✅ **1.7.0** Firmar, Flujo de firma, rangos en IMG → PDF y opciones adaptables
+- ✅ **1.7.1** Firmas protegidas con contraseña y por nombre
+- ✅ **1.7.2** Vista previa real y peso de fuente funcional
+- ✅ **1.7.3** Validación de Ghostscript tras instalar, aviso de reinicio, iconos más definidos
+- ✅ **1.8.0** Quitar fondo avanzado, miniaturas, vistas previas, modo Canvas, perfiles de DPI y calidad, Rotar sin pérdida
+- ✅ **1.8.1** Detección de ImageMagick tras instalarlo desde la app, sin reiniciar el equipo
+- ✅ **1.8.2** Conteo de páginas correcto en Separar PDF, validaciones de rangos y números, Estándares PDF con teclado y uniformidad de textos e iconos
+- ✅ **1.9.0** Menú por temas, Organizar páginas con miniaturas, Proteger con contraseña y permisos, Escala de grises y blanco y negro; los PDF ilegibles ya no se convierten en una página en blanco
+- ✅ **1.10.0** OCR: PDF o imagen escaneada → PDF con texto buscable y/o `.txt`, idiomas descargables, modelo rápido o preciso; instaladores internos con nombres genéricos
+- ✅ **1.11.0** Ajustes de imagen: Voltear y espejar (JPG sin recomprimir), Ajustes de color y Nitidez y ruido, con comparación «Antes / Después»
+- ✅ **1.11.1** OCR: catálogo completo de Tesseract (123 idiomas y 37 escrituras) con buscador que muestra la lista al hacer clic y filtra al escribir; descargas validadas por tamaño exacto
+- ✅ **1.12.0** Privacidad: Metadatos del PDF (borrar o editar sin reprocesar, sin dejar copias antiguas), Metadatos y GPS de fotos (JPG y WebP sin recomprimir) y Aplanar formularios y anotaciones; cada herramienta muestra primero lo que guarda cada archivo
+- ✅ **1.13.0** Maquetación: Páginas por hoja (2 a 16, cuadernillo) y Márgenes y tamaño (recortar márgenes, A4/Carta…, agregar margen), con vista previa hoja por hoja; versión de la app visible en splash, cabecera y pie
+- ✅ **1.14.0** Composición: Collage y hoja de contactos, Mosaicos, GIF o WebP animado y Marco y esquinas, con vista previa
+- ✅ **1.15.0** Extracción y utilidades: Extraer imágenes y texto de un PDF, Comparar imágenes y Juego de iconos
+- ✅ **1.15.1** Pulido a partir de una auditoría de rendimiento, accesibilidad y buenas prácticas
+- ✅ **1.16.0** Editar PDF, Rellenar formulario, insertar páginas en Organizar, buscador (Ctrl+K), Ayuda (F1) y consulta de versiones
+- ✅ **1.16.1** Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, tamaño recordado, exportación por bloques o rangos y contraseña segura
+
+---
+
+## 🩹 Versión 1.8.1 — Estabilización (parche)
+
+- [x] **T-181-1** Probar 1.8.0 con uso real (firmas, reportes y flujo diario) `S`
+- [x] **T-181-2** Corregir lo que salga de las pruebas: ImageMagick no se detectaba tras instalarlo desde la app hasta reiniciar el equipo. Las rutas de búsqueda estaban mal escritas (`'C:\Program Files'` se leía como `C:Program Files`); ahora se busca por el registro (`HKLM\SOFTWARE\ImageMagick\Current`, `BinPath`), luego en Program Files según las variables de entorno y, al cerrarse el instalador, con `magick -version` como último recurso `M`
+
+## 🧽 Versión 1.8.2 — Pulido menor (parche)
+
+- [x] **T-182-2** Mejoras menores de la revisión externa de la 1.8.1 (las 11, verificadas en el código y probadas en la app) `M`
+  - [x] Tras instalar desde la pantalla de inicio, la cabecera y «Actualizar» reflejan la herramienta instalada
+  - [x] Rotar en modo imagen no muestra «Páginas a rotar»
+  - [x] Campos numéricos aceptan 0 y se acotan a su mínimo y máximo (`numInputValue`): margen 0 en Foliar y Marca de imagen
+  - [x] Foliar: sin `onFontChosen` duplicado; cambiar el peso recarga la variante de Google Fonts
+  - [x] Textos con comillas se conservan al reabrir (`escapeAttr`); el color libre desmarca el predefinido en Marca de texto
+  - [x] Separar PDF rechaza página 0, rangos invertidos y páginas fuera del documento
+  - [x] IMG → PDF usa el selector de calidad estándar
+  - [x] Estándares PDF se maneja con teclado (Tab, flechas, Enter y Espacio)
+  - [x] Descripción en PDF → IMG, IMG → PDF y Separar; icono correcto en «Actualizar dependencias»; iconos SVG en lugar de ✓ ✗ ⚠
+- [x] **T-182-5** Separar PDF contaba 1 página en PDFs de varias: usaba `magick identify`, que con ImageMagick 7.1.2 devuelve 1 (en un PDF real de 37 páginas). Ahora cuenta con Ghostscript, como el resto de herramientas `S`
+
+## 🧪 Pruebas manuales pendientes
+
+Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
+
+- [ ] **T-P-1** Pincel de Quitar fondo (restaurar y borrar)
+- [ ] **T-P-2** Arrastrar para reordenar miniaturas en IMG → PDF
+- [ ] **T-P-3** Selector Contenedor / Canvas en distintos anchos
+- [ ] **T-P-4** Soltar archivos desde el Explorador de Windows
+- [ ] **T-P-5** Instalación limpia en un equipo sin Ghostscript ni ImageMagick (valida la corrección de la 1.8.1 sin reiniciar)
+- [ ] **T-P-6** Icono de la aplicación en el menú Inicio tras una instalación real
+- [ ] **T-P-7** Publicar el Release de GitHub con notas — decisión del autor
+
+## 📄 Versión 1.9.0 — PDF esencial
+
+**Preparación**
+- [x] **T-190-0** Menú por temas en `core/views.js` (`CATEGORIES[…].groups`): PDF en Organizar, Convertir y optimizar, Anotar, Firmar y proteger; imágenes en Convertir y optimizar, Editar, Anotar y ocultar. Grupos en dos columnas en escritorio y barra compacta con la herramienta abierta `M`
+- [x] **T-190-1** Componente de miniaturas de páginas de PDF: `core/page-thumbs.js` (`createPageGrid`) y `pdf-page-thumbnails` en `src/ipc-pdf-pages.js` (Ghostscript a 36 DPI, con caché por archivo) `M`
+
+**Funciones**
+- [x] **T-190-2** 🗂️ **Organizar páginas:** reordenar (arrastre, flechas, teclado), girar, quitar y extraer las seleccionadas. Con `pdf-lib`, sin reprocesar (ADR-019 ampliada) `L`
+- [x] **T-190-3** 🔐 **Proteger PDF con contraseña:** contraseña de permisos obligatoria y de apertura opcional; permisos de imprimir, copiar, modificar y comentar. RC4 de 128 bits, el máximo de Ghostscript `M`
+- [x] **T-190-4** ⚫ **Escala de grises** (pdfwrite, conserva texto) **o blanco y negro** (1 bit con TIFF G4 y vuelta a PDF con ImageMagick) `S`
+- [x] **T-190-5** Un PDF ilegible (protegido o dañado) se descarta con aviso en Unir, Comprimir, Estándares, Foliar, Marcas, Proteger y Grises: antes Ghostscript lo convertía en una página en blanco sin dar error `S`
+
+## 🔎 Versión 1.10.0 — OCR (texto buscable)
+
+> [!TIP]
+> El Ghostscript de Windows ya trae Tesseract integrado (dispositivos `pdfocr8`, `pdfocr24`, `pdfocr32`, `ocr` y `hocr`). Solo hacen falta los archivos de idioma. Probado con 10.08: texto en español con ñ y acentos reconocido correctamente.
+
+- [x] **T-1100-1** Detectar si el Ghostscript instalado trae los dispositivos de OCR (`gs -h`) y avisar si no `S`
+- [x] **T-1100-2** Idiomas `spa` y `eng` (modelo rápido) en `extraResources/tessdata`; se copian a `userData/tessdata/fast` y Ghostscript los lee con `TESSDATA_PREFIX` `S`
+- [x] **T-1100-3** 🔎 **Herramienta OCR:** PDF o imagen → PDF con texto buscable (`pdfocr8` en grises o `pdfocr24` en color), 300 DPI por defecto, compresión opcional que conserva el texto y prueba con la primera página `L`
+- [x] **T-1100-4** 📝 **Salida de texto `.txt`** (dispositivo `ocr`; con «PDF y texto» se extrae del PDF reconocido con `txtwrite`, sin repetir el OCR) `M`
+- [x] **T-1100-5** Selector de idiomas (varios a la vez) y descarga de portugués, francés, alemán, italiano y catalán desde `tessdata_fast` `M`
+- [x] **T-1100-6** Modelo rápido (incluido) o preciso (`tessdata_best`, se descarga por idioma) `S`
+- [ ] **T-1100-7** Pruebas con escaneos reales: calidad, velocidad y consumo de memoria. Con un escaneo simulado (texto con ñ, acentos, ruido y giro leve) los dos modelos reconocieron todo sin errores `S`
+
+## 🎨 Versión 1.11.0 — Ajustes de imagen
+
+- [x] **T-1110-1** 🎚️ **Ajustes de color:** brillo, contraste, saturación, gris y sepia, con vista previa y «Antes / Después» `M`
+- [x] **T-1110-2** 🔄 **Voltear y espejar** (junto a Rotar, enlazados en los dos sentidos). JPG sin recomprimir por orientación EXIF, comprobado con las 8 orientaciones contra ImageMagick `S`
+- [x] **T-1110-3** 🔍 **Enfocar, suavizar y reducir ruido** (máscara de enfoque, desenfoque gaussiano y ondículas) con antes/después `M`
+
+## 🔒 Versión 1.12.0 — Privacidad y metadatos
+
+- [x] **T-1120-1** 🏷️ **Editar metadatos del PDF** (título, autor, asunto, palabras clave, programas, fechas) o borrarlos — con `pdf-lib`, sin reprocesar; al guardar se eliminan los objetos sin uso para no dejar copias antiguas; aviso si es PDF/A `M`
+- [x] **T-1120-2** 🧹 **Ver y limpiar EXIF y GPS** de imágenes, mostrando primero lo que se quita (ubicación, fecha, cámara, número de serie, autor). JPG y WebP sin recomprimir (todo o solo GPS, conservando orientación y perfil de color); otros formatos con ImageMagick; HEIC sale como JPG `M`
+- [x] **T-1120-3** 📎 **Aplanar formularios y anotaciones** de PDF — Ghostscript; los enlaces se conservan; cuenta campos y anotaciones por tipo antes de procesar `M`
+- [ ] **T-1120-4** 📱 Probar Metadatos y GPS con fotos reales de teléfono (Android y iPhone, JPG y HEIC) y un formulario PDF real rellenado en Acrobat `S`
+
+## 📐 Versión 1.13.0 — Maquetación de PDF
+
+- [x] **T-1130-1** 📚 **Varias páginas por hoja (N-up) y cuadernillo** con vista previa hoja por hoja; orientación y rejilla automáticas; páginas vectoriales con `pdf-lib` `L`
+- [x] **T-1130-2** ✂️ **Recortar márgenes y cambiar el tamaño de página** (A4, Carta…) y agregar margen; recorte medido con el dispositivo bbox de Ghostscript `M`
+- [x] **T-1130-3** 🏷️ **Versión de la app visible** en splash, cabecera y pie `S`
+- [ ] **T-1130-4** 🖨️ Imprimir un cuadernillo real a doble cara y comprobar el orden y el doblez; probar con PDFs reales del trabajo `S`
+
+## 🧩 Versión 1.14.0 — Composición de imágenes
+
+- [x] **T-1140-1** 🖼️ **Collage y hoja de contactos** (rejilla en el orden de la lista, completa o rellenando la celda, nombres de archivo) `L`
+- [x] **T-1140-2** 🧱 **Dividir una imagen en mosaicos** (atajos y columnas × filas, vista previa con líneas de corte) `M`
+- [x] **T-1140-3** 🎞️ **Crear GIF animado** desde una lista ordenada, también WebP animado `M`
+- [x] **T-1140-4** 🔲 **Marco, borde y esquinas redondeadas**, con sombra opcional `S`
+- [ ] **T-1140-5** 📷 Probar con fotos reales (muchas imágenes y de alta resolución: tiempo y memoria del collage y del GIF) `S`
+
+## 🧰 Versión 1.15.0 — Extracción y utilidades
+
+- [x] **T-1150-1** 🖼️ **Extraer imágenes de un PDF**: las JPEG sin recomprimir, el resto (Flate, con predictor PNG, paletas, máscaras y transparencia) como PNG; una vez por objeto; omite las menores de 50 px. No se extraen las imágenes «inline» del contenido de página ni los formatos fax, JBIG2 o LZW (se cuentan como no compatibles) `M`
+- [x] **T-1150-2** 📝 **Extraer el texto de un PDF** (los que ya tienen capa de texto) — Ghostscript `txtwrite`, un archivo o uno por página, aviso si no hay texto `S`
+- [x] **T-1150-3** 🔬 **Comparar dos imágenes** marcando diferencias: máscara de diferencia por canal con umbral y apertura morfológica (sin el código de salida de `compare`), porcentaje de píxeles distintos `M`
+- [x] **T-1150-4** 🧿 **Generar un juego de iconos** (sitio web con manifiesto y etiquetas, Windows, apps móviles, redes) `S`
+- [ ] **T-1150-5** 📄 Probar Extraer imágenes con PDFs reales del trabajo (escaneos, presentaciones exportadas, PDF con imágenes en CMYK) `S`
+
+## ♿ Versión 1.15.1 — Pulido (auditoría de rendimiento, accesibilidad y buenas prácticas)
+
+- [x] **T-1151-1** 🛟 Una operación que falla nunca deja la app en «Procesando…»: `runWithProgress` devuelve el error (lotes, OCR y demás herramientas), la vista previa y la prueba del OCR se recuperan, y un error no previsto se avisa y libera la navegación `S`
+- [x] **T-1151-2** 🛡️ Ventana protegida: no navega fuera de la app ni abre ventanas (`will-navigate`, `setWindowOpenHandler`), un archivo soltado fuera de una zona no la reemplaza, y una sola copia abierta (`requestSingleInstanceLock`) `S`
+- [x] **T-1151-3** 🚀 Arranque sin pausas fijas (botón «Entrar» a ~1.5 s, con el foco para entrar con Enter) y sin destello blanco (`show: false` + `ready-to-show` y fondo del splash) `S`
+- [x] **T-1151-4** 🎨 Contraste AA: tintas de estado de la identidad para el texto (`--success-text`, `--warning-text`, `--error-text`), etiquetas de miniaturas, textos del splash, `.ptool-empty` y `.sigpad-hint` `M`
+- [x] **T-1151-5** ⌨️ Foco visible en todos los controles (deslizadores, números, selector de fuente, tarjetas, botones de ícono) y botones de al menos 24 px `S`
+- [x] **T-1151-6** 🔊 Lectores de pantalla: `aria-hidden` en los SVG, `aria-label` en botones de ícono, `aria-pressed` en opciones, `aria-live` en progreso, resultados, avisos y vistas previas; enlace del splash como `<a>` `M`
+- [x] **T-1151-7** 🧽 Detalles: paso de revisión oculto sin archivos (Extraer imágenes, Aplanar y los dos Metadatos), la vista previa de Comparar respeta «Las dos y diferencias», el indicador de la cabecera abre «Actualizar», «2 dependencias», OCR limpia la prueba al cambiar la lista y permite copiar el texto, atajo a «PDF → IMG» y aviso de «Elige al menos un uso» en Juego de iconos `S`
+- [x] **T-1151-8** 🧹 Nombres de archivo y mensajes de error escapados en el HTML; regla duplicada de `.file-remove` eliminada `S`
+
+## ✏️ Versión 1.16.0 — Editar PDF, ayuda y buscador
+
+> [!IMPORTANT]
+> El editor **no convierte las páginas en imagen** (a diferencia de Testar y Firmar): reutiliza su visor para colocar los elementos y los dibuja con `pdf-lib` sobre el PDF original, que conserva su texto y sus vectores. Editar el texto original en su sitio (como en Word) no es posible con Ghostscript ni con `pdf-lib`; la corrección se hace tapando y escribiendo encima (ver ADR-019).
+
+**✏️ Editar PDF** (grupo nuevo en PDF, sobre `core/page-editor.js` ampliado con tipos de elemento y un panel de propiedades)
+- [x] **T-1160-1** 🔤 **Texto:** cuadros de texto con las fuentes estándar del PDF (Helvetica, Times, Courier; las del sistema requieren `@pdf-lib/fontkit`, ver ADR-023), tamaño, color, negrita, alineación y varias líneas; el texto se escribe en el panel de propiedades `L`
+- [x] **T-1160-2** 🩹 **Corrector:** rectángulo del color del fondo (tomado de la página) con texto nuevo encima; opción de **borrar de verdad** lo tapado (esa página pasa por el proceso de Testar y queda como imagen), con aviso `M`
+- [x] **T-1160-3** 🖼️ **Imágenes:** logos, sellos o fotos, con proporción y opacidad `S`
+- [x] **T-1160-4** 🔷 **Formas y resaltado:** rectángulo, elipse, línea, flecha y resaltador translúcido, con color, grosor y relleno `M`
+- [x] **T-1160-5** 💾 Guardar con `pdf-lib` (texto vectorial y seleccionable), autoguardado de la sesión y deshacer/rehacer como en Testar y Firmar `M`
+
+**📝 Rellenar formularios**
+- [x] **T-1160-6** Lista de campos del PDF (texto, casillas, opciones, listas) con su valor actual; rellenar y guardar con `pdf-lib`, y opción de aplanar al guardar `M`
+
+**📄 Organizar páginas**
+- [x] **T-1160-7** Insertar páginas en blanco (tamaño de la página vecina) o de otro PDF, en la posición elegida `M`
+
+**🧭 Navegación y ayuda**
+- [x] **T-1160-8** 🔎 **Buscador de herramientas** (Ctrl+K): escribir parte del nombre o de la descripción y abrir con Enter; flechas para elegir `M`
+- [x] **T-1160-9** ❓ **Ayuda** (botón «?» en la cabecera y F1): atajos de teclado, versión, enlaces a la documentación y créditos `S`
+- [x] **T-1160-10** 🔔 **Buscar actualizaciones de la app** desde Ayuda, consultando las etiquetas del repositorio en GitHub (no requiere publicar Release). Por privacidad es manual; la revisión al abrir la app es opcional y viene apagada `S`
+- [x] **T-1160-11** ⌨️ Atajos: Ctrl+K (buscar), F1 (ayuda), Esc (cerrar diálogos), Ctrl+Z / Ctrl+Y (deshacer y rehacer en los editores), Supr (borrar el elemento seleccionado), Alt+← (volver) `S`
+
+- [x] **T-1160-12** 🔤 Fuentes del sistema y de Google Fonts en Editar PDF: se resolvió en la 1.16.1 (T-1161-2) `M`
+- [ ] **T-1160-13** 🧪 Probar Editar PDF y Rellenar formulario con PDFs reales del trabajo (formularios hechos en Acrobat y en Word, escaneos) `S`
+
+## 🔤 Versión 1.16.1 — Fuentes en Editar PDF y mejoras de Firmar
+
+**🔤 Fuentes**
+- [x] **T-1161-1** 🩹 **Google Fonts:** se descarga el TTF estático del peso pedido desde la API `css2` y se comprueba que el archivo sea TTF u OTF. Antes llegaba en WOFF (Marca de texto y Foliar no podían usarlo) o como fuente variable (no se aplicaba el peso). Lo guardado mal se vuelve a descargar solo `S`
+- [x] **T-1161-2** ✏️ **Editar PDF con archivos de fuente** (ADR-024): el selector de fuente ofrece las estándar, las del equipo, las de Google Fonts ya descargadas y «Descargar de Google Fonts…» (familia y peso). La vista previa usa el mismo archivo. Admite cualquier alfabeto que tenga la fuente `M`
+
+**✍️ Firmar**
+- [x] **T-1161-3** 🔄 **Girar la firma seleccionada:** ±90°, ±1°, grados exactos y «Enderezar»; se ve girada en el visor y sale igual en el PDF (ImageMagick la gira alrededor de su centro) `S`
+- [x] **T-1161-4** 📐 **Tamaño y giro recordados:** la siguiente firma del documento se coloca con el último tamaño y giro ajustados; cambiar una firma no altera las ya colocadas. Cada documento empieza con los valores por omisión `S`
+- [x] **T-1161-5** 📑 **Dividir la exportación:** documento completo, bloques fijos de N páginas o rangos (`1-3, 5`), un PDF por bloque o rango (`-pp-1-3`); las páginas fuera de los rangos no se procesan. La opción está en el motor de herramientas de página y la activa Firmar (`splitExport`) `M`
+- [x] **T-1161-6** 🔐 **Contraseña segura y cambio de contraseña:** al menos 8 caracteres con mayúscula, minúscula, número y carácter especial, con la lista de reglas marcada mientras se escribe. «Cambiar contraseña» vuelve a cifrar cada firma con la clave nueva (escribe aparte y reemplaza al final). Una bóveda creada con una contraseña débil se desbloquea, pero sus firmas no se usan hasta cambiarla `M`
+
+## 🏁 Versión 2.0.0 — Consolidación y madurez
+
+La versión mayor cierra la ruta: ninguna función nueva grande, sino **solidez**.
+
+**🔐 Seguridad** (los 9 riesgos de [06_SEGURIDAD](06_SEGURIDAD.md))
+- [ ] **T-200-1** Migrar todas las llamadas a `run()` con cadenas de shell a listas de argumentos `M`
+- [ ] **T-200-2** Restringir `open-url` a dominios permitidos y `https` `S`
+- [ ] **T-200-3** Añadir una política de contenido (CSP) a `index.html` `S`
+- [ ] **T-200-4** Evaluar y activar `sandbox` del renderer `M`
+- [ ] **T-200-5** Limitar las claves de `store-get` / `store-set` `S`
+- [ ] **T-200-6** Limpieza automática de sesiones, vistas previas y miniaturas temporales `S`
+- [ ] **T-200-7** Verificar la huella (hash) de los instaladores incluidos antes de ejecutarlos `S`
+- [ ] **T-200-8** Firmar digitalmente el instalador (SmartScreen) `M`
+
+**🧪 Calidad**
+- [ ] **T-200-9** Pruebas automáticas con `node --test` de la lógica sin Electron (`background-removal`, `lossless-rotate`, conversiones de color, constructores de argumentos) `M`
+- [ ] **T-200-14** Pruebas de extremo a extremo con Playwright para Electron (flujos críticos: instalar/detectar herramientas, convertir, comprimir, Testar y Firmar). Es una dependencia **solo de desarrollo**, no de ejecución, así que no afecta a la ADR-019 `M`
+- [ ] **T-200-10** Auditoría de accesibilidad (teclado, foco, contraste) `M`
+- [ ] **T-200-11** Revisión de rendimiento con lotes grandes (cientos de imágenes, PDFs de cientos de páginas) `M`
+
+**📚 Producto**
+- [ ] **T-200-12** Revisión final del menú y de la uniformidad de todas las herramientas `M`
+- [ ] **T-200-13** Documentación final (README, capturas actualizadas y todos los documentos de `docs/`) `S`
+
+---
+
+## 🚫 Ideas descartadas o aplazadas
+
+- Segmentación de fondo con IA (fuera de alcance; ver ADR-015).
+- Versiones para macOS y Linux.
+- Cuentas, nube o sincronización (contradicen el principio de privacidad).

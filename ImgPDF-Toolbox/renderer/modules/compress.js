@@ -1,0 +1,125 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// Archivo:     renderer/modules/compress.js
+// Descripción: Módulo «Comprimir PDFs»: reduce el peso de los documentos con los perfiles
+//              de Ghostscript (pantalla, digital, impresión y alta definición).
+// ═════════════════════════════════════════════════════════════════════════════
+
+async function renderCompress() {
+  // ── Estado y configuración del módulo ────────────────────────────────────────
+  const cfg = await loadModuleConfig('compress', { profile: 'printer' });
+  let files = [], profile = cfg.profile;
+
+  // ── Plantilla de la interfaz ─────────────────────────────────────────────────
+  const ws = document.getElementById('workspace');
+  ws.innerHTML = `<div class="module">
+    <div class="module-title">${icon('compress',22)} Comprimir PDFs</div>
+    <p class="module-desc">Reduce el peso de tus PDFs usando perfiles de Ghostscript. Las imágenes del PDF se reducen a la resolución del perfil; nunca se amplían. El archivo original no se modifica.</p>
+    <div class="option-group">
+      <label>Perfil de compresión</label>
+      <div class="option-row" id="profile-row"></div>
+      <div class="profile-hint" id="profile-hint"></div>
+    </div>
+    ${fileZoneHtml({ zone: 'zone-compress', pick: 'pick-compress', clear: 'clear-compress', badge: 'compress-badge', list: 'compress-list', kind: 'pdf', multiple: true })}
+    ${outputDirRow('compress')}
+    <div class="btn-row">
+      <button class="btn-primary" id="run-compress" disabled style="width:auto">Comprimir PDFs</button>
+      <button class="btn-danger"  id="cancel-compress" style="display:none;width:auto">Cancelar</button>
+      ${counterpartButtonHtml('compress', 'pdf', 'Comprimir')}
+    </div>
+    <div class="progress-panel" id="compress-progress"></div>
+    <div id="compress-result"></div>
+  </div>`;
+  organizeModule(ws);
+  bindCounterpart('compress', 'pdf', 'compress-images');
+
+  // ── Opciones de configuración ────────────────────────────────────────────────
+  // Mismos perfiles de resolución que el resto de herramientas (core/ui-utils.js)
+  const profiles = DPI_PROFILES.map(p => ({ icon: p.icon, label: p.label, value: p.profile, hint: `${p.dpi} DPI — ${p.hint}` }));
+
+  const hintEl = document.getElementById('profile-hint');
+  function updateHint(val) {
+    const p = profiles.find(x => x.value === val);
+    if (p) hintEl.textContent = p.hint;
+  }
+
+  optButtons(document.getElementById('profile-row'), profiles, profile, val => {
+    profile = val; updateHint(val);
+  }, val => saveModuleConfig('compress', { profile: val }));
+  updateHint(profile);
+
+  // ── Lista de archivos ────────────────────────────────────────────────────────
+  const onRemove = f => {
+    files = files.filter(x => x !== f);
+    renderFileList('compress-list', files, onRemove);
+    updateRun();
+  };
+
+  const addFiles = async (picked, index) => {
+    if (!picked.length) return;
+    await checkDefaultOutputDir(picked[0], 'compress-path');
+    const dups = picked.filter(f => files.includes(f));
+    files = insertAt(files, picked.filter(f => !files.includes(f)), index);
+    renderFileList('compress-list', files, onRemove);
+    updateRun();
+    if (dups.length) notify.warning(`${dups.length} archivo(s) ya estaban en la lista.`);
+  };
+
+  // ── Selección de archivos y carpeta de salida ────────────────────────────────
+  document.getElementById('pick-compress').addEventListener('click', async () => {
+    const picked = await pickFiles('pdf');
+    addFiles(picked);
+  });
+
+  document.getElementById('clear-compress').addEventListener('click', () => {
+    files = [];
+    renderFileList('compress-list', files, onRemove);
+    document.getElementById('compress-result').innerHTML = '';
+    updateRun();
+  });
+
+  document.getElementById('compress-pick').addEventListener('click', () => pickOutputDir('compress-path').then(updateRun));
+  bindDragDrop('zone-compress', FILE_KINDS['pdf'].extensions, addFiles);
+
+  // ── Estado del botón de ejecución ────────────────────────────────────────────
+  function updateRun() {
+    document.getElementById('run-compress').disabled = !(files.length && state.outputDir && !state.isProcessing);
+    document.getElementById('clear-compress').style.display = files.length ? 'inline-block' : 'none';
+    document.getElementById('compress-badge').textContent   = fileCountText(files.length, 'pdf');
+  }
+
+  // ── Cancelación y ejecución ──────────────────────────────────────────────────
+  document.getElementById('cancel-compress').addEventListener('click', async () => {
+    await window.api.cancelOperation();
+    notify.warning('Cancelando compresión...');
+  });
+
+  document.getElementById('run-compress').addEventListener('click', async () => {
+    setProcessing(true);
+    const btn = document.getElementById('run-compress'), cancel = document.getElementById('cancel-compress');
+    btn.disabled = true; btn.textContent = 'Comprimiendo...';
+    cancel.style.display = 'inline-block';
+    document.getElementById('compress-result').innerHTML = '';
+
+    const res = await runWithProgress('compress', 'compress-progress', () => window.api.compressPdf({ files, profile, outputDir: state.outputDir }));
+    window.api.playBeep();
+
+    const ok = res.filter(r => r.ok), err = res.filter(r => !r.ok);
+    const okItems = ok.map(r => {
+      const before = formatBytes(r.sizeBefore), after = formatBytes(r.sizeAfter);
+      const savings = r.sizeBefore > 0 ? Math.round((1 - r.sizeAfter / r.sizeBefore) * 100) : 0;
+      return `${icon('file',14)} ${basename(r.out)} (${before} → ${after}${savings > 0 ? ` — reducido ${savings}%` : ''})`;
+    });
+
+    document.getElementById('compress-result').innerHTML =
+      (ok.length  ? resultBox('success', `${ok.length} PDF(s) comprimido(s)`, okItems, true) : '') +
+      (err.length ? resultBox('error',   `${err.length} error(es)`, err.map(r => `${basename(r.file)}: ${r.error}`)) : '');
+
+    if (ok.length)  notify.success(`${ok.length} PDF(s) comprimido(s) correctamente.`);
+    if (err.length) notify.error(`${err.length} archivo(s) fallaron.`);
+
+    setProcessing(false);
+    btn.disabled = false; btn.textContent = 'Comprimir PDFs';
+    cancel.style.display = 'none';
+    updateRun();
+  });
+}

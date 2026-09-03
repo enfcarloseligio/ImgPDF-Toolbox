@@ -1,0 +1,123 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// Archivo:     renderer/core/help.js
+// Descripción: Diálogo de Ayuda (botón «?» y F1): atajos de teclado, versión de la app con la
+//              consulta de versiones nuevas en GitHub (manual, y opcionalmente al abrir la app),
+//              enlaces a la documentación y créditos. Exporta también la revisión automática
+//              que app.js lanza al entrar si la persona la activó.
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ── Contenido ────────────────────────────────────────────────────────────────
+
+const HELP_REPOSITORY = 'https://github.com/enfcarloseligio/ImgPDF-Toolbox';
+const HELP_AUTO_CHECK_KEY = 'autoUpdateCheck';
+
+// Atajos de teclado: [teclas, qué hacen, dónde]
+const HELP_SHORTCUTS = [
+  [['Ctrl', 'K'], 'Buscar una herramienta por su nombre', 'En toda la app'],
+  [['F1'], 'Abrir esta ayuda', 'En toda la app'],
+  [['Alt', '←'], 'Volver a la pantalla anterior', 'En toda la app'],
+  [['Esc'], 'Cerrar un diálogo', 'Ayuda y buscador'],
+  [['Enter'], 'Entrar a la aplicación', 'Pantalla de inicio'],
+  [['Ctrl', 'Z'], 'Deshacer', 'Testar, Firmar y Editar PDF'],
+  [['Ctrl', 'Y'], 'Rehacer', 'Testar, Firmar y Editar PDF'],
+  [['Supr'], 'Borrar el elemento seleccionado', 'Testar, Firmar y Editar PDF'],
+  [['Tab'], 'Pasar al siguiente control', 'En toda la app'],
+];
+
+const HELP_LINKS = [
+  { label: 'Guía y novedades (README)', url: `${HELP_REPOSITORY}#readme`, icon: 'book' },
+  { label: 'Documentación técnica (docs/)', url: `${HELP_REPOSITORY}/tree/main/docs`, icon: 'file' },
+  { label: 'Versiones publicadas', url: `${HELP_REPOSITORY}/tags`, icon: 'tag' },
+  { label: 'Sitio del autor', url: 'https://enfcarloseligio.com/', icon: 'globe' },
+];
+
+const kbd = keys => keys.map(k => `<kbd>${escapeHtml(k)}</kbd>`).join(' + ');
+
+// ── Diálogo ──────────────────────────────────────────────────────────────────
+
+let helpDialog = null;
+
+function buildHelpDialog() {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'app-dialog help';
+  dlg.setAttribute('aria-labelledby', 'help-title');
+  dlg.innerHTML = `
+    <div class="help-head">
+      <h2 id="help-title">${iconLabel('help', 'Ayuda', 22)}</h2>
+      <button type="button" class="btn-icon help-close" aria-label="Cerrar ayuda">${icon('close', 18)}</button>
+    </div>
+    <div class="help-body">
+      <section>
+        <h3>${iconLabel('keyboard', 'Atajos de teclado', 18)}</h3>
+        <table class="help-table">
+          <thead><tr><th>Teclas</th><th>Qué hace</th><th>Dónde</th></tr></thead>
+          <tbody>${HELP_SHORTCUTS.map(([keys, what, where]) => `<tr><td>${kbd(keys)}</td><td>${what}</td><td>${where}</td></tr>`).join('')}</tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3>${iconLabel('update', 'Versión', 18)}</h3>
+        <p>Tienes <strong data-app-version></strong>. La app funciona sin conexión; solo consulta si hay una versión nueva cuando tú lo pides.</p>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary btn-sm" id="help-check">${iconLabel('globe', 'Buscar actualizaciones', 14)}</button>
+        </div>
+        <p class="help-update" id="help-update" role="status" aria-live="polite"></p>
+        <label class="check-row"><input type="checkbox" id="help-auto"> Revisar al abrir la app (se conecta a GitHub)</label>
+      </section>
+
+      <section>
+        <h3>${iconLabel('book', 'Documentación', 18)}</h3>
+        <ul class="help-links">${HELP_LINKS.map(l => `<li><a href="#" data-url="${escapeAttr(l.url)}">${iconLabel(l.icon, escapeHtml(l.label), 14)}</a></li>`).join('')}</ul>
+      </section>
+
+      <section>
+        <h3>${iconLabel('info', 'Créditos', 18)}</h3>
+        <p>ImgPDF Toolbox, de <a href="#" data-url="https://enfcarloseligio.com/">@enfcarloseligio</a>, bajo licencia MIT. Usa <a href="#" data-url="https://www.ghostscript.com">Ghostscript</a> (AGPL), <a href="#" data-url="https://imagemagick.org">ImageMagick</a>, <a href="#" data-url="https://pdf-lib.js.org">pdf-lib</a> (MIT) y los modelos de idioma de <a href="#" data-url="https://github.com/tesseract-ocr">Tesseract</a> (Apache 2.0). Todo el procesamiento ocurre en tu equipo.</p>
+      </section>
+    </div>`;
+  document.body.appendChild(dlg);
+
+  dlg.querySelector('.help-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', ev => {
+    if (ev.target === dlg) { dlg.close(); return; }
+    const link = ev.target.closest('[data-url]');
+    if (link) { ev.preventDefault(); window.api.openUrl(link.dataset.url); }
+  });
+  dlg.querySelector('#help-check').addEventListener('click', () => runUpdateCheck(dlg.querySelector('#help-update')));
+
+  const auto = dlg.querySelector('#help-auto');
+  window.api.storeGet(HELP_AUTO_CHECK_KEY).then(v => { auto.checked = v === true; });
+  auto.addEventListener('change', () => window.api.storeSet(HELP_AUTO_CHECK_KEY, auto.checked));
+  return dlg;
+}
+
+function openHelp() {
+  if (!helpDialog) helpDialog = buildHelpDialog();
+  if (helpDialog.open) return;
+  showAppVersion().catch(() => {});
+  helpDialog.showModal();
+  helpDialog.querySelector('.help-close').focus();
+}
+
+// ── Versiones nuevas ─────────────────────────────────────────────────────────
+
+// Consulta GitHub y escribe el resultado en target (si se da); devuelve la respuesta.
+async function runUpdateCheck(target = null) {
+  if (target) target.innerHTML = iconLabel('loader', 'Consultando GitHub…', 14);
+  let res;
+  try { res = await window.api.checkAppUpdate(); }
+  catch (e) { res = { ok: false, error: errorText(e) }; }
+  if (target) {
+    if (!res.ok) target.innerHTML = `<span class="text-error">${iconLabel('x-circle', escapeHtml(res.error), 14)}</span>`;
+    else if (res.newer) target.innerHTML = `${iconLabel('alert', `Hay una versión nueva: <strong>${escapeHtml(res.latest)}</strong> (tienes ${escapeHtml(res.current)}).`, 14)} <a href="#" data-url="${escapeAttr(res.url)}">Ver en GitHub</a>`;
+    else target.innerHTML = `<span class="text-success">${iconLabel('check-circle', `Tienes la versión más reciente (${escapeHtml(res.current)}).`, 14)}</span>`;
+  }
+  return res;
+}
+
+// Revisión al abrir la app, solo si la persona la activó; avisa únicamente si hay una nueva.
+async function autoUpdateCheck() {
+  if ((await window.api.storeGet(HELP_AUTO_CHECK_KEY)) !== true) return;
+  const res = await runUpdateCheck();
+  if (res.ok && res.newer) notify.info(`Hay una versión nueva de ImgPDF Toolbox: ${escapeHtml(res.latest)}. Ábrela desde Ayuda (F1).`, 8000);
+}

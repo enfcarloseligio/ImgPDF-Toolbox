@@ -1,0 +1,428 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// Archivo:     renderer/modules/edit-pdf.js
+// Descripción: Módulo «Editar PDF»: agrega texto, correcciones (tapar y escribir encima, con
+//              borrado real opcional), imágenes, formas, líneas, flechas y resaltado sobre las
+//              páginas de un PDF. Reutiliza el visor, las sesiones y el autoguardado de
+//              core/page-tool.js con el editor en modo «items», y guarda dibujando con pdf-lib
+//              sobre el PDF original: el texto sigue siendo texto y nada se convierte en imagen
+//              (salvo las páginas con un corrector de «borrado real»). El texto puede usar las
+//              fuentes estándar del PDF, las instaladas en el equipo o las de Google Fonts.
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ── Herramientas y valores por omisión ───────────────────────────────────────
+
+const EDIT_TOOLS = [
+  { id: 'select',    label: 'Seleccionar', icon: 'tool-select' },
+  { id: 'text',      label: 'Texto',       icon: 'tool-text',      clickSize: { w: 0.32, h: 0.05 } },
+  { id: 'whiteout',  label: 'Corrector',   icon: 'tool-whiteout',  clickSize: { w: 0.25, h: 0.035 } },
+  { id: 'highlight', label: 'Resaltar',    icon: 'tool-highlight' },
+  { id: 'rect',      label: 'Rectángulo',  icon: 'tool-rect' },
+  { id: 'ellipse',   label: 'Elipse',      icon: 'tool-ellipse' },
+  { id: 'line',      label: 'Línea',       icon: 'tool-line' },
+  { id: 'arrow',     label: 'Flecha',      icon: 'tool-arrow' },
+  { id: 'image',     label: 'Imagen',      icon: 'image-file' },
+];
+
+const EDIT_DEFAULTS = {
+  text:      { text: 'Texto', font: 'sans', size: 12, color: '#000000', bold: false, italic: false, align: 'left' },
+  whiteout:  { text: '', font: 'sans', size: 11, color: '#000000', bold: false, italic: false, align: 'left', fill: '#ffffff', erase: false },
+  highlight: { fill: '#fde047', opacity: 0.4 },
+  rect:      { stroke: '#dc2626', strokeWidth: 2, fill: 'none', opacity: 1 },
+  ellipse:   { stroke: '#dc2626', strokeWidth: 2, fill: 'none', opacity: 1 },
+  line:      { stroke: '#dc2626', strokeWidth: 2, opacity: 1, dir: 'down' },
+  arrow:     { stroke: '#dc2626', strokeWidth: 2, opacity: 1, dir: 'down' },
+  image:     { opacity: 1 },
+};
+
+// Fuentes estándar del PDF y su equivalente en pantalla (con comillas simples: van dentro de un
+// atributo style entre comillas dobles)
+const EDIT_FONTS = {
+  sans:  { label: 'Sans (Helvetica)',   css: "Helvetica, Arial, 'Liberation Sans', sans-serif" },
+  serif: { label: 'Serif (Times)',      css: "'Times New Roman', Times, 'Liberation Serif', serif" },
+  mono:  { label: 'Monoespaciada (Courier)', css: "'Courier New', Courier, 'Liberation Mono', monospace" },
+};
+
+const EDIT_TEXT_PADDING = 2;   // margen interior del texto, en puntos (igual que src/pdf-editor.js)
+const EDIT_GF_WEIGHTS = [300, 400, 500, 600, 700, 800];
+
+// ── Archivos de fuente (equipo y Google Fonts) ───────────────────────────────
+// Listas compartidas entre aperturas del módulo y familias CSS registradas para ver en pantalla
+// cada archivo tal como quedará en el PDF.
+const editFontFiles = { system: null, google: null, catalog: [] };
+const editFontFaces = new Map();   // ruta → nombre de familia CSS
+
+async function loadEditFontLists(force = false) {
+  if (!editFontFiles.system) editFontFiles.system = await window.api.getSystemFonts().catch(() => []);
+  if (!editFontFiles.google || force) editFontFiles.google = await window.api.getDownloadedFonts().catch(() => []);
+  if (!editFontFiles.catalog.length) {
+    window.api.getGoogleFontsCatalog().then(r => { if (r?.ok) editFontFiles.catalog = r.families; }).catch(() => {});
+  }
+}
+
+// Familia CSS de un archivo de fuente; onReady se llama cuando termina de cargarse
+function editFontFamily(file, onReady) {
+  if (!editFontFaces.has(file)) {
+    const family = `pe-font-${editFontFaces.size + 1}`;
+    editFontFaces.set(file, family);
+    const face = new FontFace(family, `url("${toFileUrl(file)}")`);
+    face.load().then(f => { document.fonts.add(f); onReady?.(); }).catch(() => {});
+  }
+  return editFontFaces.get(file);
+}
+
+async function renderEditPdf(ctx = {}) {
+  // ── Estado del módulo ────────────────────────────────────────────────────────
+  const cfg = await loadModuleConfig('edit-pdf-style', {});
+  const defaults = Object.fromEntries(Object.entries(EDIT_DEFAULTS).map(([k, v]) => [k, { ...v, ...(cfg[k] || {}) }]));
+  let tool = 'select';
+  let ctrl = null;
+  let assetsDir = null, assetsFor = null;
+  let panelFor = null;   // id del elemento (o herramienta) que muestra el panel
+
+  return renderPageTool(ctx, {
+    // ── Identidad ──────────────────────────────────────────────────────────────
+    id: 'pedit', api: 'pedit', progress: 'edit-pdf', pdfOnly: true,
+    title: 'Editar PDF', titleIcon: 'edit-pdf', previewTitle: 'Página',
+    vectorExport: true, workDpi: 150,
+
+    // ── Textos ─────────────────────────────────────────────────────────────────
+    description: () => 'Agrega texto, correcciones, imágenes, formas y resaltados sobre las páginas de un PDF. El texto que agregues sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no cambia. Tu avance se guarda solo.',
+    itemNoun: 'elemento(s)',
+    runLabel: 'Guardar PDF', doneTitle: 'PDF editado',
+    infoIdle: 'Abre un PDF, elige una herramienta y arrastra sobre la página (Texto y Corrector también con un clic).',
+    removeLabel: 'Quitar', removeTitle: 'Quita el elemento seleccionado',
+    editorMode: 'items', editorEmptyText: 'Selecciona un PDF para empezar a editar',
+
+    // ── Barra de herramientas y panel de propiedades ───────────────────────────
+    previewTopHtml: `<div class="pe-tools" role="toolbar" aria-label="Herramientas de edición">
+      ${EDIT_TOOLS.map(t => `<button type="button" class="pe-tool" data-tool="${t.id}" aria-pressed="${t.id === 'select'}" title="${t.label}">${icon(t.icon, 18)}<span>${t.label}</span></button>`).join('')}
+    </div>`,
+    configHtml: `<div class="option-group wide" id="pe-props-group">
+      <label id="pe-props-title">Propiedades</label>
+      <div id="pe-props"></div>
+    </div>`,
+
+    setup(c) {
+      ctrl = c;
+      bindToolbar();
+      loadEditFontLists().then(() => refreshPanel(true));
+      // El panel sigue a la selección: cada cambio de estado del editor actualiza los controles
+      // del visor (syncUi) y, si cambió el elemento seleccionado, el panel de propiedades
+      return {
+        getTool, renderContent,
+        onState: () => { ctrl.syncUi(); refreshPanel(); },
+        onEditText: () => document.getElementById('pe-text')?.focus(),
+      };
+    },
+
+    exportNotes: async () => {
+      const notes = await window.api.peditExportNotes();
+      const lines = [];
+      if (notes.unsupportedChars.length) lines.push(`${iconLabel('alert', `Caracteres que las fuentes del PDF no admiten y se cambiaron por «?»: ${escapeHtml(notes.unsupportedChars.join(' '))}`, 14)}`);
+      if (notes.fontFallbacks?.length) lines.push(`${iconLabel('alert', `Fuentes que no se pudieron incrustar y se cambiaron por Helvetica: ${escapeHtml(notes.fontFallbacks.join(', '))}`, 14)}`);
+      if (notes.rasterized) lines.push(`${iconLabel('info', `${notes.rasterized} página(s) con «borrado real» se guardaron como imagen.`, 14)}`);
+      return lines;
+    },
+  });
+
+  // ── Herramienta activa ───────────────────────────────────────────────────────
+  function getTool() {
+    if (tool === 'select' || tool === 'image') return null;
+    const t = EDIT_TOOLS.find(x => x.id === tool);
+    return { type: tool, defaults: { ...defaults[tool] }, clickSize: t.clickSize };
+  }
+
+  function setTool(id) {
+    tool = id;
+    document.querySelectorAll('.pe-tool').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === id)));
+    document.getElementById('pedit-stage')?.classList.toggle('pe-drawing', id !== 'select');
+    refreshPanel(true);
+  }
+
+  function bindToolbar() {
+    document.querySelector('.pe-tools').addEventListener('click', async e => {
+      const btn = e.target.closest('.pe-tool');
+      if (!btn) return;
+      if (btn.dataset.tool === 'image') { await insertImage(); return; }
+      setTool(btn.dataset.tool);
+    });
+    refreshPanel(true);
+  }
+
+  // ── Imágenes ─────────────────────────────────────────────────────────────────
+  async function insertImage() {
+    const session = ctrl.getSession();
+    if (!session || !ctrl.editor.hasPage()) { notify.warning('Abre primero un PDF.'); return; }
+    const [file] = await pickFiles('imageAny');
+    if (!file) return;
+    const res = await window.api.peditAddImage({ id: session.id, file });
+    if (!res.ok) { notify.error(res.error); return; }
+    const pg = session.pages[ctrl.getPage()];
+    const pageAspect = pg.width / pg.height;
+    let w = 0.3, h = w * pageAspect / res.aspect;
+    if (h > 0.5) { h = 0.5; w = h * res.aspect / pageAspect; }
+    ctrl.editor.addItem({ type: 'image', asset: res.asset, w, h, keepAspect: true, ...defaults.image });
+    setTool('select');
+  }
+
+  function assetUrl(asset) {
+    const session = ctrl?.getSession();
+    if (!session) return '';
+    if (assetsFor !== session.id) {
+      assetsFor = session.id;
+      assetsDir = null;
+      window.api.peditAssetsDir({ id: session.id }).then(r => { if (r.ok) { assetsDir = r.dir; ctrl.editor.refresh(); } });
+    }
+    return assetsDir ? toFileUrl(`${assetsDir}/${asset}`) : '';
+  }
+
+  // ── Dibujo de cada elemento en el visor ──────────────────────────────────────
+  // Puntos del PDF → píxeles en pantalla, a partir del tamaño de la página rasterizada.
+  function pxPerPoint(pageSize) {
+    const session = ctrl?.getSession();
+    const pg = session?.pages[ctrl.getPage()];
+    if (!pg) return 1;
+    return pageSize.height / (pg.height * 72 / session.dpi);
+  }
+
+  function renderContent(it, pageSize) {
+    const k = pxPerPoint(pageSize);
+    const W = it.w * pageSize.width, H = it.h * pageSize.height;
+    // Con un archivo de fuente, el peso y la cursiva los da el propio archivo
+    const fileFont = it.font === 'file' && it.fontFile;
+    const family = fileFont ? `'${editFontFamily(it.fontFile, () => ctrl.editor.refresh())}', ${EDIT_FONTS.sans.css}` : (EDIT_FONTS[it.font]?.css || EDIT_FONTS.sans.css);
+    const textStyle = () => `font-family:${family};font-size:${it.size * k}px;color:${it.color};` +
+      `font-weight:${!fileFont && it.bold ? 700 : 400};font-style:${!fileFont && it.italic ? 'italic' : 'normal'};text-align:${it.align};padding:${EDIT_TEXT_PADDING * k}px` +
+      (fileFont ? ';font-variant-ligatures:none' : '');   // sin ligaduras, igual que src/pdf-editor.js
+    switch (it.type) {
+      case 'text':
+        return `<div class="pe-content pe-text" style="${textStyle()}">${escapeHtml(it.text)}</div>`;
+      case 'whiteout':
+        return `<div class="pe-content pe-text" style="background:${it.fill};${textStyle()}">${escapeHtml(it.text)}</div>`;
+      case 'highlight':
+        return `<div class="pe-content pe-highlight" style="background:${it.fill};opacity:${it.opacity}"></div>`;
+      case 'image': {
+        const src = assetUrl(it.asset);
+        return `<div class="pe-content">${src ? `<img src="${escapeAttr(src)}" alt="" draggable="false" style="opacity:${it.opacity}">` : ''}</div>`;
+      }
+      case 'rect':
+      case 'ellipse': {
+        const sw = it.strokeWidth * k, fill = it.fill === 'none' ? 'none' : it.fill;
+        const shape = it.type === 'rect'
+          ? `<rect x="${sw / 2}" y="${sw / 2}" width="${Math.max(W - sw, 0)}" height="${Math.max(H - sw, 0)}"/>`
+          : `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${Math.max(W / 2 - sw / 2, 0)}" ry="${Math.max(H / 2 - sw / 2, 0)}"/>`;
+        return `<svg class="pe-content" viewBox="0 0 ${W} ${H}" style="opacity:${it.opacity}"><g fill="${fill}" stroke="${it.strokeWidth ? it.stroke : 'none'}" stroke-width="${sw}">${shape}</g></svg>`;
+      }
+      case 'line':
+      case 'arrow': {
+        const sw = it.strokeWidth * k;
+        const [x1, y1, x2, y2] = it.dir === 'up' ? [0, H, W, 0] : [0, 0, W, H];
+        let head = '';
+        if (it.type === 'arrow') {
+          const a = Math.atan2(y2 - y1, x2 - x1), len = Math.max(6, it.strokeWidth * 4) * k;
+          head = [-1, 1].map(side => {
+            const b = a + Math.PI + side * Math.PI / 7;
+            return `<line x1="${x2}" y1="${y2}" x2="${x2 + len * Math.cos(b)}" y2="${y2 + len * Math.sin(b)}"/>`;
+          }).join('');
+        }
+        return `<svg class="pe-content pe-line" viewBox="0 0 ${Math.max(W, 1)} ${Math.max(H, 1)}" style="opacity:${it.opacity}"><g stroke="${it.stroke}" stroke-width="${sw}" stroke-linecap="round"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${head}</g></svg>`;
+      }
+      default:
+        return '<div class="pe-content"></div>';
+    }
+  }
+
+  // ── Panel de propiedades ─────────────────────────────────────────────────────
+  // Edita el elemento seleccionado o, si no hay ninguno, los valores con los que la herramienta
+  // activa creará los siguientes (se recuerdan entre sesiones).
+
+  function colorField(id, value, label) {
+    return `<label class="pe-field"><span>${label}</span>
+    <span class="pe-color"><input type="color" id="${id}" value="${value}"><input type="text" class="num-input pe-hex" data-for="${id}" value="${value}" maxlength="7" spellcheck="false"></span></label>`;
+  }
+
+  function propsHtml(type, v) {
+    const parts = [];
+    if (type === 'text' || type === 'whiteout') {
+      parts.push(`<label class="pe-field pe-wide"><span>Texto</span><textarea class="text-input" id="pe-text" rows="3" placeholder="${type === 'whiteout' ? 'Texto que va encima (opcional)' : 'Escribe aquí'}">${escapeHtml(v.text)}</textarea></label>`);
+      parts.push(`<label class="pe-field pe-wide"><span>Fuente</span><select class="text-input" id="pe-font">${fontOptionsHtml(v)}</select></label>`);
+      parts.push(`<div class="pe-field pe-wide pe-gf" id="pe-gf" hidden><span>Google Fonts</span><span class="pe-inline">
+        <input type="text" class="text-input" id="pe-gf-family" list="pe-gf-list" placeholder="Familia, p. ej. Roboto" autocomplete="off">
+        <datalist id="pe-gf-list">${editFontFiles.catalog.slice(0, 2000).map(f => `<option value="${escapeAttr(f)}">`).join('')}</datalist>
+        <select class="text-input pe-gf-weight" id="pe-gf-weight" aria-label="Peso">${EDIT_GF_WEIGHTS.map(w => `<option value="${w}"${w === 400 ? ' selected' : ''}>${w}</option>`).join('')}</select>
+        <button type="button" class="btn-secondary btn-sm" id="pe-gf-load">Descargar</button></span></div>`);
+      parts.push(`<label class="pe-field"><span>Tamaño (pt)</span><input type="number" class="num-input" id="pe-size" min="4" max="144" step="0.5" value="${v.size}"></label>`);
+      parts.push(colorField('pe-color', v.color, 'Color del texto'));
+      parts.push(v.font === 'file'
+        ? `<div class="pe-field"><span>Estilo</span><span class="option-hint">Lo da el archivo de la fuente (elige otra variante para negrita o cursiva).</span></div>`
+        : `<div class="pe-field"><span>Estilo</span><span class="pe-inline">
+        <label class="check-row"><input type="checkbox" id="pe-bold" ${v.bold ? 'checked' : ''}> Negrita</label>
+        <label class="check-row"><input type="checkbox" id="pe-italic" ${v.italic ? 'checked' : ''}> Cursiva</label></span></div>`);
+      parts.push(`<div class="pe-field"><span>Alineación</span><div class="option-row" id="pe-align"></div></div>`);
+    }
+    if (type === 'whiteout') {
+      parts.push(colorField('pe-fill', v.fill, 'Color del fondo'));
+      parts.push(`<div class="pe-field pe-wide"><button type="button" class="btn-secondary btn-sm" id="pe-sample">${iconLabel('droplet', 'Tomar el color de la página', 14)}</button></div>`);
+      parts.push(`<label class="check-row pe-wide"><input type="checkbox" id="pe-erase" ${v.erase ? 'checked' : ''}> Borrar de verdad lo que tapa (esa página se guardará como imagen y su texto ya no se podrá seleccionar)</label>`);
+    }
+    if (type === 'highlight') parts.push(colorField('pe-fill', v.fill, 'Color'));
+    if (['rect', 'ellipse', 'line', 'arrow'].includes(type)) {
+      parts.push(colorField('pe-stroke', v.stroke, 'Color de la línea'));
+      parts.push(`<label class="pe-field"><span>Grosor (pt)</span><input type="number" class="num-input" id="pe-strokew" min="${type === 'line' || type === 'arrow' ? 0.5 : 0}" max="20" step="0.5" value="${v.strokeWidth}"></label>`);
+    }
+    if (type === 'rect' || type === 'ellipse') {
+      parts.push(`<label class="check-row"><input type="checkbox" id="pe-hasfill" ${v.fill !== 'none' ? 'checked' : ''}> Relleno</label>`);
+      parts.push(colorField('pe-fill', v.fill !== 'none' ? v.fill : '#fee2e2', 'Color del relleno'));
+    }
+    if (['image', 'highlight', 'rect', 'ellipse', 'line', 'arrow'].includes(type)) {
+      const min = type === 'highlight' ? 0.1 : 0.05, max = type === 'highlight' ? 0.8 : 1;
+      parts.push(`<label class="pe-field pe-wide"><span>Opacidad</span><span class="pe-inline"><input type="range" id="pe-opacity" min="${min}" max="${max}" step="0.05" value="${v.opacity}"><output id="pe-opacity-out">${Math.round(v.opacity * 100)} %</output></span></label>`);
+    }
+    return parts.join('');
+  }
+
+  // Opciones del selector de fuente: estándar, del equipo y de Google Fonts ya descargadas. Un
+  // archivo elegido que ya no aparezca en las listas se conserva como opción propia.
+  function fontOptionsHtml(v) {
+    const opt = (value, label, selected) => `<option value="${escapeAttr(value)}"${selected ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+    const current = v.font === 'file' ? v.fontFile : null;
+    const group = (label, list) => list?.length
+      ? `<optgroup label="${label}">${list.map(f => opt(`file:${f.path}`, f.name, f.path === current)).join('')}</optgroup>` : '';
+    const known = [...(editFontFiles.system || []), ...(editFontFiles.google || [])].some(f => f.path === current);
+    return `<optgroup label="Estándar del PDF (sin incrustar)">${Object.entries(EDIT_FONTS).map(([k, f]) => opt(k, f.label, k === v.font)).join('')}</optgroup>`
+      + (current && !known ? opt(`file:${current}`, v.fontName || basename(current), true) : '')
+      + group('Google Fonts descargadas', editFontFiles.google)
+      + group('Fuentes de tu equipo', editFontFiles.system)
+      + opt('gf', 'Descargar de Google Fonts…', false);
+  }
+
+  // Valores de fuente para una opción del selector
+  function fontPatch(value) {
+    if (!value.startsWith('file:')) return { font: value, fontFile: undefined, fontName: undefined };
+    const file = value.slice(5);
+    const all = [...(editFontFiles.system || []), ...(editFontFiles.google || [])];
+    return { font: 'file', fontFile: file, fontName: all.find(f => f.path === file)?.name || basename(file) };
+  }
+
+  function refreshPanel(force = false) {
+    const box = document.getElementById('pe-props');
+    if (!box || !ctrl) return;
+    const sel = ctrl.editor?.getSelected();
+    const key = sel ? `item-${sel.id}` : `tool-${tool}`;
+    if (!force && key === panelFor) return;
+    panelFor = key;
+    const type = sel ? sel.type : tool;
+    const title = document.getElementById('pe-props-title');
+    if (!EDIT_DEFAULTS[type] || type === 'image' && !sel) {
+      title.textContent = 'Propiedades';
+      box.innerHTML = `<p class="option-hint">Elige una herramienta arriba de la página o selecciona un elemento para cambiar su color, tamaño o texto. Doble clic sobre un texto para editarlo aquí.</p>`;
+      return;
+    }
+    const v = sel || defaults[type];
+    const name = EDIT_TOOLS.find(t => t.id === type)?.label || '';
+    title.textContent = sel ? `Elemento seleccionado: ${name}` : `${name}: valores para los nuevos`;
+    box.innerHTML = `<div class="pe-props">${propsHtml(type, v)}</div>`;
+    bindPanel(type, v, !!sel);
+  }
+
+  function bindPanel(type, v, isItem) {
+    const $ = id => document.getElementById(id);
+    // Aplica un cambio al elemento seleccionado o a los valores de la herramienta
+    const apply = (patch, opts) => {
+      if (isItem) ctrl.editor.updateSelected(patch, opts);
+      else {
+        Object.assign(defaults[type], patch);
+        saveModuleConfig('edit-pdf-style', defaults);
+      }
+    };
+    const on = (id, ev, fn) => $(id)?.addEventListener(ev, fn);
+
+    // Texto: edición continua en un solo paso de deshacer
+    on('pe-text', 'focus', () => { if (isItem) ctrl.editor.beginEdit(); });
+    on('pe-text', 'input', e => apply({ text: e.target.value }, { history: false }));
+    on('pe-font', 'change', e => {
+      if (e.target.value === 'gf') { $('pe-gf').hidden = false; $('pe-gf-family').focus(); return; }
+      $('pe-gf').hidden = true;
+      apply(fontPatch(e.target.value));
+      refreshPanel(true);
+    });
+    on('pe-gf-family', 'keydown', e => { if (e.key === 'Enter') $('pe-gf-load').click(); });
+    on('pe-gf-load', 'click', async () => {
+      const family = $('pe-gf-family').value.trim();
+      if (!family) { notify.warning('Escribe el nombre de la familia.'); return; }
+      const btn = $('pe-gf-load');
+      btn.disabled = true; btn.textContent = 'Descargando…';
+      const res = await window.api.downloadGoogleFont({ family, weight: Number($('pe-gf-weight').value) });
+      if (btn.isConnected) { btn.disabled = false; btn.textContent = 'Descargar'; }
+      if (!res.ok) { notify.error(res.error); return; }
+      await loadEditFontLists(true);
+      apply(fontPatch(`file:${res.path}`));
+      notify.success(`Fuente «${family}» lista.`);
+      refreshPanel(true);
+    });
+    on('pe-size', 'change', e => apply({ size: Math.min(Math.max(numInputValue(e.target, v.size), 4), 144) }));
+    on('pe-bold', 'change', e => apply({ bold: e.target.checked }));
+    on('pe-italic', 'change', e => apply({ italic: e.target.checked }));
+    on('pe-erase', 'change', e => apply({ erase: e.target.checked }));
+    on('pe-strokew', 'change', e => apply({ strokeWidth: Math.min(Math.max(numInputValue(e.target, v.strokeWidth), 0), 20) }));
+    on('pe-hasfill', 'change', e => apply({ fill: e.target.checked ? $('pe-fill').value : 'none' }));
+    on('pe-opacity', 'focus', () => { if (isItem) ctrl.editor.beginEdit(); });
+    on('pe-opacity', 'input', e => { $('pe-opacity-out').textContent = `${Math.round(e.target.value * 100)} %`; apply({ opacity: Number(e.target.value) }, { history: false }); });
+    if ($('pe-align')) optButtons($('pe-align'), [
+      { label: 'Izquierda', value: 'left' }, { label: 'Centro', value: 'center' }, { label: 'Derecha', value: 'right' },
+    ], v.align, a => apply({ align: a }));
+
+    // Colores: selector nativo y código hexadecimal sincronizados
+    const colorProp = { 'pe-color': 'color', 'pe-fill': 'fill', 'pe-stroke': 'stroke' };
+    Object.entries(colorProp).forEach(([id, prop]) => {
+      const input = $(id), hexBox = document.querySelector(`.pe-hex[data-for="${id}"]`);
+      if (!input) return;
+      const set = value => {
+        if (prop === 'fill' && $('pe-hasfill') && !$('pe-hasfill').checked) return;
+        apply({ [prop]: value });
+      };
+      input.addEventListener('change', () => { hexBox.value = input.value; set(input.value); });
+      hexBox.addEventListener('change', () => {
+        const value = normalizeHex(hexBox.value);
+        if (!value) { hexBox.value = input.value; return; }
+        input.value = value; hexBox.value = value; set(value);
+      });
+    });
+
+    on('pe-sample', 'click', () => {
+      const sel = ctrl.editor.getSelected();
+      const value = sel && sampleBackground(sel);
+      if (!value) { notify.warning('No se pudo tomar el color de la página.'); return; }
+      $('pe-fill').value = value;
+      document.querySelector('.pe-hex[data-for="pe-fill"]').value = value;
+      apply({ fill: value });
+    });
+  }
+
+  // Color más frecuente en el borde de la zona del corrector (normalmente, el papel)
+  function sampleBackground(it) {
+    const img = document.querySelector('#pedit-stage .ptool-img');
+    if (!img?.naturalWidth) return null;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+      const g = canvas.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, 0, 0);
+      const x0 = Math.floor(it.x * canvas.width), y0 = Math.floor(it.y * canvas.height);
+      const x1 = Math.min(canvas.width - 1, Math.ceil((it.x + it.w) * canvas.width));
+      const y1 = Math.min(canvas.height - 1, Math.ceil((it.y + it.h) * canvas.height));
+      const counts = new Map();
+      const add = (x, y) => {
+        const [r, gg, b] = g.getImageData(x, y, 1, 1).data;
+        const key = `#${[r, gg, b].map(n => n.toString(16).padStart(2, '0')).join('')}`;
+        counts.set(key, (counts.get(key) || 0) + 1);
+      };
+      const step = Math.max(1, Math.floor((x1 - x0) / 40));
+      for (let x = x0; x <= x1; x += step) { add(x, y0); add(x, y1); }
+      for (let y = y0; y <= y1; y += Math.max(1, Math.floor((y1 - y0) / 10))) { add(x0, y); add(x1, y); }
+      return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+    } catch (_) {
+      return null;
+    }
+  }
+}
