@@ -1,47 +1,37 @@
-// ═════════════════════════════════════════════════════════════════════════════
-// Archivo:     renderer/core/notifications.js
-// Descripción: Sistema de notificaciones flotantes (toasts) que reemplaza los alert nativos.
-//              Atajos: notify.success, notify.error, notify.warning y notify.info.
-// ═════════════════════════════════════════════════════════════════════════════
+// ── core/notifications.js ─────────────────────────────────────────────────────
+// Sistema de notificaciones flotantes (toasts).
+// Reemplaza alerts nativos y mensajes inline para feedback rápido.
 
-// ── Configuración ───────────────────────────────────────────────────────────
+const NOTIFICATION_DURATION = 3500; // ms
 
-// Tiempo de permanencia de cada notificación, en milisegundos.
-const NOTIFICATION_DURATION = 3500;
-
-// ── Contenedor y ciclo de vida de los toasts ────────────────────────────────
-
-// Devuelve el contenedor de toasts, creándolo si aún no existe.
+// Crear el contenedor de toasts si no existe
 function getToastContainer() {
   let container = document.getElementById('toast-container');
   if (!container) {
     container = document.createElement('div');
     container.id = 'toast-container';
-    container.setAttribute('role', 'status');
-    container.setAttribute('aria-live', 'polite');
     document.body.appendChild(container);
   }
   return container;
 }
 
-// Muestra un toast. type: 'success' | 'error' | 'warning' | 'info'
+// type: 'success' | 'error' | 'warning' | 'info'
 function showNotification(type, message, duration = NOTIFICATION_DURATION) {
   const container = getToastContainer();
 
   const icons = {
-    success: 'check-circle',
-    error:   'x-circle',
-    warning: 'alert',
-    info:    'info',
+    success: '✅',
+    error:   '❌',
+    warning: '⚠️',
+    info:    'ℹ️',
   };
 
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
-  if (type === 'error') toast.setAttribute('role', 'alert');
   toast.innerHTML = `
-    <span class="toast-icon">${icon(icons[type] || 'info', 18)}</span>
+    <span class="toast-icon">${icons[type] || 'ℹ️'}</span>
     <span class="toast-msg">${message}</span>
-    <button class="toast-close" type="button" title="Cerrar" aria-label="Cerrar aviso">${icon('close', 14)}</button>`;
+    <button class="toast-close" title="Cerrar">✕</button>`;
 
   container.appendChild(toast);
 
@@ -65,8 +55,7 @@ function dismissToast(toast) {
   toast.addEventListener('transitionend', () => toast.remove(), { once: true });
 }
 
-// ── Atajos semánticos ───────────────────────────────────────────────────────
-
+// Atajos semánticos
 const notify = {
   success: (msg, dur) => showNotification('success', msg, dur),
   error:   (msg, dur) => showNotification('error',   msg, dur),
