@@ -99,7 +99,7 @@
   font-size: 0.8rem;
   color: var(--text);
   border: 1px solid var(--border);
-  transition: border-color var(--t);
+  transition: border-color var(--t), background var(--t);
 }
 .file-item:hover { border-color: var(--primary); }
 
@@ -233,3 +233,140 @@
 }
 .update-badge.ok   { background: var(--success-bg); color: #166534; border: 1px solid var(--success-border); }
 .update-badge.miss { background: var(--error-bg);   color: #991B1B; border: 1px solid var(--error-border);   }
+
+/* ── Hint de perfil (compress) ───────────────────────────────────────────── */
+.profile-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  min-height: 1.2em;
+  transition: color var(--t);
+}
+
+/* ── Marca de agua: fila de texto ────────────────────────────────────────── */
+.wm-text-row { display: flex; gap: 0.5rem; align-items: center; }
+
+/* ── Grid de opciones de 3 columnas ──────────────────────────────────────── */
+.options-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ── Select de fuentes ───────────────────────────────────────────────────── */
+select.font-select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.82rem;
+  background: var(--bg);
+  color: var(--deep);
+  transition: border-color var(--t);
+}
+select.font-select:focus { outline: none; border-color: var(--primary); }
+
+/* ── Google Fonts autocompletado ─────────────────────────────────────────── */
+.gf-suggestion-item {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.83rem;
+  color: var(--deep);
+  cursor: pointer;
+  transition: background var(--t);
+  border-bottom: 1px solid var(--border);
+}
+.gf-suggestion-item:last-child { border-bottom: none; }
+.gf-suggestion-item:hover { background: var(--primary-soft); color: var(--primary); }
+
+/* ── Previsualizador de Marca de Agua ────────────────────────────────────── */
+.wm-preview-container {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wm-preview-box {
+  width: 100%;
+  height: 180px;
+  background-color: #f1f5f9;
+  background-image: 
+    linear-gradient(45deg, #e2e8f0 25%, transparent 25%), 
+    linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, #e2e8f0 75%), 
+    linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  border: 1px solid var(--border);
+}
+
+.wm-preview-label {
+  position: absolute;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: center center;
+  transition: transform 0.15s ease, opacity 0.15s ease, color 0.15s ease;
+}
+
+/* ── Mosaico en previsualizador ──────────────────────────────────────────── */
+.wm-preview-box .wm-preview-label {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* ── Estilos para Unir PDFs (Flechas Azules y Drag & Drop) ────────────────── */
+.btn-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all var(--t);
+}
+
+.btn-order:hover:not(:disabled) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.btn-order:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.file-drag-handle {
+  cursor: grab;
+  color: var(--muted);
+  user-select: none;
+  padding: 0 0.2rem;
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: color var(--t);
+}
+
+.file-drag-handle:hover {
+  color: var(--primary);
+}
+
+.file-item:active .file-drag-handle {
+  cursor: grabbing;
+}
