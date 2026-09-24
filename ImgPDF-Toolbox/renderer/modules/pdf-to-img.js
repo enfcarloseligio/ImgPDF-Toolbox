@@ -1,7 +1,9 @@
-// ── modules/pdf-to-img.js ─────────────────────────────────────────────────────
+// ── modules/pdf-to-img.js — versión con progreso real ────────────────────────
 async function renderPdfToImg() {
-  const cfg = await loadModuleConfig('pdf-to-img', { density: 300, format: 'png', background: 'original' });
+  const cfg = await loadModuleConfig('pdf-to-img', { density: 300, format: 'png', background: '#FFFFFF' });
   let files = [], density = cfg.density, format = cfg.format, background = cfg.background;
+  let unsubProgress = null;
+  let currentRunId = 0;
 
   const ws = document.getElementById('workspace');
   ws.innerHTML = `<div class="module">
@@ -27,6 +29,7 @@ async function renderPdfToImg() {
       <button class="btn-primary" id="run-p2i" disabled style="width:auto">Extraer imágenes</button>
       <button class="btn-danger"  id="cancel-p2i" style="display:none;width:auto">Cancelar</button>
     </div>
+    <div id="p2i-progress" style="display:none;flex-direction:column;gap:0.4rem"></div>
     <div id="p2i-result"></div>
   </div>`;
 
@@ -47,15 +50,14 @@ async function renderPdfToImg() {
   function updateBg() {
     const opts = format === 'png'
       ? [
+          { label: 'Blanco (#FFFFFF)',          value: '#FFFFFF'  },
           { label: 'Original (transparente)', value: 'original' },
-          { label: 'Blanco #FFFFFF',          value: '#FFFFFF'  },
-          { label: 'Oscuro #202020',          value: '#202020'  },
+          { label: 'Oscuro (#202020)',          value: '#202020'  },
         ]
       : [
-          { label: 'Blanco #FFFFFF', value: '#FFFFFF' },
-          { label: 'Oscuro #202020', value: '#202020' },
+          { label: 'Blanco (#FFFFFF)', value: '#FFFFFF' },
+          { label: 'Oscuro (#202020)', value: '#202020' },
         ];
-    // Si el fondo guardado no es válido para este formato, usar el primero
     const validBg = opts.find(o => o.value === background) ? background : opts[0].value;
     background = validBg;
     optButtons(document.getElementById('bg-row'), opts, validBg, v => { background = v; },
@@ -63,20 +65,23 @@ async function renderPdfToImg() {
   }
   updateBg();
 
-  const onRemove = f => {
-    files = files.filter(x => x !== f);
-    renderFileList('pdf2-list', files, onRemove);
+  // ── Lista ordenada ────────────────────────────────────────────────────────
+  const renderList = () => {
+    renderOrderedFileList('pdf2-list', files, onChange, { showDrag: true, showArrows: true });
+  };
+
+  const onChange = newFiles => {
+    files = newFiles;
+    renderList();
     updateRun();
   };
 
   const addFiles = async picked => {
     if (!picked.length) return;
     await checkDefaultOutputDir(picked[0], 'p2i-path');
-    const dups = picked.filter(f => files.includes(f));
-    files = [...files, ...picked.filter(f => !files.includes(f))];
-    renderFileList('pdf2-list', files, onRemove);
+    files = [...files, ...picked];
+    renderList();
     updateRun();
-    if (dups.length) notify.warning(`${dups.length} archivo(s) ya estaban en la lista.`);
   };
 
   document.getElementById('pick-pdfs2').addEventListener('click', async () => {
@@ -84,10 +89,13 @@ async function renderPdfToImg() {
     addFiles(picked);
   });
 
+  // ── Limpiar: borra archivos, progreso y resultado ─────────────────────────
   document.getElementById('clear-p2i').addEventListener('click', () => {
     files = [];
-    renderFileList('pdf2-list', files, onRemove);
+    renderList();
     document.getElementById('p2i-result').innerHTML = '';
+    document.getElementById('p2i-progress').style.display = 'none';
+    document.getElementById('p2i-progress').innerHTML = '';
     updateRun();
   });
 
@@ -100,25 +108,105 @@ async function renderPdfToImg() {
     document.getElementById('p2i-badge').textContent   = `${files.length} documento(s) seleccionado(s)`;
   }
 
-  document.getElementById('cancel-p2i').addEventListener('click', async () => {
+  // ── UI de progreso ────────────────────────────────────────────────────────
+  function hideProgress() {
+    const el = document.getElementById('p2i-progress');
+    if (el) { el.style.display = 'none'; el.innerHTML = ''; }
+  }
+
+  function showProgress(data) {
+    const el = document.getElementById('p2i-progress');
+    if (!el) return;
+    el.style.display = 'flex';
+
+    if (data.phase === 'start') {
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text)">
+          <span id="p2i-progress-label">Preparando…</span>
+          <span id="p2i-progress-count">0 / ${data.totalPages} páginas</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="p2i-progress-fill" style="width:0%"></div></div>
+        <div style="font-size:0.72rem;color:var(--muted)" id="p2i-progress-detail"></div>`;
+      return;
+    }
+
+    if (data.phase === 'processing') {
+      const pct = data.totalPages > 0
+        ? Math.round((data.globalPage / data.totalPages) * 100)
+        : 0;
+
+      const label  = document.getElementById('p2i-progress-label');
+      const count  = document.getElementById('p2i-progress-count');
+      const fill   = document.getElementById('p2i-progress-fill');
+      const detail = document.getElementById('p2i-progress-detail');
+
+      if (label) label.textContent = `Procesando ${data.currentFileName} (${data.currentFile}/${data.totalFiles})`;
+      if (count) count.textContent = `${data.globalPage} / ${data.totalPages} páginas`;
+      if (fill)  fill.style.width  = `${pct}%`;
+      if (detail) detail.textContent = `→ ${data.currentOut}  ·  página ${data.currentPage} de ${data.currentFilePages}`;
+      return;
+    }
+
+    if (data.phase === 'done') {
+      const fill  = document.getElementById('p2i-progress-fill');
+      const label = document.getElementById('p2i-progress-label');
+      const count = document.getElementById('p2i-progress-count');
+      if (fill)  fill.style.width = '100%';
+      if (label) label.textContent = 'Completado';
+      if (count) count.textContent = `${data.globalPage} / ${data.totalPages} páginas`;
+      setTimeout(hideProgress, 2000);
+    }
+  }
+
+  // ── Cancelar (con guard para evitar doble clic) ───────────────────────────
+  document.getElementById('cancel-p2i').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = 'Cancelando...';
     await window.api.cancelOperation();
     notify.warning('Cancelando operación...');
   });
 
+  // ── Ejecutar ──────────────────────────────────────────────────────────────
   document.getElementById('run-p2i').addEventListener('click', async () => {
+    const runId = ++currentRunId;
+
     setProcessing(true);
-    const btn = document.getElementById('run-p2i'), cancel = document.getElementById('cancel-p2i');
+    const btn = document.getElementById('run-p2i');
+    const cancel = document.getElementById('cancel-p2i');
     btn.disabled = true; btn.textContent = 'Procesando...';
     cancel.style.display = 'inline-block';
-    document.getElementById('p2i-result').innerHTML = progressBar(40);
+    cancel.disabled = false;
+    cancel.textContent = 'Cancelar';
+    document.getElementById('p2i-result').innerHTML = '';
+    hideProgress();
 
-    const res = await window.api.convertPdfToImg({ files, density, format, background, outputDir: state.outputDir });
+    if (unsubProgress) { unsubProgress(); unsubProgress = null; }
+    unsubProgress = window.api.onProgress(data => {
+      if (runId !== currentRunId) return;
+      if (data.module === 'pdf-to-img') showProgress(data);
+    });
+
+    let res = [];
+    try {
+      res = await window.api.convertPdfToImg({ files, density, format, background, outputDir: state.outputDir });
+    } catch (e) {
+      res = [{ file: '*', ok: false, error: String(e) }];
+    }
     window.api.playBeep();
 
-    const ok = res.filter(r => r.ok), err = res.filter(r => !r.ok);
+    if (unsubProgress) { unsubProgress(); unsubProgress = null; }
+
+    if (runId !== currentRunId) return;
+
+    hideProgress();
+
+    const ok  = res.filter(r => r.ok);
+    const err = res.filter(r => !r.ok);
     document.getElementById('p2i-result').innerHTML =
-      (ok.length  ? resultBox('success', `✓ ${ok.length} PDF(s) procesado(s)`, ok.map(r => `📄 ${basename(r.file)}`), true) : '') +
-      (err.length ? resultBox('error',   `✗ ${err.length} error(es)`, err.map(r => basename(r.file))) : '');
+      (ok.length  ? resultBox('success', `✓ ${ok.length} PDF(s) procesado(s)`, ok.map(r => `📄 ${basename(r.file)} — ${r.pages} páginas`), true) : '') +
+      (err.length ? resultBox('error',   `✗ ${err.length} error(es)`, err.map(r => `${basename(r.file)}: ${r.error}`)) : '');
 
     if (ok.length)  notify.success(`${ok.length} PDF(s) extraído(s) correctamente.`);
     if (err.length) notify.error(`${err.length} archivo(s) fallaron.`);
@@ -126,6 +214,18 @@ async function renderPdfToImg() {
     setProcessing(false);
     btn.disabled = false; btn.textContent = 'Extraer imágenes';
     cancel.style.display = 'none';
+    cancel.disabled = false;
+    cancel.textContent = 'Cancelar';
     updateRun();
   });
+
+  // ── Cleanup al salir del módulo (evita listeners zombies) ─────────────────
+  const observer = new MutationObserver(() => {
+    if (!document.getElementById('zone-p2i')) {
+      currentRunId++;
+      if (unsubProgress) { unsubProgress(); unsubProgress = null; }
+      observer.disconnect();
+    }
+  });
+  observer.observe(ws, { childList: true });
 }
