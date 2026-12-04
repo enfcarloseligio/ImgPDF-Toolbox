@@ -3,10 +3,10 @@
 // Descripción: Ejecución de procesos externos (Ghostscript, ImageMagick, winget):
 //              exec y spawn con decodificación tolerante, registro del proceso activo y
 //              cancelación del árbol de procesos. Incluye utilidades de sistema: localizar
-//              Ghostscript, generar nombres de archivo únicos y detectar winget.
+//              Ghostscript e ImageMagick, generar nombres de archivo únicos y detectar winget.
 // ═════════════════════════════════════════════════════════════════════════════
 
-const { exec, spawn } = require('child_process');
+const { exec, execFileSync, spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -166,9 +166,23 @@ function cancelCurrentOperation() {
 
 // ── Utilidades de sistema ────────────────────────────────────────────────────
 
+// Carpetas de Program Files del equipo, tomadas de las variables de entorno (la unidad
+// del sistema no siempre es C:). ProgramW6432 apunta a la de 64 bits aunque el proceso
+// sea de 32.
+function programFilesDirs() {
+  const dirs = [
+    process.env.ProgramW6432,
+    process.env.ProgramFiles,
+    process.env['ProgramFiles(x86)'],
+    'C:\Program Files',
+    'C:\Program Files (x86)',
+  ].filter(Boolean);
+  return [...new Set(dirs.map(d => path.resolve(d)))];
+}
+
 function findGhostscript() {
-  const pfDirs = ['C:\\Program Files\\gs', 'C:\\Program Files (x86)\\gs'];
-  for (const base of pfDirs) {
+  for (const root of programFilesDirs()) {
+    const base = path.join(root, 'gs');
     if (!fs.existsSync(base)) continue;
     for (const sub of fs.readdirSync(base)) {
       const p64 = path.join(base, sub, 'bin', 'gswin64c.exe');
@@ -180,11 +194,21 @@ function findGhostscript() {
   return 'gswin64c';
 }
 
-// Devuelve la carpeta de instalación de ImageMagick (la que contiene magick.exe) o null.
-// Se busca en Program Files porque el PATH del proceso se hereda al abrir la app y no
-// incluye las herramientas instaladas después (p. ej. al lanzar desde una terminal abierta).
-function findImageMagickDir() {
-  for (const root of ['C:\Program Files', 'C:\Program Files (x86)']) {
+// Carpeta de ImageMagick según el registro: su instalador escribe BinPath en
+// HKLM\SOFTWARE\ImageMagick\Current, también cuando se elige una carpeta distinta.
+function imageMagickDirFromRegistry() {
+  try {
+    const out = execFileSync('reg', ['query', 'HKLM\SOFTWARE\ImageMagick\Current', '/v', 'BinPath'],
+      { encoding: 'utf8', windowsHide: true, timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'] });
+    const match = out.match(/BinPath\s+REG_\w+\s+(.+)/);
+    const dir = match && match[1].trim();
+    return dir && fs.existsSync(path.join(dir, 'magick.exe')) ? dir : null;
+  } catch (_) { return null; }
+}
+
+// Carpeta de ImageMagick buscada en Program Files (instalaciones sin clave de registro).
+function imageMagickDirFromProgramFiles() {
+  for (const root of programFilesDirs()) {
     try {
       const match = fs.readdirSync(root)
         .filter(d => d.startsWith('ImageMagick') && fs.existsSync(path.join(root, d, 'magick.exe')))
@@ -196,6 +220,18 @@ function findImageMagickDir() {
   return null;
 }
 
+// Devuelve la carpeta de instalación de ImageMagick (la que contiene magick.exe) o null.
+// No depende del PATH del proceso: este se hereda al abrir la app y no incluye las
+// herramientas instaladas después, hasta reiniciar la sesión o el equipo. Una vez
+// encontrada, la carpeta se guarda mientras siga existiendo magick.exe.
+let imageMagickDirCache = null;
+
+function findImageMagickDir() {
+  if (imageMagickDirCache && fs.existsSync(path.join(imageMagickDirCache, 'magick.exe'))) return imageMagickDirCache;
+  imageMagickDirCache = imageMagickDirFromRegistry() || imageMagickDirFromProgramFiles();
+  return imageMagickDirCache;
+}
+
 // Garantiza que magick.exe sea invocable: antepone su carpeta al PATH del proceso si falta.
 function ensureImageMagickInPath() {
   const dir = findImageMagickDir();
@@ -205,7 +241,7 @@ function ensureImageMagickInPath() {
   return true;
 }
 
-// Ruta ejecutable de ImageMagick: la detectada en Program Files o, si no, 'magick' del PATH.
+// Ruta ejecutable de ImageMagick: la detectada (registro o Program Files) o, si no, 'magick' del PATH.
 // Se usa con runSpawn (argumentos como lista, sin pasar por el shell).
 function magickBin() {
   const dir = findImageMagickDir();
@@ -238,6 +274,7 @@ module.exports = {
   resetCancelled,
   getIsCancelled,
   setCancelled,
+  programFilesDirs,
   findGhostscript,
   findImageMagickDir,
   ensureImageMagickInPath,

@@ -255,8 +255,9 @@ ImgPDF-Toolbox/
 
 | Versión | Tema | Estado |
 |---|---|---|
-| **2.3.0** | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas, Rotar sin pérdida | ✅ Publicada |
-| 2.3.1 | 🩹 Estabilización y pruebas reales | 🔜 |
+| 2.3.0 | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas, Rotar sin pérdida | ✅ Publicada |
+| **2.3.1** | 🩹 Estabilización: detección fiable de ImageMagick tras instalarlo | ✅ Publicada |
+| 2.3.2 | 🧽 Pulido menor | 🔜 |
 | 3.0.0 | 📄 PDF esencial: organizar páginas, proteger con contraseña, escala de grises | 🔜 |
 | 3.1.0 | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | 🔜 |
 | 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | 🔜 |

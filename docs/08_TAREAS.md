@@ -15,7 +15,7 @@
 
 ```mermaid
 flowchart LR
-  A["✅ 2.3.0<br/>Base actual"] --> B["🩹 2.3.1<br/>Estabilización"]
+  A["✅ 2.3.1<br/>Base actual"] --> B["🧽 2.3.2<br/>Pulido menor"]
   B --> C["📄 3.0.0<br/>PDF esencial"]
   C --> D["🔎 3.1.0<br/>OCR"]
   D --> E["🎨 3.2.0<br/>Ajustes de imagen"]
@@ -29,7 +29,8 @@ flowchart LR
 | Versión | Tema | Motor principal | Estado |
 |---|---|---|---|
 | 2.3.0 | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas, Rotar sin pérdida | Ghostscript + ImageMagick | ✅ Publicada |
-| 2.3.1 | 🩹 Estabilización | — | 🔜 |
+| 2.3.1 | 🩹 Estabilización: detección de ImageMagick tras instalarlo | — | ✅ Publicada |
+| 2.3.2 | 🧽 Pulido menor | — | 🔜 |
 | 3.0.0 | 📄 PDF esencial | Ghostscript | 🔜 |
 | 3.1.0 | 🔎 OCR (texto buscable) | Ghostscript (Tesseract integrado) | 🔜 |
 | 3.2.0 | 🎨 Ajustes de imagen | ImageMagick | 🔜 |
@@ -51,20 +52,26 @@ flowchart LR
 - ✅ **2.2.2** Vista previa real y peso de fuente funcional
 - ✅ **2.2.3** Validación de Ghostscript tras instalar, aviso de reinicio, iconos más definidos
 - ✅ **2.3.0** Quitar fondo avanzado, miniaturas, vistas previas, modo Canvas, perfiles de DPI y calidad, Rotar sin pérdida
+- ✅ **2.3.1** Detección de ImageMagick tras instalarlo desde la app, sin reiniciar el equipo
 
 ---
 
 ## 🩹 Versión 2.3.1 — Estabilización (parche)
 
-- [ ] **T-181-1** Probar 2.3.0 con uso real y recorrer el plan de pruebas completo `S`
-  - [ ] Pincel de Quitar fondo (restaurar y borrar) con el mouse
+- [x] **T-181-1** Probar 2.3.0 con uso real (firmas, reportes y flujo diario) `S`
+- [x] **T-181-2** Corregir lo que salga de las pruebas: ImageMagick no se detectaba tras instalarlo desde la app hasta reiniciar el equipo. Las rutas de búsqueda estaban mal escritas (`'C:\Program Files'` se leía como `C:Program Files`); ahora se busca por el registro (`HKLM\SOFTWARE\ImageMagick\Current`, `BinPath`), luego en Program Files según las variables de entorno y, al cerrarse el instalador, con `magick -version` como último recurso `M`
+
+## 🧽 Versión 2.3.2 — Pulido menor (parche)
+
+- [ ] **T-182-1** Recorrer lo que quedó sin probar con mouse real y con el Explorador `S`
+  - [ ] Pincel de Quitar fondo (restaurar y borrar)
   - [ ] Arrastrar para reordenar miniaturas en IMG → PDF
   - [ ] Selector Contenedor / Canvas en distintos anchos
   - [ ] Soltar archivos desde el Explorador de Windows
-  - [ ] Instalación limpia en un equipo sin Ghostscript ni ImageMagick
-- [ ] **T-181-2** Corregir lo que salga de las pruebas `M`
-- [ ] **T-181-3** Publicar el Release de GitHub `v2.3.0` con notas `S` — decisión del autor
-- [ ] **T-181-4** Verificar el icono de la aplicación en el menú Inicio tras una instalación real `S`
+  - [ ] Instalación limpia en un equipo sin Ghostscript ni ImageMagick (valida la corrección de la 2.3.1 sin reiniciar)
+- [ ] **T-182-2** Mejoras menores propuestas en la revisión externa de la 2.3.1 (por definir) `M`
+- [ ] **T-182-3** Publicar el Release de GitHub con notas `S` — decisión del autor
+- [ ] **T-182-4** Verificar el icono de la aplicación en el menú Inicio tras una instalación real `S`
 
 ## 📄 Versión 3.0.0 — PDF esencial
 

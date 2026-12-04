@@ -3,26 +3,31 @@
 > [!NOTE]
 > Foto del momento: qué está hecho, qué falta y qué sigue. Se **actualiza al cerrar cada sesión de trabajo importante**. El plan completo está en [08_TAREAS](08_TAREAS.md) y las decisiones permanentes en [05_DECISIONES](05_DECISIONES.md).
 
-**📅 Última actualización:** 10 de noviembre de 2026
+**📅 Última actualización:** 4 de diciembre de 2026
 
 ## 📍 Estado actual
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **2.3.0** (etiqueta `v2.3.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 2.3.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **2.3.1** (etiqueta `v2.3.1` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 2.3.1.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🩹 2.3.1 (estabilización) → 📄 3.0.0 (PDF esencial) |
+| ➡️ **Siguiente versión** | 🧽 2.3.2 (pulido menor) → 📄 3.0.0 (PDF esencial) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
-`2.3.1` 🩹 estabilización → `3.0.0` 📄 PDF esencial → `3.1.0` 🔎 OCR → `3.2.0` 🎨 ajustes de imagen → `3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
+`2.3.2` 🧽 pulido menor → `3.0.0` 📄 PDF esencial → `3.1.0` 🔎 OCR → `3.2.0` 🎨 ajustes de imagen → `3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick**. El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 2.3.1
+
+- 🧪 **Uso real** de la 2.3.0 (firmas, reportes y flujo diario) sin fallas.
+- 🩺 **ImageMagick tras instalarlo:** ya no pide reiniciar el equipo. Las rutas de búsqueda estaban mal escritas (`'C:\Program Files'` se leía como `C:Program Files`) y solo funcionaban si la app arrancaba con `C:\` como carpeta actual. Ahora se busca por el registro (`HKLM\SOFTWARE\ImageMagick\Current`), luego en Program Files según las variables de entorno y, al cerrarse el instalador, con `magick -version`.
 
 ## ✅ Completado en 2.3.0
 
@@ -39,7 +44,7 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
 ## 🎯 Tarea actual
 
-Ninguna en curso. Pendiente de iniciar **T-181-1** (pruebas reales de 2.3.0), la primera de [08_TAREAS](08_TAREAS.md).
+**2.3.2 (pulido menor):** se pidió a una revisión externa una lista de mejoras menores; falta decidir cuáles entran (T-182-2). Sigue pendiente la instalación limpia en un equipo sin las herramientas (T-182-1).
 
 ## ⚠️ Problemas y límites conocidos
 
@@ -60,7 +65,7 @@ Ninguna en curso. Pendiente de iniciar **T-181-1** (pruebas reales de 2.3.0), la
 
 ## ➡️ Siguiente paso
 
-Probar 2.3.0 con uso real, corregir lo que salga y publicar el Release. Luego iniciar 3.0.0 con la reorganización del menú PDF.
+Elegir las mejoras menores de la 2.3.2 y cerrarla. Luego iniciar 3.0.0 con la reorganización del menú PDF (T-190-0).
 
 ## 🔄 Cómo mantener este archivo
 

@@ -13,8 +13,8 @@ const https  = require('https');
 const {
   run,
   cancelCurrentOperation,
+  programFilesDirs,
   findGhostscript,
-  findImageMagickDir,
   ensureImageMagickInPath,
   wingetAvailable,
 } = require('./process-runner');
@@ -91,11 +91,16 @@ ipcMain.handle('restart-app', () => {
 
 // ── Instalar herramientas ────────────────────────────────────────────────────
 
-// Comprueba si la herramienta quedó instalada buscando su carpeta en Program Files
-// (el PATH del proceso actual no se refresca tras instalar).
-function isToolInstalled(tool) {
-  if (tool === 'imagemagick') return !!findImageMagickDir();
-  return ['C:\\Program Files', 'C:\\Program Files (x86)'].some(root => {
+// Comprueba si la herramienta quedó instalada sin depender del PATH del proceso, que no
+// se refresca tras instalar: ImageMagick por su clave de registro o su carpeta y, como
+// último recurso, ejecutando `magick -version`; Ghostscript por su carpeta en Program Files.
+async function isToolInstalled(tool) {
+  if (tool === 'imagemagick') {
+    if (ensureImageMagickInPath()) return true;
+    try { await run('magick -version'); return true; }
+    catch (_) { return false; }
+  }
+  return programFilesDirs().some(root => {
     try {
       const gs = path.join(root, 'gs');
       return fs.existsSync(gs) && fs.readdirSync(gs).length > 0;
@@ -129,9 +134,8 @@ ipcMain.handle('install-tool', async (_, tool) => {
       return { ok: false, error: `No se pudo abrir el instalador (¿se canceló el permiso de administrador?): ${e.toString()}` };
     }
     // El asistente puede cerrarse sin instalar: comprobar que realmente quedó instalado
-    if (!isToolInstalled(tool)) return { ok: false, cancelled: true, error: 'La instalación no se completó.' };
-    // Disponible de inmediato, sin reiniciar la aplicación
-    ensureImageMagickInPath();
+    // (para ImageMagick, isToolInstalled también lo deja en el PATH: disponible sin reiniciar)
+    if (!(await isToolInstalled(tool))) return { ok: false, cancelled: true, error: 'La instalación no se completó.' };
     return { ok: true, source: 'local' };
   }
 
@@ -145,6 +149,7 @@ ipcMain.handle('install-tool', async (_, tool) => {
 
   try {
     await run(wingetCmds[tool]);
+    ensureImageMagickInPath();
     return { ok: true, source: 'winget' };
   } catch (e) {
     return { ok: false, error: e.toString() };
