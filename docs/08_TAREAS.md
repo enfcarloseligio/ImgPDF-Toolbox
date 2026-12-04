@@ -53,6 +53,7 @@ flowchart LR
 - ✅ **3.0.0** Menú por temas, Organizar páginas con miniaturas, Proteger con contraseña y permisos, Escala de grises y blanco y negro; los PDF ilegibles ya no se convierten en una página en blanco
 - ✅ **3.1.0** OCR: PDF o imagen escaneada → PDF con texto buscable y/o `.txt`, idiomas descargables, modelo rápido o preciso; instaladores internos con nombres genéricos
 - ✅ **3.2.0** Ajustes de imagen: Voltear y espejar (JPG sin recomprimir), Ajustes de color y Nitidez y ruido, con comparación «Antes / Después»
+- ✅ **3.2.1** OCR: catálogo completo de Tesseract (123 idiomas y 37 escrituras) con buscador que muestra la lista al hacer clic y filtra al escribir; descargas validadas por tamaño exacto
 
 ---
 

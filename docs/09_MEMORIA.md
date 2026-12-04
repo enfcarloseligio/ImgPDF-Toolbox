@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.2.0** (etiqueta `v3.2.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.2.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.2.1** (etiqueta `v3.2.1` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.2.1.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🔒 3.3.0 (privacidad y metadatos) |
@@ -23,6 +23,12 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.2.1
+
+- 🌐 **Idiomas del OCR:** los 160 modelos de Tesseract (123 idiomas y 37 escrituras) con nombre en español y tamaño, en `src/ocr-languages.js` (generado desde la API de GitHub de `tessdata_fast` y `tessdata_best`; se excluyen `osd`, `equ` y `frk`).
+- 🔍 **Buscador** (`core/language-picker.js`): lista completa al hacer clic, filtro al escribir sin acentos, palabras clave (lenguas indígenas → escritura latina) y teclado.
+- 🛡️ Las descargas deben medir exactamente lo publicado en el repositorio.
 
 ## ✅ Completado en 3.2.0
 

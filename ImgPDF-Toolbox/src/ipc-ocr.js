@@ -3,9 +3,10 @@
 // Descripción: OCR con el Tesseract integrado en Ghostscript (ADR-018): comprobación de los
 //              dispositivos de OCR, idiomas instalados y su descarga, prueba con la primera
 //              página y conversión de PDFs o imágenes escaneadas en PDF con texto buscable
-//              y/o archivo de texto. Los idiomas son archivos .traineddata: español e inglés
-//              (modelo rápido) vienen en el instalador; los demás y el modelo preciso se
-//              descargan del repositorio oficial de Tesseract a userData/tessdata/<modelo>.
+//              y/o archivo de texto. Los idiomas son archivos .traineddata (catálogo completo
+//              en src/ocr-languages.js): español e inglés (modelo rápido) vienen en el
+//              instalador; los demás y el modelo preciso se descargan del repositorio oficial
+//              de Tesseract a userData/tessdata/<modelo>.
 // ═════════════════════════════════════════════════════════════════════════════
 
 const { ipcMain, app, net } = require('electron');
@@ -22,19 +23,14 @@ const {
   getUniqueFilePath,
 } = require('./process-runner');
 const { countUnits, UNREADABLE_PDF, createProgress, runGsWithProgress } = require('./progress');
+const { OCR_LANGUAGES } = require('./ocr-languages');
 
 // ── Catálogo de idiomas y modelos ────────────────────────────────────────────
+// Las escrituras completas llevan el prefijo «script/» (p. ej. script/Latin) y viven en esa
+// subcarpeta, tanto en el repositorio como en la carpeta de cada modelo.
 
-const OCR_LANGUAGES = [
-  { code: 'spa', name: 'Español' },
-  { code: 'eng', name: 'Inglés' },
-  { code: 'por', name: 'Portugués' },
-  { code: 'fra', name: 'Francés' },
-  { code: 'deu', name: 'Alemán' },
-  { code: 'ita', name: 'Italiano' },
-  { code: 'cat', name: 'Catalán' },
-];
 const LANGUAGE_CODES = OCR_LANGUAGES.map(l => l.code);
+const languageFile = (dir, code) => path.join(dir, ...`${code}.traineddata`.split('/'));
 const BUNDLED = ['spa', 'eng'];                                      // Incluidos (modelo rápido)
 const MODELS  = { fast: 'tessdata_fast', best: 'tessdata_best' };    // Repositorios de Tesseract
 const OCR_DPI = [150, 200, 300, 400, 600];
@@ -63,7 +59,7 @@ function installedLanguages(model) {
       if (!fs.existsSync(dst) && fs.existsSync(src)) fs.copyFileSync(src, dst);
     }
   }
-  return LANGUAGE_CODES.filter(code => fs.existsSync(path.join(dir, `${code}.traineddata`)));
+  return LANGUAGE_CODES.filter(code => fs.existsSync(languageFile(dir, code)));
 }
 
 // Entorno de Ghostscript con la carpeta de idiomas del modelo
@@ -93,8 +89,10 @@ ipcMain.handle('ocr-status', async () => {
     return {
       ok: true,
       available: await ocrAvailable(),
+      // fastBytes y bestBytes: tamaño de la descarga (null si el modelo no lo tiene)
       languages: OCR_LANGUAGES.map(l => ({
-        ...l,
+        code: l.code, name: l.name, script: l.script, keywords: l.keywords || '',
+        fastBytes: l.fast, bestBytes: l.best,
         bundled: BUNDLED.includes(l.code),
         fast: installed.fast.includes(l.code),
         best: installed.best.includes(l.code),
@@ -107,22 +105,27 @@ ipcMain.handle('ocr-status', async () => {
 
 // ── Descarga de idiomas ──────────────────────────────────────────────────────
 // Solo códigos del catálogo y por https desde los repositorios oficiales de Tesseract. Son
-// archivos de datos, no programas. Se escriben primero como .part para no dejar un idioma
+// archivos de datos, no programas. Lo descargado debe medir exactamente lo que publica el
+// repositorio (tamaños del catálogo); se escribe primero como .part para no dejar un idioma
 // a medias si la descarga se corta.
 
 ipcMain.handle('ocr-download-language', async (_, { code, model }) => {
-  if (!LANGUAGE_CODES.includes(code) || !MODELS[model]) return { ok: false, error: 'Idioma o modelo no válido' };
+  const entry = OCR_LANGUAGES.find(l => l.code === code);
+  const expected = entry?.[model];
+  if (!entry || !MODELS[model]) return { ok: false, error: 'Idioma o modelo no válido' };
+  if (!expected) return { ok: false, error: 'Este idioma no tiene modelo preciso' };
   const url = `https://github.com/tesseract-ocr/${MODELS[model]}/raw/main/${code}.traineddata`;
   const dir = modelDir(model);
-  const part = path.join(dir, `${code}.traineddata.part`);
+  const target = languageFile(dir, code);
+  const part = `${target}.part`;
   try {
     const res = await net.fetch(url);
     if (!res.ok) return { ok: false, error: `El servidor respondió ${res.status}` };
     const data = Buffer.from(await res.arrayBuffer());
-    if (data.length < 500 * 1024) return { ok: false, error: 'La descarga está incompleta' };
-    fs.mkdirSync(dir, { recursive: true });
+    if (data.length !== expected) return { ok: false, error: 'El archivo descargado no coincide con el publicado; inténtalo de nuevo' };
+    fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(part, data);
-    fs.renameSync(part, path.join(dir, `${code}.traineddata`));
+    fs.renameSync(part, target);
     return { ok: true, bytes: data.length };
   } catch (e) {
     fs.rmSync(part, { force: true });

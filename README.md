@@ -82,7 +82,7 @@ El menú agrupa las herramientas por tema: **Organizar**, **Convertir y optimiza
 | ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
 | ⚙️ Convertir y optimizar | 📑 **Estándares** | Convierte a PDF/A-1b, 2b, 3b y 4, PDF/X-1a y X-3, PDF/UA-1 y PDF/E-1. |
 | ⚙️ Convertir y optimizar | ◐ **Grises / B y N** | Escala de grises que conserva el texto y los vectores, o blanco y negro puro (1 bit) a la resolución elegida, ideal para escaneos ligeros. |
-| ⚙️ Convertir y optimizar | 🔎 **OCR** | Reconoce el texto de PDFs escaneados y genera un PDF que se ve igual pero con texto buscable y seleccionable, un `.txt` o ambos. Idiomas a elegir (español e inglés incluidos; otros se descargan), modelo rápido o preciso, 150–600 DPI, grises o color, compresión que conserva el texto y una prueba con la primera página antes de procesar todo. |
+| ⚙️ Convertir y optimizar | 🔎 **OCR** | Reconoce el texto de PDFs escaneados y genera un PDF que se ve igual pero con texto buscable y seleccionable, un `.txt` o ambos. Idiomas a elegir: español e inglés incluidos y cualquiera de los 123 idiomas y 37 escrituras de Tesseract, que se buscan y descargan desde la app, modelo rápido o preciso, 150–600 DPI, grises o color, compresión que conserva el texto y una prueba con la primera página antes de procesar todo. |
 | ✏️ Anotar | 🔢 **Foliar** | Numeración de páginas, folios consecutivos o con prefijo, sellos de recibido con fecha; tipografía, peso y cursiva a elegir. |
 | ✏️ Anotar | 💧 **Marca texto** | Marca de agua de texto: tipografía y peso, orientación, color, opacidad, mosaico y posición. |
 | ✏️ Anotar | 🏷️ **Marca imagen** | Marca de agua con logo o firma: tamaño, opacidad, ángulo, mosaico y márgenes. |
@@ -276,7 +276,8 @@ ImgPDF-Toolbox/
 | 2.3.2 | 🧽 Pulido: conteo de páginas en Separar PDF, validaciones, teclado y uniformidad | ✅ Publicada |
 | 3.0.0 | 📄 PDF esencial: menú por temas, organizar páginas, proteger con contraseña, escala de grises y blanco y negro | ✅ Publicada |
 | 3.1.0 | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | ✅ Publicada |
-| **3.2.0** | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | ✅ Publicada |
+| 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | ✅ Publicada |
+| **3.2.1** | 🔎 OCR: catálogo completo de idiomas con buscador | ✅ Publicada |
 | 3.3.0 | 🔒 Privacidad y metadatos | 🔜 |
 | 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, márgenes y tamaño de página | 🔜 |
 | 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | 🔜 |

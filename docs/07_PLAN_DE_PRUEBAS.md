@@ -53,7 +53,7 @@
 | **Rotar** | Todas / pares / impares; el PDF conserva texto seleccionable y peso; vista previa coincide con el resultado |
 | **Desbloquear** | Quita restricciones; abre con contraseña conocida |
 | **Proteger** | Sin contraseña de permisos o con las dos iguales no deja ejecutar; con contraseña de apertura el PDF la pide; los permisos desmarcados se respetan en el lector |
-| **OCR** | Prueba con la primera página; PDF con texto buscable que se ve igual al original; `.txt`; «PDF y texto»; varios idiomas; descargar un idioma y el modelo preciso; imagen escaneada desde la categoría de imágenes; un PDF protegido avisa; un Ghostscript sin OCR muestra el aviso y no deja ejecutar |
+| **OCR** | Prueba con la primera página; PDF con texto buscable que se ve igual al original; `.txt`; «PDF y texto»; varios idiomas; el buscador de idiomas muestra la lista completa al hacer clic, filtra al escribir sin distinguir acentos («nahuatl» lleva a la escritura latina) y descarga con clic o con Enter; un idioma ya instalado no aparece en la lista; una escritura completa (`script/…`) se descarga y funciona; descargar el modelo preciso; imagen escaneada desde la categoría de imágenes; un PDF protegido avisa; un Ghostscript sin OCR muestra el aviso y no deja ejecutar |
 | **Grises / B y N** | Escala de grises: sin color y con texto seleccionable; Blanco y negro: 1 bit a la resolución elegida |
 | **Estándares** | Convierte a PDF/A, PDF/X, PDF/UA, PDF/E y el resultado abre |
 | **Todas (PDF protegido)** | Un PDF con contraseña de apertura da el aviso «desbloquéalo primero» y no genera una página en blanco |

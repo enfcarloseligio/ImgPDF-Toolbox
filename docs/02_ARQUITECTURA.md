@@ -95,6 +95,7 @@ Scripts globales cargados por `<script>` en orden. Piezas principales:
 | `core/output-preview.js`, `annotation-preview.js`, `image-zoom.js` | Vistas previas del resultado y zoom; `createOutputPreview(…, { compare: true })` agrega el selector «Después / Antes» |
 | `core/page-tool.js`, `page-editor.js` | Visor de páginas de Testar y Firmar |
 | `core/page-thumbs.js` | Rejilla de miniaturas de páginas de PDF: seleccionar, reordenar, girar y quitar (Organizar páginas) |
+| `core/language-picker.js` | Buscador de idiomas del OCR: lista completa al enfocar, filtro sin acentos y teclado (catálogo en `src/ocr-languages.js`) |
 | `core/views.js` | Menús por categoría, con las herramientas agrupadas por tema (`CATEGORIES[…].groups`) |
 | `core/color-picker.js` | Selector de color (HEX, RGB, HSL) |
 | `core/layout-mode.js` | Selector Contenedor / Canvas |

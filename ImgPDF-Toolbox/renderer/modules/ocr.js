@@ -140,30 +140,27 @@ async function renderOcr(ctx = {}) {
       paintLanguages();
     }));
 
-    // Agregar otro idioma (se descarga con el modelo rápido)
-    const missing = status.languages.filter(l => !l.fast);
-    document.getElementById('ocr-add-lang').innerHTML = missing.length ? `
-      <select class="num-input" id="ocr-new-lang" style="width:auto">
-        ${missing.map(l => `<option value="${l.code}">${l.name}</option>`).join('')}
-      </select>
-      <button class="btn-secondary btn-sm" id="ocr-get-lang" type="button">${iconLabel('download', 'Descargar idioma', 14)}</button>` : '';
-    document.getElementById('ocr-get-lang')?.addEventListener('click', e =>
-      download([document.getElementById('ocr-new-lang').value], 'fast', e.currentTarget));
+    // Agregar otro idioma: buscador con la lista de los que faltan (se descargan con el modelo rápido)
+    langPicker.setOptions(status.languages.filter(l => !l.fast));
 
-    // Modelo preciso: avisa qué idiomas elegidos faltan por descargar
+    // Modelo preciso: avisa qué idiomas elegidos faltan por descargar y cuánto pesan
     const missingBest = model === 'best' ? langs.filter(c => !installedFor('best').includes(c)) : [];
+    const bestBytes = missingBest.reduce((n, c) => n + (status.languages.find(l => l.code === c)?.bestBytes || 0), 0);
     document.getElementById('ocr-model-download').innerHTML = missingBest.length ? `
       <div class="field-row">
-        <span class="option-hint" style="color:var(--warning)">${iconLabel('alert', `Falta el modelo preciso de: ${missingBest.map(langName).join(', ')}`, 14)}</span>
+        <span class="option-hint" style="color:var(--warning)">${iconLabel('alert', `Falta el modelo preciso de: ${missingBest.map(langName).join(', ')} (${formatBytes(bestBytes)})`, 14)}</span>
         <button class="btn-secondary btn-sm" id="ocr-get-best" type="button">${iconLabel('download', 'Descargar', 14)}</button>
       </div>` : '';
-    document.getElementById('ocr-get-best')?.addEventListener('click', e => download(missingBest, 'best', e.currentTarget));
+    document.getElementById('ocr-get-best')?.addEventListener('click', e => {
+      e.currentTarget.disabled = true;
+      e.currentTarget.innerHTML = iconLabel('loader', 'Descargando...', 14);
+      download(missingBest, 'best');
+    });
     updateRun();
   }
 
-  async function download(codes, m, btn) {
-    btn.disabled = true;
-    btn.innerHTML = iconLabel('loader', 'Descargando...', 14);
+  // Descarga los idiomas indicados; los nuevos del modelo rápido quedan marcados
+  async function download(codes, m) {
     for (const code of codes) {
       const res = await window.api.ocrDownloadLanguage({ code, model: m });
       if (!res.ok) { notify.error(`${langName(code)}: ${res.error}`); break; }
@@ -172,6 +169,17 @@ async function renderOcr(ctx = {}) {
     }
     await refreshStatus();
   }
+
+  // ── Buscador de idiomas para descargar ───────────────────────────────────────
+  // Al hacer clic o enfocar se despliega la lista completa (para darse una idea de lo que hay)
+  // y se filtra al escribir, sin distinguir acentos ni mayúsculas. Elegir un idioma lo descarga.
+  const langPicker = createLanguagePicker(document.getElementById('ocr-add-lang'), {
+    onPick: async lang => {
+      langPicker.setBusy(`Descargando ${lang.name} (${formatBytes(lang.fastBytes)})...`);
+      await download([lang.code], 'fast');
+      langPicker.setBusy('');
+    },
+  });
 
   async function refreshStatus() {
     const res = await window.api.ocrStatus();
