@@ -2,9 +2,9 @@
 // Archivo:     src/ipc-images.js
 // Descripción: Handlers IPC de las herramientas de imagen: información y vista previa,
 //              conversión entre formatos, redimensionado, compresión, recorte, borrado de
-//              fondo, voltear y espejar, ajustes de color, nitidez y limpieza de metadatos
-//              (EXIF, XMP y ubicación GPS). Usan ImageMagick con argumentos en lista (sin
-//              pasar por el shell) e informan del avance real por archivo mediante
+//              fondo, voltear y espejar, ajustes de color, nitidez, marco y limpieza de
+//              metadatos (EXIF, XMP y ubicación GPS). Usan ImageMagick con argumentos en lista
+//              (sin pasar por el shell) e informan del avance real por archivo mediante
 //              src/progress.js.
 // ═════════════════════════════════════════════════════════════════════════════
 
@@ -23,6 +23,7 @@ const { createProgress } = require('./progress');
 const { cleanColors, cleanStrokes, buildRemoveBackgroundArgs } = require('./background-removal');
 const { flipOps, adjustOps, isNeutralAdjust, sharpenOps, SHARPEN_SUFFIX } = require('./image-adjust');
 const { flipJpegBuffer } = require('./lossless-rotate');
+const { frameArgs, frameNeedsAlpha } = require('./image-compose');
 const { summarizeMetadata, IDENTIFY_FORMAT, stripJpegMetadata, removeJpegGps, cleanWebp } = require('./image-metadata');
 
 // ── Utilidades compartidas ───────────────────────────────────────────────────
@@ -381,11 +382,35 @@ ipcMain.handle('sharpen-images', async (event, { files, effect, level, quality =
   });
 });
 
+// ── Marco, borde y esquinas ──────────────────────────────────────────────────
+
+// Formato de salida del marco: el de la imagen, salvo SVG y HEIC; si el resultado necesita
+// transparencia y el formato no la admite (JPG, BMP), se guarda en PNG.
+function frameFormat(file, params) {
+  const base = { svg: 'png', heic: 'jpg', heif: 'jpg' }[extOf(file)] || extOf(file);
+  return frameNeedsAlpha(params) && !ALPHA_FORMATS.has(base) ? 'png' : base;
+}
+
+async function frameTo(file, out, params, quality = 100) {
+  const outFormat = frameFormat(file, params);
+  const args = frameArgs(file, await imageSize(file), params, outFormat, out);
+  args.splice(args.length - 1, 0, ...qualityArgs(outFormat, { quality, lossless: quality >= 100 }));
+  await magick(args);
+}
+
+ipcMain.handle('frame-images', async (event, { files, quality = 100, outputDir, ...params }) =>
+  processFiles(event, 'frame-images', files, async file => {
+    const out = outPath(outputDir, file, '-marco', frameFormat(file, params));
+    await frameTo(file, out, params, quality);
+    const { width, height } = await imageSize(out);
+    return { out, width, height, sizeBefore: sizeOf(file), sizeAfter: sizeOf(out) };
+  }));
+
 // ── Vista previa del resultado de las herramientas de imagen por lotes ───────
 
 // Aplica a la primera imagen el mismo proceso que el lote y devuelve el resultado real para
 // verlo (con su compresión) junto con su tamaño y peso.
-// tool: 'convert' | 'resize' | 'compress' | 'flip' | 'adjust' | 'sharpen'.
+// tool: 'convert' | 'resize' | 'compress' | 'flip' | 'adjust' | 'sharpen' | 'frame'.
 let outputPreviewCounter = 0;
 ipcMain.handle('image-output-preview', async (_, { tool, file, params = {} }) => {
   try {
@@ -398,6 +423,7 @@ ipcMain.handle('image-output-preview', async (_, { tool, file, params = {} }) =>
     else if (tool === 'resize')   outFormat = resizeArgs(file, '', params).outFormat;
     else if (tool === 'compress') outFormat = compressArgs(file, '', params).outFormat;
     else if (['flip', 'adjust', 'sharpen'].includes(tool)) outFormat = editArgs(file, '', []).outFormat;
+    else if (tool === 'frame')    outFormat = frameFormat(file, params);
     else throw new Error('Herramienta de vista previa desconocida.');
 
     const out = path.join(dir, `out_${id}.${outFormat}`);
@@ -407,6 +433,7 @@ ipcMain.handle('image-output-preview', async (_, { tool, file, params = {} }) =>
     if (tool === 'flip')     await flipTo(file, out, params.direction);
     if (tool === 'adjust')   await magick(editArgs(file, out, adjustOps(params), params.quality).args);
     if (tool === 'sharpen')  await magick(editArgs(file, out, sharpenOps(params), params.quality).args);
+    if (tool === 'frame')    await frameTo(file, out, params, params.quality);
 
     // Los formatos que Chromium no muestra se decodifican a PNG: se ve lo que quedó en el archivo
     let view = out;

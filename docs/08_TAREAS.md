@@ -15,8 +15,7 @@
 
 ```mermaid
 flowchart LR
-  G["✅ 3.4.0<br/>Base actual"] --> H["🧩 3.5.0<br/>Composición"]
-  H --> I["🧰 3.6.0<br/>Extracción y utilidades"]
+  H["✅ 3.5.0<br/>Base actual"] --> I["🧰 3.6.0<br/>Extracción y utilidades"]
   I --> J["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -30,7 +29,7 @@ flowchart LR
 | 3.2.0 | 🎨 Ajustes de imagen | ImageMagick | ✅ Publicada |
 | 3.3.0 | 🔒 Privacidad y metadatos | ImageMagick + Ghostscript + pdf-lib | ✅ Publicada |
 | 3.4.0 | 📐 Maquetación de PDF | pdf-lib + Ghostscript | ✅ Publicada |
-| 3.5.0 | 🧩 Composición de imágenes | ImageMagick | 🔜 |
+| 3.5.0 | 🧩 Composición de imágenes | ImageMagick | ✅ Publicada |
 | 3.6.0 | 🧰 Extracción y utilidades | Ghostscript + ImageMagick | 🔜 |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
@@ -54,6 +53,7 @@ flowchart LR
 - ✅ **3.2.1** OCR: catálogo completo de Tesseract (123 idiomas y 37 escrituras) con buscador que muestra la lista al hacer clic y filtra al escribir; descargas validadas por tamaño exacto
 - ✅ **3.3.0** Privacidad: Metadatos del PDF (borrar o editar sin reprocesar, sin dejar copias antiguas), Metadatos y GPS de fotos (JPG y WebP sin recomprimir) y Aplanar formularios y anotaciones; cada herramienta muestra primero lo que guarda cada archivo
 - ✅ **3.4.0** Maquetación: Páginas por hoja (2 a 16, cuadernillo) y Márgenes y tamaño (recortar márgenes, A4/Carta…, agregar margen), con vista previa hoja por hoja; versión de la app visible en splash, cabecera y pie
+- ✅ **3.5.0** Composición: Collage y hoja de contactos, Mosaicos, GIF o WebP animado y Marco y esquinas, con vista previa
 
 ---
 
@@ -135,10 +135,11 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 
 ## 🧩 Versión 3.5.0 — Composición de imágenes
 
-- [ ] **T-1140-1** 🖼️ **Collage y hoja de contactos** `L`
-- [ ] **T-1140-2** 🧱 **Dividir una imagen en mosaicos** `M`
-- [ ] **T-1140-3** 🎞️ **Crear GIF animado** desde una lista ordenada `M`
-- [ ] **T-1140-4** 🔲 **Marco, borde y esquinas redondeadas** `S`
+- [x] **T-1140-1** 🖼️ **Collage y hoja de contactos** (rejilla en el orden de la lista, completa o rellenando la celda, nombres de archivo) `L`
+- [x] **T-1140-2** 🧱 **Dividir una imagen en mosaicos** (atajos y columnas × filas, vista previa con líneas de corte) `M`
+- [x] **T-1140-3** 🎞️ **Crear GIF animado** desde una lista ordenada, también WebP animado `M`
+- [x] **T-1140-4** 🔲 **Marco, borde y esquinas redondeadas**, con sombra opcional `S`
+- [ ] **T-1140-5** 📷 Probar con fotos reales (muchas imágenes y de alta resolución: tiempo y memoria del collage y del GIF) `S`
 
 ## 🧰 Versión 3.6.0 — Extracción y utilidades
 

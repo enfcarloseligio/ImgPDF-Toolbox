@@ -57,6 +57,12 @@ contextBridge.exposeInMainWorld('api', {
   flipImages:            (opts)       => ipcRenderer.invoke('flip-images', opts),
   adjustImages:          (opts)       => ipcRenderer.invoke('adjust-images', opts),
   sharpenImages:         (opts)       => ipcRenderer.invoke('sharpen-images', opts),
+  // Composición: collage, mosaicos, animación (con vista previa) y marco
+  makeCollage:           (opts)       => ipcRenderer.invoke('make-collage', opts),
+  makeTiles:             (opts)       => ipcRenderer.invoke('make-tiles', opts),
+  makeAnimation:         (opts)       => ipcRenderer.invoke('make-animation', opts),
+  composePreview:        (opts)       => ipcRenderer.invoke('compose-preview', opts),
+  frameImages:           (opts)       => ipcRenderer.invoke('frame-images', opts),
   // Metadatos de imágenes: resumen (ubicación, cámara, autor…) y limpieza
   imageMetadata:         (file)       => ipcRenderer.invoke('image-metadata', file),
   cleanImageMetadata:    (opts)       => ipcRenderer.invoke('clean-image-metadata', opts),

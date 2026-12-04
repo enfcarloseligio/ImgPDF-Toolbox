@@ -80,6 +80,10 @@
 | **Ajustes de color** | Brillo, contraste y saturación (deslizador y número); gris y sepia (la saturación se desactiva); sin cambios no deja ejecutar; «Restablecer»; «Antes / Después» |
 | **Nitidez y ruido** | Enfocar, suavizar y reducir ruido en baja, media y alta; «Antes / Después» |
 | **Metadatos y GPS** | El panel muestra ubicación (resaltada), fecha, cámara, número de serie y autor de cada foto y cuenta cuántas tienen GPS; «Todos los metadatos» en JPG: píxeles idénticos, se conservan orientación y perfil de color; «Solo la ubicación» en JPG conserva fecha y cámara; PNG conserva el perfil de color; WebP (con y sin pérdida) sin recomprimir y con píxeles idénticos; HEIC sale como JPG |
+| **Collage** | Al menos 2 imágenes; orden de la lista; columnas automáticas y fijas; «Completa» y «Rellenar la celda»; hoja de contactos con nombres; fondos (transparente en PNG, blanco en JPG); imágenes verticales, horizontales y de distinto tamaño |
+| **Mosaicos** | Atajos y columnas × filas a mano; la vista previa marca los cortes; piezas numeradas de izquierda a derecha y de arriba abajo; no sobrescribe piezas existentes |
+| **GIF animado** | Al menos 2 imágenes; duración, «Siempre» y «Una vez»; tamaños; imágenes de otra forma se centran sobre el fondo; GIF y WebP animado; la vista previa se reproduce |
+| **Marco y esquinas** | Sin opciones no deja ejecutar; borde con el selector de color; esquinas y sombra transparentes (JPG pasa a PNG) o sobre blanco; «Antes / Después» |
 | **Rotar** | PNG sin pérdida; JPG sin recomprimir (los datos de imagen no cambian; se ve girado en visor y navegador); la miniatura intercambia ancho y alto con 90° y 270° |
 | **Testar / Marcas** | Igual que sus equivalentes de PDF |
 

@@ -38,12 +38,13 @@ function batchResultLine(r) {
 }
 
 // HTML de los resultados de un lote: correctos, omitidos (ya optimizados) y errores.
-// noun nombra los archivos del lote en plural («imagen(es)», «PDF(s)»).
-function batchResultsHtml(results, doneVerb, noun = 'imagen(es)') {
+// noun nombra los archivos del lote en plural («imagen(es)», «PDF(s)»); line(r) escribe cada
+// resultado correcto.
+function batchResultsHtml(results, doneVerb, noun = 'imagen(es)', line = batchResultLine) {
   const done    = results.filter(r => r.ok && !r.skipped);
   const skipped = results.filter(r => r.ok && r.skipped);
   const errors  = results.filter(r => !r.ok);
-  return (done.length    ? resultBox('success', `${done.length} ${noun} ${doneVerb}`, done.map(batchResultLine), true) : '') +
+  return (done.length    ? resultBox('success', `${done.length} ${noun} ${doneVerb}`, done.map(line), true) : '') +
          (skipped.length ? resultBox('info', `${skipped.length} ${noun} sin cambios`,
                              skipped.map(r => `${icon('check', 14)} ${basename(r.file)} — ya estaba optimizada, no se generó archivo`)) : '') +
          (errors.length  ? resultBox('error', `${errors.length} error(es)`, errors.map(r => `${basename(r.file)}: ${r.error}`)) : '');
@@ -61,8 +62,9 @@ function batchResultsHtml(results, doneVerb, noun = 'imagen(es)') {
 //   canRun     () → bool, validación adicional de la configuración
 //   onChange   (files) → void, se llama al cambiar la lista (p. ej. para información)
 //   noun       nombre de los archivos en los resultados (por omisión «imagen(es)»)
+//   resultLine (r) → HTML de cada resultado correcto (por omisión, nombre, tamaño y pesos)
 // Devuelve { getFiles, sync }: sync() reevalúa el estado del botón tras cambiar la configuración.
-function setupBatchTool(p, { moduleId, kind = 'imageAny', runLabel, busyLabel = 'Procesando...', doneVerb, noun = 'imagen(es)', run, canRun = () => true, onChange = () => {}, target = null }) {
+function setupBatchTool(p, { moduleId, kind = 'imageAny', runLabel, busyLabel = 'Procesando...', doneVerb, noun = 'imagen(es)', resultLine = batchResultLine, run, canRun = () => true, onChange = () => {}, target = null }) {
   const $ = id => document.getElementById(id);
   const listId = `${p}-list`;
   let files = [];
@@ -126,7 +128,7 @@ function setupBatchTool(p, { moduleId, kind = 'imageAny', runLabel, busyLabel = 
     const res = await runWithProgress(moduleId, `${p}-progress`, () => run(files, state.outputDir));
     window.api.playBeep();
 
-    $(`${p}-result`).innerHTML = batchResultsHtml(res, doneVerb, noun);
+    $(`${p}-result`).innerHTML = batchResultsHtml(res, doneVerb, noun, resultLine);
     const ok = res.filter(r => r.ok && !r.skipped).length, err = res.filter(r => !r.ok).length;
     if (ok)  notify.success(`${ok} ${noun} ${doneVerb}.`);
     if (err) notify.error(`${err} archivo(s) fallaron.`);

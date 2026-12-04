@@ -9,20 +9,29 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.4.0** (etiqueta `v3.4.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.4.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.5.0** (etiqueta `v3.5.0` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.5.0.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🧩 3.5.0 (composición de imágenes) |
+| ➡️ **Siguiente versión** | 🧰 3.6.0 (extracción y utilidades) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
-`3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
+`3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.5.0
+
+- 🧩 Nuevo grupo **Componer** en imágenes (`src/image-compose.js`, `src/ipc-compose.js`):
+  - 🖼️ **Collage y hoja de contactos:** las celdas se preparan antes (orientar y ajustar o recortar) y `montage` solo las acomoda.
+  - 🧱 **Mosaicos:** `-crop CxR@`, piezas numeradas desde 01 sin sobrescribir.
+  - 🎞️ **GIF o WebP animado:** lienzo de la primera imagen; las demás se ajustan y centran sobre el fondo.
+  - 🔲 **Marco y esquinas:** borde redondeado concéntrico, máscara de esquinas y sombra; JPG con transparencia pasa a PNG.
+- 👁️ Vista previa común `core/compose-preview.js` (la animación se reproduce) y `resultLine` en `setupBatchTool`.
 
 ## ✅ Completado en 3.4.0
 
@@ -116,7 +125,7 @@ Ninguna en curso. Falta T-1100-7 (OCR con escaneos reales) y las pruebas manuale
 
 ## ➡️ Siguiente paso
 
-Probar con material real: un cuadernillo impreso (T-1130-4), fotos de teléfono (T-1120-4) y escaneos para el OCR (T-1100-7). Después iniciar 3.5.0 (composición de imágenes: collage, mosaicos, GIF y marcos).
+Probar con material real: collage y GIF con muchas fotos grandes (T-1140-5), un cuadernillo impreso (T-1130-4), fotos de teléfono (T-1120-4) y escaneos para el OCR (T-1100-7). Después iniciar 3.6.0 (extracción y utilidades: imágenes y texto de un PDF, comparar imágenes, juego de iconos).
 
 ## 🔄 Cómo mantener este archivo
 

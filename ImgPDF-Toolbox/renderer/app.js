@@ -214,6 +214,11 @@ const moduleMap = {
   'adjust-images':   renderAdjustImages,
   'sharpen-images':  renderSharpenImages,
   'image-metadata':  renderImageMetadata,
+  // Composición de imágenes
+  'collage':         renderCollage,
+  'tiles':           renderTiles,
+  'gif':             renderGif,
+  'frame-images':    renderFrameImages,
   'compress-images': renderCompressImages,
   'remove-bg':       renderRemoveBg,
   // Testado de contenido (PDF e imagen)

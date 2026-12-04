@@ -100,7 +100,7 @@ El menú agrupa las herramientas por tema: **Organizar**, **Maquetar**, **Conver
 
 ### 🖼️ Herramientas de imágenes
 
-El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Ajustar** y **Anotar y ocultar**.
+El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Ajustar**, **Componer** y **Anotar y ocultar**.
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
@@ -115,6 +115,10 @@ El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Aju
 | ✂️ Editar | 🪄 **Quitar fondo** | Vuelve transparente un fondo de color uniforme, desde los bordes o en toda la imagen. Admite varios colores de fondo (gotero o selector con HEX, RGB y HSL), tolerancia, vista previa en vivo con zoom y un pincel para restaurar o borrar a mano. Está pensado para fondos lisos; no recorta siluetas sobre fondos complejos. |
 | 🎚️ Ajustar | 🎚️ **Ajustes de color** | Brillo, contraste y saturación con deslizadores, o tono en escala de grises o sepia; vista previa con selector «Después / Antes». |
 | 🎚️ Ajustar | 🔍 **Nitidez y ruido** | Enfocar, suavizar o reducir el ruido (por ondículas, conserva los bordes) con tres intensidades y comparación con el original. |
+| 🧩 Componer | 🖼️ **Collage** | Junta varias imágenes en una rejilla en el orden de la lista: columnas automáticas o fijas, cada imagen completa o rellenando su celda, separación, fondo (también transparente) y PNG o JPG. Como **hoja de contactos**, lleva el nombre de cada archivo. |
+| 🧩 Componer | 🧱 **Mosaicos** | Corta cada imagen en piezas iguales (carrusel de 3, 2 × 2, 3 × 3 o columnas y filas a elegir), numeradas en orden de lectura; la vista previa muestra las líneas de corte. |
+| 🧩 Componer | 🎞️ **GIF animado** | Convierte una lista ordenada de imágenes en un GIF o WebP animado: duración de cada imagen, repetición, tamaño y fondo; la vista previa reproduce la animación. |
+| 🧩 Componer | 🔲 **Marco y esquinas** | Borde del color que elijas, esquinas redondeadas y sombra suave, en lote, con comparación «Antes / Después». |
 | ✏️ Anotar y ocultar | 💧 **Marca texto / Marca imagen** | Las mismas marcas de agua, aplicadas a imágenes. |
 | ✏️ Anotar y ocultar | ⬛ **Testar** | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
 | ✏️ Anotar y ocultar | 📍 **Metadatos y GPS** | Muestra lo que guarda cada foto (ubicación, fecha de toma, cámara, número de serie, autor) y la guarda sin todos sus metadatos o solo sin la ubicación. Los JPG y WebP no se recomprimen y conservan su orientación y perfil de color; las fotos HEIC se guardan como JPG. |
@@ -264,8 +268,9 @@ ImgPDF-Toolbox/
 │   │   ├── image-metadata.js  #   Resumen de metadatos de imágenes y limpieza de JPG y WebP sin recomprimir
 │   │   ├── pdf-metadata.js    #   Metadatos, formularios y anotaciones de PDF con pdf-lib
 │   │   ├── pdf-layout.js      #   Páginas por hoja, cuadernillo, márgenes y tamaño de página con pdf-lib
+│   │   ├── image-compose.js   #   Argumentos de Collage, Mosaicos, GIF animado y Marco
 │   │   ├── font-resolver.js   #   Variante de una fuente según peso y cursiva (familia, peso, ancho)
-│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, privacidad y maquetación de PDF, anotaciones, imágenes, testado, firma, flujo, vista previa)
+│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, privacidad y maquetación de PDF, anotaciones, imágenes, composición, testado, firma, flujo, vista previa)
 │   └── renderer/              # Interfaz (HTML, CSS y JS sin framework)
 │       ├── core/              #   Estado, iconos, layout por pasos, lotes, miniaturas de imágenes y de páginas de PDF, vistas previas, zoom, selector de color, editor de recorte, visor de páginas, panel de firma, utilidades, vistas
 │       ├── modules/           #   Una herramienta por archivo
@@ -289,8 +294,8 @@ ImgPDF-Toolbox/
 | 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | ✅ Publicada |
 | 3.2.1 | 🔎 OCR: catálogo completo de idiomas con buscador | ✅ Publicada |
 | 3.3.0 | 🔒 Privacidad y metadatos: metadatos de PDF, EXIF y GPS de fotos, aplanar formularios | ✅ Publicada |
-| **3.4.0** | 📐 Maquetación de PDF: varias páginas por hoja, cuadernillo, márgenes y tamaño de página; versión visible en la app | ✅ Publicada |
-| 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | 🔜 |
+| 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, cuadernillo, márgenes y tamaño de página; versión visible en la app | ✅ Publicada |
+| **3.5.0** | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | ✅ Publicada |
 | 3.6.0 | 🧰 Extracción y utilidades | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 

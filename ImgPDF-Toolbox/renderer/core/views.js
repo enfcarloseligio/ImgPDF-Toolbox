@@ -71,6 +71,12 @@ const CATEGORIES = {
         { id: 'adjust-images',    label: 'Ajustes de color', desc: 'Brillo, contraste, gris, sepia', icon: 'sliders' },
         { id: 'sharpen-images',   label: 'Nitidez y ruido',  desc: 'Enfocar, suavizar, quitar grano', icon: 'focus' },
       ] },
+      { title: 'Componer', modules: [
+        { id: 'collage',          label: 'Collage',      desc: 'Varias imágenes en una',          icon: 'collage' },
+        { id: 'tiles',            label: 'Mosaicos',     desc: 'Divide en piezas iguales',        icon: 'tiles' },
+        { id: 'gif',              label: 'GIF animado',  desc: 'Animación con varias imágenes',   icon: 'film' },
+        { id: 'frame-images',     label: 'Marco y esquinas', desc: 'Borde, esquinas y sombra',    icon: 'frame' },
+      ] },
       { title: 'Anotar y ocultar', modules: [
         { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },
         { id: 'watermark-image',  label: 'Marca imagen', desc: 'Logo o firma sobre imágenes',     icon: 'tag' },

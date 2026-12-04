@@ -56,6 +56,7 @@ ImgPDF-Toolbox/                 ← repositorio
     │   ├── image-metadata.js    ←   resumen de metadatos y limpieza de JPG y WebP sin recomprimir (sin Electron)
     │   ├── pdf-metadata.js      ←   metadatos, formularios y anotaciones de PDF con pdf-lib (sin Electron)
     │   ├── pdf-layout.js        ←   páginas por hoja, cuadernillo, márgenes y tamaño con pdf-lib (sin Electron)
+    │   ├── image-compose.js     ←   argumentos de Collage, Mosaicos, GIF animado y Marco (sin Electron)
     │   ├── signature-vault.js   ←   bóveda cifrada de firmas
     │   └── ipc-*.js             ←   handlers por área (sistema, conversiones,
     │                                 PDF, páginas de PDF, OCR, anotaciones, imágenes,
@@ -78,7 +79,7 @@ ImgPDF-Toolbox/                 ← repositorio
 - **Cancelación:** `process-runner.js` registra el proceso en curso y lo mata con `taskkill /T /F`. Los handlers deben rechazar con el mensaje de cancelación.
 - **Progreso real:** cada handler cuenta las unidades por adelantado (páginas PDF o imágenes), crea un seguimiento con `createProgress` y llama a `start()`, `tick()` y `done()`. Los trabajos de Ghostscript de una sola llamada usan `runGsWithProgress`, que lee las líneas `Page N` de su salida.
 - **ImageMagick** se invoca con **listas de argumentos** (`runSpawn`), sin pasar por el shell.
-- **Lógica sin Electron:** lo que se puede probar de forma aislada vive en módulos que no importan Electron (`background-removal.js`, `lossless-rotate.js`, `image-adjust.js`, `image-metadata.js`, `pdf-metadata.js`, `pdf-layout.js`).
+- **Lógica sin Electron:** lo que se puede probar de forma aislada vive en módulos que no importan Electron (`background-removal.js`, `lossless-rotate.js`, `image-adjust.js`, `image-metadata.js`, `pdf-metadata.js`, `pdf-layout.js`, `image-compose.js`).
 
 ## 🌉 Preload (`preload.js`)
 
@@ -93,7 +94,7 @@ Scripts globales cargados por `<script>` en orden. Piezas principales:
 | `core/state.js` | Estado global; se modifica solo con `setOutputDir`, `setProcessing`, `setTools`, `setActiveModule` |
 | `core/layout.js` | Convierte cada plantilla en tarjetas numeradas: Archivos → Carpeta de salida → Configuración → Vista previa |
 | `core/ui-utils.js` | Cajas de archivos, botones de opción, perfiles de DPI y calidad, resultados |
-| `core/batch.js` | Base de las herramientas por lotes (imágenes y, con `kind: 'pdf'` y `noun`, PDF) |
+| `core/batch.js` | Base de las herramientas por lotes (imágenes y, con `kind: 'pdf'` y `noun`, PDF; `resultLine` personaliza cada resultado) |
 | `core/image-gallery.js` | Listas de imágenes en miniaturas |
 | `core/output-preview.js`, `annotation-preview.js`, `image-zoom.js` | Vistas previas del resultado y zoom; `createOutputPreview(…, { compare: true })` agrega el selector «Después / Antes» |
 | `core/page-tool.js`, `page-editor.js` | Visor de páginas de Testar y Firmar |
@@ -101,6 +102,7 @@ Scripts globales cargados por `<script>` en orden. Piezas principales:
 | `core/language-picker.js` | Buscador de idiomas del OCR: lista completa al enfocar, filtro sin acentos y teclado (catálogo en `src/ocr-languages.js`) |
 | `core/file-inspector.js` | Panel «Lo que guarda cada archivo» de las herramientas de privacidad: consulta cada archivo una vez, resume el lote y muestra el detalle del elegido |
 | `core/layout-preview.js` | Vista previa de Páginas por hoja y Márgenes y tamaño: arma solo la hoja o página pedida, con navegación y tamaño de la hoja |
+| `core/compose-preview.js` | Vista previa de Collage, Mosaicos y GIF animado: versión reducida del resultado con la lista completa (la animación se reproduce) |
 | `core/views.js` | Menús por categoría, con las herramientas agrupadas por tema (`CATEGORIES[…].groups`) |
 | `core/color-picker.js` | Selector de color (HEX, RGB, HSL) |
 | `core/layout-mode.js` | Selector Contenedor / Canvas |
