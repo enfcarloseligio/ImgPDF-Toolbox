@@ -55,9 +55,9 @@ async function renderCompareImages() {
   optButtons(document.getElementById('cmp-output'), [
     { icon: 'focus',  label: 'Diferencias en rojo',   value: 'highlight' },
     { icon: 'tiles',  label: 'Las dos y diferencias', value: 'side' },
-  ], output, v => { output = v; }, () => save());
+  ], output, v => { output = v; preview.refresh(); }, () => save());
 
-  const params = () => ({ sensitivity, output: 'highlight' });
+  const params = () => ({ sensitivity, output });
   const percentText = p => (p === 0 ? 'son idénticas' : p < 0.01 ? 'difieren en menos del 0.01 % de los píxeles' : `difieren en el ${p.toLocaleString('es-MX', { maximumFractionDigits: 2 })} % de los píxeles`);
 
   // ── Lista de archivos, ejecución y resultados ────────────────────────────────
@@ -69,7 +69,7 @@ async function renderCompareImages() {
     doneVerb: 'hecha(s)',
     canRun: () => batch.getFiles().length >= 2,
     onChange: () => preview.refresh(),
-    resultLine: r => `${icon('file', 14)} ${basename(batch.getFiles()[0])} y ${basename(r.file)} ${percentText(r.percent)}${r.resized ? ' (la segunda se escaló al tamaño de la primera)' : ''} → ${basename(r.out)}`,
+    resultLine: r => `${icon('file', 14)} ${escapeHtml(basename(batch.getFiles()[0]))} y ${escapeHtml(basename(r.file))} ${percentText(r.percent)}${r.resized ? ' (la segunda se escaló al tamaño de la primera)' : ''} → ${escapeHtml(basename(r.out))}`,
     run: (files, outputDir) => window.api.compareImages({ files, sensitivity, output, outputDir }),
   });
 

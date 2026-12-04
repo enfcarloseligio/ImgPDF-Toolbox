@@ -10,8 +10,25 @@
 window.addEventListener('DOMContentLoaded', async () => {
   bindExternalLinks();
   initLayoutMode();
-  showAppVersion();
+  showAppVersion().catch(() => {});
   await runSplash();
+});
+
+// ── Protecciones globales ────────────────────────────────────────────────────
+
+// Un archivo soltado fuera de una zona de carga no debe abrirse en la ventana. Las zonas
+// procesan el arrastre antes (no detienen la propagación) y aquí solo se evita la acción por
+// omisión del navegador.
+document.addEventListener('dragover', e => {
+  e.preventDefault();
+  if (!e.target.closest?.('[data-drop-zone]')) e.dataTransfer.dropEffect = 'none';
+});
+document.addEventListener('drop', e => e.preventDefault());
+
+// Un error no previsto se informa y no deja la navegación bloqueada en modo «procesando».
+window.addEventListener('unhandledrejection', e => {
+  if (state.isProcessing) setProcessing(false);
+  notify.error(`Ocurrió un error inesperado: ${escapeHtml(errorText(e.reason))}`);
 });
 
 // ── Versión de la aplicación ─────────────────────────────────────────────────
@@ -31,28 +48,18 @@ async function runSplash() {
   const loaderFill = document.getElementById('loader-fill');
   const loaderMsg  = document.getElementById('loader-msg');
 
-  for (const [pct, msg] of [
-    [15, 'Iniciando entorno...'],
-    [40, 'Buscando ImageMagick...'],
-    [65, 'Buscando Ghostscript...'],
-    [90, 'Comprobando librerías...'],
-  ]) {
-    loaderFill.style.width = pct + '%';
-    loaderMsg.textContent  = msg;
-    await delay(300);
-  }
+  loaderFill.style.width = '60%';
+  loaderMsg.textContent  = 'Buscando ImageMagick y Ghostscript...';
 
   const tools = await window.api.checkTools();
   setTools(tools);
 
   loaderFill.style.width = '100%';
   loaderMsg.textContent  = 'Verificación lista.';
-  await delay(200);
 
   document.getElementById('splash-loader').style.display = 'none';
   updateScanStep('scan-im', tools.imageMagick, tools.imVersion);
   updateScanStep('scan-gs', tools.ghostscript, tools.gsVersion);
-  await delay(150);
 
   const resultPanel = document.getElementById('splash-result');
   resultPanel.style.cssText = 'display:flex; flex-direction:column; gap:1rem';
@@ -60,7 +67,9 @@ async function runSplash() {
   const allOk = tools.imageMagick && tools.ghostscript;
   if (!allOk) buildInstallPanel(tools);
 
-  document.getElementById('btn-enter').addEventListener('click', enterApp);
+  const enterBtn = document.getElementById('btn-enter');
+  enterBtn.addEventListener('click', enterApp);
+  if (allOk) enterBtn.focus();
 
   if (!allOk) {
     const skipBtn = document.getElementById('btn-skip');
@@ -151,6 +160,7 @@ async function enterApp() {
 function initApp() {
   updateStatusBadge();
   bindFooterLinks();
+  bindStatusBadge();
 
   // Cargar Home al entrar
   showView('home');
@@ -177,6 +187,17 @@ function updateStatusBadge() {
     `Ghostscript: ${t.ghostscript ? t.gsVersion : 'No detectado'}`,
     `winget: ${t.winget ? 'Disponible' : 'No disponible'}`,
   ].join('\n');
+}
+
+// El indicador de la cabecera abre «Actualizar», con el ratón o con el teclado.
+function bindStatusBadge() {
+  const badge = document.getElementById('tools-status');
+  const open = () => {
+    if (state.isProcessing) { notify.warning('Hay una operación en curso. Espera o cancélala antes de cambiar de vista.'); return; }
+    showView('update');
+  };
+  badge.addEventListener('click', open);
+  badge.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 }
 
 // ── Cargador de módulos ──────────────────────────────────────────────────────
@@ -271,6 +292,7 @@ function bindExternalLinks() {
   document.getElementById('splash-author-link')?.addEventListener('click', e => {
     e.preventDefault(); window.api.openUrl('https://enfcarloseligio.com/');
   });
-  document.getElementById('splash-site-link')?.addEventListener('click', () =>
-    window.api.openUrl('https://enfcarloseligio.com/'));
+  document.getElementById('splash-site-link')?.addEventListener('click', e => {
+    e.preventDefault(); window.api.openUrl('https://enfcarloseligio.com/');
+  });
 }

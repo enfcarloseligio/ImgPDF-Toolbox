@@ -91,7 +91,7 @@ async function renderFlatten() {
 
   // ── Lista de archivos, ejecución y resultados ────────────────────────────────
   const syncInspector = files => {
-    document.getElementById('flat-inspect-group').style.display = files.length ? '' : 'none';
+    setBlockVisible('flat-inspect-group', files.length > 0);
     inspector.setFiles(files);
   };
 

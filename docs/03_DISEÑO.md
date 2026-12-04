@@ -26,11 +26,13 @@ Moderno, sobrio y profesional. Fondos claros, mucho aire, tarjetas con bordes su
 | Éxito | `--success` | `#16A34A` |
 | Advertencia | `--warning` | `#F59E0B` |
 | Error | `--error` | `#DC2626` |
+| Tinta de texto de estado (éxito, advertencia, error) | `--success-text` / `--warning-text` / `--error-text` | `#14532D` / `#78350F` / `#7F1D1D` |
 | Información | `--info-text` | `#1E40AF` |
 
 Reglas:
 - `--text-muted` para texto secundario; `--disabled` **solo** para estados deshabilitados.
 - Los colores de estado (éxito, advertencia, error, información) tienen su fondo y borde suaves (`--*-bg`, `--*-border`).
+- El color de estado **puro** va solo en bordes, iconos y rellenos. Un **texto** con color de estado usa su tinta (`--*-text`, o las clases `.text-success`, `.text-warning`, `.text-error`): el ámbar puro da 2.1:1 y el verde 3.3:1 sobre blanco, por debajo del mínimo AA (4.5:1).
 
 ## 🔤 Tipografía
 
@@ -119,7 +121,10 @@ Todas las herramientas que las ofrecen usan los mismos perfiles, con nombre, ico
 - **Estados vacíos:** cada zona de archivos y visor explica qué hacer («Selecciona una imagen para ver el resultado»).
 - **Estados de error:** mensajes claros, en español, sin jerga; indican qué hacer.
 - **Cancelación:** toda operación larga se puede cancelar.
-- **Teclado y foco:** controles alcanzables con teclado y anillo de foco visible (`--focus-ring`).
+- **Teclado y foco:** controles alcanzables con teclado y anillo de foco visible (`--focus-ring` en `:focus-visible`; enlaces y casillas con `outline`). Un control nuevo se agrega a la lista de `:focus-visible` de `global.css`; nunca `outline: none` sin alternativa.
+- **Lectores de pantalla:** los íconos SVG llevan `aria-hidden`; los botones de solo ícono, `aria-label`; los botones de opción (`optButtons`), `aria-pressed`; progreso, resultados, avisos y vistas previas se anuncian con `aria-live` (los errores, con `role="alert"`).
+- **Tamaño de los botones:** mínimo 24 × 24 px de área (WCAG 2.5.8), también los de quitar, mover y cerrar.
+- **Pasos vacíos:** un bloque que solo tiene sentido con archivos se muestra u oculta con `setBlockVisible`, que oculta el paso completo si no tiene nada más.
 - **Arrastrar y soltar:** nunca detener la propagación de `dragenter` / `dragover` (rompe la carga de varios archivos).
 
 ## 💬 Tono y textos

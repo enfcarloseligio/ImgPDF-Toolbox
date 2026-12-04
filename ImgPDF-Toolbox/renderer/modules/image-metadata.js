@@ -89,7 +89,7 @@ async function renderImageMetadata() {
 
   // ── Lista de archivos, ejecución y resultados ────────────────────────────────
   const syncInspector = files => {
-    document.getElementById('imeta-inspect-group').style.display = files.length ? '' : 'none';
+    setBlockVisible('imeta-inspect-group', files.length > 0);
     inspector.setFiles(files);
   };
 

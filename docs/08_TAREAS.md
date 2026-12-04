@@ -15,7 +15,7 @@
 
 ```mermaid
 flowchart LR
-  H["✅ 3.6.0<br/>Base actual"] --> J
+  H["✅ 3.6.1<br/>Base actual"] --> J
   J["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -31,6 +31,7 @@ flowchart LR
 | 3.4.0 | 📐 Maquetación de PDF | pdf-lib + Ghostscript | ✅ Publicada |
 | 3.5.0 | 🧩 Composición de imágenes | ImageMagick | ✅ Publicada |
 | 3.6.0 | 🧰 Extracción y utilidades | pdf-lib + Ghostscript + ImageMagick | ✅ Publicada |
+| 3.6.1 | ♿ Pulido: accesibilidad, estabilidad y arranque | — | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
 ---
@@ -55,6 +56,7 @@ flowchart LR
 - ✅ **3.4.0** Maquetación: Páginas por hoja (2 a 16, cuadernillo) y Márgenes y tamaño (recortar márgenes, A4/Carta…, agregar margen), con vista previa hoja por hoja; versión de la app visible en splash, cabecera y pie
 - ✅ **3.5.0** Composición: Collage y hoja de contactos, Mosaicos, GIF o WebP animado y Marco y esquinas, con vista previa
 - ✅ **3.6.0** Extracción y utilidades: Extraer imágenes y texto de un PDF, Comparar imágenes y Juego de iconos
+- ✅ **3.6.1** Pulido a partir de una auditoría de rendimiento, accesibilidad y buenas prácticas
 
 ---
 
@@ -149,6 +151,17 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 - [x] **T-1150-3** 🔬 **Comparar dos imágenes** marcando diferencias: máscara de diferencia por canal con umbral y apertura morfológica (sin el código de salida de `compare`), porcentaje de píxeles distintos `M`
 - [x] **T-1150-4** 🧿 **Generar un juego de iconos** (sitio web con manifiesto y etiquetas, Windows, apps móviles, redes) `S`
 - [ ] **T-1150-5** 📄 Probar Extraer imágenes con PDFs reales del trabajo (escaneos, presentaciones exportadas, PDF con imágenes en CMYK) `S`
+
+## ♿ Versión 3.6.1 — Pulido (auditoría de rendimiento, accesibilidad y buenas prácticas)
+
+- [x] **T-1151-1** 🛟 Una operación que falla nunca deja la app en «Procesando…»: `runWithProgress` devuelve el error (lotes, OCR y demás herramientas), la vista previa y la prueba del OCR se recuperan, y un error no previsto se avisa y libera la navegación `S`
+- [x] **T-1151-2** 🛡️ Ventana protegida: no navega fuera de la app ni abre ventanas (`will-navigate`, `setWindowOpenHandler`), un archivo soltado fuera de una zona no la reemplaza, y una sola copia abierta (`requestSingleInstanceLock`) `S`
+- [x] **T-1151-3** 🚀 Arranque sin pausas fijas (botón «Entrar» a ~1.5 s, con el foco para entrar con Enter) y sin destello blanco (`show: false` + `ready-to-show` y fondo del splash) `S`
+- [x] **T-1151-4** 🎨 Contraste AA: tintas de estado de la identidad para el texto (`--success-text`, `--warning-text`, `--error-text`), etiquetas de miniaturas, textos del splash, `.ptool-empty` y `.sigpad-hint` `M`
+- [x] **T-1151-5** ⌨️ Foco visible en todos los controles (deslizadores, números, selector de fuente, tarjetas, botones de ícono) y botones de al menos 24 px `S`
+- [x] **T-1151-6** 🔊 Lectores de pantalla: `aria-hidden` en los SVG, `aria-label` en botones de ícono, `aria-pressed` en opciones, `aria-live` en progreso, resultados, avisos y vistas previas; enlace del splash como `<a>` `M`
+- [x] **T-1151-7** 🧽 Detalles: paso de revisión oculto sin archivos (Extraer imágenes, Aplanar y los dos Metadatos), la vista previa de Comparar respeta «Las dos y diferencias», el indicador de la cabecera abre «Actualizar», «2 dependencias», OCR limpia la prueba al cambiar la lista y permite copiar el texto, atajo a «PDF → IMG» y aviso de «Elige al menos un uso» en Juego de iconos `S`
+- [x] **T-1151-8** 🧹 Nombres de archivo y mensajes de error escapados en el HTML; regla duplicada de `.file-remove` eliminada `S`
 
 ## 🏁 Versión 4.0.0 — Consolidación y madurez
 

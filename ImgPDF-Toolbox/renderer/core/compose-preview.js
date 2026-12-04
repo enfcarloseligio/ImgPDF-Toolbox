@@ -19,7 +19,7 @@ function createComposePreview(container, { tool, getFiles, getParams, describe, 
   container.innerHTML = `<div class="apv">
     <div class="apv-stage is-loading" data-cpv="stage">
       <img class="apv-img" data-cpv="img" alt="Vista previa del resultado" hidden>
-      <div class="apv-status" data-cpv="status"></div>
+      <div class="apv-status" data-cpv="status" role="status" aria-live="polite"></div>
     </div>
     <p class="option-hint" data-cpv="caption"></p>
   </div>`;
@@ -55,8 +55,14 @@ function createComposePreview(container, { tool, getFiles, getParams, describe, 
 
     inFlight = true;
     setStatus('Actualizando vista previa…', { loading: true });
-    const res = await request({ tool, files, params });
-    inFlight = false;
+    let res;
+    try {
+      res = await request({ tool, files, params });
+    } catch (e) {
+      res = { ok: false, error: errorText(e) };
+    } finally {
+      inFlight = false;
+    }
     if (!container.isConnected) return;
 
     if (res.ok) {

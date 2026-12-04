@@ -89,7 +89,7 @@ async function renderOrganize() {
     document.getElementById('org-file').innerHTML = `
       <div class="file-item">
         <span class="file-name">${icon('file',14)} ${basename(file)}</span>
-        <span style="font-size:0.75rem;color:var(--warning)" id="org-pages">${iconLabel('loader', 'Generando miniaturas...', 14)}</span>
+        <span style="font-size:0.75rem;color:var(--warning-text)" id="org-pages">${iconLabel('loader', 'Generando miniaturas...', 14)}</span>
         <button class="file-remove" id="rm-org" type="button">${icon('close',14)}</button>
       </div>`;
     document.getElementById('rm-org').addEventListener('click', reset);

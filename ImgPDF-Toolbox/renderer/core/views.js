@@ -123,6 +123,7 @@ function renderHome() {
       desc:     'Mantén las dependencias al día',
       icon:     'update',
       count:    2,
+      unit:     ['dependencia', 'dependencias'],
     },
   ];
 
@@ -134,7 +135,7 @@ function renderHome() {
             <div class="home-card-icon">${icon(c.icon, 48)}</div>
             <div class="home-card-title">${c.title}</div>
             <div class="home-card-desc">${c.desc}</div>
-            <div class="home-card-count">${c.count} herramienta${c.count !== 1 ? 's' : ''}</div>
+            <div class="home-card-count">${c.count} ${(c.unit || ['herramienta', 'herramientas'])[c.count === 1 ? 0 : 1]}</div>
           </button>
         `).join('')}
       </div>

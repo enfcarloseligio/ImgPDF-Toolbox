@@ -21,8 +21,8 @@ function batchActionsHtml(p, runLabel, extraButtons = '') {
       <button class="btn-danger"  id="cancel-${p}" style="display:none;width:auto">Cancelar</button>
       ${extraButtons}
     </div>
-    <div class="progress-panel" id="${p}-progress"></div>
-    <div id="${p}-result"></div>`;
+    <div class="progress-panel" id="${p}-progress" role="status" aria-live="polite"></div>
+    <div id="${p}-result" aria-live="polite"></div>`;
 }
 
 // ── Resultados ───────────────────────────────────────────────────────────────
@@ -34,7 +34,7 @@ function batchResultLine(r) {
   const change = r.sizeBefore
     ? ` (${formatBytes(r.sizeBefore)} → ${formatBytes(r.sizeAfter)}${delta > 0 ? ` — reducido ${delta}%` : delta < 0 ? ` — aumenta ${-delta}%` : ''})`
     : ` (${formatBytes(r.sizeAfter)})`;
-  return `${icon('file', 14)} ${basename(r.out)}${dims}${change}`;
+  return `${icon('file', 14)} ${escapeHtml(basename(r.out))}${dims}${change}`;
 }
 
 // HTML de los resultados de un lote: correctos, omitidos (ya optimizados) y errores.
@@ -47,7 +47,7 @@ function batchResultsHtml(results, doneVerb, noun = 'imagen(es)', line = batchRe
   return (done.length    ? resultBox('success', `${done.length} ${noun} ${doneVerb}`, done.map(line), true) : '') +
          (skipped.length ? resultBox('info', `${skipped.length} ${noun} sin cambios`,
                              skipped.map(r => `${icon('check', 14)} ${basename(r.file)} — ya estaba optimizada, no se generó archivo`)) : '') +
-         (errors.length  ? resultBox('error', `${errors.length} error(es)`, errors.map(r => `${basename(r.file)}: ${r.error}`)) : '');
+         (errors.length  ? resultBox('error', `${errors.length} error(es)`, errors.map(r => (r.file ? `${escapeHtml(basename(r.file))}: ` : '') + escapeHtml(r.error))) : '');
 }
 
 // ── Enlace de eventos ────────────────────────────────────────────────────────

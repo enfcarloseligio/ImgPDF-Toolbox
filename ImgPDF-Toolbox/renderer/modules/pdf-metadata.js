@@ -149,7 +149,7 @@ async function renderPdfMetadata() {
 
   // ── Lista de archivos, ejecución y resultados ────────────────────────────────
   const syncInspector = files => {
-    document.getElementById('pmeta-inspect-group').style.display = files.length ? '' : 'none';
+    setBlockVisible('pmeta-inspect-group', files.length > 0);
     inspector.setFiles(files);
   };
 

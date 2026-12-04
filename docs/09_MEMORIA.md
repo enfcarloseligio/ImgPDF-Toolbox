@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.6.0** (etiqueta `v3.6.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.6.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.6.1** (etiqueta `v3.6.1` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.6.1.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación) |
@@ -23,6 +23,11 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.6.1
+
+- ♿ Pulido a partir de una auditoría de rendimiento, accesibilidad, buenas prácticas e instalación (detalle en [08_TAREAS](08_TAREAS.md), T-1151-1 a 8): la app nunca queda trabada si una operación falla, ventana protegida y una sola copia abierta, arranque sin pausas fijas, contraste AA con las tintas de estado de la identidad, foco visible, ARIA y botones de 24 px.
+- Ayudas nuevas en `core/ui-utils.js`: `errorText`, `escapeHtml` y `setBlockVisible`.
 
 ## ✅ Completado en 3.6.0
 

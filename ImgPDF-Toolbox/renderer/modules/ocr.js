@@ -67,6 +67,9 @@ async function renderOcr(ctx = {}) {
         <span class="option-hint" id="ocr-try-status">Reconoce solo la primera página del primer archivo, para revisar la calidad antes de procesar todo.</span>
       </div>
       <pre class="ocr-preview" id="ocr-preview" hidden></pre>
+      <div class="btn-row" id="ocr-copy-row" hidden>
+        <button class="btn-secondary btn-sm" id="ocr-copy" type="button">${iconLabel('file', 'Copiar texto', 14)}</button>
+      </div>
     </div>
 
     ${fileZoneHtml({ zone: 'zone-ocr', pick: 'pick-ocr', clear: 'clear-ocr', badge: 'ocr-badge', list: 'ocr-list', kind, multiple: true })}
@@ -148,7 +151,7 @@ async function renderOcr(ctx = {}) {
     const bestBytes = missingBest.reduce((n, c) => n + (status.languages.find(l => l.code === c)?.bestBytes || 0), 0);
     document.getElementById('ocr-model-download').innerHTML = missingBest.length ? `
       <div class="field-row">
-        <span class="option-hint" style="color:var(--warning)">${iconLabel('alert', `Falta el modelo preciso de: ${missingBest.map(langName).join(', ')} (${formatBytes(bestBytes)})`, 14)}</span>
+        <span class="option-hint text-warning">${iconLabel('alert', `Falta el modelo preciso de: ${missingBest.map(langName).join(', ')} (${formatBytes(bestBytes)})`, 14)}</span>
         <button class="btn-secondary btn-sm" id="ocr-get-best" type="button">${iconLabel('download', 'Descargar', 14)}</button>
       </div>` : '';
     document.getElementById('ocr-get-best')?.addEventListener('click', e => {
@@ -193,9 +196,17 @@ async function renderOcr(ctx = {}) {
   }
 
   // ── Lista de archivos ────────────────────────────────────────────────────────
+  // La prueba corresponde al primer archivo: al cambiar la lista se descarta.
+  const TRY_HINT = 'Reconoce solo la primera página del primer archivo, para revisar la calidad antes de procesar todo.';
+  const resetTry = () => {
+    document.getElementById('ocr-preview').hidden = true;
+    document.getElementById('ocr-copy-row').hidden = true;
+    document.getElementById('ocr-try-status').textContent = TRY_HINT;
+  };
   const onRemove = f => {
     files = files.filter(x => x !== f);
     renderFileList('ocr-list', files, onRemove);
+    resetTry();
     updateRun();
   };
   const addFiles = async (picked, index) => {
@@ -204,6 +215,7 @@ async function renderOcr(ctx = {}) {
     const dups = picked.filter(f => files.includes(f));
     files = insertAt(files, picked.filter(f => !files.includes(f)), index);
     renderFileList('ocr-list', files, onRemove);
+    resetTry();
     updateRun();
     if (dups.length) notify.warning(`${dups.length} archivo(s) ya estaban en la lista.`);
   };
@@ -213,6 +225,7 @@ async function renderOcr(ctx = {}) {
     files = [];
     renderFileList('ocr-list', files, onRemove);
     document.getElementById('ocr-result').innerHTML = '';
+    resetTry();
     updateRun();
   });
   document.getElementById('ocr-pick').addEventListener('click', () => pickOutputDir('ocr-path').then(updateRun));
@@ -236,17 +249,33 @@ async function renderOcr(ctx = {}) {
     const btn = document.getElementById('ocr-try'), statusEl = document.getElementById('ocr-try-status');
     const box = document.getElementById('ocr-preview');
     btn.disabled = true;
-    statusEl.innerHTML = iconLabel('loader', `Reconociendo la primera página de ${basename(files[0])}...`, 14);
-    const res = await window.api.ocrPreview({ file: files[0], langs, model, dpi });
+    statusEl.innerHTML = iconLabel('loader', `Reconociendo la primera página de ${escapeHtml(basename(files[0]))}...`, 14);
+    let res;
+    try {
+      res = await window.api.ocrPreview({ file: files[0], langs, model, dpi });
+    } catch (e) {
+      res = { ok: false, error: errorText(e) };
+    }
     if (res.ok) {
       statusEl.textContent = `Listo en ${(res.ms / 1000).toFixed(1)} s. Revisa que el texto se lea bien; si no, prueba con más resolución o el modelo preciso.`;
       box.textContent = res.text || '(No se reconoció texto en la primera página)';
       box.hidden = false;
+      document.getElementById('ocr-copy-row').hidden = !res.text;
     } else {
-      statusEl.innerHTML = `<span style="color:var(--error)">${iconLabel('x-circle', res.error, 14)}</span>`;
+      statusEl.innerHTML = `<span class="text-error">${iconLabel('x-circle', escapeHtml(res.error), 14)}</span>`;
       box.hidden = true;
+      document.getElementById('ocr-copy-row').hidden = true;
     }
     updateRun();
+  });
+
+  document.getElementById('ocr-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('ocr-preview').textContent);
+      notify.success('Texto copiado al portapapeles.');
+    } catch (_) {
+      notify.error('No se pudo copiar el texto.');
+    }
   });
 
   // ── Cancelación y ejecución ──────────────────────────────────────────────────
@@ -272,7 +301,7 @@ async function renderOcr(ctx = {}) {
       + (r.sizeAfter ? ` · ${formatBytes(r.sizeBefore)} → ${formatBytes(r.sizeAfter)}` : '');
     document.getElementById('ocr-result').innerHTML =
       (ok.length  ? resultBox('success', `${ok.length} archivo(s) con texto reconocido`, ok.map(line), true) : '') +
-      (err.length ? resultBox('error',   `${err.length} error(es)`, err.map(r => `${basename(r.file)}: ${r.error}`)) : '');
+      (err.length ? resultBox('error',   `${err.length} error(es)`, err.map(r => (r.file ? `${escapeHtml(basename(r.file))}: ` : '') + escapeHtml(r.error))) : '');
 
     if (ok.length)  notify.success(`${ok.length} archivo(s) procesado(s) correctamente.`);
     if (err.length) notify.error(`${err.length} archivo(s) fallaron.`);

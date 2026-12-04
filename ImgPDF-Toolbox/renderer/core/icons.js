@@ -65,7 +65,7 @@ function icon(name, size = 24) {
       const cleaned = attrs
         .replace(/\s*width="[^"]*"/g, '')
         .replace(/\s*height="[^"]*"/g, '');
-      return `<svg class="ic" width="${size}" height="${size}"${cleaned}>`;
+      return `<svg class="ic" width="${size}" height="${size}" aria-hidden="true" focusable="false"${cleaned}>`;
     }
   );
 }

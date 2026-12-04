@@ -17,6 +17,8 @@ function getToastContainer() {
   if (!container) {
     container = document.createElement('div');
     container.id = 'toast-container';
+    container.setAttribute('role', 'status');
+    container.setAttribute('aria-live', 'polite');
     document.body.appendChild(container);
   }
   return container;
@@ -35,10 +37,11 @@ function showNotification(type, message, duration = NOTIFICATION_DURATION) {
 
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
+  if (type === 'error') toast.setAttribute('role', 'alert');
   toast.innerHTML = `
     <span class="toast-icon">${icon(icons[type] || 'info', 18)}</span>
     <span class="toast-msg">${message}</span>
-    <button class="toast-close" title="Cerrar">${icon('close', 14)}</button>`;
+    <button class="toast-close" type="button" title="Cerrar" aria-label="Cerrar aviso">${icon('close', 14)}</button>`;
 
   container.appendChild(toast);
 

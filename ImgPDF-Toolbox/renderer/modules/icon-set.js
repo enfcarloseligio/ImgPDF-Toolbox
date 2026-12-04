@@ -32,6 +32,7 @@ async function renderIconSet() {
 
     <div class="option-group wide">
       <label>Para qué</label>
+      <p class="option-hint text-warning" id="ico-sets-hint" hidden>${iconLabel('alert', 'Elige al menos un uso para generar los iconos.', 14)}</p>
       <div id="ico-sets">${SETS.map(s => `
         <label class="check-row"><input type="checkbox" value="${s.value}" ${sets.includes(s.value) ? 'checked' : ''}> <span><strong>${s.label}</strong> — ${escapeAttr(s.hint)}</span></label>`).join('')}
       </div>
@@ -65,6 +66,7 @@ async function renderIconSet() {
   // ── Opciones de configuración ────────────────────────────────────────────────
   document.querySelectorAll('#ico-sets input').forEach(box => box.addEventListener('change', () => {
     sets = [...document.querySelectorAll('#ico-sets input:checked')].map(b => b.value);
+    document.getElementById('ico-sets-hint').hidden = sets.length > 0;
     save(); batch.sync(); preview.refresh();
   }));
 
@@ -93,7 +95,7 @@ async function renderIconSet() {
     doneVerb: 'procesada(s)',
     canRun: () => sets.length > 0,
     onChange: () => preview.refresh(),
-    resultLine: r => `${icon('folder', 14)} ${basename(r.file)} → ${r.count} archivo(s) en «${basename(r.out)}»`,
+    resultLine: r => `${icon('folder', 14)} ${escapeHtml(basename(r.file))} → ${r.count} archivo(s) en «${escapeHtml(basename(r.out))}»`,
     run: (files, outputDir) => window.api.makeIcons({ files, sets, fit, background, padding, outputDir }),
   });
 

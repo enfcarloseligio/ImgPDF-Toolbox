@@ -51,7 +51,8 @@ async function renderExtractImages() {
   // ── Revisión de cada PDF ─────────────────────────────────────────────────────
   function renderDetails(d) {
     if (!d.total) {
-      return `<p class="inspector-clean">${iconLabel('info', 'No tiene imágenes incrustadas: su contenido es texto o dibujo vectorial. Para guardar las páginas como imagen usa «PDF → IMG».', 14)}</p>`;
+      return `<p class="inspector-clean">${iconLabel('info', 'No tiene imágenes incrustadas: su contenido es texto o dibujo vectorial.', 14)}</p>
+        <button class="btn-secondary btn-sm" type="button" data-goto="pdf-to-img">${iconLabel('pdf-file', 'Guardar sus páginas como imagen (PDF → IMG)', 14)}</button>`;
     }
     const rows = [{ label: 'Imágenes', value: `${d.total} en ${d.pages} página(s)` }];
     if (d.jpg)   rows.push({ label: 'Fotos JPEG', value: `${d.jpg} (se guardan sin recomprimir)` });
@@ -73,15 +74,20 @@ async function renderExtractImages() {
     summary: renderSummary,
   });
 
+  // Atajo a «PDF → IMG» con los PDF de la lista, para los que no tienen imágenes incrustadas
+  document.getElementById('exi-inspect').addEventListener('click', ev => {
+    if (ev.target.closest('[data-goto="pdf-to-img"]')) goToModule('pdf-tools', 'pdf-to-img', { files: batch.getFiles() });
+  });
+
   // ── Lista de archivos, ejecución y resultados ────────────────────────────────
   const syncInspector = files => {
-    document.getElementById('exi-inspect-group').style.display = files.length ? '' : 'none';
+    setBlockVisible('exi-inspect-group', files.length > 0);
     inspector.setFiles(files);
   };
 
   const formatText = f => Object.entries(f).map(([ext, n]) => `${n} ${ext.toUpperCase()}`).join(' y ');
 
-  setupBatchTool('exi', {
+  const batch = setupBatchTool('exi', {
     moduleId: 'extract-images',
     kind: 'pdf',
     noun: 'PDF(s)',
@@ -94,7 +100,7 @@ async function renderExtractImages() {
         r.skippedSmall ? `${r.skippedSmall} pequeña(s) omitida(s)` : '',
         r.unsupported.length ? `${r.unsupported.length} no compatible(s)` : '',
       ].filter(Boolean).join(', ');
-      return `${icon('folder', 14)} ${basename(r.file)} → ${r.count} imagen(es) (${formatText(r.formats)}) en «${basename(r.out)}»${extra ? ` · ${extra}` : ''}`;
+      return `${icon('folder', 14)} ${escapeHtml(basename(r.file))} → ${r.count} imagen(es) (${formatText(r.formats)}) en «${escapeHtml(basename(r.out))}»${extra ? ` · ${extra}` : ''}`;
     },
     run: (files, outputDir) => window.api.extractPdfImages({ files, mode, skipSmall, outputDir }),
   });

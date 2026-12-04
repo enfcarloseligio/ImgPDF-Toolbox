@@ -26,6 +26,21 @@ require('./src/ipc-flow');
 require('./src/ipc-sign');
 require('./src/ipc-preview');
 
+// ── Una sola copia abierta ─────────────────────────────────────────────────────
+// Dos copias compartirían la configuración y las carpetas temporales. Si ya hay una abierta,
+// la segunda se cierra y la primera pasa al frente.
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    const [win] = BrowserWindow.getAllWindows();
+    if (!win) return;
+    if (win.isMinimized()) win.restore();
+    win.focus();
+  });
+}
+
 // ── Ciclo de vida de la aplicación ─────────────────────────────────────────────
 
 app.whenReady().then(() => {

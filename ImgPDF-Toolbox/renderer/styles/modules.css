@@ -242,18 +242,6 @@
 
 .file-actions { display: flex; gap: 0.2rem; }
 
-.file-remove {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: 0.95rem;
-  padding: 0 0.2rem;
-  transition: color var(--t);
-  line-height: 1;
-}
-.file-remove:hover { color: var(--error); }
-
 /* ── Carpeta de salida ───────────────────────────────────────────────────── */
 .output-row {
   display: flex;
@@ -294,6 +282,7 @@
   width: 80px;
 }
 .num-input:focus { outline: none; border-color: var(--primary); }
+.num-input:focus-visible { box-shadow: var(--focus-ring); }
 
 .range-row {
   display: flex;
@@ -407,6 +396,7 @@ select.font-select {
   transition: border-color var(--t);
 }
 select.font-select:focus { outline: none; border-color: var(--primary); }
+select.font-select:focus-visible { box-shadow: var(--focus-ring); }
 
 /* ── Google Fonts autocompletado ─────────────────────────────────────────── */
 .gf-suggestion-item {
@@ -471,9 +461,13 @@ select.font-select:focus { outline: none; border-color: var(--primary); }
   border: none;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 0 0.2rem;
+  padding: 0;
+  min-width: 24px;
+  min-height: 24px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  border-radius: 4px;
   transition: color var(--t);
   line-height: 1;
 }
@@ -721,6 +715,7 @@ input[type="range"] {
   background: var(--border);
   outline: none;
 }
+input[type="range"]:focus-visible { box-shadow: var(--focus-ring); }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -811,7 +806,7 @@ input[type="range"]::-webkit-slider-thumb {
   background: #E2E8F0;
 }
 .ptool-stage.drag-active { border-color: var(--accent); }
-.ptool-empty { place-self: center; padding: 2rem 1rem; font-size: var(--text-sm); color: var(--text-muted); text-align: center; }
+.ptool-empty { place-self: center; padding: 2rem 1rem; font-size: var(--text-sm); color: var(--text); text-align: center; }
 .ptool-empty[hidden], .ptool-scroll[hidden] { display: none; }
 
 /* Área desplazable: con zoom mayor que el ajuste se recorre con las barras */
@@ -913,7 +908,7 @@ input[type="range"]::-webkit-slider-thumb {
   display: grid;
   place-items: center;
   font-size: var(--text-sm);
-  color: var(--disabled);
+  color: var(--text-muted);
   pointer-events: none;
 }
 .sigpad-hint[hidden] { display: none; }
@@ -1142,12 +1137,12 @@ input[type="range"]::-webkit-slider-thumb {
   font-size: var(--text-xs); line-height: 1.4;
 }
 .igal-order { top: 0.3rem; left: 0.3rem; }
-.igal-flag  { bottom: 0.3rem; left: 0.3rem; background: var(--accent); }
+.igal-flag  { bottom: 0.3rem; left: 0.3rem; background: var(--accent); color: var(--deep); }
 .igal-flag[hidden] { display: none; }
 .igal-remove {
   position: absolute; top: 0.3rem; right: 0.3rem;
   display: grid; place-items: center;
-  width: 22px; height: 22px; padding: 0;
+  width: 24px; height: 24px; padding: 0;
   border: 0; border-radius: 50%;
   background: rgba(255, 255, 255, 0.92); color: var(--text-muted);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
@@ -1157,7 +1152,7 @@ input[type="range"]::-webkit-slider-thumb {
 .igal-move { position: absolute; bottom: 0.3rem; right: 0.3rem; display: flex; gap: 0.2rem; }
 .igal-move button {
   display: grid; place-items: center;
-  width: 22px; height: 22px; padding: 0;
+  width: 24px; height: 24px; padding: 0;
   border: 0; border-radius: 50%;
   background: rgba(255, 255, 255, 0.92); color: var(--text);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
@@ -1170,11 +1165,11 @@ input[type="range"]::-webkit-slider-thumb {
 .igal-meta [hidden] { display: none; }
 .igal-dim, .igal-target {
   padding: 0 0.35rem; border-radius: 4px;
-  background: #94A3B8; color: #FFFFFF;
+  background: #64748B; color: #FFFFFF;
   white-space: nowrap;
 }
 .igal-target { background: var(--primary); }
-.igal-target.is-same { background: #94A3B8; }
+.igal-target.is-same { background: #64748B; }
 .igal-bytes { font-size: var(--text-xs); color: var(--text-muted); }
 
 /* ── Rejilla de páginas de PDF (core/page-thumbs.js) ─────────────────────── */
@@ -1237,7 +1232,7 @@ input[type="range"]::-webkit-slider-thumb {
 
 .pgrid-btn {
   display: grid; place-items: center;
-  width: 22px; height: 22px; padding: 0;
+  width: 24px; height: 24px; padding: 0;
   border: 0; border-radius: 50%;
   background: rgba(255, 255, 255, 0.92); color: var(--text);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
@@ -1326,7 +1321,7 @@ input[type="range"]::-webkit-slider-thumb {
 .inspector-value { color: var(--deep); word-break: break-word; }
 .inspector-row.is-warn .inspector-label { color: var(--error); background: var(--error-bg); }
 .inspector-row.is-warn .inspector-value { background: var(--error-bg); }
-.inspector-clean { color: var(--success); font-size: var(--text-xs); }
+.inspector-clean { color: var(--success-text); font-size: var(--text-xs); }
 .inspector-error { color: var(--error); font-size: var(--text-xs); }
 .summary-box.warn-box { background: var(--warning-bg); border-color: var(--warning-border); color: var(--deep); margin-top: 0.5rem; }
 

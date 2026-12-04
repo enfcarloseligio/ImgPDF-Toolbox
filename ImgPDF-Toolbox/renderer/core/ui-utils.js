@@ -33,6 +33,27 @@ function dirname(filePath) {
 }
 
 // Escapa un texto para usarlo dentro de un atributo HTML (p. ej. value="…" con comillas).
+// Texto legible de un error, sin el prefijo que agrega Electron a los fallos de un canal IPC.
+function errorText(e) {
+  return String(e?.message || e || 'Error desconocido')
+    .replace(/^Error invoking remote method '[^']+':\s*/, '').replace(/^Error:\s*/, '');
+}
+
+// Muestra u oculta un bloque de la plantilla; si el bloque es lo único de su paso, oculta el
+// paso completo (para no dejar una tarjeta vacía con su título).
+function setBlockVisible(id, visible) {
+  const block = document.getElementById(id);
+  if (!block) return;
+  const step = block.closest('.step');
+  const target = step && step.querySelectorAll('.option-group').length <= 1 ? step : block;
+  target.style.display = visible ? '' : 'none';
+}
+
+// Escapa texto para insertarlo como contenido HTML (nombres de archivo, mensajes de error).
+function escapeHtml(text) {
+  return String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function escapeAttr(text) {
   return String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
@@ -76,15 +97,19 @@ async function loadModuleConfig(moduleId, defaults = {}) {
 function optButtons(container, options, defaultVal, cb, onSave) {
   if (!container) return;
   container.innerHTML = '';
+  container.setAttribute('role', 'group');
   options.forEach(opt => {
     const btn = document.createElement('button');
+    btn.type        = 'button';
     btn.className   = 'opt-btn' + (opt.value === defaultVal ? ' active' : '');
+    btn.setAttribute('aria-pressed', String(opt.value === defaultVal));
     if (opt.icon)   btn.insertAdjacentHTML('beforeend', icon(opt.icon, 16) + ' ');
     if (opt.swatch) btn.insertAdjacentHTML('beforeend', `<span class="swatch" style="background:${opt.value}"></span>`);
     btn.appendChild(document.createTextNode(opt.label));
     btn.addEventListener('click', () => {
-      container.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+      container.querySelectorAll('.opt-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       cb(opt.value);
       if (onSave) onSave(opt.value);
     });
@@ -173,6 +198,9 @@ function createProgressPanel(containerId) {
 
 // Ejecuta task() mostrando en containerId el progreso real emitido por el módulo indicado.
 // Se suscribe antes de iniciar y siempre se desuscribe al terminar (también si falla).
+// Nunca lanza: si la operación falla devuelve una lista con un resultado de error que también
+// lleva ok: false y error, para que funcionen igual las herramientas que esperan una lista de
+// resultados y las que esperan un solo objeto, y la interfaz salga siempre del modo «procesando».
 async function runWithProgress(moduleId, containerId, task) {
   const panel = createProgressPanel(containerId);
   const unsubscribe = window.api.onProgress(data => {
@@ -180,6 +208,9 @@ async function runWithProgress(moduleId, containerId, task) {
   });
   try {
     return await task();
+  } catch (e) {
+    const error = errorText(e);
+    return Object.assign([{ file: '', ok: false, error }], { ok: false, error });
   } finally {
     unsubscribe();
     panel.hide();
@@ -257,8 +288,8 @@ function renderFileList(containerId, files, onRemove) {
   if (kind === 'image' || kind === 'imageAny') return renderImageGallery(list, files, { onRemove });
   list.innerHTML = files.map((f, i) => `
     <div class="file-item">
-      <span class="file-name">${icon('file', 14)} ${basename(f)}</span>
-      <button class="file-remove" data-idx="${i}" title="Quitar">${icon('close', 14)}</button>
+      <span class="file-name">${icon('file', 14)} ${escapeHtml(basename(f))}</span>
+      <button class="file-remove" type="button" data-idx="${i}" title="Quitar" aria-label="Quitar ${escapeAttr(basename(f))}">${icon('close', 14)}</button>
     </div>`).join('');
   list.querySelectorAll('.file-remove').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -309,7 +340,7 @@ function renderOrderedFileList(containerId, files, onChange, options = {}) {
       <div style="display:flex;align-items:center;overflow:hidden;flex:1;gap:0.35rem">
         ${dragHtml}
         <span class="file-order" style="font-weight:600;font-size:0.8rem;color:var(--primary);min-width:1.2rem">${i + 1}.</span>
-        <span class="file-name" title="${f}">${icon('file', 14)} ${basename(f)}</span>
+        <span class="file-name" title="${escapeAttr(f)}">${icon('file', 14)} ${escapeHtml(basename(f))}</span>
       </div>
       <div class="file-actions" style="display:flex;align-items:center;gap:0.35rem;margin-left:0.5rem">
         ${arrowsHtml}
@@ -442,6 +473,7 @@ function insertAt(list, items, index) {
 function bindDragDrop(zoneId, extensions, onDrop) {
   const zone = document.getElementById(zoneId);
   if (!zone) return;
+  zone.dataset.dropZone = '';   // las protecciones globales de app.js no tocan el arrastre aquí
 
   const hasFiles = e => Array.from(e.dataTransfer?.types || []).includes('Files');
 
@@ -611,12 +643,12 @@ function buildFontPicker(opts) {
       const family = (familyName || familyInput.value).trim();
       if (!family) { notify.warning('Escribe o selecciona una familia.'); return; }
       statusEl.innerHTML = iconLabel('loader', 'Descargando...', 14);
-      statusEl.style.color = 'var(--warning)';
+      statusEl.style.color = 'var(--warning-text)';
       const dl = await window.api.downloadGoogleFont({ family, weight: opts.getFontWeight ? opts.getFontWeight() : opts.fontWeight });
       if (dl.ok) {
         opts.onFontPath(dl.path);
         statusEl.innerHTML = iconLabel('check-circle', `${escapeAttr(family)} lista`, 14);
-        statusEl.style.color = 'var(--success)';
+        statusEl.style.color = 'var(--success-text)';
         notify.success(`Fuente "${family}" cargada.`);
         if (opts.onPreview) opts.onPreview();
       } else {
