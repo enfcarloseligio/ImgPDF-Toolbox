@@ -5,7 +5,7 @@
 
 ## 🔭 Resumen
 
-Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y JavaScript sin framework ni empaquetador**. El procesamiento pesado lo hacen programas externos que se invocan como procesos: **Ghostscript** (PDF) e **ImageMagick** (imágenes). Una librería JavaScript pura, **pdf-lib**, se usa solo para ediciones de PDF que no deben reprocesar el contenido (giro de páginas, Organizar páginas, y lectura y edición de metadatos). Las funciones nuevas se construyen únicamente con Ghostscript e ImageMagick (ver ADR-019).
+Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y JavaScript sin framework ni empaquetador**. El procesamiento pesado lo hacen programas externos que se invocan como procesos: **Ghostscript** (PDF) e **ImageMagick** (imágenes). Una librería JavaScript pura, **pdf-lib**, se usa solo para ediciones de PDF que no deben reprocesar el contenido (giro de páginas, Organizar páginas, lectura y edición de metadatos, y maquetación: páginas por hoja, márgenes y tamaño). Las funciones nuevas se construyen únicamente con Ghostscript e ImageMagick (ver ADR-019).
 
 ## 🛠️ Tecnologías
 
@@ -14,7 +14,7 @@ Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y J
 | Contenedor | Electron 33 |
 | Interfaz | HTML + CSS + JS plano (scripts globales, sin módulos ni bundler) |
 | Procesos externos | Ghostscript, ImageMagick (se detectan o se instalan al arrancar) |
-| PDF sin reprocesar | pdf-lib (giro, orden y extracción de páginas; metadatos, formularios y anotaciones) |
+| PDF sin reprocesar | pdf-lib (giro, orden y extracción de páginas; metadatos, formularios y anotaciones; maquetación) |
 | Persistencia | JSON en `userData` (`settings.json`) y archivos de sesión |
 | Empaquetado | electron-builder (instalador NSIS) |
 | Iconos | SVG propios con `currentColor` |
@@ -55,6 +55,7 @@ ImgPDF-Toolbox/                 ← repositorio
     │   ├── image-adjust.js      ←   argumentos de Voltear, Ajustes de color y Nitidez (sin Electron)
     │   ├── image-metadata.js    ←   resumen de metadatos y limpieza de JPG y WebP sin recomprimir (sin Electron)
     │   ├── pdf-metadata.js      ←   metadatos, formularios y anotaciones de PDF con pdf-lib (sin Electron)
+    │   ├── pdf-layout.js        ←   páginas por hoja, cuadernillo, márgenes y tamaño con pdf-lib (sin Electron)
     │   ├── signature-vault.js   ←   bóveda cifrada de firmas
     │   └── ipc-*.js             ←   handlers por área (sistema, conversiones,
     │                                 PDF, páginas de PDF, OCR, anotaciones, imágenes,
@@ -77,7 +78,7 @@ ImgPDF-Toolbox/                 ← repositorio
 - **Cancelación:** `process-runner.js` registra el proceso en curso y lo mata con `taskkill /T /F`. Los handlers deben rechazar con el mensaje de cancelación.
 - **Progreso real:** cada handler cuenta las unidades por adelantado (páginas PDF o imágenes), crea un seguimiento con `createProgress` y llama a `start()`, `tick()` y `done()`. Los trabajos de Ghostscript de una sola llamada usan `runGsWithProgress`, que lee las líneas `Page N` de su salida.
 - **ImageMagick** se invoca con **listas de argumentos** (`runSpawn`), sin pasar por el shell.
-- **Lógica sin Electron:** lo que se puede probar de forma aislada vive en módulos que no importan Electron (`background-removal.js`, `lossless-rotate.js`, `image-adjust.js`, `image-metadata.js`, `pdf-metadata.js`).
+- **Lógica sin Electron:** lo que se puede probar de forma aislada vive en módulos que no importan Electron (`background-removal.js`, `lossless-rotate.js`, `image-adjust.js`, `image-metadata.js`, `pdf-metadata.js`, `pdf-layout.js`).
 
 ## 🌉 Preload (`preload.js`)
 
@@ -99,6 +100,7 @@ Scripts globales cargados por `<script>` en orden. Piezas principales:
 | `core/page-thumbs.js` | Rejilla de miniaturas de páginas de PDF: seleccionar, reordenar, girar y quitar (Organizar páginas) |
 | `core/language-picker.js` | Buscador de idiomas del OCR: lista completa al enfocar, filtro sin acentos y teclado (catálogo en `src/ocr-languages.js`) |
 | `core/file-inspector.js` | Panel «Lo que guarda cada archivo» de las herramientas de privacidad: consulta cada archivo una vez, resume el lote y muestra el detalle del elegido |
+| `core/layout-preview.js` | Vista previa de Páginas por hoja y Márgenes y tamaño: arma solo la hoja o página pedida, con navegación y tamaño de la hoja |
 | `core/views.js` | Menús por categoría, con las herramientas agrupadas por tema (`CATEGORIES[…].groups`) |
 | `core/color-picker.js` | Selector de color (HEX, RGB, HSL) |
 | `core/layout-mode.js` | Selector Contenedor / Canvas |

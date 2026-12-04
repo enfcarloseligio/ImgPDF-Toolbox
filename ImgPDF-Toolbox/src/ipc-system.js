@@ -39,6 +39,9 @@ ipcMain.handle('select-folder', async () => {
   return canceled ? null : filePaths[0];
 });
 
+// Versión de la aplicación (la de package.json), para mostrarla en la interfaz
+ipcMain.handle('app-version', () => app.getVersion());
+
 ipcMain.handle('open-url',  async (_, url) => shell.openExternal(url));
 ipcMain.handle('play-beep', () => shell.beep());
 

@@ -10,8 +10,20 @@
 window.addEventListener('DOMContentLoaded', async () => {
   bindExternalLinks();
   initLayoutMode();
+  showAppVersion();
   await runSplash();
 });
+
+// ── Versión de la aplicación ─────────────────────────────────────────────────
+
+// Escribe la versión en cada elemento marcado con data-app-version (splash, cabecera y pie);
+// data-prefix antepone un texto («ImgPDF Toolbox 3.4.0»).
+async function showAppVersion() {
+  const version = await window.api.appVersion();
+  document.querySelectorAll('[data-app-version]').forEach(el => {
+    el.textContent = el.dataset.prefix ? `${el.dataset.prefix}${version}` : `v${version}`;
+  });
+}
 
 // ── SPLASH ────────────────────────────────────────────────────────────────────
 
@@ -188,6 +200,9 @@ const moduleMap = {
   'protect':         renderProtect,
   'pdf-grayscale':   renderGrayscale,
   'ocr':             renderOcr,
+  // Maquetación
+  'nup':             renderNup,
+  'page-format':     renderPageFormat,
   // Privacidad
   'pdf-metadata':    renderPdfMetadata,
   'flatten':         renderFlatten,

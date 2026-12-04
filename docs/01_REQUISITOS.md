@@ -74,12 +74,12 @@ Resumida aquí y detallada en [08_TAREAS](08_TAREAS.md).
 | Versión | Tema | Estado |
 |---|---|---|
 | 2.3.0 | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas | ✅ Publicada |
-| 2.3.1 | 🩹 Estabilización y pruebas reales | 🔜 |
-| 3.0.0 | 📄 PDF esencial: organizar páginas, proteger, escala de grises | 🔜 |
-| 3.1.0 | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | 🔜 |
-| 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | 🔜 |
-| 3.3.0 | 🔒 Privacidad y metadatos | 🔜 |
-| 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, márgenes y tamaño de página | 🔜 |
+| 2.3.1 | 🩹 Estabilización y pruebas reales | ✅ Publicada |
+| 3.0.0 | 📄 PDF esencial: organizar páginas, proteger, escala de grises | ✅ Publicada |
+| 3.1.0 | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | ✅ Publicada |
+| 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | ✅ Publicada |
+| 3.3.0 | 🔒 Privacidad y metadatos | ✅ Publicada |
+| 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, márgenes y tamaño de página | ✅ Publicada |
 | 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | 🔜 |
 | 3.6.0 | 🧰 Extracción y utilidades | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |

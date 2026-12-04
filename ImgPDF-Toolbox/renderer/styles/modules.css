@@ -1339,3 +1339,6 @@ input[type="range"]::-webkit-slider-thumb {
 @media (min-width: 768px) {
   .meta-form { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── Vista previa de maquetación (hoja blanca sobre el fondo del visor) ──── */
+.lpv-img { background: #FFFFFF; box-shadow: 0 1px 6px rgba(15, 23, 42, 0.25); }

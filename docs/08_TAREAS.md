@@ -15,8 +15,7 @@
 
 ```mermaid
 flowchart LR
-  F["✅ 3.3.0<br/>Base actual"] --> G["📐 3.4.0<br/>Maquetación PDF"]
-  G --> H["🧩 3.5.0<br/>Composición"]
+  G["✅ 3.4.0<br/>Base actual"] --> H["🧩 3.5.0<br/>Composición"]
   H --> I["🧰 3.6.0<br/>Extracción y utilidades"]
   I --> J["🏁 4.0.0<br/>Consolidación"]
 ```
@@ -30,7 +29,7 @@ flowchart LR
 | 3.1.0 | 🔎 OCR (texto buscable) | Ghostscript (Tesseract integrado) | ✅ Publicada |
 | 3.2.0 | 🎨 Ajustes de imagen | ImageMagick | ✅ Publicada |
 | 3.3.0 | 🔒 Privacidad y metadatos | ImageMagick + Ghostscript + pdf-lib | ✅ Publicada |
-| 3.4.0 | 📐 Maquetación de PDF | Ghostscript + ImageMagick | 🔜 |
+| 3.4.0 | 📐 Maquetación de PDF | pdf-lib + Ghostscript | ✅ Publicada |
 | 3.5.0 | 🧩 Composición de imágenes | ImageMagick | 🔜 |
 | 3.6.0 | 🧰 Extracción y utilidades | Ghostscript + ImageMagick | 🔜 |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
@@ -54,6 +53,7 @@ flowchart LR
 - ✅ **3.2.0** Ajustes de imagen: Voltear y espejar (JPG sin recomprimir), Ajustes de color y Nitidez y ruido, con comparación «Antes / Después»
 - ✅ **3.2.1** OCR: catálogo completo de Tesseract (123 idiomas y 37 escrituras) con buscador que muestra la lista al hacer clic y filtra al escribir; descargas validadas por tamaño exacto
 - ✅ **3.3.0** Privacidad: Metadatos del PDF (borrar o editar sin reprocesar, sin dejar copias antiguas), Metadatos y GPS de fotos (JPG y WebP sin recomprimir) y Aplanar formularios y anotaciones; cada herramienta muestra primero lo que guarda cada archivo
+- ✅ **3.4.0** Maquetación: Páginas por hoja (2 a 16, cuadernillo) y Márgenes y tamaño (recortar márgenes, A4/Carta…, agregar margen), con vista previa hoja por hoja; versión de la app visible en splash, cabecera y pie
 
 ---
 
@@ -128,8 +128,10 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 
 ## 📐 Versión 3.4.0 — Maquetación de PDF
 
-- [ ] **T-1130-1** 📚 **Varias páginas por hoja (N-up) y cuadernillo** con vista previa `L`
-- [ ] **T-1130-2** ✂️ **Recortar márgenes y cambiar el tamaño de página** (A4, Carta…) `M`
+- [x] **T-1130-1** 📚 **Varias páginas por hoja (N-up) y cuadernillo** con vista previa hoja por hoja; orientación y rejilla automáticas; páginas vectoriales con `pdf-lib` `L`
+- [x] **T-1130-2** ✂️ **Recortar márgenes y cambiar el tamaño de página** (A4, Carta…) y agregar margen; recorte medido con el dispositivo bbox de Ghostscript `M`
+- [x] **T-1130-3** 🏷️ **Versión de la app visible** en splash, cabecera y pie `S`
+- [ ] **T-1130-4** 🖨️ Imprimir un cuadernillo real a doble cara y comprobar el orden y el doblez; probar con PDFs reales del trabajo `S`
 
 ## 🧩 Versión 3.5.0 — Composición de imágenes
 

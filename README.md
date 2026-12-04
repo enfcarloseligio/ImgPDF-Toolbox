@@ -45,6 +45,7 @@ flowchart LR
 - 🧩 **Opciones que aprovechan el ancho:** los grupos de opciones se acomodan en la misma fila y se reacomodan al achicar la ventana.
 - ↔️ **Contenedor o Canvas:** un selector en la cabecera alterna entre un ancho cómodo de lectura y todo el ancho de la ventana (con un pequeño margen lateral) para ver mejor los visores; se recuerda entre sesiones.
 - 💾 **Configuración recordada** por herramienta y última carpeta de salida.
+- 🏷️ **Versión a la vista:** la versión de la aplicación aparece en la pantalla de inicio, junto al título y en el pie.
 
 ### 💎 Calidad y vistas previas
 
@@ -71,13 +72,15 @@ flowchart LR
 
 ### 📄 Herramientas PDF
 
-El menú agrupa las herramientas por tema: **Organizar**, **Convertir y optimizar**, **Anotar**, **Firmar y proteger** y **Privacidad**.
+El menú agrupa las herramientas por tema: **Organizar**, **Maquetar**, **Convertir y optimizar**, **Anotar**, **Firmar y proteger** y **Privacidad**.
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
 | 🗂️ Organizar | 🔗 **Unir PDFs** | Fusiona varios documentos en el orden exacto que definas. |
 | 🗂️ Organizar | ✂️ **Separar PDF** | Una página por archivo, bloques de N páginas o rangos personalizados (`1-5, 8, 10-12`), validados contra el total de páginas. |
 | 🗂️ Organizar | 🧩 **Organizar páginas** | Muestra las páginas en miniaturas para reordenarlas (arrastrando, con flechas o con el teclado), girarlas o quitarlas, y guarda todas en el nuevo orden o solo las seleccionadas. Las páginas se copian sin reprocesar, sin perder calidad. |
+| 📐 Maquetar | 🔲 **Páginas por hoja** | Acomoda 2, 4, 6, 9 o 16 páginas en cada hoja (como el original, A4, Carta, Oficio o A3), eligiendo sola la orientación que deja las páginas más grandes; márgenes, orden por filas o columnas y marco opcional. También arma **cuadernillos** para imprimir a doble cara y doblar. Las páginas siguen siendo vectoriales; vista previa hoja por hoja. |
+| 📐 Maquetar | ⛶ **Márgenes y tamaño** | Recorta el blanco alrededor del contenido de cada página, cambia las páginas a A4, Carta, Oficio, A3 o A5 escalando el contenido, o agrega un margen para encuadernar. Conserva enlaces y formularios; vista previa página por página. |
 | 🗂️ Organizar | 🔄 **Rotar** | Gira todas las páginas, solo pares o solo impares, sin recomprimir: el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación). |
 | ⚙️ Convertir y optimizar | 🖼️ **PDF → IMG** | Exporta cada página como PNG o JPG con resolución (DPI), calidad JPG y fondo configurables. |
 | ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
@@ -260,8 +263,9 @@ ImgPDF-Toolbox/
 │   │   ├── image-adjust.js    #   Argumentos de Voltear, Ajustes de color y Nitidez
 │   │   ├── image-metadata.js  #   Resumen de metadatos de imágenes y limpieza de JPG y WebP sin recomprimir
 │   │   ├── pdf-metadata.js    #   Metadatos, formularios y anotaciones de PDF con pdf-lib
+│   │   ├── pdf-layout.js      #   Páginas por hoja, cuadernillo, márgenes y tamaño de página con pdf-lib
 │   │   ├── font-resolver.js   #   Variante de una fuente según peso y cursiva (familia, peso, ancho)
-│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, privacidad de PDF, anotaciones, imágenes, testado, firma, flujo, vista previa)
+│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, privacidad y maquetación de PDF, anotaciones, imágenes, testado, firma, flujo, vista previa)
 │   └── renderer/              # Interfaz (HTML, CSS y JS sin framework)
 │       ├── core/              #   Estado, iconos, layout por pasos, lotes, miniaturas de imágenes y de páginas de PDF, vistas previas, zoom, selector de color, editor de recorte, visor de páginas, panel de firma, utilidades, vistas
 │       ├── modules/           #   Una herramienta por archivo
@@ -284,8 +288,8 @@ ImgPDF-Toolbox/
 | 3.1.0 | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | ✅ Publicada |
 | 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | ✅ Publicada |
 | 3.2.1 | 🔎 OCR: catálogo completo de idiomas con buscador | ✅ Publicada |
-| **3.3.0** | 🔒 Privacidad y metadatos: metadatos de PDF, EXIF y GPS de fotos, aplanar formularios | ✅ Publicada |
-| 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, márgenes y tamaño de página | 🔜 |
+| 3.3.0 | 🔒 Privacidad y metadatos: metadatos de PDF, EXIF y GPS de fotos, aplanar formularios | ✅ Publicada |
+| **3.4.0** | 📐 Maquetación de PDF: varias páginas por hoja, cuadernillo, márgenes y tamaño de página; versión visible en la app | ✅ Publicada |
 | 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | 🔜 |
 | 3.6.0 | 🧰 Extracción y utilidades | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |

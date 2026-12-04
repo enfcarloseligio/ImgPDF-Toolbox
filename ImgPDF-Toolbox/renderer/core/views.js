@@ -20,6 +20,10 @@ const CATEGORIES = {
         { id: 'organize',         label: 'Organizar páginas', desc: 'Reordena, gira, quita o extrae', icon: 'pages' },
         { id: 'rotate',           label: 'Rotar',        desc: 'Gira páginas de PDF',             icon: 'rotate' },
       ] },
+      { title: 'Maquetar', modules: [
+        { id: 'nup',              label: 'Páginas por hoja', desc: 'Varias por hoja o cuadernillo', icon: 'nup' },
+        { id: 'page-format',      label: 'Márgenes y tamaño', desc: 'Recortar, A4/Carta o margen', icon: 'page-size' },
+      ] },
       { title: 'Convertir y optimizar', modules: [
         { id: 'pdf-to-img',       label: 'PDF → IMG',    desc: 'Extrae páginas como imagen',      icon: 'pdf-file' },
         { id: 'compress',         label: 'Comprimir',    desc: 'Reduce el peso del PDF',          icon: 'compress' },

@@ -277,6 +277,22 @@ code {
   line-height: 1.15;
 }
 
+/* Versión de la aplicación junto al título */
+.brand-version {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.brand-version:empty { display: none; }
+
 .brand-sub {
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -369,6 +385,7 @@ code {
   line-height: 1.15;
 }
 
+.splash-version { font-family: var(--font-body); font-size: var(--text-xs); color: rgba(255,255,255,0.45); letter-spacing: 0.04em; }
 .splash-by   { font-family: var(--font-body); font-size: var(--text-sm); color: rgba(255,255,255,0.55); }
 .splash-link { color: var(--accent); text-decoration: none; font-weight: 500; transition: color var(--t); }
 .splash-link:hover { color: #F8FAFC; }

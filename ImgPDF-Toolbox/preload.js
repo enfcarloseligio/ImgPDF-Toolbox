@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('api', {
   getFilePath:           (file)       => webUtils?.getPathForFile ? webUtils.getPathForFile(file) : file.path,
   selectFiles:           (filters)    => ipcRenderer.invoke('select-files', filters),
   selectFolder:          ()           => ipcRenderer.invoke('select-folder'),
+  appVersion:            ()           => ipcRenderer.invoke('app-version'),
   openUrl:               (url)        => ipcRenderer.invoke('open-url', url),
   openFolder:            (dir)        => ipcRenderer.invoke('open-folder', dir),
   playBeep:              ()           => ipcRenderer.invoke('play-beep'),
@@ -110,6 +111,10 @@ contextBridge.exposeInMainWorld('api', {
   pdfDetails:            (file)       => ipcRenderer.invoke('pdf-details', file),
   pdfMetadata:           (opts)       => ipcRenderer.invoke('pdf-metadata', opts),
   flattenPdf:            (opts)       => ipcRenderer.invoke('flatten-pdf', opts),
+  // Maquetación: páginas por hoja y cuadernillo, márgenes y tamaño, y su vista previa
+  pdfNup:                (opts)       => ipcRenderer.invoke('pdf-nup', opts),
+  pdfPageFormat:         (opts)       => ipcRenderer.invoke('pdf-page-format', opts),
+  pdfLayoutPreview:      (opts)       => ipcRenderer.invoke('pdf-layout-preview', opts),
   // Foliado, marca de agua de imagen y estándares PDF
   applyFolio:            (opts)       => ipcRenderer.invoke('apply-folio', opts),
   watermarkImage:        (opts)       => ipcRenderer.invoke('watermark-image', opts),

@@ -59,7 +59,7 @@ Cada botón define los estados **normal, hover, active y deshabilitado** según 
 
 ## 🧭 Menú de herramientas
 
-Cada categoría agrupa sus herramientas por tema con un título pequeño en mayúsculas (PDF: Organizar, Convertir y optimizar, Anotar, Firmar y proteger, Privacidad; imágenes: Convertir y optimizar, Editar, Ajustar, Anotar y ocultar). En escritorio los grupos van en dos columnas; en tableta y móvil, uno debajo de otro. Con una herramienta abierta, el menú se compacta en una barra de píldoras con el título de cada grupo delante. Una herramienta nueva se agrega al grupo de su tema en `core/views.js`.
+Cada categoría agrupa sus herramientas por tema con un título pequeño en mayúsculas (PDF: Organizar, Maquetar, Convertir y optimizar, Anotar, Firmar y proteger, Privacidad; imágenes: Convertir y optimizar, Editar, Ajustar, Anotar y ocultar). En escritorio los grupos van en dos columnas; en tableta y móvil, uno debajo de otro. Con una herramienta abierta, el menú se compacta en una barra de píldoras con el título de cada grupo delante. Una herramienta nueva se agrega al grupo de su tema en `core/views.js`.
 
 ## 🗂️ Tarjetas y estructura de herramienta
 
@@ -94,6 +94,10 @@ Valores comunes (variables en `global.css`):
 - Grosor de trazo **2.2**, definido una sola vez en `.ic` (CSS).
 - Uso: `icon(nombre, tamaño)` o `iconLabel(nombre, texto)`; en HTML estático, `<span data-icon="nombre" data-size="N">`.
 - Un icono nuevo se añade a `ICON_LIST`. Guía de reemplazo en `ICONOS.txt`.
+
+## 🏷️ Versión de la aplicación
+
+La versión (la de `package.json`, vía `app.getVersion()`) se muestra en el splash bajo el título, como píldora junto al título de la cabecera (`.brand-version`) y al inicio del pie. Cualquier elemento con `data-app-version` la recibe al arrancar (`showAppVersion()` en `app.js`); no se escribe a mano en el HTML.
 
 ## ↔️ Ancho de la aplicación
 

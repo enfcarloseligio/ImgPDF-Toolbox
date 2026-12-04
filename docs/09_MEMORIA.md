@@ -9,20 +9,27 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.3.0** (etiqueta `v3.3.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.3.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.4.0** (etiqueta `v3.4.0` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.4.0.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 📐 3.4.0 (maquetación de PDF) |
+| ➡️ **Siguiente versión** | 🧩 3.5.0 (composición de imágenes) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
-`3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
+`3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.4.0
+
+- 🔲 **Páginas por hoja** (grupo Maquetar): 2, 4, 6, 9 o 16 por hoja, con orientación y rejilla elegidas para que las páginas salgan lo más grandes posible; tamaño original, A4, Carta, Oficio o A3; márgenes, orden y marco. **Cuadernillo** impuesto para doble cara. Las páginas se incrustan como objetos vectoriales (`src/pdf-layout.js`, ADR-021).
+- ⛶ **Márgenes y tamaño:** recortar márgenes en blanco (medidos con el dispositivo bbox de Ghostscript), cambiar a un tamaño estándar escalando el contenido, o agregar margen. Conserva enlaces y formularios.
+- 👁️ Vista previa hoja por hoja (`core/layout-preview.js`) que arma solo la hoja pedida.
+- 🏷️ La versión de la app se ve en el splash, junto al título y en el pie (`data-app-version`).
 
 ## ✅ Completado en 3.3.0
 
@@ -98,6 +105,7 @@ Ninguna en curso. Falta T-1100-7 (OCR con escaneos reales) y las pruebas manuale
 - 🖱️ Sin probar con mouse real ni con archivos del Explorador: arrastre del pincel, reordenar miniaturas y soltar archivos.
 - 🛡️ Riesgos de seguridad abiertos: ver [06_SEGURIDAD](06_SEGURIDAD.md) (se cierran en la 4.0.0).
 - ✍️ El instalador no está firmado (aviso de SmartScreen).
+- 📐 Las hojas de Páginas por hoja no conservan enlaces ni campos de formulario; recortar márgenes oculta lo recortado sin borrarlo.
 - 🕵️ Editar o borrar metadatos de un PDF/A le quita la conformidad (se avisa). En AVIF, TIFF, JPEG XL y HEIC, «Solo la ubicación» quita los bloques EXIF y XMP completos (en JPG, WebP y PNG se conservan las demás etiquetas). Las pruebas de EXIF se hicieron con un JPG armado a mano: falta probar con fotos reales de teléfono (T-1120-4).
 
 ## 📎 Archivos de apoyo
@@ -108,7 +116,7 @@ Ninguna en curso. Falta T-1100-7 (OCR con escaneos reales) y las pruebas manuale
 
 ## ➡️ Siguiente paso
 
-Probar Metadatos y GPS con fotos reales de teléfono (T-1120-4) y el OCR con escaneos reales (T-1100-7); después iniciar 3.4.0 (maquetación de PDF: varias páginas por hoja, márgenes y tamaño de página).
+Probar con material real: un cuadernillo impreso (T-1130-4), fotos de teléfono (T-1120-4) y escaneos para el OCR (T-1100-7). Después iniciar 3.5.0 (composición de imágenes: collage, mosaicos, GIF y marcos).
 
 ## 🔄 Cómo mantener este archivo
 

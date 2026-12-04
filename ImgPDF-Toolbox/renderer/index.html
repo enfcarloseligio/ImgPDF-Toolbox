@@ -22,6 +22,7 @@
       <div class="splash-brand">
         <div class="splash-logo"><span data-icon="image-tools" data-size="56"></span></div>
         <h1 class="splash-title">ImgPDF Toolbox</h1>
+        <p class="splash-version" data-app-version></p>
         <p class="splash-by">Una herramienta de <a href="#" class="splash-link" id="splash-author-link">@enfcarloseligio</a></p>
         <p class="splash-site" id="splash-site-link">enfcarloseligio.com</p>
       </div>
@@ -81,7 +82,7 @@
       <div class="header-brand">
         <span class="brand-icon" data-icon="image-tools" data-size="32"></span>
         <div>
-          <h1 class="brand-title">ImgPDF Toolbox</h1>
+          <h1 class="brand-title">ImgPDF Toolbox <span class="brand-version" data-app-version title="Versión de ImgPDF Toolbox"></span></h1>
           <p class="brand-sub">Conversión y manipulación local · Sin conexión requerida</p>
         </div>
       </div>
@@ -102,6 +103,7 @@
     <main id="view-container"></main>
 
     <footer class="app-footer">
+      <span data-app-version data-prefix="ImgPDF Toolbox "></span> ·
       Creado por <a href="#" id="footer-author">@enfcarloseligio</a> ·
       <a href="#" id="footer-site">enfcarloseligio.com</a> ·
       Requiere <a href="#" id="footer-im">ImageMagick</a> y <a href="#" id="footer-gs">Ghostscript</a>
@@ -127,6 +129,7 @@
   <script src="core/page-thumbs.js"></script>
   <script src="core/language-picker.js"></script>
   <script src="core/file-inspector.js"></script>
+  <script src="core/layout-preview.js"></script>
   <script src="core/annotation-preview.js"></script>
   <script src="core/notifications.js"></script>
   <script src="core/views.js"></script>
@@ -156,6 +159,8 @@
   <script src="modules/image-metadata.js"></script>
   <script src="modules/pdf-metadata.js"></script>
   <script src="modules/flatten.js"></script>
+  <script src="modules/nup.js"></script>
+  <script src="modules/page-format.js"></script>
   <script src="modules/compress-images.js"></script>
   <script src="modules/remove-bg.js"></script>
   <script src="modules/redact.js"></script>
