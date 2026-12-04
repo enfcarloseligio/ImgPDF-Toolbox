@@ -44,6 +44,8 @@ const pageToolTime   = ts => new Date(ts).toLocaleTimeString('es-MX', { hour: '2
 //                         la resolución de trabajo y las opciones de imagen; workDpi fija la
 //                         resolución con la que se muestran las páginas
 //   exportNotes(res)      (opcional) promesa con líneas adicionales para el resultado
+//   splitExport           ofrece exportar el PDF completo, en bloques de N páginas o por
+//                         rangos (un archivo por bloque o rango)
 async function renderPageTool(ctx, def) {
   pageToolActive?.flush();
 
@@ -53,8 +55,10 @@ async function renderPageTool(ctx, def) {
   const api   = name => window.api[def.api + name];
 
   // ── Estado y configuración del módulo ────────────────────────────────────────
-  const cfg = await loadModuleConfig(P, { dpi: 300, mode: 'pdf', imageFormat: 'png', quality: 100, discard: true, fillColor: '#000000' });
+  const cfg = await loadModuleConfig(P, { dpi: 300, mode: 'pdf', imageFormat: 'png', quality: 100, discard: true, fillColor: '#000000', splitMode: 'all', splitSize: 5 });
   let { mode, imageFormat, discard, fillColor } = cfg;
+  let splitMode = ['all', 'blocks', 'ranges'].includes(cfg.splitMode) ? cfg.splitMode : 'all';
+  let splitSize = Math.max(1, parseInt(cfg.splitSize, 10) || 5);
   let dpi = def.vectorExport ? (def.workDpi || 150) : snapDpi(cfg.dpi), quality = snapQuality(cfg.quality);
   const raster = !def.vectorExport;   // opciones de exportación como imagen
 
@@ -105,6 +109,13 @@ async function renderPageTool(ctx, def) {
     <div class="option-group" id="${P}-quality-group">
       <label>Calidad del JPG</label>
       <div class="option-row" id="${P}-quality"></div>
+    </div>` : ''}
+    ${def.splitExport ? `<div class="option-group" id="${P}-split-group">
+      <label>Dividir el PDF</label>
+      <div class="option-row" id="${P}-split"></div>
+      <div class="field-row" id="${P}-split-size-row"><input type="number" class="num-input" id="${P}-split-size" min="1" value="${splitSize}" aria-label="Páginas por bloque"> <span class="option-hint">páginas por archivo</span></div>
+      <div class="field-row" id="${P}-split-ranges-row"><input type="text" class="num-input ptool-ranges" id="${P}-split-ranges" placeholder="Ej.: 1-3, 5, 8-10" aria-label="Rangos de páginas"></div>
+      <p class="option-hint" id="${P}-split-hint"></p>
     </div>` : ''}
     ${def.configHtml || ''}
     <div class="option-group">
@@ -241,6 +252,7 @@ async function renderPageTool(ctx, def) {
   // ── Opciones de salida ───────────────────────────────────────────────────────
   const updateOptions = () => {
     if (!raster) return;
+    paintSplit();   // se define más abajo; updateOptions solo se ejecuta después
     $(`${P}-quality-group`).style.display = imageFormat === 'jpg' ? '' : 'none';
     $(`${P}-mode-hint`).textContent = mode === 'pdf' ? def.pdfHint : 'Cada página se guarda como una imagen independiente.';
   };
@@ -261,6 +273,32 @@ async function renderPageTool(ctx, def) {
   ], imageFormat, v => { imageFormat = v; updateOptions(); }, v => save({ imageFormat: v }));
 
   if (raster) profilePicker($(`${P}-quality`), qualityOptions(), quality, v => { quality = v; }, v => save({ quality: v }));
+
+  // ── División del PDF exportado ───────────────────────────────────────────────
+  const SPLIT_HINTS = {
+    all:    'Un solo PDF con todas las páginas.',
+    blocks: 'Un PDF por cada bloque de páginas (por ejemplo, de 5 en 5).',
+    ranges: 'Un PDF por cada rango; las páginas que no estén en ningún rango no se exportan.',
+  };
+  const paintSplit = () => {
+    if (!def.splitExport) return;
+    $(`${P}-split-size-row`).style.display   = splitMode === 'blocks' ? '' : 'none';
+    $(`${P}-split-ranges-row`).style.display = splitMode === 'ranges' ? '' : 'none';
+    $(`${P}-split-hint`).textContent = SPLIT_HINTS[splitMode];
+    $(`${P}-split-group`).style.display = mode === 'pdf' ? '' : 'none';
+  };
+  if (def.splitExport) {
+    optButtons($(`${P}-split`), [
+      { label: 'Documento completo', value: 'all' },
+      { label: 'Bloques fijos',      value: 'blocks' },
+      { label: 'Rangos',             value: 'ranges' },
+    ], splitMode, v => { splitMode = v; paintSplit(); }, v => save({ splitMode: v }));
+    $(`${P}-split-size`).addEventListener('change', e => { splitSize = numInputValue(e.target, splitSize); save({ splitSize }); });
+    paintSplit();
+  }
+  const splitParams = () => (def.splitExport && mode === 'pdf'
+    ? { split: { mode: splitMode, size: splitSize, ranges: $(`${P}-split-ranges`).value } }
+    : {});
 
   // ── Color de los cuadros ─────────────────────────────────────────────────────
   if (def.fillColor) {
@@ -444,6 +482,7 @@ async function renderPageTool(ctx, def) {
     const res = await runWithProgress(def.progress, `${P}-progress`, () => api('Export')({
       id: session.id, boxes: editor.getAll(), mode, imageFormat, quality, discard, outputDir: state.outputDir,
       ...(def.fillColor ? { color: fillColor } : {}),
+      ...splitParams(),
     }));
     window.api.playBeep();
 

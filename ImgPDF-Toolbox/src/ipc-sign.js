@@ -22,7 +22,7 @@ const validSig = id => /^[a-f0-9]{12}$/.test(String(id));
 // bloqueada, con locked = true para que la interfaz pida la contraseña.
 const guarded = fn => async (_, args = {}) => {
   try { return { ok: true, ...(await fn(args)) }; }
-  catch (e) { return { ok: false, error: String(e.message || e), locked: !!e.locked }; }
+  catch (e) { return { ok: false, error: String(e.message || e), locked: !!e.locked, mustChange: !!e.mustChange }; }
 };
 
 // ── Bóveda: estado y contraseña ──────────────────────────────────────────────
@@ -41,6 +41,14 @@ ipcMain.handle('signer-vault-unlock', async (_, { password } = {}) => {
     return { ...res, status: vault.status() };
   } catch (e) { return { ok: false, error: String(e.message || e) }; }
 });
+
+ipcMain.handle('signer-vault-change-password', guarded(({ current, next }) => {
+  vault.changePassword(current, next);
+  return { status: vault.status() };
+}));
+
+// Reglas que le faltan a una contraseña, para mostrarlas mientras se escribe
+ipcMain.handle('signer-password-check', guarded(({ password }) => ({ problems: vault.passwordProblems(password) })));
 
 ipcMain.handle('signer-vault-lock', guarded(() => { vault.lock(); return { status: vault.status() }; }));
 
@@ -100,9 +108,12 @@ ipcMain.handle('signer-signatures-delete', guarded(({ id }) => { vault.remove(id
 // ── Firmas colocadas ─────────────────────────────────────────────────────────
 // Cada una es una fracción de la página (x, y, w, h) más el id de la firma de la bóveda.
 
+// rot: giro en grados (−180 a 180, sentido horario) alrededor del centro de la firma
 const cleanStamp = s => {
   const rect = cleanRect(s);
-  return rect && validSig(s.sig) ? { ...rect, sig: s.sig } : null;
+  if (!rect || !validSig(s.sig)) return null;
+  const rot = Math.round((((Number(s.rot) || 0) + 180) % 360 + 360) % 360 * 10) / 10 - 180;
+  return { ...rect, sig: s.sig, ...(rot ? { rot } : {}) };
 };
 
 const sanitizeStamps = (stamps, pageCount) => sanitizePages(stamps, pageCount, cleanStamp);
@@ -138,14 +149,25 @@ function prepareStamps(clean) {
 const releaseStamps = ctx => { if (ctx) fs.rmSync(ctx.dir, { recursive: true, force: true }); };
 
 // Argumentos de ImageMagick que componen las firmas sobre la página, escaladas a su tamaño en
-// píxeles.
+// píxeles. Una firma girada se gira alrededor de su centro: el lienzo crece hasta contenerla y
+// se coloca de modo que su centro coincida con el del cuadro original.
+const signedOffset = n => (n >= 0 ? `+${n}` : `${n}`);
 function composeStamps(list, { width, height }, ctx) {
   const args = [];
   for (const s of list) {
     const file = ctx.files[s.sig];
     const w = Math.max(1, Math.round(s.w * width)),  h = Math.max(1, Math.round(s.h * height));
     const x = Math.round(s.x * width),               y = Math.round(s.y * height);
-    args.push('(', file, '-resize', `${w}x${h}!`, ')', '-geometry', `+${x}+${y}`, '-composite');
+    if (!s.rot) {
+      args.push('(', file, '-resize', `${w}x${h}!`, ')', '-geometry', `+${x}+${y}`, '-composite');
+      continue;
+    }
+    const a = s.rot * Math.PI / 180;
+    const rw = Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a));
+    const rh = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
+    const ox = Math.round(x + w / 2 - rw / 2), oy = Math.round(y + h / 2 - rh / 2);
+    args.push('(', file, '-resize', `${w}x${h}!`, '-background', 'none', '-rotate', String(s.rot), ')',
+      '-geometry', `${signedOffset(ox)}${signedOffset(oy)}`, '-composite');
   }
   return args;
 }

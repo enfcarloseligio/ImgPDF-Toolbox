@@ -11,13 +11,25 @@
 
 ---
 
-## 🗺️ Ruta hasta la 4.0.0
+## 🗺️ Ruta por etapas
+
+Numeración [Semantic Versioning](https://semver.org/lang/es/) `MAYOR.MENOR.PARCHE`: cada número mayor es una etapa, el menor una función nueva y el parche una corrección.
 
 ```mermaid
 flowchart LR
-  H["✅ 3.7.0<br/>Base actual"] --> J
-  J["🏁 4.0.0<br/>Consolidación"]
+  E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.7.1)"]
+  E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
+
+| Etapa | Versiones | Qué trae | Estado |
+|---|---|---|---|
+| 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
+| 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.7.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
+
+### Versiones desde la 2.3.0
 
 | Versión | Tema | Motor principal | Estado |
 |---|---|---|---|
@@ -33,11 +45,23 @@ flowchart LR
 | 3.6.0 | 🧰 Extracción y utilidades | pdf-lib + Ghostscript + ImageMagick | ✅ Publicada |
 | 3.6.1 | ♿ Pulido: accesibilidad, estabilidad y arranque | — | ✅ Publicada |
 | 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, ayuda y buscador | pdf-lib + Ghostscript | ✅ Publicada |
+| 3.7.1 | 🔤 Fuentes en Editar PDF, Google Fonts corregido y mejoras de Firmar | pdf-lib + fontkit + ImageMagick | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
 ---
 
 ## 📜 Historial publicado
+
+### 1️⃣ Imagen ↔ PDF
+
+- ✅ **1.0.0** Imagen a PDF y PDF a imagen, unir y separar PDF, con arrastrar y soltar (el objetivo inicial: preparar documentos para firmar)
+- ✅ **1.1.0** Reorganización del código de la aplicación
+- ✅ **1.2.0** Marca de agua en mosaico, configuraciones guardadas y Google Fonts
+- ✅ **1.3.0** Interfaz por categorías con rutas, tipografía responsive con fuentes empaquetadas, código modular y lista ordenable en PDF a imagen
+- ✅ **1.4.0** Iconos SVG, gestión de herramientas, progreso real en todas las herramientas e inserción al soltar
+- ✅ **1.4.1** Rediseño por pasos, calidad sin pérdida y paleta de identidad
+
+### 2️⃣ Herramientas de imagen y firma
 
 - ✅ **2.0.0** Herramientas de imagen (convertir, recortar, redimensionar, comprimir, quitar fondo)
 - ✅ **2.0.1** Mejoras de flujo y calidad
@@ -49,6 +73,9 @@ flowchart LR
 - ✅ **2.3.0** Quitar fondo avanzado, miniaturas, vistas previas, modo Canvas, perfiles de DPI y calidad, Rotar sin pérdida
 - ✅ **2.3.1** Detección de ImageMagick tras instalarlo desde la app, sin reiniciar el equipo
 - ✅ **2.3.2** Conteo de páginas correcto en Separar PDF, validaciones de rangos y números, Estándares PDF con teclado y uniformidad de textos e iconos
+
+### 3️⃣ Suite PDF completa
+
 - ✅ **3.0.0** Menú por temas, Organizar páginas con miniaturas, Proteger con contraseña y permisos, Escala de grises y blanco y negro; los PDF ilegibles ya no se convierten en una página en blanco
 - ✅ **3.1.0** OCR: PDF o imagen escaneada → PDF con texto buscable y/o `.txt`, idiomas descargables, modelo rápido o preciso; instaladores internos con nombres genéricos
 - ✅ **3.2.0** Ajustes de imagen: Voltear y espejar (JPG sin recomprimir), Ajustes de color y Nitidez y ruido, con comparación «Antes / Después»
@@ -59,6 +86,7 @@ flowchart LR
 - ✅ **3.6.0** Extracción y utilidades: Extraer imágenes y texto de un PDF, Comparar imágenes y Juego de iconos
 - ✅ **3.6.1** Pulido a partir de una auditoría de rendimiento, accesibilidad y buenas prácticas
 - ✅ **3.7.0** Editar PDF, Rellenar formulario, insertar páginas en Organizar, buscador (Ctrl+K), Ayuda (F1) y consulta de versiones
+- ✅ **3.7.1** Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, tamaño recordado, exportación por bloques o rangos y contraseña segura
 
 ---
 
@@ -189,8 +217,20 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 - [x] **T-1160-10** 🔔 **Buscar actualizaciones de la app** desde Ayuda, consultando las etiquetas del repositorio en GitHub (no requiere publicar Release). Por privacidad es manual; la revisión al abrir la app es opcional y viene apagada `S`
 - [x] **T-1160-11** ⌨️ Atajos: Ctrl+K (buscar), F1 (ayuda), Esc (cerrar diálogos), Ctrl+Z / Ctrl+Y (deshacer y rehacer en los editores), Supr (borrar el elemento seleccionado), Alt+← (volver) `S`
 
-- [ ] **T-1160-12** 🔤 Fuentes del sistema y de Google Fonts en Editar PDF (requiere decidir si se agrega `@pdf-lib/fontkit`) `M`
+- [x] **T-1160-12** 🔤 Fuentes del sistema y de Google Fonts en Editar PDF: se resolvió en la 3.7.1 (T-1161-2) `M`
 - [ ] **T-1160-13** 🧪 Probar Editar PDF y Rellenar formulario con PDFs reales del trabajo (formularios hechos en Acrobat y en Word, escaneos) `S`
+
+## 🔤 Versión 3.7.1 — Fuentes en Editar PDF y mejoras de Firmar
+
+**🔤 Fuentes**
+- [x] **T-1161-1** 🩹 **Google Fonts:** se descarga el TTF estático del peso pedido desde la API `css2` y se comprueba que el archivo sea TTF u OTF. Antes llegaba en WOFF (Marca de texto y Foliar no podían usarlo) o como fuente variable (no se aplicaba el peso). Lo guardado mal se vuelve a descargar solo `S`
+- [x] **T-1161-2** ✏️ **Editar PDF con archivos de fuente** (ADR-024): el selector de fuente ofrece las estándar, las del equipo, las de Google Fonts ya descargadas y «Descargar de Google Fonts…» (familia y peso). La vista previa usa el mismo archivo. Admite cualquier alfabeto que tenga la fuente `M`
+
+**✍️ Firmar**
+- [x] **T-1161-3** 🔄 **Girar la firma seleccionada:** ±90°, ±1°, grados exactos y «Enderezar»; se ve girada en el visor y sale igual en el PDF (ImageMagick la gira alrededor de su centro) `S`
+- [x] **T-1161-4** 📐 **Tamaño y giro recordados:** la siguiente firma del documento se coloca con el último tamaño y giro ajustados; cambiar una firma no altera las ya colocadas. Cada documento empieza con los valores por omisión `S`
+- [x] **T-1161-5** 📑 **Dividir la exportación:** documento completo, bloques fijos de N páginas o rangos (`1-3, 5`), un PDF por bloque o rango (`-pp-1-3`); las páginas fuera de los rangos no se procesan. La opción está en el motor de herramientas de página y la activa Firmar (`splitExport`) `M`
+- [x] **T-1161-6** 🔐 **Contraseña segura y cambio de contraseña:** al menos 8 caracteres con mayúscula, minúscula, número y carácter especial, con la lista de reglas marcada mientras se escribe. «Cambiar contraseña» vuelve a cifrar cada firma con la clave nueva (escribe aparte y reemplaza al final). Una bóveda creada con una contraseña débil se desbloquea, pero sus firmas no se usan hasta cambiarla `M`
 
 ## 🏁 Versión 4.0.0 — Consolidación y madurez
 

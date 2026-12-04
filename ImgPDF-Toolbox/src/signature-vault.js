@@ -5,7 +5,10 @@
 //              aplicación; la clave se deriva de la contraseña con scrypt y solo vive en
 //              memoria mientras la bóveda está desbloqueada. Si se falla la contraseña
 //              demasiadas veces en poco tiempo, se eliminan todas las firmas guardadas. La
-//              bóveda se bloquea sola por inactividad.
+//              bóveda se bloquea sola por inactividad. La contraseña debe ser segura (8 o más
+//              caracteres con mayúscula, minúscula, número y carácter especial); una bóveda
+//              creada con una contraseña débil se desbloquea, pero sus firmas no se pueden
+//              usar hasta cambiarla.
 // ═════════════════════════════════════════════════════════════════════════════
 
 const { app } = require('electron');
@@ -40,6 +43,26 @@ const validId = id => /^[a-f0-9]{12}$/.test(String(id));
 
 let key = null;          // Clave de cifrado: solo existe con la bóveda desbloqueada
 let idleTimer = null;
+let mustChange = false;  // Se desbloqueó con una contraseña que no cumple la política actual
+
+// ── Contraseña segura ────────────────────────────────────────────────────────
+
+// Reglas que no cumple una contraseña (lista vacía si es segura)
+function passwordProblems(password) {
+  const p = String(password || '');
+  const problems = [];
+  if (p.length < MIN_PASSWORD) problems.push(`al menos ${MIN_PASSWORD} caracteres`);
+  if (!/\p{Lu}/u.test(p)) problems.push('una mayúscula');
+  if (!/\p{Ll}/u.test(p)) problems.push('una minúscula');
+  if (!/\d/.test(p)) problems.push('un número');
+  if (!/[^\p{L}\d\s]/u.test(p)) problems.push('un carácter especial (por ejemplo @, #, $ o !)');
+  return problems;
+}
+
+function requireStrong(password) {
+  const problems = passwordProblems(password);
+  if (problems.length) throw new Error(`La contraseña debe tener ${problems.join(', ')}.`);
+}
 
 // Cada operación reinicia el temporizador de inactividad
 function touch() {
@@ -49,6 +72,7 @@ function touch() {
 
 function lock() {
   key = null;
+  mustChange = false;
   clearTimeout(idleTimer);
 }
 
@@ -101,6 +125,7 @@ function status() {
     windowMinutes: FAILURE_WINDOW / 60000,
     idleMinutes: IDLE_LOCK / 60000,
     minPassword: MIN_PASSWORD,
+    mustChange: !!key && mustChange,
   };
 }
 
@@ -116,7 +141,7 @@ function wipe() {
 // en curso siguen siendo válidas, y sus archivos originales se eliminan.
 function create(password) {
   if (readMeta()) throw new Error('Ya existe una contraseña para tus firmas.');
-  if (String(password || '').length < MIN_PASSWORD) throw new Error(`La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`);
+  requireStrong(password);
 
   fs.mkdirSync(vaultDir(), { recursive: true });
   const salt = crypto.randomBytes(16);
@@ -157,9 +182,10 @@ function unlock(password) {
     const check = decrypt(Buffer.from(meta.verifier, 'base64'), candidate);
     if (check.toString() !== VERIFIER_TEXT) throw new Error('verificador');
     key = candidate;
+    mustChange = passwordProblems(password).length > 0;
     writeMeta({ ...meta, failures: [] });
     touch();
-    return { ok: true };
+    return { ok: true, mustChange };
   } catch (_) {
     failures.push(Date.now());
     if (failures.length >= MAX_FAILURES) {
@@ -174,6 +200,47 @@ function unlock(password) {
 
 function requireKey() {
   if (!key) { const e = new Error('Tus firmas están bloqueadas. Desbloquéalas con tu contraseña.'); e.locked = true; throw e; }
+  if (mustChange) { const e = new Error('Cambia tu contraseña por una segura antes de usar tus firmas.'); e.mustChange = true; throw e; }
+  touch();
+}
+
+// Cambia la contraseña: comprueba la actual, exige que la nueva sea segura y vuelve a cifrar
+// cada firma con la clave nueva. Los archivos nuevos se escriben aparte y solo al final
+// reemplazan a los anteriores, de modo que un fallo a medias no deja firmas ilegibles.
+function changePassword(current, next) {
+  const meta = readMeta();
+  if (!meta) throw new Error('Aún no hay firmas protegidas.');
+  const oldKey = deriveKey(current, Buffer.from(meta.salt, 'base64'));
+  try {
+    if (decrypt(Buffer.from(meta.verifier, 'base64'), oldKey).toString() !== VERIFIER_TEXT) throw new Error('verificador');
+  } catch (_) {
+    throw new Error('La contraseña actual no es correcta.');
+  }
+  requireStrong(next);
+  if (String(next) === String(current)) throw new Error('La contraseña nueva debe ser distinta de la actual.');
+
+  const salt = crypto.randomBytes(16);
+  const newKey = deriveKey(next, salt);
+  const files = fs.readdirSync(vaultDir()).filter(f => f.endsWith('.sig') && validId(f.slice(0, -4)));
+  const written = [];
+  try {
+    for (const f of files) {
+      const plain = decrypt(fs.readFileSync(path.join(vaultDir(), f)), oldKey);
+      const tmp = path.join(vaultDir(), `${f}.new`);
+      fs.writeFileSync(tmp, encrypt(plain, newKey));
+      written.push([tmp, path.join(vaultDir(), f)]);
+    }
+  } catch (e) {
+    written.forEach(([tmp]) => { try { fs.unlinkSync(tmp); } catch (_) {} });
+    throw new Error('No se pudieron volver a cifrar tus firmas; la contraseña no cambió.');
+  }
+  writeMeta({
+    version: VAULT_VERSION, salt: salt.toString('base64'), failures: [],
+    verifier: encrypt(Buffer.from(VERIFIER_TEXT), newKey).toString('base64'),
+  });
+  written.forEach(([tmp, file]) => fs.renameSync(tmp, file));
+  key = newKey;
+  mustChange = false;
   touch();
 }
 
@@ -241,4 +308,4 @@ function remove(id) {
   if (validId(id)) { try { fs.unlinkSync(sigFile(id)); } catch (_) {} }
 }
 
-module.exports = { status, create, unlock, lock, wipe, add, list, getPng, remove, requireKey };
+module.exports = { status, create, unlock, lock, wipe, add, list, getPng, remove, requireKey, changePassword, passwordProblems };

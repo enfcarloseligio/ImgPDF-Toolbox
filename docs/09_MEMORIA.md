@@ -9,20 +9,25 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.7.0** (etiqueta `v3.7.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.7.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.7.1** (etiqueta `v3.7.1` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.7.1.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.7.1) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
-> Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+> Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.7.1
+
+- 🔤 **Fuentes:** Google Fonts descarga el TTF del peso pedido (antes WOFF o variable) y **Editar PDF** usa fuentes del equipo y de Google Fonts con `@pdf-lib/fontkit` (ADR-024): recorte comprobado, fuente completa si el recorte sale dañado y Helvetica con aviso como último recurso.
+- ✍️ **Firmar:** giro de la firma, tamaño y giro recordados para la siguiente, exportación por bloques o rangos (`splitExport` en `src/page-tool.js` y `core/page-tool.js`) y contraseña segura con cambio de contraseña (`changePassword` y `passwordProblems` en `src/signature-vault.js`).
 
 ## ✅ Completado en 3.7.0
 

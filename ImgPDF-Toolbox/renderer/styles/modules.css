@@ -1404,3 +1404,18 @@ textarea.text-input { resize: vertical; min-height: 4.5rem; }
 .pe-color { display: flex; align-items: center; gap: 0.4rem; }
 .pe-color input[type="color"] { width: 36px; height: 30px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); cursor: pointer; }
 .pe-hex { width: 90px; }
+
+/* ── Firmar: reglas de la contraseña y giro de la firma (modules/sign.js) ─── */
+.sig-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; font-size: var(--text-xs); color: var(--error-text); }
+.sig-rules li { display: flex; align-items: center; gap: 0.35rem; }
+.sig-rules li.is-met { color: var(--success-text); }
+.sig-adjust { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.75rem; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.sig-adjust[hidden] { display: none; }
+.sig-adjust .num-input { width: 80px; }
+.ptool-item.is-stamp > img { transform-origin: center; }
+
+/* ── Editar PDF: descarga de Google Fonts en el panel de propiedades (modules/edit-pdf.js) ── */
+.pe-gf[hidden] { display: none; }
+.pe-gf .pe-inline { flex-wrap: wrap; }
+.pe-gf .text-input { flex: 1 1 10rem; min-width: 0; }
+.pe-gf .pe-gf-weight { flex: 0 0 5.5rem; }

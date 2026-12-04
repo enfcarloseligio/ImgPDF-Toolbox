@@ -5,7 +5,7 @@
 
 ## 🔭 Resumen
 
-Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y JavaScript sin framework ni empaquetador**. El procesamiento pesado lo hacen programas externos que se invocan como procesos: **Ghostscript** (PDF) e **ImageMagick** (imágenes). Una librería JavaScript pura, **pdf-lib**, se usa solo para ediciones de PDF que no deben reprocesar el contenido (giro de páginas, Organizar páginas, lectura y edición de metadatos, y maquetación: páginas por hoja, márgenes y tamaño). Las funciones nuevas se construyen únicamente con Ghostscript e ImageMagick (ver ADR-019).
+Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y JavaScript sin framework ni empaquetador**. El procesamiento pesado lo hacen programas externos que se invocan como procesos: **Ghostscript** (PDF) e **ImageMagick** (imágenes). Una librería JavaScript pura, **pdf-lib**, se usa solo para ediciones de PDF que no deben reprocesar el contenido (giro de páginas, Organizar páginas, lectura y edición de metadatos, y maquetación: páginas por hoja, márgenes y tamaño). Las funciones nuevas se construyen únicamente con Ghostscript e ImageMagick (ver ADR-019); la excepción es **@pdf-lib/fontkit**, que permite a Editar PDF incrustar archivos de fuente (ADR-024).
 
 ## 🛠️ Tecnologías
 
@@ -14,7 +14,7 @@ Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y J
 | Contenedor | Electron 33 |
 | Interfaz | HTML + CSS + JS plano (scripts globales, sin módulos ni bundler) |
 | Procesos externos | Ghostscript, ImageMagick (se detectan o se instalan al arrancar) |
-| PDF sin reprocesar | pdf-lib (giro, orden y extracción de páginas; metadatos, formularios y anotaciones; maquetación) |
+| PDF sin reprocesar | pdf-lib (giro, orden y extracción de páginas; metadatos, formularios y anotaciones; maquetación; Editar PDF) y @pdf-lib/fontkit (fuentes TTF/OTF en Editar PDF) |
 | Persistencia | JSON en `userData` (`settings.json`) y archivos de sesión |
 | Empaquetado | electron-builder (instalador NSIS) |
 | Iconos | SVG propios con `currentColor` |

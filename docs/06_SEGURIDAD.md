@@ -30,7 +30,8 @@ Todo el procesamiento ocurre **en el equipo del usuario**. La aplicación no usa
 
 ### ✍️ Firmas
 - Bóveda cifrada con **AES-256-GCM**; la clave se deriva de la contraseña con **scrypt** y solo vive en memoria mientras la bóveda está desbloqueada.
-- Contraseña mínima de 8 caracteres.
+- Contraseña segura: al menos 8 caracteres con mayúscula, minúscula, número y carácter especial (desde 3.7.1). Una bóveda creada antes con una contraseña débil se desbloquea, pero sus firmas no se pueden usar hasta cambiarla.
+- Cambiar la contraseña exige la actual y vuelve a cifrar cada firma con la clave nueva; los archivos nuevos se escriben aparte y reemplazan a los anteriores solo cuando todos están listos.
 - **5 contraseñas erróneas en 10 minutos eliminan todas las firmas.**
 - Bloqueo por inactividad y bloqueo manual; las miniaturas de firmas no se muestran hasta colocarlas.
 

@@ -67,6 +67,8 @@ function createPageEditor(stage, {
   let undoStack = [];
   let redoStack = [];
   let drag = null;         // Gesto en curso
+  let stampMemory = null;  // Modo stamp: último tamaño (fracción del ancho) y giro ajustados en el
+                           // documento; la siguiente firma se coloca con ellos
 
   const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
   const list  = () => (all[page] = all[page] || []);
@@ -107,8 +109,9 @@ function createPageEditor(stage, {
       const handles = stamps || b.keepAspect ? PAGE_CORNERS : PAGE_HANDLES;
       // Sin imagen (las firmas están bloqueadas) la firma colocada se ve como un marcador
       const src = stamps ? resolveSrc(b.sig) : '';
+      const turn = b.rot ? ` style="transform:rotate(${b.rot}deg)"` : '';
       const content = items ? renderContent(b, pageSize)
-        : !stamps ? '' : src ? `<img src="${src}" alt="" draggable="false">` : '<span class="ptool-locked">Firma bloqueada</span>';
+        : !stamps ? '' : src ? `<img src="${src}" alt="" draggable="false"${turn}>` : '<span class="ptool-locked">Firma bloqueada</span>';
       const kind = stamps ? ' is-stamp' : items ? ` is-item is-${b.type}` : '';
       return `<div class="ptool-item${kind}${selected ? ' is-selected' : ''}" data-id="${b.id}"
         style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%">
@@ -182,11 +185,12 @@ function createPageEditor(stage, {
   function placeStamp(e, stamp) {
     startDrag(e, 'move', null);                        // La instantánea del historial se toma antes de añadirla
     const pageAspect = img.naturalWidth / img.naturalHeight || 1;
-    let w = PAGE_STAMP_WIDTH, h = w * pageAspect / stamp.aspect;
+    let w = stampMemory?.w ?? PAGE_STAMP_WIDTH, h = w * pageAspect / stamp.aspect;
     if (h > 0.5) { h = 0.5; w = h * stamp.aspect / pageAspect; }
     const b = {
       id: nextId++, sig: stamp.sig, w, h, ar: w / h,
       x: clamp(drag.ax - w / 2, 0, 1 - w), y: clamp(drag.ay - h / 2, 0, 1 - h),
+      ...(stampMemory?.rot ? { rot: stampMemory.rot } : {}),
     };
     list().push(b);
     sel = b.id;
@@ -263,6 +267,11 @@ function createPageEditor(stage, {
       }
       if (b) delete b.clickSize;
     }
+    // Una firma redimensionada fija el tamaño de las siguientes que se coloquen
+    if (stamps && d.mode !== 'move' && d.mode !== 'draw') {
+      const b = find(d.id);
+      if (b) stampMemory = { w: b.w, rot: b.rot || 0 };
+    }
     render();
     if (snapshot() !== d.before) {
       pushHistory(d.before);
@@ -311,7 +320,7 @@ function createPageEditor(stage, {
       if (!list.length) continue;
       out[i] = items
         ? list.map(({ id, ar, clickSize, ...rest }) => rest)
-        : list.map(({ x, y, w, h, sig }) => (sig ? { x, y, w, h, sig } : { x, y, w, h }));
+        : list.map(({ x, y, w, h, sig, rot }) => (sig ? { x, y, w, h, sig, ...(rot ? { rot } : {}) } : { x, y, w, h }));
     }
     return out;
   }
@@ -323,6 +332,7 @@ function createPageEditor(stage, {
       all = {};
       for (const [i, boxes] of Object.entries(items)) all[i] = boxes.map(b => ({ id: nextId++, ...b, ar: b.w / b.h }));
       sel = null; undoStack = []; redoStack = []; page = -1;
+      stampMemory = null;   // Cada documento empieza con el tamaño y el giro por omisión
     },
 
     // Muestra una página; url es la imagen rasterizada
@@ -355,6 +365,7 @@ function createPageEditor(stage, {
       if (history) pushHistory(snapshot());
       Object.assign(b, patch);
       if (b.keepAspect && b.h) b.ar = b.w / b.h;
+      if (stamps) stampMemory = { w: b.w, rot: b.rot || 0 };
       render();
       onChange(getAll());
       onState();

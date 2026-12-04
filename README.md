@@ -84,7 +84,7 @@ El menú agrupa las herramientas por tema: **Organizar**, **Editar**, **Maquetar
 | 📐 Maquetar | 🔲 **Páginas por hoja** | Acomoda 2, 4, 6, 9 o 16 páginas en cada hoja (como el original, A4, Carta, Oficio o A3), eligiendo sola la orientación que deja las páginas más grandes; márgenes, orden por filas o columnas y marco opcional. También arma **cuadernillos** para imprimir a doble cara y doblar. Las páginas siguen siendo vectoriales; vista previa hoja por hoja. |
 | 📐 Maquetar | ⛶ **Márgenes y tamaño** | Recorta el blanco alrededor del contenido de cada página, cambia las páginas a A4, Carta, Oficio, A3 o A5 escalando el contenido, o agrega un margen para encuadernar. Conserva enlaces y formularios; vista previa página por página. |
 | 🗂️ Organizar | 🔄 **Rotar** | Gira todas las páginas, solo pares o solo impares, sin recomprimir: el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación). |
-| ✏️ Editar | ✏️ **Editar PDF** | Agrega sobre las páginas **texto** (Helvetica, Times o Courier, con tamaño, color, negrita, cursiva y alineación), **correcciones** (tapa con el color del papel y escribe encima; con «borrado real», lo tapado desaparece del archivo), **imágenes**, rectángulos, elipses, líneas, flechas y **resaltado**. El texto agregado sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no se reprocesa. Deshacer, rehacer, copiar a todas las páginas y avance guardado solo. |
+| ✏️ Editar | ✏️ **Editar PDF** | Agrega sobre las páginas **texto** (Helvetica, Times, Courier, las fuentes de tu equipo o de Google Fonts, con tamaño, color, negrita, cursiva y alineación), **correcciones** (tapa con el color del papel y escribe encima; con «borrado real», lo tapado desaparece del archivo), **imágenes**, rectángulos, elipses, líneas, flechas y **resaltado**. El texto agregado sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no se reprocesa. Deshacer, rehacer, copiar a todas las páginas y avance guardado solo. |
 | ✏️ Editar | 📝 **Rellenar formulario** | Lista los campos de un PDF con formulario (texto, casillas, opciones y listas) por página, guarda lo escrito y, si quieres, lo aplana para que ya no se pueda editar. |
 | ⚙️ Convertir y optimizar | 🖼️ **PDF → IMG** | Exporta cada página como PNG o JPG con resolución (DPI), calidad JPG y fondo configurables. |
 | ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
@@ -94,7 +94,7 @@ El menú agrupa las herramientas por tema: **Organizar**, **Editar**, **Maquetar
 | ✏️ Anotar | 🔢 **Foliar** | Numeración de páginas, folios consecutivos o con prefijo, sellos de recibido con fecha; tipografía, peso y cursiva a elegir. |
 | ✏️ Anotar | 💧 **Marca texto** | Marca de agua de texto: tipografía y peso, orientación, color, opacidad, mosaico y posición. |
 | ✏️ Anotar | 🏷️ **Marca imagen** | Marca de agua con logo o firma: tamaño, opacidad, ángulo, mosaico y márgenes. |
-| 🔐 Firmar y proteger | ✍️ **Firmar** | Dibuja tu firma a mano (color y grosor) o carga un PNG con transparencia, guárdala con un nombre y colócala con un clic sobre las páginas: se mueve, se redimensiona manteniendo su proporción y se copia a todas las páginas. Las firmas se guardan cifradas con contraseña y solo se ven por su nombre hasta que las colocas; con 5 contraseñas erróneas en 10 minutos se eliminan. El avance del documento se guarda solo. Exporta como PDF o imágenes. |
+| 🔐 Firmar y proteger | ✍️ **Firmar** | Dibuja tu firma a mano (color y grosor) o carga un PNG con transparencia, guárdala con un nombre y colócala con un clic sobre las páginas: se mueve, se gira, se redimensiona manteniendo su proporción y se copia a todas las páginas; la siguiente firma toma el último tamaño y giro. Las firmas se guardan cifradas con una contraseña segura (que puedes cambiar) y solo se ven por su nombre hasta que las colocas; con 5 contraseñas erróneas en 10 minutos se eliminan. El avance del documento se guarda solo. Exporta como PDF completo, por bloques o por rangos, o como imágenes. |
 | 🔐 Firmar y proteger | 🔁 **Flujo de firma** | Convierte el PDF a imágenes (PNG o JPG, DPI y fondo a elegir) y lo vuelve a armar en PDF en un solo paso: un solo PDF, uno por página o uno por cada N páginas. Cada PDF lleva el número de su primera página (`pp-001`, `pp-003`…), de modo que una hoja fuera de orden se nota al instante. |
 | 🔐 Firmar y proteger | ⬛ **Testar** | Oculta datos con cuadros sobre un visor de páginas (negro puro por defecto, con color a elegir y resoluciones de hasta 600 DPI), con deshacer, zoom y copia de un cuadro a todas las páginas. El avance se guarda solo y se puede retomar. Exporta cada página como imagen (PNG o JPG), suelta o dentro de un PDF, por lo que el contenido tapado no se puede recuperar. |
 | 🔐 Firmar y proteger | 🔒 **Proteger** | Cifra con una contraseña de permisos y, si quieres, otra para abrir; decide si se puede imprimir, copiar, modificar o comentar. |
@@ -296,6 +296,22 @@ ImgPDF-Toolbox/
 
 ## 🧭 Hoja de ruta
 
+```mermaid
+flowchart LR
+  E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.7.1)"]
+  E3 --> E4["🏁 4.0.0<br/>Consolidación"]
+```
+
+| Etapa | Versiones | Qué trae | Estado |
+|---|---|---|---|
+| 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
+| 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.7.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
+
+### Versiones desde la 2.3.0
+
 | Versión | Tema | Estado |
 |---|---|---|
 | 2.3.0 | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas, Rotar sin pérdida | ✅ Publicada |
@@ -310,7 +326,8 @@ ImgPDF-Toolbox/
 | 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | ✅ Publicada |
 | 3.6.0 | 🧰 Extracción y utilidades: imágenes y texto de un PDF, comparar imágenes, juego de iconos | ✅ Publicada |
 | 3.6.1 | ♿ Pulido: arranque más rápido, accesibilidad (contraste, foco, lectores de pantalla), la app nunca queda trabada si una operación falla, ventana protegida y una sola copia abierta | ✅ Publicada |
-| **3.7.0** | ✏️ Editar PDF, rellenar formularios, insertar páginas, buscador (Ctrl+K), ayuda (F1) y aviso de versiones | ✅ Publicada |
+| 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, buscador (Ctrl+K), ayuda (F1) y aviso de versiones | ✅ Publicada |
+| **3.7.1** | 🔤 Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, exportación por rangos y contraseña segura | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 El plan detallado, tarea por tarea, está en [`docs/08_TAREAS.md`](docs/08_TAREAS.md).

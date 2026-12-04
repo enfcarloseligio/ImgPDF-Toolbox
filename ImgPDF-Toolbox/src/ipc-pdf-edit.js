@@ -88,13 +88,14 @@ const editTool = registerPageTool({
     });
     const out = getUniqueFilePath(path.join(outputDir, `${base}.pdf`));
     fs.writeFileSync(out, res.bytes);
-    lastEditNotes = { unsupportedChars: res.unsupportedChars, rasterized: res.rasterized };
+    lastEditNotes = { unsupportedChars: res.unsupportedChars, rasterized: res.rasterized, fontFallbacks: res.fontFallbacks };
     return [out];
   },
 });
 
-// Avisos de la última exportación (caracteres sin fuente, páginas convertidas en imagen)
-let lastEditNotes = { unsupportedChars: [], rasterized: 0 };
+// Avisos de la última exportación (caracteres sin fuente, páginas convertidas en imagen,
+// fuentes que no se pudieron incrustar)
+let lastEditNotes = { unsupportedChars: [], rasterized: 0, fontFallbacks: [] };
 ipcMain.handle('pedit-export-notes', () => lastEditNotes);
 
 // Carpeta de las imágenes insertadas de una sesión (para mostrarlas en el visor).

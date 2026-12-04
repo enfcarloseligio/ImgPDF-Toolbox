@@ -98,6 +98,8 @@ contextBridge.exposeInMainWorld('api', {
   signerVaultStatus:     ()           => ipcRenderer.invoke('signer-vault-status'),
   signerVaultCreate:     (opts)       => ipcRenderer.invoke('signer-vault-create', opts),
   signerVaultUnlock:     (opts)       => ipcRenderer.invoke('signer-vault-unlock', opts),
+  signerVaultChangePassword: (opts)   => ipcRenderer.invoke('signer-vault-change-password', opts),
+  signerPasswordCheck:   (opts)       => ipcRenderer.invoke('signer-password-check', opts),
   signerVaultLock:       ()           => ipcRenderer.invoke('signer-vault-lock'),
   signerVaultReset:      ()           => ipcRenderer.invoke('signer-vault-reset'),
   signerSignaturesList:  ()           => ipcRenderer.invoke('signer-signatures-list'),
@@ -111,6 +113,7 @@ contextBridge.exposeInMainWorld('api', {
   getFontInfo:           (file)       => ipcRenderer.invoke('get-font-info', file),
   getGoogleFontsCatalog: ()           => ipcRenderer.invoke('get-google-fonts-catalog'),
   downloadGoogleFont:    (opts)       => ipcRenderer.invoke('download-google-font', opts),
+  getDownloadedFonts:    ()           => ipcRenderer.invoke('get-downloaded-fonts'),
   // Compresión, rotación, marcas de agua y desbloqueo
   compressPdf:           (opts)       => ipcRenderer.invoke('compress-pdf', opts),
   rotateFiles:           (opts)       => ipcRenderer.invoke('rotate-files', opts),

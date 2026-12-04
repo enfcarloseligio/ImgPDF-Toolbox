@@ -364,24 +364,75 @@ ipcMain.handle('get-google-fonts-catalog', async () => {
 
 // ── Descargar fuente de Google Fonts ─────────────────────────────────────────
 
+// Primeros bytes de un archivo de fuente que ImageMagick, Ghostscript y pdf-lib pueden leer:
+// TrueType (00 01 00 00 o «true») u OpenType con contornos CFF («OTTO»). WOFF y WOFF2 son
+// formatos web comprimidos y no sirven aunque lleven extensión .ttf.
+function isDesktopFont(file) {
+  try {
+    const fd = fs.openSync(file, 'r');
+    const head = Buffer.alloc(4);
+    fs.readSync(fd, head, 0, 4, 0);
+    fs.closeSync(fd);
+    const tag = head.toString('latin1');
+    return head.readUInt32BE(0) === 0x00010000 || tag === 'true' || tag === 'OTTO';
+  } catch (_) {
+    return false;
+  }
+}
+
+// Fuentes de Google Fonts ya descargadas (válidas), para ofrecerlas sin volver a descargarlas.
+// El archivo se llama Familia_Peso.ttf (p. ej. Open_Sans_400.ttf).
+ipcMain.handle('get-downloaded-fonts', () => {
+  const dir = path.join(app.getPath('userData'), 'fonts');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter(f => /^[\w-]+_\d{3}\.ttf$/.test(f) && isDesktopFont(path.join(dir, f)))
+    .map(f => {
+      const [, family, weight] = /^(.+)_(\d{3})\.ttf$/.exec(f);
+      return { name: `${family.replace(/_/g, ' ')} ${weight}`, path: path.join(dir, f) };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+});
+
 ipcMain.handle('download-google-font', async (_, { family, weight = 400 }) => {
   const fontsDir = path.join(app.getPath('userData'), 'fonts');
   if (!fs.existsSync(fontsDir)) fs.mkdirSync(fontsDir, { recursive: true });
 
-  const cleanFamily = family.trim();
+  const cleanFamily = String(family || '').trim();
+  if (!cleanFamily) return { ok: false, error: 'Escribe el nombre de una familia.' };
   const safeName    = `${cleanFamily.replace(/\s+/g, '_')}_${weight}`;
   const fontPath    = path.join(fontsDir, `${safeName}.ttf`);
 
-  if (fs.existsSync(fontPath)) return { ok: true, path: fontPath };
+  // Una fuente en caché solo se reutiliza si es TTF u OTF (versiones anteriores podían guardar WOFF)
+  if (fs.existsSync(fontPath)) {
+    if (isDesktopFont(fontPath)) return { ok: true, path: fontPath };
+    try { fs.unlinkSync(fontPath); } catch (_) {}
+  }
 
   const getRequest = (targetUrl, headers = {}) => new Promise((resolve, reject) => {
     https.get(targetUrl, { headers }, res => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        res.resume();
         return resolve(getRequest(res.headers.location, headers));
       }
-      if (res.statusCode !== 200) return reject(new Error(`HTTP ${res.statusCode}`));
+      if (res.statusCode !== 200) { res.resume(); return reject(new Error(`HTTP ${res.statusCode}`)); }
       resolve(res);
     }).on('error', reject);
+  });
+
+  const readText = async (url, headers) => {
+    const res = await getRequest(url, headers);
+    let text = '';
+    res.setEncoding('utf8');
+    for await (const chunk of res) text += chunk;
+    return text;
+  };
+
+  const saveTo = (res, file) => new Promise((resolve, reject) => {
+    const out = fs.createWriteStream(file);
+    res.pipe(out);
+    out.on('finish', () => out.close(resolve));
+    out.on('error', reject);
   });
 
   const weightNames = {
@@ -390,71 +441,42 @@ ipcMain.handle('download-google-font', async (_, { family, weight = 400 }) => {
   };
   const wName = weightNames[weight] || 'Regular';
 
-  const slug   = cleanFamily.toLowerCase().replace(/[\s\-]/g, '');
+  const slug   = cleanFamily.toLowerCase().replace(/[\s-]/g, '');
   const pascal = cleanFamily.replace(/\s+/g, '');
-  const kebab  = cleanFamily.replace(/\s+/g, '-');
 
-  const candidateUrls = [
-    { type: 'css', url: `https://fonts.googleapis.com/css?family=${encodeURIComponent(cleanFamily)}:${weight}`, headers: { 'User-Agent': 'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)' } },
+  // Orígenes, del más fiable al último recurso. La API css2 de Google Fonts entrega a un cliente
+  // que no es un navegador el archivo TTF estático del peso pedido.
+  const css2 = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(cleanFamily).replace(/%20/g, '+')}:wght@${weight}`;
+  const candidates = [
+    { type: 'css', url: css2, headers: { 'User-Agent': 'ImgPDF-Toolbox' } },
     { type: 'ttf', url: `https://raw.githubusercontent.com/google/fonts/main/ofl/${slug}/${pascal}-${wName}.ttf` },
     { type: 'ttf', url: `https://raw.githubusercontent.com/google/fonts/main/apache/${slug}/${pascal}-${wName}.ttf` },
     { type: 'ttf', url: `https://raw.githubusercontent.com/google/fonts/main/ufl/${slug}/${pascal}-${wName}.ttf` },
-    { type: 'ttf', url: `https://raw.githubusercontent.com/google/fonts/main/ofl/${slug}/${pascal}[wght].ttf` },
-    { type: 'ttf', url: `https://raw.githubusercontent.com/google/fonts/main/ofl/${slug}/${pascal}%5Bwght%5D.ttf` },
-    { type: 'ttf', url: `https://raw.githubusercontent.com/google/fonts/main/apache/${slug}/${pascal}%5Bwght%5D.ttf` },
-    { type: 'css', url: `https://fonts.bunny.net/css?family=${kebab.toLowerCase()}:${weight}`, headers: { 'User-Agent': 'Mozilla/4.0' } },
     { type: 'ttf', url: `https://raw.githubusercontent.com/google/fonts/main/ofl/${slug}/${pascal}-Regular.ttf` },
     { type: 'ttf', url: `https://raw.githubusercontent.com/google/fonts/main/apache/${slug}/${pascal}-Regular.ttf` },
   ];
 
-  let fontStream = null;
-
-  for (const candidate of candidateUrls) {
+  const tmpPath = `${fontPath}.part`;
+  for (const candidate of candidates) {
     try {
+      let url = candidate.url;
       if (candidate.type === 'css') {
-        const cssRes = await getRequest(candidate.url, candidate.headers || {});
-        let css = '';
-        await new Promise((res, rej) => {
-          cssRes.setEncoding('utf8');
-          cssRes.on('data', chunk => { css += chunk; });
-          cssRes.on('end', res);
-          cssRes.on('error', rej);
-        });
-        const match = css.match(/url\((https?:\/\/[^)]+\.(?:ttf|woff))(?:\?[^)]*)?\)/i);
-        if (match) {
-          fontStream = await getRequest(match[1]);
-          break;
-        }
-      } else {
-        fontStream = await getRequest(candidate.url, candidate.headers || {});
-        break;
+        const css = await readText(candidate.url, candidate.headers);
+        const match = css.match(/url\((https?:\/\/[^)]+)\)\s*format\('(?:truetype|opentype)'\)/i);
+        if (!match) continue;
+        url = match[1];
       }
-    } catch (_) {}
+      await saveTo(await getRequest(url), tmpPath);
+      if (isDesktopFont(tmpPath) && fs.statSync(tmpPath).size >= 1024) {
+        fs.renameSync(tmpPath, fontPath);
+        return { ok: true, path: fontPath };
+      }
+    } catch (_) { /* se prueba el siguiente origen */ }
+    try { fs.unlinkSync(tmpPath); } catch (_) {}
   }
 
-  if (!fontStream) {
-    return {
-      ok: false,
-      error: `No se encontró la variante ${weight} (${wName}) para "${cleanFamily}". Verifica el nombre exacto de la familia.`
-    };
-  }
-
-  try {
-    await new Promise((resolve, reject) => {
-      const fileStream = fs.createWriteStream(fontPath);
-      fontStream.pipe(fileStream);
-      fileStream.on('finish', () => { fileStream.close(); resolve(); });
-      fileStream.on('error', err => { fs.unlink(fontPath, () => {}); reject(err); });
-    });
-
-    if (!fs.existsSync(fontPath) || fs.statSync(fontPath).size < 1024) {
-      try { fs.unlinkSync(fontPath); } catch (_) {}
-      return { ok: false, error: `El archivo descargado no es una fuente válida para "${cleanFamily}".` };
-    }
-
-    return { ok: true, path: fontPath };
-  } catch (e) {
-    try { fs.unlinkSync(fontPath); } catch (_) {}
-    return { ok: false, error: e.message || e.toString() };
-  }
+  return {
+    ok: false,
+    error: `No se encontró la variante ${weight} (${wName}) de "${cleanFamily}". Revisa el nombre exacto de la familia en fonts.google.com o elige otro peso.`
+  };
 });

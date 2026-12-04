@@ -114,6 +114,39 @@ function sanitizePages(items, pageCount, cleanItem) {
   return clean;
 }
 
+// Grupos de páginas (índices desde 0) en que se divide la exportación a PDF:
+//   { mode: 'all' }                       un solo PDF con todas las páginas
+//   { mode: 'blocks', size: N }           un PDF por cada N páginas
+//   { mode: 'ranges', ranges: '1-3, 5' }  un PDF por rango (las páginas fuera de los rangos
+//                                         no se exportan)
+// Lanza un error con un mensaje para la persona si los rangos no son válidos.
+function exportGroups(split, total) {
+  const all = Array.from({ length: total }, (_, i) => i);
+  if (!split || split.mode === 'all') return [all];
+  if (split.mode === 'blocks') {
+    const size = Math.round(Number(split.size));
+    if (!Number.isInteger(size) || size < 1) throw new Error('Indica cuántas páginas lleva cada bloque.');
+    const groups = [];
+    for (let i = 0; i < total; i += size) groups.push(all.slice(i, i + size));
+    return groups;
+  }
+  if (split.mode === 'ranges') {
+    const parts = String(split.ranges || '').split(',').map(t => t.trim()).filter(Boolean);
+    if (!parts.length) throw new Error('Escribe al menos un rango de páginas (por ejemplo 1-3, 5).');
+    return parts.map(part => {
+      const m = /^(\d+)\s*(?:-\s*(\d+))?$/.exec(part);
+      if (!m) throw new Error(`El rango «${part}» no es válido. Usa números y guiones, por ejemplo 1-3, 5.`);
+      const a = Number(m[1]), b = Number(m[2] || m[1]);
+      if (a < 1 || b > total || a > b) throw new Error(`El rango «${part}» no cabe en un documento de ${total} página(s).`);
+      return all.slice(a - 1, b);
+    });
+  }
+  return [all];
+}
+
+// Nombre de un grupo: «-pp-3» o «-pp-1-5» (solo si hay más de un archivo).
+const groupSuffix = g => (g.length === 1 ? `-pp-${g[0] + 1}` : `-pp-${g[0] + 1}-${g[g.length - 1] + 1}`);
+
 // ── Registro de una herramienta ──────────────────────────────────────────────
 
 // Registra los handlers IPC de una herramienta.
@@ -318,7 +351,7 @@ function registerPageTool({ channel, moduleId, dirName, suffix, emptyMessage, sa
 
   // ── Exportación ────────────────────────────────────────────────────────────
 
-  ipcMain.handle(`${channel}-export`, async (event, { id, boxes, mode = 'pdf', imageFormat = 'png', quality = 90, color, outputDir, discard = false }) => {
+  ipcMain.handle(`${channel}-export`, async (event, { id, boxes, mode = 'pdf', imageFormat = 'png', quality = 90, color, outputDir, discard = false, split = null }) => {
     if (busy) return { ok: false, error: 'Ya hay una operación en curso.' };
     busy = true;
     resetCancelled();
@@ -356,9 +389,12 @@ function registerPageTool({ channel, moduleId, dirName, suffix, emptyMessage, sa
       const enc = encodeArgs({ mode, imageFormat: fmt, quality: q, dpi: s.dpi });
       const total = s.pages.length;
       const base = path.basename(s.source, path.extname(s.source)) + suffix;
+      // Solo el PDF se divide en grupos; las imágenes sueltas ya son una por página
+      const groups = mode === 'pdf' ? exportGroups(split, total) : [Array.from({ length: total }, (_, i) => i)];
+      const needed = new Set(groups.flat());
 
       fs.mkdirSync(tempDir, { recursive: true });
-      const progress = createProgress(event, moduleId, { totalFiles: 1, totalPages: total, unit: 'páginas' });
+      const progress = createProgress(event, moduleId, { totalFiles: 1, totalPages: needed.size, unit: 'páginas' });
       progress.start();
 
       // Nombres de salida: un PDF, una imagen o una serie numerada sin pisar exportaciones previas
@@ -367,37 +403,45 @@ function registerPageTool({ channel, moduleId, dirName, suffix, emptyMessage, sa
         for (let n = 1; fs.existsSync(path.join(outputDir, `${imageBase}-pp-001.${fmt}`)); n++) imageBase = `${base} (${n})`;
       }
 
-      const parts = [];
+      const parts = {};
+      let done = 0;
       for (let i = 0; i < total; i++) {
         if (getIsCancelled()) throw new Error('Cancelado');
+        if (!needed.has(i)) continue;
         const page = s.pages[i];
         let out;
         if (mode === 'pdf') {
           out = path.join(tempDir, `p-${pad(i + 1)}.pdf`);
-          parts.push(out);
+          parts[i] = out;
         } else {
           const name = total > 1 ? `${imageBase}-pp-${pad(i + 1, 3)}.${fmt}` : `${base}.${fmt}`;
           out = getUniqueFilePath(path.join(outputDir, name));
           created.push(out);
         }
         await magick([pageFile(id, page), ...composeArgs(clean[i] || [], page, exportContext, { color: cleanColor(color) }), ...enc, out]);
-        progress.tick({ currentFile: 1, currentFileName: path.basename(s.source), currentPage: i + 1, currentFilePages: total, currentOut: path.basename(out) });
+        progress.tick({ currentFile: 1, currentFileName: path.basename(s.source), currentPage: ++done, currentFilePages: needed.size, currentOut: path.basename(out) });
       }
 
       let outputs = created;
       if (mode === 'pdf') {
-        const finalPdf = getUniqueFilePath(path.join(outputDir, `${base}.pdf`));
-        progress.stage('Ensamblando el PDF final...', { currentOut: path.basename(finalPdf) });
-        if (parts.length === 1) fs.copyFileSync(parts[0], finalPdf);
-        else await mergePdfs(parts, finalPdf, fmt);
-        created.push(finalPdf);
-        outputs = [finalPdf];
+        outputs = [];
+        for (const group of groups) {
+          if (getIsCancelled()) throw new Error('Cancelado');
+          const name = groups.length === 1 ? `${base}.pdf` : `${base}${groupSuffix(group)}.pdf`;
+          const finalPdf = getUniqueFilePath(path.join(outputDir, name));
+          progress.stage(groups.length === 1 ? 'Ensamblando el PDF final...' : `Ensamblando ${path.basename(finalPdf)}...`, { currentOut: path.basename(finalPdf) });
+          const groupParts = group.map(i => parts[i]);
+          if (groupParts.length === 1) fs.copyFileSync(groupParts[0], finalPdf);
+          else await mergePdfs(groupParts, finalPdf, fmt);
+          created.push(finalPdf);
+          outputs.push(finalPdf);
+        }
       }
       progress.done();
 
       if (discard) removeSession(id);
       return {
-        ok: true, outputs, pages: total, discarded: !!discard,
+        ok: true, outputs, pages: needed.size, discarded: !!discard,
         bytes: outputs.reduce((n, f) => n + (fs.existsSync(f) ? fs.statSync(f).size : 0), 0),
       };
     } catch (e) {

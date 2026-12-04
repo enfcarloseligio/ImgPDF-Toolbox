@@ -5,7 +5,8 @@
 //              páginas de un PDF. Reutiliza el visor, las sesiones y el autoguardado de
 //              core/page-tool.js con el editor en modo «items», y guarda dibujando con pdf-lib
 //              sobre el PDF original: el texto sigue siendo texto y nada se convierte en imagen
-//              (salvo las páginas con un corrector de «borrado real»).
+//              (salvo las páginas con un corrector de «borrado real»). El texto puede usar las
+//              fuentes estándar del PDF, las instaladas en el equipo o las de Google Fonts.
 // ═════════════════════════════════════════════════════════════════════════════
 
 // ── Herramientas y valores por omisión ───────────────────────────────────────
@@ -42,6 +43,32 @@ const EDIT_FONTS = {
 };
 
 const EDIT_TEXT_PADDING = 2;   // margen interior del texto, en puntos (igual que src/pdf-editor.js)
+const EDIT_GF_WEIGHTS = [300, 400, 500, 600, 700, 800];
+
+// ── Archivos de fuente (equipo y Google Fonts) ───────────────────────────────
+// Listas compartidas entre aperturas del módulo y familias CSS registradas para ver en pantalla
+// cada archivo tal como quedará en el PDF.
+const editFontFiles = { system: null, google: null, catalog: [] };
+const editFontFaces = new Map();   // ruta → nombre de familia CSS
+
+async function loadEditFontLists(force = false) {
+  if (!editFontFiles.system) editFontFiles.system = await window.api.getSystemFonts().catch(() => []);
+  if (!editFontFiles.google || force) editFontFiles.google = await window.api.getDownloadedFonts().catch(() => []);
+  if (!editFontFiles.catalog.length) {
+    window.api.getGoogleFontsCatalog().then(r => { if (r?.ok) editFontFiles.catalog = r.families; }).catch(() => {});
+  }
+}
+
+// Familia CSS de un archivo de fuente; onReady se llama cuando termina de cargarse
+function editFontFamily(file, onReady) {
+  if (!editFontFaces.has(file)) {
+    const family = `pe-font-${editFontFaces.size + 1}`;
+    editFontFaces.set(file, family);
+    const face = new FontFace(family, `url("${toFileUrl(file)}")`);
+    face.load().then(f => { document.fonts.add(f); onReady?.(); }).catch(() => {});
+  }
+  return editFontFaces.get(file);
+}
 
 async function renderEditPdf(ctx = {}) {
   // ── Estado del módulo ────────────────────────────────────────────────────────
@@ -78,6 +105,7 @@ async function renderEditPdf(ctx = {}) {
     setup(c) {
       ctrl = c;
       bindToolbar();
+      loadEditFontLists().then(() => refreshPanel(true));
       // El panel sigue a la selección: cada cambio de estado del editor actualiza los controles
       // del visor (syncUi) y, si cambió el elemento seleccionado, el panel de propiedades
       return {
@@ -91,6 +119,7 @@ async function renderEditPdf(ctx = {}) {
       const notes = await window.api.peditExportNotes();
       const lines = [];
       if (notes.unsupportedChars.length) lines.push(`${iconLabel('alert', `Caracteres que las fuentes del PDF no admiten y se cambiaron por «?»: ${escapeHtml(notes.unsupportedChars.join(' '))}`, 14)}`);
+      if (notes.fontFallbacks?.length) lines.push(`${iconLabel('alert', `Fuentes que no se pudieron incrustar y se cambiaron por Helvetica: ${escapeHtml(notes.fontFallbacks.join(', '))}`, 14)}`);
       if (notes.rasterized) lines.push(`${iconLabel('info', `${notes.rasterized} página(s) con «borrado real» se guardaron como imagen.`, 14)}`);
       return lines;
     },
@@ -159,8 +188,12 @@ async function renderEditPdf(ctx = {}) {
   function renderContent(it, pageSize) {
     const k = pxPerPoint(pageSize);
     const W = it.w * pageSize.width, H = it.h * pageSize.height;
-    const textStyle = () => `font-family:${EDIT_FONTS[it.font]?.css || EDIT_FONTS.sans.css};font-size:${it.size * k}px;color:${it.color};` +
-      `font-weight:${it.bold ? 700 : 400};font-style:${it.italic ? 'italic' : 'normal'};text-align:${it.align};padding:${EDIT_TEXT_PADDING * k}px`;
+    // Con un archivo de fuente, el peso y la cursiva los da el propio archivo
+    const fileFont = it.font === 'file' && it.fontFile;
+    const family = fileFont ? `'${editFontFamily(it.fontFile, () => ctrl.editor.refresh())}', ${EDIT_FONTS.sans.css}` : (EDIT_FONTS[it.font]?.css || EDIT_FONTS.sans.css);
+    const textStyle = () => `font-family:${family};font-size:${it.size * k}px;color:${it.color};` +
+      `font-weight:${!fileFont && it.bold ? 700 : 400};font-style:${!fileFont && it.italic ? 'italic' : 'normal'};text-align:${it.align};padding:${EDIT_TEXT_PADDING * k}px` +
+      (fileFont ? ';font-variant-ligatures:none' : '');   // sin ligaduras, igual que src/pdf-editor.js
     switch (it.type) {
       case 'text':
         return `<div class="pe-content pe-text" style="${textStyle()}">${escapeHtml(it.text)}</div>`;
@@ -212,10 +245,17 @@ async function renderEditPdf(ctx = {}) {
     const parts = [];
     if (type === 'text' || type === 'whiteout') {
       parts.push(`<label class="pe-field pe-wide"><span>Texto</span><textarea class="text-input" id="pe-text" rows="3" placeholder="${type === 'whiteout' ? 'Texto que va encima (opcional)' : 'Escribe aquí'}">${escapeHtml(v.text)}</textarea></label>`);
-      parts.push(`<label class="pe-field"><span>Fuente</span><select class="text-input" id="pe-font">${Object.entries(EDIT_FONTS).map(([k, f]) => `<option value="${k}"${k === v.font ? ' selected' : ''}>${f.label}</option>`).join('')}</select></label>`);
+      parts.push(`<label class="pe-field pe-wide"><span>Fuente</span><select class="text-input" id="pe-font">${fontOptionsHtml(v)}</select></label>`);
+      parts.push(`<div class="pe-field pe-wide pe-gf" id="pe-gf" hidden><span>Google Fonts</span><span class="pe-inline">
+        <input type="text" class="text-input" id="pe-gf-family" list="pe-gf-list" placeholder="Familia, p. ej. Roboto" autocomplete="off">
+        <datalist id="pe-gf-list">${editFontFiles.catalog.slice(0, 2000).map(f => `<option value="${escapeAttr(f)}">`).join('')}</datalist>
+        <select class="text-input pe-gf-weight" id="pe-gf-weight" aria-label="Peso">${EDIT_GF_WEIGHTS.map(w => `<option value="${w}"${w === 400 ? ' selected' : ''}>${w}</option>`).join('')}</select>
+        <button type="button" class="btn-secondary btn-sm" id="pe-gf-load">Descargar</button></span></div>`);
       parts.push(`<label class="pe-field"><span>Tamaño (pt)</span><input type="number" class="num-input" id="pe-size" min="4" max="144" step="0.5" value="${v.size}"></label>`);
       parts.push(colorField('pe-color', v.color, 'Color del texto'));
-      parts.push(`<div class="pe-field"><span>Estilo</span><span class="pe-inline">
+      parts.push(v.font === 'file'
+        ? `<div class="pe-field"><span>Estilo</span><span class="option-hint">Lo da el archivo de la fuente (elige otra variante para negrita o cursiva).</span></div>`
+        : `<div class="pe-field"><span>Estilo</span><span class="pe-inline">
         <label class="check-row"><input type="checkbox" id="pe-bold" ${v.bold ? 'checked' : ''}> Negrita</label>
         <label class="check-row"><input type="checkbox" id="pe-italic" ${v.italic ? 'checked' : ''}> Cursiva</label></span></div>`);
       parts.push(`<div class="pe-field"><span>Alineación</span><div class="option-row" id="pe-align"></div></div>`);
@@ -239,6 +279,29 @@ async function renderEditPdf(ctx = {}) {
       parts.push(`<label class="pe-field pe-wide"><span>Opacidad</span><span class="pe-inline"><input type="range" id="pe-opacity" min="${min}" max="${max}" step="0.05" value="${v.opacity}"><output id="pe-opacity-out">${Math.round(v.opacity * 100)} %</output></span></label>`);
     }
     return parts.join('');
+  }
+
+  // Opciones del selector de fuente: estándar, del equipo y de Google Fonts ya descargadas. Un
+  // archivo elegido que ya no aparezca en las listas se conserva como opción propia.
+  function fontOptionsHtml(v) {
+    const opt = (value, label, selected) => `<option value="${escapeAttr(value)}"${selected ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+    const current = v.font === 'file' ? v.fontFile : null;
+    const group = (label, list) => list?.length
+      ? `<optgroup label="${label}">${list.map(f => opt(`file:${f.path}`, f.name, f.path === current)).join('')}</optgroup>` : '';
+    const known = [...(editFontFiles.system || []), ...(editFontFiles.google || [])].some(f => f.path === current);
+    return `<optgroup label="Estándar del PDF (sin incrustar)">${Object.entries(EDIT_FONTS).map(([k, f]) => opt(k, f.label, k === v.font)).join('')}</optgroup>`
+      + (current && !known ? opt(`file:${current}`, v.fontName || basename(current), true) : '')
+      + group('Google Fonts descargadas', editFontFiles.google)
+      + group('Fuentes de tu equipo', editFontFiles.system)
+      + opt('gf', 'Descargar de Google Fonts…', false);
+  }
+
+  // Valores de fuente para una opción del selector
+  function fontPatch(value) {
+    if (!value.startsWith('file:')) return { font: value, fontFile: undefined, fontName: undefined };
+    const file = value.slice(5);
+    const all = [...(editFontFiles.system || []), ...(editFontFiles.google || [])];
+    return { font: 'file', fontFile: file, fontName: all.find(f => f.path === file)?.name || basename(file) };
   }
 
   function refreshPanel(force = false) {
@@ -277,7 +340,26 @@ async function renderEditPdf(ctx = {}) {
     // Texto: edición continua en un solo paso de deshacer
     on('pe-text', 'focus', () => { if (isItem) ctrl.editor.beginEdit(); });
     on('pe-text', 'input', e => apply({ text: e.target.value }, { history: false }));
-    on('pe-font', 'change', e => apply({ font: e.target.value }));
+    on('pe-font', 'change', e => {
+      if (e.target.value === 'gf') { $('pe-gf').hidden = false; $('pe-gf-family').focus(); return; }
+      $('pe-gf').hidden = true;
+      apply(fontPatch(e.target.value));
+      refreshPanel(true);
+    });
+    on('pe-gf-family', 'keydown', e => { if (e.key === 'Enter') $('pe-gf-load').click(); });
+    on('pe-gf-load', 'click', async () => {
+      const family = $('pe-gf-family').value.trim();
+      if (!family) { notify.warning('Escribe el nombre de la familia.'); return; }
+      const btn = $('pe-gf-load');
+      btn.disabled = true; btn.textContent = 'Descargando…';
+      const res = await window.api.downloadGoogleFont({ family, weight: Number($('pe-gf-weight').value) });
+      if (btn.isConnected) { btn.disabled = false; btn.textContent = 'Descargar'; }
+      if (!res.ok) { notify.error(res.error); return; }
+      await loadEditFontLists(true);
+      apply(fontPatch(`file:${res.path}`));
+      notify.success(`Fuente «${family}» lista.`);
+      refreshPanel(true);
+    });
     on('pe-size', 'change', e => apply({ size: Math.min(Math.max(numInputValue(e.target, v.size), 4), 144) }));
     on('pe-bold', 'change', e => apply({ bold: e.target.checked }));
     on('pe-italic', 'change', e => apply({ italic: e.target.checked }));

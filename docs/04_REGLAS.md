@@ -77,7 +77,8 @@ flowchart LR
 
 - Los cambios de cada versión van **directo a `main`**, con commits descriptivos en español y prefijo (`feat:`, `fix:`, `docs:`).
 - **Excepción:** una reestructuración grande (como partir el código en `src/` y `core/`) se hace en una rama, para poder revertirla.
-- Cada versión: subir el número en `ImgPDF-Toolbox/package.json`, confirmar, **etiquetar `vX.Y.Z`**, subir `main` y la etiqueta, y generar el instalador.
+- **Numeración** [Semantic Versioning](https://semver.org/lang/es/) `MAYOR.MENOR.PARCHE`: el mayor cambia con cada etapa de la ruta ([08_TAREAS](08_TAREAS.md)), el menor con cada función nueva y el parche con cada corrección.
+- Cada versión: subir el número en `ImgPDF-Toolbox/package.json` (y en `package-lock.json` con `npm install --package-lock-only`), un commit con el número al final (`feat: … (3.8.0)`), **etiqueta anotada** (`git tag -a v3.8.0 -m "3.8.0"`), `git push origin main --tags` y generar el instalador.
 - Publicar el Release de GitHub requiere decisión del autor.
 - Los archivos de contexto de trabajo no se suben al repositorio (ver `.gitignore`).
 - Los commits y las descripciones de cambios llevan como autor solo a quien publica, que responde por ellos.
