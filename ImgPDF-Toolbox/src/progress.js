@@ -113,12 +113,14 @@ function createProgress(event, moduleId, { totalFiles, totalPages, unit = 'pági
 // "Page N" de su salida. El índice (base 1) avanza con cada "Processing pages…",
 // lo que permite seguir varios documentos de entrada en una sola llamada.
 // Si falla, el error incluye las últimas líneas de salida para poder diagnosticarlo.
-async function runGsWithProgress(gsPath, args, { onPage } = {}) {
+// env (opcional) reemplaza el entorno del proceso, p. ej. con TESSDATA_PREFIX para el OCR.
+async function runGsWithProgress(gsPath, args, { onPage, env } = {}) {
   let fileIndex = 0;
   const lastLines = [];
 
   try {
     await runSpawn(gsPath, args, {
+      env,
       maxStdout: 0,
       onStdout: line => {
         if (/^Processing pages/.test(line)) { fileIndex++; return; }

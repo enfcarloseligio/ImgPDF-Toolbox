@@ -36,6 +36,11 @@ contextBridge.exposeInMainWorld('api', {
   // Páginas de un PDF: miniaturas y armado de un PDF con las páginas elegidas
   pdfPageThumbnails:     (file)       => ipcRenderer.invoke('pdf-page-thumbnails', file),
   organizePdf:           (opts)       => ipcRenderer.invoke('organize-pdf', opts),
+  // OCR: estado e idiomas, descarga de idiomas, prueba con la primera página y conversión
+  ocrStatus:             ()           => ipcRenderer.invoke('ocr-status'),
+  ocrDownloadLanguage:   (opts)       => ipcRenderer.invoke('ocr-download-language', opts),
+  ocrPreview:            (opts)       => ipcRenderer.invoke('ocr-preview', opts),
+  ocrFiles:              (opts)       => ipcRenderer.invoke('ocr-files', opts),
   splitPdf:              (opts)       => ipcRenderer.invoke('split-pdf', opts),
   // Herramientas de imagen
   getImageInfo:          (file)       => ipcRenderer.invoke('get-image-info', file),

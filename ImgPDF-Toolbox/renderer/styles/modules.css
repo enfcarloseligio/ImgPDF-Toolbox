@@ -1253,3 +1253,20 @@ input[type="range"]::-webkit-slider-thumb {
 /* Barra de acciones sobre la rejilla */
 .pgrid-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .pgrid-toolbar .pgrid-status { margin-left: auto; font-size: var(--text-xs); color: var(--text-muted); }
+
+/* ── OCR: texto de la prueba con la primera página (modules/ocr.js) ─────── */
+.ocr-preview {
+  max-height: 18rem;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ocr-preview[hidden] { display: none; }

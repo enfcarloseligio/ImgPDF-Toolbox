@@ -82,6 +82,7 @@ El menú agrupa las herramientas por tema: **Organizar**, **Convertir y optimiza
 | ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
 | ⚙️ Convertir y optimizar | 📑 **Estándares** | Convierte a PDF/A-1b, 2b, 3b y 4, PDF/X-1a y X-3, PDF/UA-1 y PDF/E-1. |
 | ⚙️ Convertir y optimizar | ◐ **Grises / B y N** | Escala de grises que conserva el texto y los vectores, o blanco y negro puro (1 bit) a la resolución elegida, ideal para escaneos ligeros. |
+| ⚙️ Convertir y optimizar | 🔎 **OCR** | Reconoce el texto de PDFs escaneados y genera un PDF que se ve igual pero con texto buscable y seleccionable, un `.txt` o ambos. Idiomas a elegir (español e inglés incluidos; otros se descargan), modelo rápido o preciso, 150–600 DPI, grises o color, compresión que conserva el texto y una prueba con la primera página antes de procesar todo. |
 | ✏️ Anotar | 🔢 **Foliar** | Numeración de páginas, folios consecutivos o con prefijo, sellos de recibido con fecha; tipografía, peso y cursiva a elegir. |
 | ✏️ Anotar | 💧 **Marca texto** | Marca de agua de texto: tipografía y peso, orientación, color, opacidad, mosaico y posición. |
 | ✏️ Anotar | 🏷️ **Marca imagen** | Marca de agua con logo o firma: tamaño, opacidad, ángulo, mosaico y márgenes. |
@@ -100,6 +101,7 @@ El menú agrupa las herramientas en **Convertir y optimizar**, **Editar** y **An
 | ⚙️ Convertir y optimizar | 📄 **IMG → PDF** | Convierte PNG y JPG a PDF. «Original» conserva los píxeles sin recomprimir; el resto aplica compresión proporcional. Un PDF por imagen, todas en un solo PDF o por rangos (un PDF cada N imágenes, nombrado con su primera imagen). |
 | ⚙️ Convertir y optimizar | 🔀 **Convertir** | Cambia el formato entre PNG, JPG, WebP, AVIF, JPEG XL, TIFF, BMP, GIF e ICO (con tamaños de icono). Controla calidad, modo sin pérdida, fondo de la transparencia y metadatos. Lee además HEIC, SVG y otros. |
 | ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Cuatro niveles de compresión (95, 75, 50 y 25), vista previa con peso antes y después, conversión opcional a WebP o JPG, límite de tamaño y limpieza de metadatos. Omite lo que no se puede reducir más. |
+| ⚙️ Convertir y optimizar | 🔎 **OCR** | La misma herramienta para fotos o escaneos en imagen (PNG, JPG, TIFF y más): genera un PDF con texto buscable o un `.txt`. |
 | ✂️ Editar | 📐 **Recortar** | Editor visual: mueve y redimensiona el recuadro con 8 asas, dibuja uno nuevo o escribe X, Y, ancho y alto. Proporciones 1:1, 5:4, 4:3, 3:2 y 16:9 con su versión vertical (4:5, 3:4, 2:3, 9:16) y proporción personalizada. Guarda con la calidad original o comprimida. |
 | ✂️ Editar | 📏 **Redimensionar** | Por píxeles exactos, por porcentaje o limitando el lado mayor; manteniendo la proporción o libre (puede deformar), con opción de no ampliar. |
 | ✂️ Editar | 🔄 **Rotar** | Gira imágenes en lote sin recomprimir: el PNG se gira en píxeles y el JPG solo cambia su orientación, con vista previa. |
@@ -225,12 +227,13 @@ El instalador (`ImgPDF Toolbox Setup X.Y.Z.exe`) se crea en la carpeta `dist/`.
 
 ### 🧩 Instaladores incluidos (opcional)
 
-Para que el instalador de la aplicación lleve consigo los de ImageMagick y Ghostscript, coloca los `.exe` en `ImgPDF-Toolbox/extraResources/` antes de compilar (la carpeta está excluida de Git por su tamaño). Los nombres deben coincidir con los definidos en `src/ipc-system.js`:
+Para que el instalador de la aplicación lleve consigo los de ImageMagick y Ghostscript, coloca los `.exe` en `ImgPDF-Toolbox/extraResources/` antes de compilar (la carpeta está excluida de Git por su tamaño). Los nombres son genéricos (definidos en `src/ipc-system.js`): para actualizar un instalador basta con reemplazar el archivo por la versión nueva, con el mismo nombre.
 
-| Herramienta | Archivo esperado |
-|---|---|
-| ImageMagick | `ImageMagick-7.1.2-34-Q16-HDRI-x64-dll.exe` |
-| Ghostscript | `gs10080w64.exe` |
+| Herramienta | Archivo esperado | Qué versión descargar |
+|---|---|---|
+| ImageMagick | `ImageMagick.exe` | Windows, «Win64 Dynamic Q16-HDRI» (por ejemplo `ImageMagick-7.1.2-36-Q16-HDRI-x64-dll.exe`) |
+| Ghostscript | `Ghostscript.exe` | «Ghostscript for Windows (64 bit)», AGPL Release (por ejemplo 10.08.0) |
+| Idiomas del OCR | `tessdata/spa.traineddata` y `tessdata/eng.traineddata` | Modelo rápido de [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) |
 
 ---
 
@@ -248,7 +251,7 @@ ImgPDF-Toolbox/
 │   │   ├── background-removal.js #   Argumentos de Quitar fondo (colores y retoque)
 │   │   ├── lossless-rotate.js #   Giro de JPG sin recomprimir (orientación EXIF)
 │   │   ├── font-resolver.js   #   Variante de una fuente según peso y cursiva (familia, peso, ancho)
-│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, anotaciones, imágenes, testado, firma, flujo, vista previa)
+│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, anotaciones, imágenes, testado, firma, flujo, vista previa)
 │   └── renderer/              # Interfaz (HTML, CSS y JS sin framework)
 │       ├── core/              #   Estado, iconos, layout por pasos, lotes, miniaturas de imágenes y de páginas de PDF, vistas previas, zoom, selector de color, editor de recorte, visor de páginas, panel de firma, utilidades, vistas
 │       ├── modules/           #   Una herramienta por archivo
@@ -267,8 +270,8 @@ ImgPDF-Toolbox/
 | 2.3.0 | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas, Rotar sin pérdida | ✅ Publicada |
 | 2.3.1 | 🩹 Estabilización: detección fiable de ImageMagick tras instalarlo | ✅ Publicada |
 | 2.3.2 | 🧽 Pulido: conteo de páginas en Separar PDF, validaciones, teclado y uniformidad | ✅ Publicada |
-| **3.0.0** | 📄 PDF esencial: menú por temas, organizar páginas, proteger con contraseña, escala de grises y blanco y negro | ✅ Publicada |
-| 3.1.0 | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | 🔜 |
+| 3.0.0 | 📄 PDF esencial: menú por temas, organizar páginas, proteger con contraseña, escala de grises y blanco y negro | ✅ Publicada |
+| **3.1.0** | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | ✅ Publicada |
 | 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | 🔜 |
 | 3.3.0 | 🔒 Privacidad y metadatos | 🔜 |
 | 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, márgenes y tamaño de página | 🔜 |
@@ -282,7 +285,7 @@ El plan detallado, tarea por tarea, está en [`docs/08_TAREAS.md`](docs/08_TAREA
 
 ## 🔒 Privacidad
 
-ImgPDF Toolbox no usa servidores propios, no recopila datos ni requiere cuenta. Las únicas conexiones de red son opcionales y puntuales: consultar la última versión publicada de ImageMagick y Ghostscript, y descargar una tipografía de Google Fonts cuando la eliges.
+ImgPDF Toolbox no usa servidores propios, no recopila datos ni requiere cuenta. Las únicas conexiones de red son opcionales y puntuales: consultar la última versión publicada de ImageMagick y Ghostscript, descargar una tipografía de Google Fonts cuando la eliges y descargar un idioma del OCR (del repositorio oficial de Tesseract) cuando lo pides. Los documentos nunca salen de tu equipo: el reconocimiento de texto también es local.
 
 ---
 

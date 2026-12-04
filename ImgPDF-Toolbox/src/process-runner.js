@@ -74,7 +74,8 @@ function run(cmd) {
 function runSpawn(bin, args, opts = {}) {
   return new Promise((resolve, reject) => {
     const cleanBin = bin.replace(/^"|"$/g, '');
-    const proc = spawn(cleanBin, args, { windowsHide: true });
+    // opts.env: entorno del proceso (p. ej. TESSDATA_PREFIX para el OCR de Ghostscript)
+    const proc = spawn(cleanBin, args, { windowsHide: true, ...(opts.env ? { env: opts.env } : {}) });
     currentProcess = proc;
 
     let stdout = '';

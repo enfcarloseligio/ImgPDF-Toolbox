@@ -23,7 +23,7 @@ Todo el procesamiento ocurre **en el equipo del usuario**. La aplicación no usa
 - El renderer solo accede al sistema mediante `window.api` (preload), una función por canal IPC.
 
 ### 🔒 Datos y privacidad
-- **Sin telemetría ni cuentas.** Las únicas conexiones de red son opcionales y puntuales: consulta de versiones de ImageMagick y Ghostscript (API de GitHub) y descarga de una tipografía de Google Fonts elegida por el usuario.
+- **Sin telemetría ni cuentas.** Las únicas conexiones de red son opcionales y puntuales: consulta de versiones de ImageMagick y Ghostscript (API de GitHub) descarga de una tipografía de Google Fonts elegida por el usuario y descarga de un idioma del OCR pedido por el usuario. El OCR es local: los documentos no se envían a ningún servicio.
 - **Testar** rasteriza las páginas y funde los cuadros con los píxeles: el contenido tapado **no se puede recuperar** del archivo exportado.
 - **Imágenes:** Testar descarta los metadatos (EXIF, GPS) del resultado.
 - **Rotar** no altera el contenido, solo la rotación o la orientación.
@@ -40,6 +40,7 @@ Todo el procesamiento ocurre **en el equipo del usuario**. La aplicación no usa
 - Una exportación interrumpida o cancelada no deja archivos a medias.
 - Un PDF cuyas páginas no se pueden contar (protegido con contraseña de apertura o dañado) se descarta antes de procesarlo, con un aviso (`UNREADABLE_PDF`): Ghostscript lo convertiría en una página en blanco sin dar error.
 - **Proteger PDF** cifra con RC4 de 128 bits (revisión 3), el máximo que ofrece Ghostscript; no hay AES. Los permisos (imprimir, copiar, modificar, comentar) los respetan los lectores habituales, pero otras herramientas pueden ignorarlos: para información sensible se usa la contraseña de apertura. Las contraseñas no se guardan y se pasan a Ghostscript como lista de argumentos.
+- **Idiomas del OCR:** solo se descargan códigos del catálogo, por https y desde los repositorios oficiales de Tesseract (`tessdata_fast`, `tessdata_best`). Son archivos de datos (`.traineddata`), no programas; se guardan en `userData/tessdata/<modelo>` y se escriben primero como `.part` para no dejar uno a medias.
 - **Organizar páginas** valida en el proceso principal la lista de páginas (números dentro del documento y giros de 0, 90, 180 o 270°).
 
 ## ⚠️ Riesgos conocidos (pendientes)

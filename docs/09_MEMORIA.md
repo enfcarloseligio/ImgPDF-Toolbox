@@ -9,20 +9,27 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.0.0** (etiqueta `v3.0.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.0.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.1.0** (etiqueta `v3.1.0` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.1.0.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🔎 3.1.0 (OCR) |
+| ➡️ **Siguiente versión** | 🎨 3.2.0 (ajustes de imagen) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
-`3.1.0` 🔎 OCR → `3.2.0` 🎨 ajustes de imagen → `3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
+`3.2.0` 🎨 ajustes de imagen → `3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.1.0
+
+- 🔎 **OCR** en PDF e imágenes con el Tesseract de Ghostscript: PDF con texto buscable, `.txt` o ambos; prueba con la primera página; aviso si el Ghostscript no trae OCR.
+- 🌐 **Idiomas:** español e inglés incluidos (modelo rápido); portugués, francés, alemán, italiano y catalán, y el modelo preciso, se descargan desde la app.
+- 🗜️ El PDF reconocido se comprime sin perder la capa de texto (en la prueba, de 2.3 MB a 248 KB).
+- 📦 Instaladores internos con nombres genéricos (`Ghostscript.exe`, `ImageMagick.exe`): se actualizan reemplazando el archivo. Hoy: Ghostscript 10.08.0 e ImageMagick 7.1.2-36.
 
 ## ✅ Completado en 3.0.0
 
@@ -59,7 +66,7 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
 ## 🎯 Tarea actual
 
-Ninguna en curso. La siguiente versión es la **3.1.0 (OCR)**; las pruebas manuales pendientes están en [08_TAREAS](08_TAREAS.md#-pruebas-manuales-pendientes).
+Ninguna en curso. Falta T-1100-7 (OCR con escaneos reales) y las pruebas manuales de [08_TAREAS](08_TAREAS.md#-pruebas-manuales-pendientes).
 
 ## ⚠️ Problemas y límites conocidos
 
@@ -76,11 +83,11 @@ Ninguna en curso. La siguiente versión es la **3.1.0 (OCR)**; las pruebas manua
 
 - 🎨 `identidad enfcarloseligio.md`: identidad visual (colores, tipografías, botones).
 - 🔣 `ICONOS.txt`: dónde se usa cada icono y cómo reemplazarlo.
-- 📦 `extraResources/`: instaladores de Ghostscript e ImageMagick (no versionados); deben existir con los nombres definidos en `src/ipc-system.js`. Desde la 3.1.0 incluirá también `tessdata/` con los idiomas del OCR.
+- 📦 `extraResources/`: instaladores de Ghostscript e ImageMagick (no versionados); con nombres genéricos `Ghostscript.exe` e `ImageMagick.exe` (se actualizan reemplazando el archivo; hoy Ghostscript 10.08.0 e ImageMagick 7.1.2-36). También `tessdata/spa.traineddata` y `tessdata/eng.traineddata` (modelo rápido de `tessdata_fast`), los idiomas incluidos del OCR.
 
 ## ➡️ Siguiente paso
 
-Iniciar 3.1.0 con T-1100-1: detectar si el Ghostscript instalado trae los dispositivos de OCR.
+Probar el OCR con escaneos reales del trabajo (T-1100-7) y después iniciar 3.2.0 (ajustes de imagen).
 
 ## 🔄 Cómo mantener este archivo
 

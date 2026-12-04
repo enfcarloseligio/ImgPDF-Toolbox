@@ -187,6 +187,7 @@ const moduleMap = {
   'unlock':          renderUnlock,
   'protect':         renderProtect,
   'pdf-grayscale':   renderGrayscale,
+  'ocr':             renderOcr,
   // Herramientas de imagen
   'convert-images':  renderConvertImages,
   'crop-image':      renderCropImage,

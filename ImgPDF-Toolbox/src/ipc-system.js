@@ -115,9 +115,11 @@ ipcMain.handle('install-tool', async (_, tool) => {
 
   // Instaladores locales (carpeta extraResources/). Se abren en modo normal (con
   // asistente y UAC): la instalación silenciosa suele fallar por políticas de seguridad.
+  // Los nombres son genéricos para actualizar un instalador con solo reemplazar el archivo:
+  // ImageMagick, la versión «Win64 Dynamic Q16-HDRI»; Ghostscript, la de 64 bits (AGPL).
   const localInstallers = {
-    imagemagick: { file: 'ImageMagick-7.1.2-34-Q16-HDRI-x64-dll.exe' },
-    ghostscript: { file: 'gs10080w64.exe' },
+    imagemagick: { file: 'ImageMagick.exe' },
+    ghostscript: { file: 'Ghostscript.exe' },
   };
 
   const selected = localInstallers[tool];

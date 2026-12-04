@@ -54,7 +54,7 @@ ImgPDF-Toolbox/                 ← repositorio
     │   ├── lossless-rotate.js   ←   giro de JPG por orientación EXIF (sin Electron)
     │   ├── signature-vault.js   ←   bóveda cifrada de firmas
     │   └── ipc-*.js             ←   handlers por área (sistema, conversiones,
-    │                                 PDF, páginas de PDF, anotaciones, imágenes,
+    │                                 PDF, páginas de PDF, OCR, anotaciones, imágenes,
     │                                 testado, firma, flujo, vista previa)
     ├── renderer/
     │   ├── index.html           ←   carga todos los scripts en orden
@@ -125,13 +125,13 @@ Cada plantilla es una lista plana de bloques dentro de `<div class="module">`, s
 
 ## 🌐 Red
 
-Solo conexiones opcionales y puntuales: consulta de la última versión de ImageMagick y Ghostscript (API de GitHub) y descarga de una tipografía de Google Fonts elegida por el usuario. Ver [06_SEGURIDAD.md](06_SEGURIDAD.md).
+Solo conexiones opcionales y puntuales: consulta de la última versión de ImageMagick y Ghostscript (API de GitHub) descarga de una tipografía de Google Fonts elegida por el usuario y descarga de idiomas del OCR (repositorios oficiales de Tesseract). Ver [06_SEGURIDAD.md](06_SEGURIDAD.md).
 
 ## 📦 Empaquetado
 
 - `npm run build` genera el instalador NSIS en `dist/`.
 - `package.json` → `build.files` debe listar **todas** las carpetas de ejecución (`src/**/*`, `renderer/**/*`…); si falta alguna, la app empaquetada falla.
-- `extraResources/` se copia como `bin/` e incluye los instaladores de Ghostscript e ImageMagick con los nombres definidos en `src/ipc-system.js`.
+- `extraResources/` se copia como `bin/` e incluye los idiomas del OCR incluidos (`tessdata/spa` y `eng`, modelo rápido) y los instaladores de Ghostscript e ImageMagick con nombres genéricos (`Ghostscript.exe` e `ImageMagick.exe`, definidos en `src/ipc-system.js`): se actualizan reemplazando el archivo.
 - Las dependencias de ejecución (p. ej. `pdf-lib`) se incluyen automáticamente.
 
 ## 📏 Reglas de arquitectura

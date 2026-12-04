@@ -25,6 +25,7 @@ const CATEGORIES = {
         { id: 'compress',         label: 'Comprimir',    desc: 'Reduce el peso del PDF',          icon: 'compress' },
         { id: 'pdf-standards',    label: 'Estándares',   desc: 'PDF/A, PDF/X, PDF/UA',            icon: 'clipboard-check' },
         { id: 'pdf-grayscale',    label: 'Grises / B y N', desc: 'Quita el color o pasa a 1 bit', icon: 'contrast' },
+        { id: 'ocr',              label: 'OCR',          desc: 'Texto buscable en escaneos',      icon: 'ocr' },
       ] },
       { title: 'Anotar', modules: [
         { id: 'folio',            label: 'Foliar',       desc: 'Numeración y sellos',             icon: 'hash' },
@@ -49,6 +50,7 @@ const CATEGORIES = {
         { id: 'img-to-pdf',       label: 'IMG → PDF',    desc: 'Convierte imágenes a PDF',        icon: 'image-file' },
         { id: 'convert-images',   label: 'Convertir',    desc: 'PNG, JPG, WebP, AVIF y más',      icon: 'convert' },
         { id: 'compress-images',  label: 'Comprimir',    desc: 'Reduce el peso de las imágenes',  icon: 'compress' },
+        { id: 'ocr',              label: 'OCR',          desc: 'Escaneo a PDF con texto',         icon: 'ocr' },
       ] },
       { title: 'Editar', modules: [
         { id: 'crop-image',       label: 'Recortar',     desc: 'Libre o con proporciones',        icon: 'crop' },

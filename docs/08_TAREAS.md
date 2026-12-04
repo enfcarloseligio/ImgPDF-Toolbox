@@ -15,8 +15,7 @@
 
 ```mermaid
 flowchart LR
-  C["✅ 3.0.0<br/>Base actual"] --> D["🔎 3.1.0<br/>OCR"]
-  D --> E["🎨 3.2.0<br/>Ajustes de imagen"]
+  D["✅ 3.1.0<br/>Base actual"] --> E["🎨 3.2.0<br/>Ajustes de imagen"]
   E --> F["🔒 3.3.0<br/>Privacidad y metadatos"]
   F --> G["📐 3.4.0<br/>Maquetación PDF"]
   G --> H["🧩 3.5.0<br/>Composición"]
@@ -30,7 +29,7 @@ flowchart LR
 | 2.3.1 | 🩹 Estabilización: detección de ImageMagick tras instalarlo | — | ✅ Publicada |
 | 2.3.2 | 🧽 Pulido menor y conteo de páginas en Separar PDF | — | ✅ Publicada |
 | 3.0.0 | 📄 PDF esencial | Ghostscript + pdf-lib | ✅ Publicada |
-| 3.1.0 | 🔎 OCR (texto buscable) | Ghostscript (Tesseract integrado) | 🔜 |
+| 3.1.0 | 🔎 OCR (texto buscable) | Ghostscript (Tesseract integrado) | ✅ Publicada |
 | 3.2.0 | 🎨 Ajustes de imagen | ImageMagick | 🔜 |
 | 3.3.0 | 🔒 Privacidad y metadatos | ImageMagick + Ghostscript | 🔜 |
 | 3.4.0 | 📐 Maquetación de PDF | Ghostscript + ImageMagick | 🔜 |
@@ -53,6 +52,7 @@ flowchart LR
 - ✅ **2.3.1** Detección de ImageMagick tras instalarlo desde la app, sin reiniciar el equipo
 - ✅ **2.3.2** Conteo de páginas correcto en Separar PDF, validaciones de rangos y números, Estándares PDF con teclado y uniformidad de textos e iconos
 - ✅ **3.0.0** Menú por temas, Organizar páginas con miniaturas, Proteger con contraseña y permisos, Escala de grises y blanco y negro; los PDF ilegibles ya no se convierten en una página en blanco
+- ✅ **3.1.0** OCR: PDF o imagen escaneada → PDF con texto buscable y/o `.txt`, idiomas descargables, modelo rápido o preciso; instaladores internos con nombres genéricos
 
 ---
 
@@ -104,13 +104,13 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 > [!TIP]
 > El Ghostscript de Windows ya trae Tesseract integrado (dispositivos `pdfocr8`, `pdfocr24`, `pdfocr32`, `ocr` y `hocr`). Solo hacen falta los archivos de idioma. Probado con 10.08: texto en español con ñ y acentos reconocido correctamente.
 
-- [ ] **T-1100-1** Detectar si el Ghostscript instalado trae los dispositivos de OCR y avisar si no `S`
-- [ ] **T-1100-2** Incluir los idiomas `spa` y `eng` en `extraResources/tessdata` y configurar `TESSDATA_PREFIX` al invocar Ghostscript `S`
-- [ ] **T-1100-3** 🔎 **Herramienta OCR:** PDF o imagen → PDF con texto buscable (`pdfocr24`), 300 DPI por defecto, con vista previa de página `L`
-- [ ] **T-1100-4** 📝 **Salida de texto `.txt`** (dispositivo `ocr`) `M`
-- [ ] **T-1100-5** Selector de idioma y soporte para más idiomas como archivos de datos descargables `M`
-- [ ] **T-1100-6** Modelo rápido o de mayor precisión («best») a elección `S`
-- [ ] **T-1100-7** Pruebas con escaneos reales: calidad, velocidad y consumo de memoria `S`
+- [x] **T-1100-1** Detectar si el Ghostscript instalado trae los dispositivos de OCR (`gs -h`) y avisar si no `S`
+- [x] **T-1100-2** Idiomas `spa` y `eng` (modelo rápido) en `extraResources/tessdata`; se copian a `userData/tessdata/fast` y Ghostscript los lee con `TESSDATA_PREFIX` `S`
+- [x] **T-1100-3** 🔎 **Herramienta OCR:** PDF o imagen → PDF con texto buscable (`pdfocr8` en grises o `pdfocr24` en color), 300 DPI por defecto, compresión opcional que conserva el texto y prueba con la primera página `L`
+- [x] **T-1100-4** 📝 **Salida de texto `.txt`** (dispositivo `ocr`; con «PDF y texto» se extrae del PDF reconocido con `txtwrite`, sin repetir el OCR) `M`
+- [x] **T-1100-5** Selector de idiomas (varios a la vez) y descarga de portugués, francés, alemán, italiano y catalán desde `tessdata_fast` `M`
+- [x] **T-1100-6** Modelo rápido (incluido) o preciso (`tessdata_best`, se descarga por idioma) `S`
+- [ ] **T-1100-7** Pruebas con escaneos reales: calidad, velocidad y consumo de memoria. Con un escaneo simulado (texto con ñ, acentos, ruido y giro leve) los dos modelos reconocieron todo sin errores `S`
 
 ## 🎨 Versión 3.2.0 — Ajustes de imagen
 
