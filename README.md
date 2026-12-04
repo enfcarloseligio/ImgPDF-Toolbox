@@ -72,7 +72,7 @@ flowchart LR
 
 ### 📄 Herramientas PDF
 
-El menú agrupa las herramientas por tema: **Organizar**, **Maquetar**, **Convertir y optimizar**, **Anotar**, **Firmar y proteger** y **Privacidad**.
+El menú agrupa las herramientas por tema: **Organizar**, **Maquetar**, **Convertir y optimizar**, **Anotar**, **Firmar y proteger**, **Extraer** y **Privacidad**.
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
@@ -95,12 +95,14 @@ El menú agrupa las herramientas por tema: **Organizar**, **Maquetar**, **Conver
 | 🔐 Firmar y proteger | ⬛ **Testar** | Oculta datos con cuadros sobre un visor de páginas (negro puro por defecto, con color a elegir y resoluciones de hasta 600 DPI), con deshacer, zoom y copia de un cuadro a todas las páginas. El avance se guarda solo y se puede retomar. Exporta cada página como imagen (PNG o JPG), suelta o dentro de un PDF, por lo que el contenido tapado no se puede recuperar. |
 | 🔐 Firmar y proteger | 🔒 **Proteger** | Cifra con una contraseña de permisos y, si quieres, otra para abrir; decide si se puede imprimir, copiar, modificar o comentar. |
 | 🔐 Firmar y proteger | 🔓 **Desbloquear** | Quita restricciones de propietario o abre PDFs con contraseña conocida. |
+| 📤 Extraer | 🖼️ **Extraer imágenes** | Guarda las fotos, logotipos y escaneos incrustados en el PDF, en su resolución original y cada uno una sola vez aunque se repita: las JPEG tal cual están dentro (sin recomprimir) y las demás como PNG, con su transparencia. El panel cuenta las imágenes de cada PDF antes de procesar; las de menos de 50 px se pueden omitir. |
+| 📤 Extraer | 📝 **Extraer texto** | Guarda el texto de un PDF digital o ya pasado por OCR en un `.txt` (UTF-8), con las páginas rotuladas, o en un archivo por página. Avisa si un PDF casi no tiene texto (un escaneo) y sugiere el OCR. |
 | 🕵️ Privacidad | 🏷️ **Metadatos** | Muestra lo que guarda cada PDF (título, autor, programas, fechas, bloque XMP) y lo borra todo o edita solo los campos que cambies, sin reprocesar las páginas. Al guardar se descartan las copias antiguas que quedaban dentro del archivo. Avisa si un PDF/A dejaría de cumplir el estándar. |
 | 🕵️ Privacidad | 📎 **Aplanar** | Fija los formularios rellenados y, si quieres, las anotaciones (notas, resaltados, sellos, trazos) como parte de la página: se ven igual, pero ya no se pueden editar. Los enlaces se conservan. Antes muestra cuántos campos y anotaciones tiene cada PDF. |
 
 ### 🖼️ Herramientas de imágenes
 
-El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Ajustar**, **Componer** y **Anotar y ocultar**.
+El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Ajustar**, **Componer**, **Utilidades** y **Anotar y ocultar**.
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
@@ -119,6 +121,8 @@ El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Aju
 | 🧩 Componer | 🧱 **Mosaicos** | Corta cada imagen en piezas iguales (carrusel de 3, 2 × 2, 3 × 3 o columnas y filas a elegir), numeradas en orden de lectura; la vista previa muestra las líneas de corte. |
 | 🧩 Componer | 🎞️ **GIF animado** | Convierte una lista ordenada de imágenes en un GIF o WebP animado: duración de cada imagen, repetición, tamaño y fondo; la vista previa reproduce la animación. |
 | 🧩 Componer | 🔲 **Marco y esquinas** | Borde del color que elijas, esquinas redondeadas y sombra suave, en lote, con comparación «Antes / Después». |
+| 🧰 Utilidades | 🔬 **Comparar** | Compara la primera imagen con cada una de las demás y marca en rojo lo que cambió, con el porcentaje de píxeles distintos; sensibilidad exacta, normal (ignora el ruido de volver a guardar un JPG) o tolerante; solo las diferencias o las dos imágenes y las diferencias juntas. Si los tamaños no coinciden, escala la segunda. |
+| 🧰 Utilidades | 🧿 **Juego de iconos** | Desde un logotipo genera en una carpeta los iconos de un sitio web (`favicon.ico`, PNG, Apple, Android, `site.webmanifest` y las etiquetas del `<head>`), de Windows (`.ico` de 16 a 256 px), de las tiendas de apps y las fotos de perfil de redes; ajusta o recorta imágenes no cuadradas, con fondo y margen. Vista previa en círculo y a 48, 32 y 16 px. |
 | ✏️ Anotar y ocultar | 💧 **Marca texto / Marca imagen** | Las mismas marcas de agua, aplicadas a imágenes. |
 | ✏️ Anotar y ocultar | ⬛ **Testar** | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
 | ✏️ Anotar y ocultar | 📍 **Metadatos y GPS** | Muestra lo que guarda cada foto (ubicación, fecha de toma, cámara, número de serie, autor) y la guarda sin todos sus metadatos o solo sin la ubicación. Los JPG y WebP no se recomprimen y conservan su orientación y perfil de color; las fotos HEIC se guardan como JPG. |
@@ -269,8 +273,10 @@ ImgPDF-Toolbox/
 │   │   ├── pdf-metadata.js    #   Metadatos, formularios y anotaciones de PDF con pdf-lib
 │   │   ├── pdf-layout.js      #   Páginas por hoja, cuadernillo, márgenes y tamaño de página con pdf-lib
 │   │   ├── image-compose.js   #   Argumentos de Collage, Mosaicos, GIF animado y Marco
+│   │   ├── image-utilities.js #   Argumentos de Comparar y Juego de iconos
+│   │   ├── pdf-images.js      #   Lectura de las imágenes incrustadas en un PDF con pdf-lib
 │   │   ├── font-resolver.js   #   Variante de una fuente según peso y cursiva (familia, peso, ancho)
-│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, privacidad y maquetación de PDF, anotaciones, imágenes, composición, testado, firma, flujo, vista previa)
+│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, privacidad y maquetación de PDF, anotaciones, imágenes, composición, extracción y utilidades, testado, firma, flujo, vista previa)
 │   └── renderer/              # Interfaz (HTML, CSS y JS sin framework)
 │       ├── core/              #   Estado, iconos, layout por pasos, lotes, miniaturas de imágenes y de páginas de PDF, vistas previas, zoom, selector de color, editor de recorte, visor de páginas, panel de firma, utilidades, vistas
 │       ├── modules/           #   Una herramienta por archivo
@@ -295,8 +301,8 @@ ImgPDF-Toolbox/
 | 3.2.1 | 🔎 OCR: catálogo completo de idiomas con buscador | ✅ Publicada |
 | 3.3.0 | 🔒 Privacidad y metadatos: metadatos de PDF, EXIF y GPS de fotos, aplanar formularios | ✅ Publicada |
 | 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, cuadernillo, márgenes y tamaño de página; versión visible en la app | ✅ Publicada |
-| **3.5.0** | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | ✅ Publicada |
-| 3.6.0 | 🧰 Extracción y utilidades | 🔜 |
+| 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | ✅ Publicada |
+| **3.6.0** | 🧰 Extracción y utilidades: imágenes y texto de un PDF, comparar imágenes, juego de iconos | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 El plan detallado, tarea por tarea, está en [`docs/08_TAREAS.md`](docs/08_TAREAS.md).

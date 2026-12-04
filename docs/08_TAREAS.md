@@ -15,8 +15,8 @@
 
 ```mermaid
 flowchart LR
-  H["✅ 3.5.0<br/>Base actual"] --> I["🧰 3.6.0<br/>Extracción y utilidades"]
-  I --> J["🏁 4.0.0<br/>Consolidación"]
+  H["✅ 3.6.0<br/>Base actual"] --> J
+  J["🏁 4.0.0<br/>Consolidación"]
 ```
 
 | Versión | Tema | Motor principal | Estado |
@@ -30,7 +30,7 @@ flowchart LR
 | 3.3.0 | 🔒 Privacidad y metadatos | ImageMagick + Ghostscript + pdf-lib | ✅ Publicada |
 | 3.4.0 | 📐 Maquetación de PDF | pdf-lib + Ghostscript | ✅ Publicada |
 | 3.5.0 | 🧩 Composición de imágenes | ImageMagick | ✅ Publicada |
-| 3.6.0 | 🧰 Extracción y utilidades | Ghostscript + ImageMagick | 🔜 |
+| 3.6.0 | 🧰 Extracción y utilidades | pdf-lib + Ghostscript + ImageMagick | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
 ---
@@ -54,6 +54,7 @@ flowchart LR
 - ✅ **3.3.0** Privacidad: Metadatos del PDF (borrar o editar sin reprocesar, sin dejar copias antiguas), Metadatos y GPS de fotos (JPG y WebP sin recomprimir) y Aplanar formularios y anotaciones; cada herramienta muestra primero lo que guarda cada archivo
 - ✅ **3.4.0** Maquetación: Páginas por hoja (2 a 16, cuadernillo) y Márgenes y tamaño (recortar márgenes, A4/Carta…, agregar margen), con vista previa hoja por hoja; versión de la app visible en splash, cabecera y pie
 - ✅ **3.5.0** Composición: Collage y hoja de contactos, Mosaicos, GIF o WebP animado y Marco y esquinas, con vista previa
+- ✅ **3.6.0** Extracción y utilidades: Extraer imágenes y texto de un PDF, Comparar imágenes y Juego de iconos
 
 ---
 
@@ -143,10 +144,11 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 
 ## 🧰 Versión 3.6.0 — Extracción y utilidades
 
-- [ ] **T-1150-1** 🖼️ **Extraer imágenes de un PDF** `M`
-- [ ] **T-1150-2** 📝 **Extraer el texto de un PDF** (los que ya tienen capa de texto) — Ghostscript `txtwrite` `S`
-- [ ] **T-1150-3** 🔬 **Comparar dos imágenes** marcando diferencias `M`
-- [ ] **T-1150-4** 🧿 **Generar un juego de iconos** (favicon, apps, redes) `S`
+- [x] **T-1150-1** 🖼️ **Extraer imágenes de un PDF**: las JPEG sin recomprimir, el resto (Flate, con predictor PNG, paletas, máscaras y transparencia) como PNG; una vez por objeto; omite las menores de 50 px. No se extraen las imágenes «inline» del contenido de página ni los formatos fax, JBIG2 o LZW (se cuentan como no compatibles) `M`
+- [x] **T-1150-2** 📝 **Extraer el texto de un PDF** (los que ya tienen capa de texto) — Ghostscript `txtwrite`, un archivo o uno por página, aviso si no hay texto `S`
+- [x] **T-1150-3** 🔬 **Comparar dos imágenes** marcando diferencias: máscara de diferencia por canal con umbral y apertura morfológica (sin el código de salida de `compare`), porcentaje de píxeles distintos `M`
+- [x] **T-1150-4** 🧿 **Generar un juego de iconos** (sitio web con manifiesto y etiquetas, Windows, apps móviles, redes) `S`
+- [ ] **T-1150-5** 📄 Probar Extraer imágenes con PDFs reales del trabajo (escaneos, presentaciones exportadas, PDF con imágenes en CMYK) `S`
 
 ## 🏁 Versión 4.0.0 — Consolidación y madurez
 

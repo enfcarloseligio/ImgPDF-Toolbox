@@ -20,6 +20,7 @@ require('./src/ipc-pdf-layout');
 require('./src/ipc-annotations');
 require('./src/ipc-images');
 require('./src/ipc-compose');
+require('./src/ipc-utilities');
 require('./src/ipc-redact');
 require('./src/ipc-flow');
 require('./src/ipc-sign');

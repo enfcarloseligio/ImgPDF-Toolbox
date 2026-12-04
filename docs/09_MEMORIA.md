@@ -9,20 +9,29 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.5.0** (etiqueta `v3.5.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.5.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.6.0** (etiqueta `v3.6.0` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.6.0.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🧰 3.6.0 (extracción y utilidades) |
+| ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
-`3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
+`4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.6.0
+
+- 📤 Nuevo grupo **Extraer** en PDF y **Utilidades** en imágenes (`src/pdf-images.js`, `src/image-utilities.js`, `src/ipc-utilities.js`, ADR-022):
+  - 🖼️ **Extraer imágenes:** JPEG sin recomprimir, el resto a PNG con su transparencia; una vez por objeto; panel con el conteo por PDF.
+  - 📝 **Extraer texto:** `txtwrite` página por página; un `.txt` rotulado o uno por página; aviso si el PDF es un escaneo sin texto.
+  - 🔬 **Comparar:** la primera imagen contra cada una de las demás, diferencias en rojo y porcentaje; sensibilidad con limpieza del ruido de JPG.
+  - 🧿 **Juego de iconos:** sitio web (favicon, Apple, Android, manifiesto y etiquetas), Windows, apps móviles y redes.
+- 👁️ `createComposePreview` acepta `request` para usar otro canal de vista previa (`utility-preview`).
 
 ## ✅ Completado en 3.5.0
 
@@ -125,7 +134,7 @@ Ninguna en curso. Falta T-1100-7 (OCR con escaneos reales) y las pruebas manuale
 
 ## ➡️ Siguiente paso
 
-Probar con material real: collage y GIF con muchas fotos grandes (T-1140-5), un cuadernillo impreso (T-1130-4), fotos de teléfono (T-1120-4) y escaneos para el OCR (T-1100-7). Después iniciar 3.6.0 (extracción y utilidades: imágenes y texto de un PDF, comparar imágenes, juego de iconos).
+Probar con material real: Extraer imágenes con PDFs del trabajo (T-1150-5), collage y GIF con muchas fotos grandes (T-1140-5), un cuadernillo impreso (T-1130-4), fotos de teléfono (T-1120-4) y escaneos para el OCR (T-1100-7). Después iniciar 4.0.0 (consolidación). El aviso de CyberCapture de Avast en cada versión nueva se resuelve firmando el instalador (T-200-8).
 
 ## 🔄 Cómo mantener este archivo
 

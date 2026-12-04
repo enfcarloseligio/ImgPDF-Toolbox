@@ -43,6 +43,10 @@ const CATEGORIES = {
         { id: 'protect',          label: 'Proteger',     desc: 'Contraseña y permisos',           icon: 'lock' },
         { id: 'unlock',           label: 'Desbloquear',  desc: 'Elimina restricciones PDF',       icon: 'unlock' },
       ] },
+      { title: 'Extraer', modules: [
+        { id: 'extract-images',   label: 'Extraer imágenes', desc: 'Fotos y logos del PDF, sin recomprimir', icon: 'extract-images' },
+        { id: 'extract-text',     label: 'Extraer texto',    desc: 'El texto del PDF en un .txt', icon: 'text-file' },
+      ] },
       { title: 'Privacidad', modules: [
         { id: 'pdf-metadata',     label: 'Metadatos',    desc: 'Autor, programa y fechas',        icon: 'file-info' },
         { id: 'flatten',          label: 'Aplanar',      desc: 'Fija formularios y comentarios',  icon: 'layers' },
@@ -76,6 +80,10 @@ const CATEGORIES = {
         { id: 'tiles',            label: 'Mosaicos',     desc: 'Divide en piezas iguales',        icon: 'tiles' },
         { id: 'gif',              label: 'GIF animado',  desc: 'Animación con varias imágenes',   icon: 'film' },
         { id: 'frame-images',     label: 'Marco y esquinas', desc: 'Borde, esquinas y sombra',    icon: 'frame' },
+      ] },
+      { title: 'Utilidades', modules: [
+        { id: 'compare-images',   label: 'Comparar',     desc: 'Marca lo que cambió entre dos', icon: 'compare' },
+        { id: 'icon-set',         label: 'Juego de iconos', desc: 'Favicon, Windows, apps y redes', icon: 'app-icons' },
       ] },
       { title: 'Anotar y ocultar', modules: [
         { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },

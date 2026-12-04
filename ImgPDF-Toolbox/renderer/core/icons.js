@@ -22,6 +22,7 @@ const ICON_LIST = [
   'unlock', 'lock', 'key', 'clipboard-check', 'contrast', 'pages', 'ocr', 'flip-h', 'flip-v', 'sliders', 'focus',
   'map-pin', 'file-info', 'layers', 'nup', 'page-size',
   'collage', 'tiles', 'film', 'frame',
+  'extract-images', 'text-file', 'compare', 'app-icons',
   // Estado y avisos
   'check', 'check-circle', 'x-circle', 'alert', 'info', 'lightbulb', 'loader',
   // Opciones

@@ -206,6 +206,9 @@ const moduleMap = {
   // Privacidad
   'pdf-metadata':    renderPdfMetadata,
   'flatten':         renderFlatten,
+  // Extracción
+  'extract-images':  renderExtractImages,
+  'extract-text':    renderExtractText,
   // Herramientas de imagen
   'convert-images':  renderConvertImages,
   'crop-image':      renderCropImage,
@@ -219,6 +222,9 @@ const moduleMap = {
   'tiles':           renderTiles,
   'gif':             renderGif,
   'frame-images':    renderFrameImages,
+  // Utilidades de imagen
+  'compare-images':  renderCompareImages,
+  'icon-set':        renderIconSet,
   'compress-images': renderCompressImages,
   'remove-bg':       renderRemoveBg,
   // Testado de contenido (PDF e imagen)

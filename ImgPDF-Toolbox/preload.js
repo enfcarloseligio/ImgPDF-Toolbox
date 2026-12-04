@@ -63,6 +63,10 @@ contextBridge.exposeInMainWorld('api', {
   makeAnimation:         (opts)       => ipcRenderer.invoke('make-animation', opts),
   composePreview:        (opts)       => ipcRenderer.invoke('compose-preview', opts),
   frameImages:           (opts)       => ipcRenderer.invoke('frame-images', opts),
+  // Utilidades de imagen: comparar, juego de iconos y su vista previa
+  compareImages:         (opts)       => ipcRenderer.invoke('compare-images', opts),
+  makeIcons:             (opts)       => ipcRenderer.invoke('make-icons', opts),
+  utilityPreview:        (opts)       => ipcRenderer.invoke('utility-preview', opts),
   // Metadatos de imágenes: resumen (ubicación, cámara, autor…) y limpieza
   imageMetadata:         (file)       => ipcRenderer.invoke('image-metadata', file),
   cleanImageMetadata:    (opts)       => ipcRenderer.invoke('clean-image-metadata', opts),
@@ -117,6 +121,10 @@ contextBridge.exposeInMainWorld('api', {
   pdfDetails:            (file)       => ipcRenderer.invoke('pdf-details', file),
   pdfMetadata:           (opts)       => ipcRenderer.invoke('pdf-metadata', opts),
   flattenPdf:            (opts)       => ipcRenderer.invoke('flatten-pdf', opts),
+  // Extracción: imágenes incrustadas (con su resumen) y texto de un PDF
+  pdfImagesScan:         (file)       => ipcRenderer.invoke('pdf-images-scan', file),
+  extractPdfImages:      (opts)       => ipcRenderer.invoke('extract-pdf-images', opts),
+  extractPdfText:        (opts)       => ipcRenderer.invoke('extract-pdf-text', opts),
   // Maquetación: páginas por hoja y cuadernillo, márgenes y tamaño, y su vista previa
   pdfNup:                (opts)       => ipcRenderer.invoke('pdf-nup', opts),
   pdfPageFormat:         (opts)       => ipcRenderer.invoke('pdf-page-format', opts),
