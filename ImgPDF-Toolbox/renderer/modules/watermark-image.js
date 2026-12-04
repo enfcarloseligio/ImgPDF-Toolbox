@@ -187,7 +187,7 @@ async function renderWatermarkImage(ctx = {}) {
     updatePreview();
   });
   opacityNum.addEventListener('input', e => {
-    opacity = parseInt(e.target.value) || 70;
+    opacity = numInputValue(e.target, 70);
     opacityRange.value = opacity;
     saveModuleConfig('watermark-image', { opacity });
     updatePreview();
@@ -223,11 +223,11 @@ async function renderWatermarkImage(ctx = {}) {
   document.getElementById('position-section').style.display   = repeatMode === 'tile' ? 'none'  : 'block';
 
   document.getElementById('wmi-gap-h').addEventListener('input', e => {
-    repeatGapH = parseInt(e.target.value)||300;
+    repeatGapH = numInputValue(e.target, 300);
     saveModuleConfig('watermark-image',{repeatGapH}); updatePreview();
   });
   document.getElementById('wmi-gap-v').addEventListener('input', e => {
-    repeatGapV = parseInt(e.target.value)||200;
+    repeatGapV = numInputValue(e.target, 200);
     saveModuleConfig('watermark-image',{repeatGapV}); updatePreview();
   });
 
@@ -244,11 +244,11 @@ async function renderWatermarkImage(ctx = {}) {
   });
 
   document.getElementById('wmi-margin-x').addEventListener('input', e => {
-    marginX = parseInt(e.target.value)||40;
+    marginX = numInputValue(e.target, 40);
     saveModuleConfig('watermark-image',{marginX}); updatePreview();
   });
   document.getElementById('wmi-margin-y').addEventListener('input', e => {
-    marginY = parseInt(e.target.value)||30;
+    marginY = numInputValue(e.target, 30);
     saveModuleConfig('watermark-image',{marginY}); updatePreview();
   });
 

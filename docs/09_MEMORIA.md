@@ -9,20 +9,26 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **2.3.1** (etiqueta `v2.3.1` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 2.3.1.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **2.3.2** (etiqueta `v2.3.2` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 2.3.2.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🧽 2.3.2 (pulido menor) → 📄 3.0.0 (PDF esencial) |
+| ➡️ **Siguiente versión** | 📄 3.0.0 (PDF esencial) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
-`2.3.2` 🧽 pulido menor → `3.0.0` 📄 PDF esencial → `3.1.0` 🔎 OCR → `3.2.0` 🎨 ajustes de imagen → `3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
+`3.0.0` 📄 PDF esencial → `3.1.0` 🔎 OCR → `3.2.0` 🎨 ajustes de imagen → `3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick**. El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 2.3.2
+
+- 🔢 **Separar PDF** contaba 1 página en PDFs de varias (`magick identify` con ImageMagick 7.1.2); ahora cuenta con Ghostscript.
+- 🧽 **Las 11 mejoras menores** de la revisión externa: estado de herramientas tras instalar, Rotar imagen sin «Páginas a rotar», campos numéricos que aceptan 0 y respetan sus límites, Foliar con Google Fonts, textos con comillas, validación de rangos en Separar, calidad estándar en IMG → PDF, Estándares PDF con teclado, descripciones e iconos uniformes.
+- 🧪 Probado en la app real con un script de Playwright (fuera del repositorio): sin errores de consola.
 
 ## ✅ Completado en 2.3.1
 
@@ -44,7 +50,7 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
 ## 🎯 Tarea actual
 
-**2.3.2 (pulido menor):** se pidió a una revisión externa una lista de mejoras menores; falta decidir cuáles entran (T-182-2). Sigue pendiente la instalación limpia en un equipo sin las herramientas (T-182-1).
+**3.0.0 (PDF esencial):** empieza por T-190-0, reorganizar el menú PDF por temas. Las pruebas manuales pendientes están en [08_TAREAS](08_TAREAS.md#-pruebas-manuales-pendientes).
 
 ## ⚠️ Problemas y límites conocidos
 
@@ -65,7 +71,7 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
 ## ➡️ Siguiente paso
 
-Elegir las mejoras menores de la 2.3.2 y cerrarla. Luego iniciar 3.0.0 con la reorganización del menú PDF (T-190-0).
+Iniciar 3.0.0 con la reorganización del menú PDF (T-190-0) y el componente de miniaturas de páginas (T-190-1).
 
 ## 🔄 Cómo mantener este archivo
 

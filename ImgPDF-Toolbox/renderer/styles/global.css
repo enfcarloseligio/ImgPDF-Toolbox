@@ -507,7 +507,7 @@ code {
 /* Foco de teclado visible en todos los controles interactivos */
 .btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-accent:focus-visible,
 .btn-danger:focus-visible, .btn-open-dir:focus-visible, .opt-btn:focus-visible,
-.card-btn:focus-visible, .btn-back:focus-visible {
+.card-btn:focus-visible, .btn-back:focus-visible, .standard-row:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }

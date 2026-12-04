@@ -15,7 +15,7 @@ const {
   findGhostscript,
   getUniqueFilePath,
 } = require('./process-runner');
-const { countUnits, createProgress, runGsWithProgress } = require('./progress');
+const { countPdfPages, countUnits, createProgress, runGsWithProgress } = require('./progress');
 const { PDFDocument, degrees } = require('pdf-lib');
 const { rotateJpegBuffer } = require('./lossless-rotate');
 
@@ -58,10 +58,11 @@ ipcMain.handle('merge-pdfs', async (event, { files, outputDir }) => {
 
 // ── Info de PDF ──────────────────────────────────────────────────────────────
 
+// Las páginas se cuentan con Ghostscript, como en el resto de herramientas: `magick identify`
+// devuelve 1 en PDFs de varias páginas con ImageMagick 7.1.2.
 ipcMain.handle('get-pdf-info', async (_, file) => {
   try {
-    const out = await run(`magick identify -ping -format "%n " "${file}"`);
-    const pages = parseInt(out.trim().split(/\s+/)[0], 10) || 0;
+    const pages = await countPdfPages(findGhostscript(), file);
     return { ok: true, pages };
   } catch (e) {
     return { ok: false, error: e.toString() };

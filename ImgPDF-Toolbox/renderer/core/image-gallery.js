@@ -187,7 +187,3 @@ function markOddOrientation(list) {
   });
 }
 
-// Escapa un texto para usarlo dentro de un atributo HTML.
-function escapeAttr(text) {
-  return String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-}

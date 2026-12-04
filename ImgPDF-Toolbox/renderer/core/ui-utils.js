@@ -32,6 +32,21 @@ function dirname(filePath) {
   return norm.substring(0, norm.lastIndexOf('/'));
 }
 
+// Escapa un texto para usarlo dentro de un atributo HTML (p. ej. value="…" con comillas).
+function escapeAttr(text) {
+  return String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+// Valor de un <input type="number">: acepta 0, acota a sus atributos min y max y, si el
+// campo está vacío o no es un número, devuelve el valor por defecto.
+function numInputValue(input, fallback) {
+  const value = parseFloat(input.value);
+  if (Number.isNaN(value)) return fallback;
+  const min = input.min === '' ? -Infinity : parseFloat(input.min);
+  const max = input.max === '' ?  Infinity : parseFloat(input.max);
+  return Math.min(max, Math.max(min, value));
+}
+
 // ── Persistencia de configuración por módulo ────────────────────────────────
 
 async function saveModuleConfig(moduleId, config) {
@@ -543,7 +558,7 @@ function buildFontPicker(opts) {
       const select = document.getElementById(`${opts.pickerId}-select`);
       const renderOptions = list => {
         select.innerHTML = '<option value="">Predeterminada (Arial)</option>' +
-          list.map(f => `<option value="${f.path}"${f.path === current ? ' selected' : ''}>${f.name}</option>`).join('');
+          list.map(f => `<option value="${escapeAttr(f.path)}"${f.path === current ? ' selected' : ''}>${f.name}</option>`).join('');
         if (!current) select.value = '';
       };
       renderOptions(fonts);
@@ -597,12 +612,12 @@ function buildFontPicker(opts) {
       const dl = await window.api.downloadGoogleFont({ family, weight: opts.getFontWeight ? opts.getFontWeight() : opts.fontWeight });
       if (dl.ok) {
         opts.onFontPath(dl.path);
-        statusEl.textContent = `✓ ${family} lista`;
+        statusEl.innerHTML = iconLabel('check-circle', `${escapeAttr(family)} lista`, 14);
         statusEl.style.color = 'var(--success)';
         notify.success(`Fuente "${family}" cargada.`);
         if (opts.onPreview) opts.onPreview();
       } else {
-        statusEl.textContent = '✗ Error';
+        statusEl.innerHTML = iconLabel('x-circle', 'Error', 14);
         statusEl.style.color = 'var(--error)';
         notify.error(dl.error || `No se pudo cargar "${family}".`);
       }

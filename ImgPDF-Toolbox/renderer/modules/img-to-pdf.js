@@ -9,7 +9,7 @@ async function renderImgToPdf(ctx = {}) {
   // ── Estado y configuración del módulo ────────────────────────────────────────
   // «single» (booleano) es el formato de configuración anterior: se traduce a «mode»
   const cfg = await loadModuleConfig('img-to-pdf', { quality: 100, mode: null, single: false, rangeSize: 2 });
-  let files = [], quality = cfg.quality, rangeSize = cfg.rangeSize;
+  let files = [], quality = snapQuality(cfg.quality), rangeSize = cfg.rangeSize;
   let mode = cfg.mode || (cfg.single ? 'all' : 'each');   // each | all | range
   const grouped = () => mode !== 'each';                  // El orden de la lista importa
   let lastOutputs = [];   // PDFs generados en la última ejecución (para continuar en PDF → IMG)
@@ -18,10 +18,10 @@ async function renderImgToPdf(ctx = {}) {
   const ws = document.getElementById('workspace');
   ws.innerHTML = `<div class="module">
     <div class="module-title">${icon('image-file',22)} Imágenes → PDF</div>
+    <p class="module-desc">Convierte imágenes en PDF: uno por imagen, todas en un solo documento o agrupadas de N en N, en el orden de la lista.</p>
     <div class="option-group">
       <label>Calidad</label>
       <div class="option-row" id="q-row"></div>
-      <p class="option-hint">Original conserva los píxeles exactos de la imagen sin recomprimir (el PDF puede pesar más). Las demás aplican compresión JPEG proporcional.</p>
     </div>
     <div class="option-group">
       <label>Resultado</label>
@@ -46,13 +46,12 @@ async function renderImgToPdf(ctx = {}) {
   organizeModule(ws);
 
   // ── Opciones de configuración ────────────────────────────────────────────────
-  optButtons(document.getElementById('q-row'), [
-    { label: '100% — Original (sin pérdida)', value: 100 },
-    { label: '75% — Alta',    value: 75  },
-    { label: '50% — Media',   value: 50  },
-    { label: '25% — Baja',    value: 25  },
-  ], quality, v => { quality = v; },
-  v => saveModuleConfig('img-to-pdf', { quality: v }));
+  // Niveles estándar; aquí el 100 % inserta la imagen sin recomprimir (píxeles exactos)
+  const i2pQualityOptions = qualityOptions().map(o => o.value === 100
+    ? { ...o, hint: '100% — Sin recomprimir: conserva los píxeles exactos de la imagen (el PDF puede pesar más).' }
+    : { ...o, hint: `${o.hint} Se aplica compresión JPEG.` });
+  profilePicker(document.getElementById('q-row'), i2pQualityOptions, quality, v => { quality = v; },
+    v => saveModuleConfig('img-to-pdf', { quality: v }));
 
   // Un PDF por imagen, todas unidas en uno o un PDF por cada N imágenes (en el orden de la lista)
   const size = () => Math.max(1, parseInt(rangeSize, 10) || 1);

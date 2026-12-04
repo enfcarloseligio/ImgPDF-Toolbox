@@ -172,7 +172,7 @@ async function renderFolio() {
           <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem">
             <label style="font-size:0.82rem;color:var(--text)">Etiqueta:</label>
             <input type="text" id="folio-label" class="num-input"
-              style="width:140px;text-align:left" value="${prefix || 'Página'}"
+              style="width:140px;text-align:left" value="${escapeAttr(prefix || 'Página')}"
               placeholder="Página">
           </div>
         </div>`;
@@ -189,10 +189,10 @@ async function renderFolio() {
           <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
             <label style="font-size:0.82rem">Etiqueta:</label>
             <input type="text" id="folio-label" class="num-input"
-              style="width:120px;text-align:left" value="${prefix || 'Página'}" placeholder="Página">
+              style="width:120px;text-align:left" value="${escapeAttr(prefix || 'Página')}" placeholder="Página">
             <label style="font-size:0.82rem">Separador:</label>
             <input type="text" id="folio-sep" class="num-input"
-              style="width:60px;text-align:left" value="${suffix || 'de'}" placeholder="de">
+              style="width:60px;text-align:left" value="${escapeAttr(suffix || 'de')}" placeholder="de">
           </div>
         </div>`;
       document.getElementById('folio-label').addEventListener('input', e => {
@@ -209,7 +209,7 @@ async function renderFolio() {
           <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
             <label style="font-size:0.82rem">Etiqueta:</label>
             <input type="text" id="folio-label" class="num-input"
-              style="width:120px;text-align:left" value="${prefix || 'FOLIO:'}" placeholder="FOLIO:">
+              style="width:120px;text-align:left" value="${escapeAttr(prefix || 'FOLIO:')}" placeholder="FOLIO:">
             <label style="font-size:0.82rem">Inicio:</label>
             <input type="number" id="folio-start" class="num-input"
               style="width:80px" value="${startNum}" min="0">
@@ -222,10 +222,10 @@ async function renderFolio() {
         prefix = e.target.value; saveModuleConfig('folio', { prefix }); updatePreview();
       });
       document.getElementById('folio-start').addEventListener('input', e => {
-        startNum = parseInt(e.target.value) || 1; saveModuleConfig('folio', { startNum }); updatePreview();
+        startNum = numInputValue(e.target, 1); saveModuleConfig('folio', { startNum }); updatePreview();
       });
       document.getElementById('folio-digits').addEventListener('input', e => {
-        digits = parseInt(e.target.value) || 5; saveModuleConfig('folio', { digits }); updatePreview();
+        digits = numInputValue(e.target, 5); saveModuleConfig('folio', { digits }); updatePreview();
       });
 
     } else if (mode === 'folio-prefijo') {
@@ -235,13 +235,13 @@ async function renderFolio() {
           <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
             <label style="font-size:0.82rem">Prefijo:</label>
             <input type="text" id="folio-prefix" class="num-input"
-              style="width:160px;text-align:left" value="${prefix || 'DGCES-DEF-'}" placeholder="DGCES-DEF-">
+              style="width:160px;text-align:left" value="${escapeAttr(prefix || 'DGCES-DEF-')}" placeholder="DGCES-DEF-">
             <label style="font-size:0.82rem">Sep.:</label>
             <input type="text" id="folio-sep-char" class="num-input"
-              style="width:50px;text-align:left" value="${separator || '-'}">
+              style="width:50px;text-align:left" value="${escapeAttr(separator || '-')}">
             <label style="font-size:0.82rem">Sufijo:</label>
             <input type="text" id="folio-suffix" class="num-input"
-              style="width:100px;text-align:left" value="${suffix || '-2026'}" placeholder="-2026">
+              style="width:100px;text-align:left" value="${escapeAttr(suffix || '-2026')}" placeholder="-2026">
             <label style="font-size:0.82rem">Inicio:</label>
             <input type="number" id="folio-start" class="num-input"
               style="width:75px" value="${startNum}" min="1">
@@ -253,8 +253,8 @@ async function renderFolio() {
       document.getElementById('folio-prefix').addEventListener('input',   e => { prefix = e.target.value;    saveModuleConfig('folio',{prefix});    updatePreview(); });
       document.getElementById('folio-sep-char').addEventListener('input', e => { separator = e.target.value; saveModuleConfig('folio',{separator}); updatePreview(); });
       document.getElementById('folio-suffix').addEventListener('input',   e => { suffix = e.target.value;    saveModuleConfig('folio',{suffix});    updatePreview(); });
-      document.getElementById('folio-start').addEventListener('input',    e => { startNum = parseInt(e.target.value)||1; saveModuleConfig('folio',{startNum}); updatePreview(); });
-      document.getElementById('folio-digits').addEventListener('input',   e => { digits = parseInt(e.target.value)||5;   saveModuleConfig('folio',{digits});   updatePreview(); });
+      document.getElementById('folio-start').addEventListener('input',    e => { startNum = numInputValue(e.target, 1); saveModuleConfig('folio',{startNum}); updatePreview(); });
+      document.getElementById('folio-digits').addEventListener('input',   e => { digits = numInputValue(e.target, 5);   saveModuleConfig('folio',{digits});   updatePreview(); });
 
     } else if (mode === 'folio-abierto') {
       el.innerHTML = `
@@ -265,7 +265,7 @@ async function renderFolio() {
             <label style="font-size:0.82rem">Plantilla:</label>
             <input type="text" id="folio-template" class="num-input"
               style="width:220px;text-align:left"
-              value="${prefix || 'EXP-{n}-2026'}" placeholder="EXP-{n}-2026">
+              value="${escapeAttr(prefix || 'EXP-{n}-2026')}" placeholder="EXP-{n}-2026">
             <label style="font-size:0.82rem">Inicio:</label>
             <input type="number" id="folio-start" class="num-input"
               style="width:75px" value="${startNum}" min="1">
@@ -278,10 +278,10 @@ async function renderFolio() {
         prefix = e.target.value; saveModuleConfig('folio',{prefix}); updatePreview();
       });
       document.getElementById('folio-start').addEventListener('input', e => {
-        startNum = parseInt(e.target.value)||1; saveModuleConfig('folio',{startNum}); updatePreview();
+        startNum = numInputValue(e.target, 1); saveModuleConfig('folio',{startNum}); updatePreview();
       });
       document.getElementById('folio-digits').addEventListener('input', e => {
-        digits = parseInt(e.target.value)||5; saveModuleConfig('folio',{digits}); updatePreview();
+        digits = numInputValue(e.target, 5); saveModuleConfig('folio',{digits}); updatePreview();
       });
 
     } else if (mode === 'recibido') {
@@ -293,7 +293,7 @@ async function renderFolio() {
           <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
             <label style="font-size:0.82rem">Etiqueta:</label>
             <input type="text" id="folio-label" class="num-input"
-              style="width:130px;text-align:left" value="${prefix || 'RECIBIDO:'}" placeholder="RECIBIDO:">
+              style="width:130px;text-align:left" value="${escapeAttr(prefix || 'RECIBIDO:')}" placeholder="RECIBIDO:">
           </div>
           <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
             <label style="font-size:0.82rem">Formato de fecha:</label>
@@ -362,7 +362,6 @@ async function renderFolio() {
       pickerId: 'folio-font-picker', fontSource, getFontWeight: () => fontWeight,
       systemFonts, gfCatalog,
       onFontPath: p => { fontPath = p; updatePreview(); },
-    onFontChosen: syncStyleFromFont,
       onFontChosen: syncStyleFromFont,
       onFontsLoaded: f => { systemFonts.length = 0; systemFonts.push(...f); },
       onPreview: updatePreview,
@@ -383,19 +382,26 @@ async function renderFolio() {
   });
 
   document.getElementById('folio-size').addEventListener('input', e => {
-    fontSize = parseInt(e.target.value)||36; saveModuleConfig('folio',{fontSize}); updatePreview();
+    fontSize = numInputValue(e.target, 36); saveModuleConfig('folio',{fontSize}); updatePreview();
   });
+  // Con Google Fonts, cambiar el peso vuelve a cargar la variante de la familia elegida
   document.getElementById('folio-weight').addEventListener('change', e => {
-    fontWeight = parseInt(e.target.value); saveModuleConfig('folio',{fontWeight}); updatePreview();
+    fontWeight = parseInt(e.target.value); saveModuleConfig('folio',{fontWeight});
+    const familyInput = document.getElementById('folio-font-picker-gf-family');
+    if (fontSource === 'google' && familyInput && familyInput.value.trim()) {
+      document.getElementById('folio-font-picker-gf-load').click();
+    } else {
+      updatePreview();
+    }
   });
   document.getElementById('folio-color').addEventListener('input', e => {
     color = e.target.value; saveModuleConfig('folio',{color}); updatePreview();
   });
   document.getElementById('folio-margin-x').addEventListener('input', e => {
-    marginX = parseInt(e.target.value)||40; saveModuleConfig('folio',{marginX}); updatePreview();
+    marginX = numInputValue(e.target, 40); saveModuleConfig('folio',{marginX}); updatePreview();
   });
   document.getElementById('folio-margin-y').addEventListener('input', e => {
-    marginY = parseInt(e.target.value)||30; saveModuleConfig('folio',{marginY}); updatePreview();
+    marginY = numInputValue(e.target, 30); saveModuleConfig('folio',{marginY}); updatePreview();
   });
 
   // ── Posición ────────────────────────────────────────────────────────────────

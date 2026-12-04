@@ -15,8 +15,7 @@
 
 ```mermaid
 flowchart LR
-  A["✅ 2.3.1<br/>Base actual"] --> B["🧽 2.3.2<br/>Pulido menor"]
-  B --> C["📄 3.0.0<br/>PDF esencial"]
+  B["✅ 2.3.2<br/>Base actual"] --> C["📄 3.0.0<br/>PDF esencial"]
   C --> D["🔎 3.1.0<br/>OCR"]
   D --> E["🎨 3.2.0<br/>Ajustes de imagen"]
   E --> F["🔒 3.3.0<br/>Privacidad y metadatos"]
@@ -30,7 +29,7 @@ flowchart LR
 |---|---|---|---|
 | 2.3.0 | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas, Rotar sin pérdida | Ghostscript + ImageMagick | ✅ Publicada |
 | 2.3.1 | 🩹 Estabilización: detección de ImageMagick tras instalarlo | — | ✅ Publicada |
-| 2.3.2 | 🧽 Pulido menor | — | 🔜 |
+| 2.3.2 | 🧽 Pulido menor y conteo de páginas en Separar PDF | — | ✅ Publicada |
 | 3.0.0 | 📄 PDF esencial | Ghostscript | 🔜 |
 | 3.1.0 | 🔎 OCR (texto buscable) | Ghostscript (Tesseract integrado) | 🔜 |
 | 3.2.0 | 🎨 Ajustes de imagen | ImageMagick | 🔜 |
@@ -53,6 +52,7 @@ flowchart LR
 - ✅ **2.2.3** Validación de Ghostscript tras instalar, aviso de reinicio, iconos más definidos
 - ✅ **2.3.0** Quitar fondo avanzado, miniaturas, vistas previas, modo Canvas, perfiles de DPI y calidad, Rotar sin pérdida
 - ✅ **2.3.1** Detección de ImageMagick tras instalarlo desde la app, sin reiniciar el equipo
+- ✅ **2.3.2** Conteo de páginas correcto en Separar PDF, validaciones de rangos y números, Estándares PDF con teclado y uniformidad de textos e iconos
 
 ---
 
@@ -63,15 +63,29 @@ flowchart LR
 
 ## 🧽 Versión 2.3.2 — Pulido menor (parche)
 
-- [ ] **T-182-1** Recorrer lo que quedó sin probar con mouse real y con el Explorador `S`
-  - [ ] Pincel de Quitar fondo (restaurar y borrar)
-  - [ ] Arrastrar para reordenar miniaturas en IMG → PDF
-  - [ ] Selector Contenedor / Canvas en distintos anchos
-  - [ ] Soltar archivos desde el Explorador de Windows
-  - [ ] Instalación limpia en un equipo sin Ghostscript ni ImageMagick (valida la corrección de la 2.3.1 sin reiniciar)
-- [ ] **T-182-2** Mejoras menores propuestas en la revisión externa de la 2.3.1 (por definir) `M`
-- [ ] **T-182-3** Publicar el Release de GitHub con notas `S` — decisión del autor
-- [ ] **T-182-4** Verificar el icono de la aplicación en el menú Inicio tras una instalación real `S`
+- [x] **T-182-2** Mejoras menores de la revisión externa de la 2.3.1 (las 11, verificadas en el código y probadas en la app) `M`
+  - [x] Tras instalar desde la pantalla de inicio, la cabecera y «Actualizar» reflejan la herramienta instalada
+  - [x] Rotar en modo imagen no muestra «Páginas a rotar»
+  - [x] Campos numéricos aceptan 0 y se acotan a su mínimo y máximo (`numInputValue`): margen 0 en Foliar y Marca de imagen
+  - [x] Foliar: sin `onFontChosen` duplicado; cambiar el peso recarga la variante de Google Fonts
+  - [x] Textos con comillas se conservan al reabrir (`escapeAttr`); el color libre desmarca el predefinido en Marca de texto
+  - [x] Separar PDF rechaza página 0, rangos invertidos y páginas fuera del documento
+  - [x] IMG → PDF usa el selector de calidad estándar
+  - [x] Estándares PDF se maneja con teclado (Tab, flechas, Enter y Espacio)
+  - [x] Descripción en PDF → IMG, IMG → PDF y Separar; icono correcto en «Actualizar dependencias»; iconos SVG en lugar de ✓ ✗ ⚠
+- [x] **T-182-5** Separar PDF contaba 1 página en PDFs de varias: usaba `magick identify`, que con ImageMagick 7.1.2 devuelve 1 (en un PDF real de 37 páginas). Ahora cuenta con Ghostscript, como el resto de herramientas `S`
+
+## 🧪 Pruebas manuales pendientes
+
+Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
+
+- [ ] **T-P-1** Pincel de Quitar fondo (restaurar y borrar)
+- [ ] **T-P-2** Arrastrar para reordenar miniaturas en IMG → PDF
+- [ ] **T-P-3** Selector Contenedor / Canvas en distintos anchos
+- [ ] **T-P-4** Soltar archivos desde el Explorador de Windows
+- [ ] **T-P-5** Instalación limpia en un equipo sin Ghostscript ni ImageMagick (valida la corrección de la 2.3.1 sin reiniciar)
+- [ ] **T-P-6** Icono de la aplicación en el menú Inicio tras una instalación real
+- [ ] **T-P-7** Publicar el Release de GitHub con notas — decisión del autor
 
 ## 📄 Versión 3.0.0 — PDF esencial
 

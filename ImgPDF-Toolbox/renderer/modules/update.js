@@ -13,7 +13,7 @@ function renderUpdate() {
   const ws = document.getElementById('workspace');
 
   ws.innerHTML = `<div class="module">
-    <div class="module-title">${icon('rotate',22)} Actualizar dependencias</div>
+    <div class="module-title">${icon('update',22)} Actualizar dependencias</div>
     <p class="module-desc">Compara las versiones instaladas de ImageMagick y Ghostscript con las últimas publicadas oficialmente.</p>
 
     <div class="update-card">

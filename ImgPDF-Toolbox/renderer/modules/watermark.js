@@ -55,7 +55,7 @@ async function renderWatermark(ctx = {}) {
       <label>Texto de la marca</label>
       <input type="text" id="wm-text" class="num-input"
         style="width:100%;text-align:left;font-size:0.9rem"
-        value="${text}" placeholder="Escribe el texto de la marca...">
+        value="${escapeAttr(text)}" placeholder="Escribe el texto de la marca...">
       <div class="option-row" id="shortcut-row" style="margin-top:0.5rem"></div>
     </div>
 
@@ -235,7 +235,7 @@ async function renderWatermark(ctx = {}) {
   // ── Controles numéricos y sincronización ────────────────────────────────────
   const bindNum = (id, setter, key) => {
     document.getElementById(id)?.addEventListener('input', e => {
-      const v = parseInt(e.target.value) || 0;
+      const v = numInputValue(e.target, 0);
       setter(v);
       saveModuleConfig('watermark', { [key]: v });
       updatePreview();
@@ -259,20 +259,24 @@ async function renderWatermark(ctx = {}) {
   });
 
   // ── Color ───────────────────────────────────────────────────────────────────
-  optButtons(document.getElementById('color-row'), [
+  const colorPresets = [
     { swatch: true, label: 'Rojo',  value: '#FF0000' },
     { swatch: true, label: 'Azul',  value: '#0A66C2' },
     { swatch: true, label: 'Negro', value: '#000000' },
     { swatch: true, label: 'Gris',  value: '#475569' },
-  ], color, val => {
+  ];
+  optButtons(document.getElementById('color-row'), colorPresets, color, val => {
     color = val;
     document.getElementById('wm-color').value = val;
     saveModuleConfig('watermark', { color: val });
     updatePreview();
   });
 
+  // Un color libre deja sin marcar los predefinidos, salvo que coincida con uno de ellos
   document.getElementById('wm-color').addEventListener('input', e => {
     color = e.target.value;
+    document.querySelectorAll('#color-row .opt-btn').forEach((b, i) =>
+      b.classList.toggle('active', colorPresets[i].value.toLowerCase() === color.toLowerCase()));
     saveModuleConfig('watermark', { color });
     updatePreview();
   });

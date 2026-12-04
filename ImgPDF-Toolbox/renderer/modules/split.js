@@ -14,6 +14,7 @@ function renderSplit() {
 
   ws.innerHTML = `<div class="module">
     <div class="module-title">${icon('scissors',22)} Separar PDF</div>
+    <p class="module-desc">Divide un PDF en varios archivos: una página por archivo, bloques de tamaño fijo o los rangos que indiques. El archivo original no se modifica.</p>
 
     ${fileZoneHtml({ zone: 'zone-spl', pick: 'pick-split', clear: 'clear-split', list: 'split-file', kind: 'pdf', multiple: false })}
 
@@ -76,7 +77,7 @@ function renderSplit() {
     const countEl = document.getElementById('calc-pages');
 
     if (!info.ok || info.pages === 0) {
-      countEl.textContent = '✗ Error al leer PDF';
+      countEl.innerHTML = iconLabel('x-circle', 'Error al leer PDF', 14);
       countEl.style.color = 'var(--error)';
       notify.error('No se pudo leer la información del PDF. Verifica que no esté protegido.');
       return;
@@ -84,9 +85,10 @@ function renderSplit() {
 
     totalPages   = info.pages;
     customRanges = `1-${totalPages}`;
-    countEl.textContent = `✓ ${totalPages} páginas detectadas`;
+    const pagesText = totalPages === 1 ? '1 página detectada' : `${totalPages} páginas detectadas`;
+    countEl.innerHTML = iconLabel('check-circle', pagesText, 14);
     countEl.style.color = 'var(--success)';
-    notify.info(`PDF cargado: ${totalPages} páginas detectadas.`);
+    notify.info(`PDF cargado: ${pagesText}.`);
 
     renderOpts();
     updateSummary();
@@ -111,7 +113,7 @@ function renderSplit() {
       el.innerHTML = `<div class="range-row" style="flex-direction:column;align-items:flex-start;gap:0.4rem">
         <span style="font-size:0.8rem;color:var(--text-muted)">Separa rangos con comas. Ej: 1-15, 16-30, 31</span>
         <input type="text" class="num-input" style="width:100%;text-align:left" id="cranges"
-          value="${customRanges}" placeholder="Ej: 1-15, 16-30, 31">
+          value="${escapeAttr(customRanges)}" placeholder="Ej: 1-15, 16-30, 31">
       </div>`;
       document.getElementById('cranges').addEventListener('input', e => {
         customRanges = e.target.value;
@@ -137,13 +139,21 @@ function renderSplit() {
     } else {
       const parts = customRanges.split(',').map(s => s.trim()).filter(s => s);
       if (!parts.length) {
-        html += `<span style="color:var(--error)">⚠ Ingresa al menos un rango válido.</span>`;
+        html += `<span style="color:var(--error)">${iconLabel('alert', 'Ingresa al menos un rango válido.', 14)}</span>`;
         valid = false;
       } else {
-        // Valida el formato de los rangos antes de ejecutar
+        // Valida el formato y los límites de cada rango: del 1 al total de páginas, inicio ≤ fin
         const bad = parts.filter(p => !/^\d+(-\d+)?$/.test(p));
+        const outOfRange = parts.filter(p => {
+          if (bad.includes(p)) return false;
+          const [first, last = first] = p.split('-').map(Number);
+          return first < 1 || last < first || last > totalPages;
+        });
         if (bad.length) {
-          html += `<span style="color:var(--error)">⚠ Formato inválido: ${bad.join(', ')}. Usa números como 5 o rangos como 1-10.</span>`;
+          html += `<span style="color:var(--error)">${iconLabel('alert', `Formato inválido: ${escapeAttr(bad.join(', '))}. Usa números como 5 o rangos como 1-10.`, 14)}</span>`;
+          valid = false;
+        } else if (outOfRange.length) {
+          html += `<span style="color:var(--error)">${iconLabel('alert', `Fuera del documento: ${escapeAttr(outOfRange.join(', '))}. Usa páginas del 1 al ${totalPages}, con el inicio menor o igual que el final.`, 14)}</span>`;
           valid = false;
         } else {
           html += `↳ Se extraerán <strong>${parts.length} documentos</strong> según los rangos definidos.`;

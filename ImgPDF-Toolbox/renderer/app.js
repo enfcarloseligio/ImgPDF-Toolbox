@@ -60,6 +60,7 @@ async function runSplash() {
 function updateScanStep(id, ok, version) {
   const el = document.getElementById(id);
   if (!el) return;
+  el.classList.remove('ok', 'warn');
   el.classList.add(ok ? 'ok' : 'warn');
   el.querySelector('.scan-icon').innerHTML = icon(ok ? 'check-circle' : 'alert', 22);
   el.querySelector('.scan-icon').classList.remove('spinning');
@@ -98,13 +99,18 @@ async function installToolAction(tool, btnId, scanId) {
   const btn = document.getElementById(btnId);
   btn.textContent = 'Instalando...'; btn.disabled = true;
   const res = await window.api.installTool(tool);
+  const toolName = tool === 'imagemagick' ? 'ImageMagick' : 'Ghostscript';
   if (res.ok) {
-    updateScanStep(scanId, true, 'instalado');
+    // Vuelve a consultar las herramientas para que la cabecera y «Actualizar» reflejen la instalación
+    const tools = await window.api.checkTools();
+    setTools(tools);
+    const version = tool === 'imagemagick' ? tools.imVersion : tools.gsVersion;
+    updateScanStep(scanId, true, version || 'instalado');
     btn.innerHTML = iconLabel('check', 'Listo', 14);
-    notify.success(`${tool} instalado correctamente.`);
+    notify.success(`${toolName} instalado correctamente.`);
   } else {
     btn.textContent = 'Error'; btn.disabled = false;
-    notify.error(`Fallo al instalar ${tool}.`);
+    notify.error(`Fallo al instalar ${toolName}.`);
     // El asistente terminó pero no se detectó la herramienta: suele resolverse reiniciando
     if (res.cancelled) {
       document.getElementById('install-restart').style.cssText = 'display:flex;flex-direction:column;gap:0.5rem';
@@ -155,9 +161,9 @@ function updateStatusBadge() {
   }
 
   document.getElementById('tools-status').title = [
-    `ImageMagick: ${t.imageMagick ? '✓ ' + t.imVersion : '✗ No detectado'}`,
-    `Ghostscript:  ${t.ghostscript ? '✓ ' + t.gsVersion : '✗ No detectado'}`,
-    `winget:       ${t.winget      ? '✓ Disponible'     : '✗ No disponible'}`,
+    `ImageMagick: ${t.imageMagick ? t.imVersion : 'No detectado'}`,
+    `Ghostscript: ${t.ghostscript ? t.gsVersion : 'No detectado'}`,
+    `winget: ${t.winget ? 'Disponible' : 'No disponible'}`,
   ].join('\n');
 }
 

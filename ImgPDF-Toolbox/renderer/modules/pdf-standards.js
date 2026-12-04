@@ -122,7 +122,7 @@ async function renderPdfStandards() {
     <!-- Selector de estándar -->
     <div class="option-group wide">
       <label>Selecciona el estándar de destino</label>
-      <div class="standards-grid" id="standards-grid"></div>
+      <div class="standards-grid" id="standards-grid" role="radiogroup" aria-label="Estándar PDF"></div>
     </div>
 
     <!-- Panel de información del estándar seleccionado -->
@@ -143,13 +143,27 @@ async function renderPdfStandards() {
   organizeModule(ws);
 
   // ── Renderizar grid de estándares ───────────────────────────────────────────
-  function renderStandardsGrid() {
+  // Cada tarjeta es una opción de un grupo de radio: se alcanza con Tab y se elige con
+  // Enter o Espacio; las flechas recorren las opciones. Tras elegir con el teclado el foco
+  // vuelve a la tarjeta elegida (el grid se vuelve a dibujar).
+  function renderStandardsGrid(focusSelected = false) {
     const grid = document.getElementById('standards-grid');
     grid.innerHTML = '';
 
-    STANDARDS.forEach(s => {
+    const select = (id, focus) => {
+      standard = id;
+      saveModuleConfig('pdf-standards', { standard });
+      renderStandardsGrid(focus);
+      renderInfoPanel();
+    };
+
+    STANDARDS.forEach((s, i) => {
       const row = document.createElement('div');
-      row.className = `standard-row ${standard === s.id ? 'active' : ''}`;
+      const selected = standard === s.id;
+      row.className = `standard-row ${selected ? 'active' : ''}`;
+      row.setAttribute('role', 'radio');
+      row.setAttribute('aria-checked', String(selected));
+      row.tabIndex = selected || (!STANDARDS.some(x => x.id === standard) && i === 0) ? 0 : -1;
       row.innerHTML = `
         <div class="standard-row-left">
           <div style="display:flex;align-items:center;gap:0.5rem">
@@ -160,14 +174,16 @@ async function renderPdfStandards() {
         </div>
         <div class="standard-gs">${icon(s.gsOk ? 'check-circle' : 'alert', 14)} ${s.gs}</div>`;
 
-      row.addEventListener('click', () => {
-        standard = s.id;
-        saveModuleConfig('pdf-standards', { standard });
-        renderStandardsGrid();
-        renderInfoPanel();
+      row.addEventListener('click', () => select(s.id, false));
+      row.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(s.id, true); return; }
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (step) { e.preventDefault(); select(STANDARDS[(i + step + STANDARDS.length) % STANDARDS.length].id, true); }
       });
       grid.appendChild(row);
     });
+
+    if (focusSelected) grid.querySelector('[aria-checked="true"]')?.focus();
   }
 
   // ── Panel de información del estándar seleccionado ──────────────────────────

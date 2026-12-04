@@ -16,6 +16,7 @@ async function renderPdfToImg(ctx = {}) {
   const ws = document.getElementById('workspace');
   ws.innerHTML = `<div class="module">
     <div class="module-title">${icon('pdf-file',22)} PDF → Imágenes</div>
+    <p class="module-desc">Exporta cada página de uno o varios PDF como imagen PNG o JPG, con la resolución y el fondo que elijas.</p>
     <div class="option-group"><label>Formato de salida</label><div class="option-row" id="fmt-row"></div></div>
     <div class="option-group" id="jpgq-group">
       <label>Calidad JPG</label>

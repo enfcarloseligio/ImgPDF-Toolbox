@@ -22,10 +22,10 @@ async function renderRotate(ctx = {}) {
       <label>Ángulo de rotación</label>
       <div class="option-row" id="angle-row"></div>
     </div>
-    <div class="option-group" id="target-group">
+    ${kind === 'pdf' ? `<div class="option-group" id="target-group">
       <label>Páginas a rotar</label>
       <div class="option-row" id="target-row"></div>
-    </div>
+    </div>` : ''}
     <div class="option-group" data-step="preview">
       <label>Vista previa del resultado</label>
       <div id="rotate-preview"></div>
@@ -65,7 +65,8 @@ async function renderRotate(ctx = {}) {
   ], angle, val => { angle = val; refreshImageGallery('rotate-list'); preview?.refresh(); },
   val => saveModuleConfig('rotate', { angle: val }));
 
-  optButtons(document.getElementById('target-row'), [
+  // Páginas a rotar: solo existe en modo PDF (una imagen no tiene páginas)
+  if (kind === 'pdf') optButtons(document.getElementById('target-row'), [
     { label: 'Todas las páginas', value: 'all'  },
     { label: 'Solo pares',        value: 'even' },
     { label: 'Solo impares',      value: 'odd'  },
@@ -76,7 +77,6 @@ async function renderRotate(ctx = {}) {
   const onRemove = f => {
     files = files.filter(x => x !== f);
     renderFileList('rotate-list', files, onRemove);
-    updateTargetVisibility();
     updateRun();
   };
 
@@ -86,17 +86,9 @@ async function renderRotate(ctx = {}) {
     const dups = picked.filter(f => files.includes(f));
     files = insertAt(files, picked.filter(f => !files.includes(f)), index);
     renderFileList('rotate-list', files, onRemove);
-    updateTargetVisibility();
     updateRun();
     if (dups.length) notify.warning(`${dups.length} archivo(s) ya estaban en la lista.`);
   };
-
-  function updateTargetVisibility() {
-    const hasPdf = files.some(f => f.toLowerCase().endsWith('.pdf'));
-    const grp = document.getElementById('target-group');
-    grp.style.opacity      = hasPdf ? '1' : '0.4';
-    grp.style.pointerEvents = hasPdf ? '' : 'none';
-  }
 
   // ── Selección de archivos y carpeta de salida ────────────────────────────────
   document.getElementById('pick-rotate').addEventListener('click', async () => {
@@ -108,7 +100,6 @@ async function renderRotate(ctx = {}) {
     files = [];
     renderFileList('rotate-list', files, onRemove);
     document.getElementById('rotate-result').innerHTML = '';
-    updateTargetVisibility();
     updateRun();
   });
 
