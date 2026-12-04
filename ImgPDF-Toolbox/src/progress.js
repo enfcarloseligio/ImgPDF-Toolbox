@@ -68,6 +68,11 @@ async function countUnits(gsPath, files, { password = '' } = {}) {
   return units;
 }
 
+// Mensaje para un PDF cuyas páginas no se pudieron contar (protegido con contraseña de
+// apertura o dañado). Las herramientas lo descartan antes de procesarlo: Ghostscript lo
+// «convertiría» en una página en blanco sin dar error.
+const UNREADABLE_PDF = 'No se pudo leer el PDF: si está protegido, desbloquéalo primero';
+
 // ── Seguimiento y emisión de progreso ────────────────────────────────────────
 
 // Crea el seguimiento global de una operación. Cada evento enviado al renderer tiene
@@ -132,6 +137,7 @@ module.exports = {
   run,
   countPdfPages,
   countUnits,
+  UNREADABLE_PDF,
   createProgress,
   runGsWithProgress,
 };

@@ -14,7 +14,7 @@ const {
   findGhostscript,
   getUniqueFilePath,
 } = require('./process-runner');
-const { countUnits, createProgress } = require('./progress');
+const { countUnits, UNREADABLE_PDF, createProgress } = require('./progress');
 const { resolveFont } = require('./font-resolver');
 
 // ── Helpers compartidos ──────────────────────────────────────────────────────
@@ -241,6 +241,7 @@ ipcMain.handle('watermark-text', async (event, {
   for (let fi = 0; fi < files.length; fi++) {
     const file = files[fi];
     if (getIsCancelled()) { results.push({ file, ok: false, error: 'Cancelado' }); break; }
+    if (!units[fi]?.pages) { results.push({ file, ok: false, error: UNREADABLE_PDF }); continue; }
 
     const ext   = path.extname(file).toLowerCase();
     const name  = path.basename(file, ext);
@@ -330,6 +331,7 @@ ipcMain.handle('apply-folio', async (event, {
     const file = files[fi];
     const info = { currentFile: fi + 1, currentFileName: path.basename(file) };
     if (getIsCancelled()) { results.push({ file, ok: false, error: 'Cancelado' }); break; }
+    if (!units[fi]?.pages) { results.push({ file, ok: false, error: UNREADABLE_PDF }); continue; }
 
     try {
       const totalPages = units[fi]?.pages || 0;
@@ -415,6 +417,7 @@ ipcMain.handle('watermark-image', async (event, {
   for (let fi = 0; fi < files.length; fi++) {
     const file = files[fi];
     if (getIsCancelled()) { results.push({ file, ok: false, error: 'Cancelado' }); break; }
+    if (!units[fi]?.pages) { results.push({ file, ok: false, error: UNREADABLE_PDF }); continue; }
 
     const ext   = path.extname(file).toLowerCase();
     const name  = path.basename(file, ext);

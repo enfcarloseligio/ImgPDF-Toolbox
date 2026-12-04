@@ -1176,3 +1176,80 @@ input[type="range"]::-webkit-slider-thumb {
 .igal-target { background: var(--primary); }
 .igal-target.is-same { background: #94A3B8; }
 .igal-bytes { font-size: var(--text-xs); color: var(--text-muted); }
+
+/* ── Rejilla de páginas de PDF (core/page-thumbs.js) ─────────────────────── */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  align-content: start;
+  gap: 0.7rem;
+  max-height: 34rem;
+  overflow: auto;
+  padding: 0.25rem;
+}
+.pgrid-empty { grid-column: 1 / -1; font-size: var(--text-xs); color: var(--text-muted); }
+.pgrid-card {
+  position: relative;
+  display: flex; flex-direction: column; gap: 0.25rem;
+  padding: 0.4rem;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: #FFFFFF;
+  cursor: grab;
+  min-width: 0;
+}
+.pgrid-card:hover { border-color: var(--primary); }
+.pgrid-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.pgrid-card.is-selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px var(--primary); }
+.pgrid-card.is-dragging { opacity: 0.4; }
+.pgrid-card.drop-before { box-shadow: inset 3px 0 0 0 var(--primary); }
+.pgrid-card.drop-after  { box-shadow: inset -3px 0 0 0 var(--primary); }
+
+/* El recuadro es cuadrado para que una página girada 90° quepa sin recortarse */
+.pgrid-thumb {
+  position: relative;
+  display: grid; place-items: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg);
+}
+.pgrid-thumb img {
+  max-width: 78%; max-height: 78%;
+  object-fit: contain;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  transition: transform var(--t);
+}
+
+.pgrid-order {
+  position: absolute; top: 0.3rem; left: 0.3rem;
+  padding: 0 0.4rem; border-radius: 99px;
+  background: rgba(15, 23, 42, 0.75); color: #F8FAFC;
+  font-size: var(--text-xs); line-height: 1.4;
+}
+.pgrid-check {
+  position: absolute; bottom: 0.3rem; left: 0.3rem;
+  display: none; place-items: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--primary); color: #FFFFFF;
+}
+.pgrid-card.is-selected .pgrid-check { display: grid; }
+
+.pgrid-btn {
+  display: grid; place-items: center;
+  width: 22px; height: 22px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92); color: var(--text);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  cursor: pointer;
+}
+.pgrid-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.pgrid-remove { position: absolute; top: 0.3rem; right: 0.3rem; color: var(--text-muted); }
+.pgrid-remove:hover { color: var(--error); }
+.pgrid-tools { position: absolute; bottom: 0.3rem; right: 0.3rem; display: flex; gap: 0.2rem; }
+
+.pgrid-label { font-size: var(--text-xs); color: var(--text-muted); text-align: center; }
+
+/* Barra de acciones sobre la rejilla */
+.pgrid-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.pgrid-toolbar .pgrid-status { margin-left: auto; font-size: var(--text-xs); color: var(--text-muted); }

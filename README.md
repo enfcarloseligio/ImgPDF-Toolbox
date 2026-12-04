@@ -39,6 +39,7 @@ flowchart LR
 ### 🧭 Flujo de trabajo
 
 - 📊 **Progreso real:** cada operación muestra el archivo en curso y cuántas páginas lleva procesadas del total, con opción de cancelar.
+- 🗂️ **Menú por temas:** las herramientas de cada categoría se agrupan (por ejemplo, Organizar o Firmar y proteger) y, con una herramienta abierta, el menú se compacta en una barra.
 - 🪜 **Flujo uniforme:** todas las herramientas siguen el mismo orden (archivos → carpeta de salida → configuración → vista previa) y una barra de acción siempre visible.
 - 🖱️ **Arrastrar y soltar con posición:** suelta archivos donde quieras insertarlos en la lista; también puedes reordenarla con el asa o las flechas.
 - 🧩 **Opciones que aprovechan el ancho:** los grupos de opciones se acomodan en la misma fila y se reacomodan al achicar la ventana.
@@ -69,34 +70,42 @@ flowchart LR
 
 ### 📄 Herramientas PDF
 
-| Herramienta | Qué hace |
-|---|---|
-| 🖼️ **PDF → IMG** | Exporta cada página como PNG o JPG con resolución (DPI), calidad JPG y fondo configurables. |
-| 🔗 **Unir PDFs** | Fusiona varios documentos en el orden exacto que definas. |
-| ✂️ **Separar PDF** | Una página por archivo, bloques de N páginas o rangos personalizados (`1-5, 8, 10-12`). |
-| 🗜️ **Comprimir** | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
-| 🔢 **Foliar** | Numeración de páginas, folios consecutivos o con prefijo, sellos de recibido con fecha; tipografía, peso y cursiva a elegir. |
-| 💧 **Marca texto** | Marca de agua de texto: tipografía y peso, orientación, color, opacidad, mosaico y posición. |
-| 🏷️ **Marca imagen** | Marca de agua con logo o firma: tamaño, opacidad, ángulo, mosaico y márgenes. |
-| 🔄 **Rotar** | Gira todas las páginas, solo pares o solo impares, sin recomprimir: el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación). |
-| 🔓 **Desbloquear** | Quita restricciones de propietario o abre PDFs con contraseña conocida. |
-| ⬛ **Testar** | Oculta datos con cuadros sobre un visor de páginas (negro puro por defecto, con color a elegir y resoluciones de hasta 600 DPI), con deshacer, zoom y copia de un cuadro a todas las páginas. El avance se guarda solo y se puede retomar. Exporta cada página como imagen (PNG o JPG), suelta o dentro de un PDF, por lo que el contenido tapado no se puede recuperar. |
-| 🔁 **Flujo de firma** | Convierte el PDF a imágenes (PNG o JPG, DPI y fondo a elegir) y lo vuelve a armar en PDF en un solo paso: un solo PDF, uno por página o uno por cada N páginas. Cada PDF lleva el número de su primera página (`pp-001`, `pp-003`…), de modo que una hoja fuera de orden se nota al instante. |
-| ✍️ **Firmar** | Dibuja tu firma a mano (color y grosor) o carga un PNG con transparencia, guárdala con un nombre y colócala con un clic sobre las páginas: se mueve, se redimensiona manteniendo su proporción y se copia a todas las páginas. Las firmas se guardan cifradas con contraseña y solo se ven por su nombre hasta que las colocas; con 5 contraseñas erróneas en 10 minutos se eliminan. El avance del documento se guarda solo. Exporta como PDF o imágenes. |
-| 📑 **Estándares** | Convierte a PDF/A-1b, 2b, 3b y 4, PDF/X-1a y X-3, PDF/UA-1 y PDF/E-1. |
+El menú agrupa las herramientas por tema: **Organizar**, **Convertir y optimizar**, **Anotar** y **Firmar y proteger**.
+
+| Grupo | Herramienta | Qué hace |
+|---|---|---|
+| 🗂️ Organizar | 🔗 **Unir PDFs** | Fusiona varios documentos en el orden exacto que definas. |
+| 🗂️ Organizar | ✂️ **Separar PDF** | Una página por archivo, bloques de N páginas o rangos personalizados (`1-5, 8, 10-12`), validados contra el total de páginas. |
+| 🗂️ Organizar | 🧩 **Organizar páginas** | Muestra las páginas en miniaturas para reordenarlas (arrastrando, con flechas o con el teclado), girarlas o quitarlas, y guarda todas en el nuevo orden o solo las seleccionadas. Las páginas se copian sin reprocesar, sin perder calidad. |
+| 🗂️ Organizar | 🔄 **Rotar** | Gira todas las páginas, solo pares o solo impares, sin recomprimir: el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación). |
+| ⚙️ Convertir y optimizar | 🖼️ **PDF → IMG** | Exporta cada página como PNG o JPG con resolución (DPI), calidad JPG y fondo configurables. |
+| ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
+| ⚙️ Convertir y optimizar | 📑 **Estándares** | Convierte a PDF/A-1b, 2b, 3b y 4, PDF/X-1a y X-3, PDF/UA-1 y PDF/E-1. |
+| ⚙️ Convertir y optimizar | ◐ **Grises / B y N** | Escala de grises que conserva el texto y los vectores, o blanco y negro puro (1 bit) a la resolución elegida, ideal para escaneos ligeros. |
+| ✏️ Anotar | 🔢 **Foliar** | Numeración de páginas, folios consecutivos o con prefijo, sellos de recibido con fecha; tipografía, peso y cursiva a elegir. |
+| ✏️ Anotar | 💧 **Marca texto** | Marca de agua de texto: tipografía y peso, orientación, color, opacidad, mosaico y posición. |
+| ✏️ Anotar | 🏷️ **Marca imagen** | Marca de agua con logo o firma: tamaño, opacidad, ángulo, mosaico y márgenes. |
+| 🔐 Firmar y proteger | ✍️ **Firmar** | Dibuja tu firma a mano (color y grosor) o carga un PNG con transparencia, guárdala con un nombre y colócala con un clic sobre las páginas: se mueve, se redimensiona manteniendo su proporción y se copia a todas las páginas. Las firmas se guardan cifradas con contraseña y solo se ven por su nombre hasta que las colocas; con 5 contraseñas erróneas en 10 minutos se eliminan. El avance del documento se guarda solo. Exporta como PDF o imágenes. |
+| 🔐 Firmar y proteger | 🔁 **Flujo de firma** | Convierte el PDF a imágenes (PNG o JPG, DPI y fondo a elegir) y lo vuelve a armar en PDF en un solo paso: un solo PDF, uno por página o uno por cada N páginas. Cada PDF lleva el número de su primera página (`pp-001`, `pp-003`…), de modo que una hoja fuera de orden se nota al instante. |
+| 🔐 Firmar y proteger | ⬛ **Testar** | Oculta datos con cuadros sobre un visor de páginas (negro puro por defecto, con color a elegir y resoluciones de hasta 600 DPI), con deshacer, zoom y copia de un cuadro a todas las páginas. El avance se guarda solo y se puede retomar. Exporta cada página como imagen (PNG o JPG), suelta o dentro de un PDF, por lo que el contenido tapado no se puede recuperar. |
+| 🔐 Firmar y proteger | 🔒 **Proteger** | Cifra con una contraseña de permisos y, si quieres, otra para abrir; decide si se puede imprimir, copiar, modificar o comentar. |
+| 🔐 Firmar y proteger | 🔓 **Desbloquear** | Quita restricciones de propietario o abre PDFs con contraseña conocida. |
 
 ### 🖼️ Herramientas de imágenes
-| Herramienta | Qué hace |
-|---|---|
-| 📄 **IMG → PDF** | Convierte PNG y JPG a PDF. «Original» conserva los píxeles sin recomprimir; el resto aplica compresión proporcional. Un PDF por imagen, todas en un solo PDF o por rangos (un PDF cada N imágenes, nombrado con su primera imagen). |
-| 🔀 **Convertir** | Cambia el formato entre PNG, JPG, WebP, AVIF, JPEG XL, TIFF, BMP, GIF e ICO (con tamaños de icono). Controla calidad, modo sin pérdida, fondo de la transparencia y metadatos. Lee además HEIC, SVG y otros. |
-| 📐 **Recortar** | Editor visual: mueve y redimensiona el recuadro con 8 asas, dibuja uno nuevo o escribe X, Y, ancho y alto. Proporciones 1:1, 5:4, 4:3, 3:2 y 16:9 con su versión vertical (4:5, 3:4, 2:3, 9:16) y proporción personalizada. Guarda con la calidad original o comprimida. |
-| 📏 **Redimensionar** | Por píxeles exactos, por porcentaje o limitando el lado mayor; manteniendo la proporción o libre (puede deformar), con opción de no ampliar. |
-| 🗜️ **Comprimir** | Cuatro niveles de compresión (95, 75, 50 y 25), vista previa con peso antes y después, conversión opcional a WebP o JPG, límite de tamaño y limpieza de metadatos. Omite lo que no se puede reducir más. |
-| 🪄 **Quitar fondo** | Vuelve transparente un fondo de color uniforme, desde los bordes o en toda la imagen. Admite varios colores de fondo (gotero o selector con HEX, RGB y HSL), tolerancia, vista previa en vivo con zoom y un pincel para restaurar o borrar a mano. Está pensado para fondos lisos; no recorta siluetas sobre fondos complejos. |
-| 🔄 **Rotar** | Gira imágenes en lote sin recomprimir: el PNG se gira en píxeles y el JPG solo cambia su orientación, con vista previa. |
-| ⬛ **Testar** | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
-| 💧 **Marca texto / Marca imagen** | Las mismas marcas de agua, aplicadas a imágenes. |
+
+El menú agrupa las herramientas en **Convertir y optimizar**, **Editar** y **Anotar y ocultar**.
+
+| Grupo | Herramienta | Qué hace |
+|---|---|---|
+| ⚙️ Convertir y optimizar | 📄 **IMG → PDF** | Convierte PNG y JPG a PDF. «Original» conserva los píxeles sin recomprimir; el resto aplica compresión proporcional. Un PDF por imagen, todas en un solo PDF o por rangos (un PDF cada N imágenes, nombrado con su primera imagen). |
+| ⚙️ Convertir y optimizar | 🔀 **Convertir** | Cambia el formato entre PNG, JPG, WebP, AVIF, JPEG XL, TIFF, BMP, GIF e ICO (con tamaños de icono). Controla calidad, modo sin pérdida, fondo de la transparencia y metadatos. Lee además HEIC, SVG y otros. |
+| ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Cuatro niveles de compresión (95, 75, 50 y 25), vista previa con peso antes y después, conversión opcional a WebP o JPG, límite de tamaño y limpieza de metadatos. Omite lo que no se puede reducir más. |
+| ✂️ Editar | 📐 **Recortar** | Editor visual: mueve y redimensiona el recuadro con 8 asas, dibuja uno nuevo o escribe X, Y, ancho y alto. Proporciones 1:1, 5:4, 4:3, 3:2 y 16:9 con su versión vertical (4:5, 3:4, 2:3, 9:16) y proporción personalizada. Guarda con la calidad original o comprimida. |
+| ✂️ Editar | 📏 **Redimensionar** | Por píxeles exactos, por porcentaje o limitando el lado mayor; manteniendo la proporción o libre (puede deformar), con opción de no ampliar. |
+| ✂️ Editar | 🔄 **Rotar** | Gira imágenes en lote sin recomprimir: el PNG se gira en píxeles y el JPG solo cambia su orientación, con vista previa. |
+| ✂️ Editar | 🪄 **Quitar fondo** | Vuelve transparente un fondo de color uniforme, desde los bordes o en toda la imagen. Admite varios colores de fondo (gotero o selector con HEX, RGB y HSL), tolerancia, vista previa en vivo con zoom y un pincel para restaurar o borrar a mano. Está pensado para fondos lisos; no recorta siluetas sobre fondos complejos. |
+| ✏️ Anotar y ocultar | 💧 **Marca texto / Marca imagen** | Las mismas marcas de agua, aplicadas a imágenes. |
+| ✏️ Anotar y ocultar | ⬛ **Testar** | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
 
 ---
 
@@ -239,9 +248,9 @@ ImgPDF-Toolbox/
 │   │   ├── background-removal.js #   Argumentos de Quitar fondo (colores y retoque)
 │   │   ├── lossless-rotate.js #   Giro de JPG sin recomprimir (orientación EXIF)
 │   │   ├── font-resolver.js   #   Variante de una fuente según peso y cursiva (familia, peso, ancho)
-│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, anotaciones, imágenes, testado, firma, flujo, vista previa)
+│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, anotaciones, imágenes, testado, firma, flujo, vista previa)
 │   └── renderer/              # Interfaz (HTML, CSS y JS sin framework)
-│       ├── core/              #   Estado, iconos, layout por pasos, lotes, miniaturas, vistas previas, zoom, selector de color, editor de recorte, visor de páginas, panel de firma, utilidades, vistas
+│       ├── core/              #   Estado, iconos, layout por pasos, lotes, miniaturas de imágenes y de páginas de PDF, vistas previas, zoom, selector de color, editor de recorte, visor de páginas, panel de firma, utilidades, vistas
 │       ├── modules/           #   Una herramienta por archivo
 │       ├── styles/            #   global.css, modules.css, views.css
 │       └── assets/            #   Iconos SVG, tipografías e icono de la app
@@ -257,8 +266,8 @@ ImgPDF-Toolbox/
 |---|---|---|
 | 2.3.0 | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas, Rotar sin pérdida | ✅ Publicada |
 | 2.3.1 | 🩹 Estabilización: detección fiable de ImageMagick tras instalarlo | ✅ Publicada |
-| **2.3.2** | 🧽 Pulido: conteo de páginas en Separar PDF, validaciones, teclado y uniformidad | ✅ Publicada |
-| 3.0.0 | 📄 PDF esencial: organizar páginas, proteger con contraseña, escala de grises | 🔜 |
+| 2.3.2 | 🧽 Pulido: conteo de páginas en Separar PDF, validaciones, teclado y uniformidad | ✅ Publicada |
+| **3.0.0** | 📄 PDF esencial: menú por temas, organizar páginas, proteger con contraseña, escala de grises y blanco y negro | ✅ Publicada |
 | 3.1.0 | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | 🔜 |
 | 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | 🔜 |
 | 3.3.0 | 🔒 Privacidad y metadatos | 🔜 |

@@ -176,6 +176,7 @@ const moduleMap = {
   // Gestión PDF
   'merge':           renderMerge,
   'split':           renderSplit,
+  'organize':        renderOrganize,
   'compress':        renderCompress,
   // Anotación
   'folio':           renderFolio,
@@ -184,6 +185,8 @@ const moduleMap = {
   // Transformación
   'rotate':          renderRotate,
   'unlock':          renderUnlock,
+  'protect':         renderProtect,
+  'pdf-grayscale':   renderGrayscale,
   // Herramientas de imagen
   'convert-images':  renderConvertImages,
   'crop-image':      renderCropImage,

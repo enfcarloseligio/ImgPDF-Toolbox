@@ -33,6 +33,9 @@ contextBridge.exposeInMainWorld('api', {
   convertPdfToImg:       (opts)       => ipcRenderer.invoke('convert-pdf-to-img', opts),
   mergePdfs:             (opts)       => ipcRenderer.invoke('merge-pdfs', opts),
   getPdfInfo:            (file)       => ipcRenderer.invoke('get-pdf-info', file),
+  // Páginas de un PDF: miniaturas y armado de un PDF con las páginas elegidas
+  pdfPageThumbnails:     (file)       => ipcRenderer.invoke('pdf-page-thumbnails', file),
+  organizePdf:           (opts)       => ipcRenderer.invoke('organize-pdf', opts),
   splitPdf:              (opts)       => ipcRenderer.invoke('split-pdf', opts),
   // Herramientas de imagen
   getImageInfo:          (file)       => ipcRenderer.invoke('get-image-info', file),
@@ -88,6 +91,9 @@ contextBridge.exposeInMainWorld('api', {
   rotateFiles:           (opts)       => ipcRenderer.invoke('rotate-files', opts),
   watermarkText:         (opts)       => ipcRenderer.invoke('watermark-text', opts),
   unlockPdf:             (opts)       => ipcRenderer.invoke('unlock-pdf', opts),
+  // Protección con contraseña y escala de grises / blanco y negro
+  protectPdf:            (opts)       => ipcRenderer.invoke('protect-pdf', opts),
+  grayscalePdf:          (opts)       => ipcRenderer.invoke('grayscale-pdf', opts),
   // Foliado, marca de agua de imagen y estándares PDF
   applyFolio:            (opts)       => ipcRenderer.invoke('apply-folio', opts),
   watermarkImage:        (opts)       => ipcRenderer.invoke('watermark-image', opts),

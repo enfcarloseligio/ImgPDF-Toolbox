@@ -9,20 +9,29 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **2.3.2** (etiqueta `v2.3.2` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 2.3.2.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.0.0** (etiqueta `v3.0.0` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.0.0.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 📄 3.0.0 (PDF esencial) |
+| ➡️ **Siguiente versión** | 🔎 3.1.0 (OCR) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
-`3.0.0` 📄 PDF esencial → `3.1.0` 🔎 OCR → `3.2.0` 🎨 ajustes de imagen → `3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
+`3.1.0` 🔎 OCR → `3.2.0` 🎨 ajustes de imagen → `3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
 
 > [!IMPORTANT]
-> Toda la ruta se hace con **Ghostscript** e **ImageMagick**. El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+> Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.0.0
+
+- 🗂️ **Menú por temas** en las dos categorías; con una herramienta abierta, barra compacta por grupos.
+- 🧩 **Organizar páginas** con miniaturas (`core/page-thumbs.js`, reutilizable): reordenar, girar, quitar y extraer, sin reprocesar (`pdf-lib`).
+- 🔒 **Proteger PDF:** contraseña de permisos y de apertura, permisos de imprimir, copiar, modificar y comentar (RC4 de 128 bits).
+- ◐ **Grises / B y N:** escala de grises que conserva el texto, o blanco y negro de 1 bit para escaneos.
+- 🛡️ Un PDF protegido o dañado ya no se «convierte» en una página en blanco: las herramientas lo descartan con aviso.
+- 🧪 Probado en la app real con Playwright y verificando los PDF resultantes (orden, giro, cifrado y color).
 
 ## ✅ Completado en 2.3.2
 
@@ -50,7 +59,7 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
 ## 🎯 Tarea actual
 
-**3.0.0 (PDF esencial):** empieza por T-190-0, reorganizar el menú PDF por temas. Las pruebas manuales pendientes están en [08_TAREAS](08_TAREAS.md#-pruebas-manuales-pendientes).
+Ninguna en curso. La siguiente versión es la **3.1.0 (OCR)**; las pruebas manuales pendientes están en [08_TAREAS](08_TAREAS.md#-pruebas-manuales-pendientes).
 
 ## ⚠️ Problemas y límites conocidos
 
@@ -71,7 +80,7 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
 ## ➡️ Siguiente paso
 
-Iniciar 3.0.0 con la reorganización del menú PDF (T-190-0) y el componente de miniaturas de páginas (T-190-1).
+Iniciar 3.1.0 con T-1100-1: detectar si el Ghostscript instalado trae los dispositivos de OCR.
 
 ## 🔄 Cómo mantener este archivo
 

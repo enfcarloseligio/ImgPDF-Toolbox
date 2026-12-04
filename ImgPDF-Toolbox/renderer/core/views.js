@@ -5,46 +5,67 @@
 // ═════════════════════════════════════════════════════════════════════════════
 
 // ── Catálogo de módulos por categoría ───────────────────────────────────────
+// Cada categoría agrupa sus herramientas por tema; el menú muestra un bloque por grupo.
+// `modules` (lista plana) se deriva de los grupos para los conteos y búsquedas.
 
 const CATEGORIES = {
   'pdf-tools': {
     title: 'Herramientas PDF',
     desc:  'Operaciones sobre documentos PDF: unir, separar, comprimir y más',
     icon:  'pdf-tools',
-    modules: [
-      { id: 'pdf-to-img',       label: 'PDF → IMG',    desc: 'Extrae páginas como imagen',      icon: 'pdf-file' },
-      { id: 'merge',            label: 'Unir PDFs',    desc: 'Fusiona en orden',                icon: 'merge' },
-      { id: 'split',            label: 'Separar PDF',  desc: 'Páginas, bloques o rangos',       icon: 'scissors' },
-      { id: 'compress',         label: 'Comprimir',    desc: 'Reduce el peso del PDF',          icon: 'compress' },
-      { id: 'folio',            label: 'Foliar',       desc: 'Numeración y sellos',             icon: 'hash' },
-      { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },
-      { id: 'watermark-image',  label: 'Marca imagen', desc: 'Logo o firma sobre documentos',   icon: 'tag' },
-      { id: 'rotate',           label: 'Rotar',        desc: 'Gira páginas de PDF',             icon: 'rotate' },
-      { id: 'unlock',           label: 'Desbloquear',  desc: 'Elimina restricciones PDF',       icon: 'unlock' },
-      { id: 'pdf-standards',    label: 'Estándares',   desc: 'PDF/A, PDF/X, PDF/UA',            icon: 'clipboard-check' },
-      { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
-      { id: 'sign-flow',        label: 'Flujo de firma', desc: 'PDF → imágenes → PDF, por rangos', icon: 'convert' },
-      { id: 'sign',             label: 'Firmar',       desc: 'Dibuja y coloca tu firma',        icon: 'sign' },
+    groups: [
+      { title: 'Organizar', modules: [
+        { id: 'merge',            label: 'Unir PDFs',    desc: 'Fusiona en orden',                icon: 'merge' },
+        { id: 'split',            label: 'Separar PDF',  desc: 'Páginas, bloques o rangos',       icon: 'scissors' },
+        { id: 'organize',         label: 'Organizar páginas', desc: 'Reordena, gira, quita o extrae', icon: 'pages' },
+        { id: 'rotate',           label: 'Rotar',        desc: 'Gira páginas de PDF',             icon: 'rotate' },
+      ] },
+      { title: 'Convertir y optimizar', modules: [
+        { id: 'pdf-to-img',       label: 'PDF → IMG',    desc: 'Extrae páginas como imagen',      icon: 'pdf-file' },
+        { id: 'compress',         label: 'Comprimir',    desc: 'Reduce el peso del PDF',          icon: 'compress' },
+        { id: 'pdf-standards',    label: 'Estándares',   desc: 'PDF/A, PDF/X, PDF/UA',            icon: 'clipboard-check' },
+        { id: 'pdf-grayscale',    label: 'Grises / B y N', desc: 'Quita el color o pasa a 1 bit', icon: 'contrast' },
+      ] },
+      { title: 'Anotar', modules: [
+        { id: 'folio',            label: 'Foliar',       desc: 'Numeración y sellos',             icon: 'hash' },
+        { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },
+        { id: 'watermark-image',  label: 'Marca imagen', desc: 'Logo o firma sobre documentos',   icon: 'tag' },
+      ] },
+      { title: 'Firmar y proteger', modules: [
+        { id: 'sign',             label: 'Firmar',       desc: 'Dibuja y coloca tu firma',        icon: 'sign' },
+        { id: 'sign-flow',        label: 'Flujo de firma', desc: 'PDF → imágenes → PDF, por rangos', icon: 'convert' },
+        { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
+        { id: 'protect',          label: 'Proteger',     desc: 'Contraseña y permisos',           icon: 'lock' },
+        { id: 'unlock',           label: 'Desbloquear',  desc: 'Elimina restricciones PDF',       icon: 'unlock' },
+      ] },
     ],
   },
   'image-tools': {
     title: 'Herramientas Imágenes',
     desc:  'Procesa, ajusta y convierte tus imágenes',
     icon:  'image-tools',
-    modules: [
-      { id: 'img-to-pdf',       label: 'IMG → PDF',    desc: 'Convierte imágenes a PDF',        icon: 'image-file' },
-      { id: 'convert-images',   label: 'Convertir',    desc: 'PNG, JPG, WebP, AVIF y más',      icon: 'convert' },
-      { id: 'crop-image',       label: 'Recortar',     desc: 'Libre o con proporciones',        icon: 'crop' },
-      { id: 'resize-images',    label: 'Redimensionar', desc: 'Por píxeles o porcentaje',       icon: 'resize' },
-      { id: 'compress-images',  label: 'Comprimir',    desc: 'Reduce el peso de las imágenes',  icon: 'compress' },
-      { id: 'remove-bg',        label: 'Quitar fondo', desc: 'Por color, con vista previa',     icon: 'wand' },
-      { id: 'rotate',           label: 'Rotar',        desc: 'Gira imágenes',                   icon: 'rotate' },
-      { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },
-      { id: 'watermark-image',  label: 'Marca imagen', desc: 'Logo o firma sobre imágenes',     icon: 'tag' },
-      { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
+    groups: [
+      { title: 'Convertir y optimizar', modules: [
+        { id: 'img-to-pdf',       label: 'IMG → PDF',    desc: 'Convierte imágenes a PDF',        icon: 'image-file' },
+        { id: 'convert-images',   label: 'Convertir',    desc: 'PNG, JPG, WebP, AVIF y más',      icon: 'convert' },
+        { id: 'compress-images',  label: 'Comprimir',    desc: 'Reduce el peso de las imágenes',  icon: 'compress' },
+      ] },
+      { title: 'Editar', modules: [
+        { id: 'crop-image',       label: 'Recortar',     desc: 'Libre o con proporciones',        icon: 'crop' },
+        { id: 'resize-images',    label: 'Redimensionar', desc: 'Por píxeles o porcentaje',       icon: 'resize' },
+        { id: 'rotate',           label: 'Rotar',        desc: 'Gira imágenes',                   icon: 'rotate' },
+        { id: 'remove-bg',        label: 'Quitar fondo', desc: 'Por color, con vista previa',     icon: 'wand' },
+      ] },
+      { title: 'Anotar y ocultar', modules: [
+        { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },
+        { id: 'watermark-image',  label: 'Marca imagen', desc: 'Logo o firma sobre imágenes',     icon: 'tag' },
+        { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
+      ] },
     ],
   },
 };
+
+Object.values(CATEGORIES).forEach(cat => { cat.modules = cat.groups.flatMap(g => g.modules); });
 
 // ── Home ─────────────────────────────────────────────────────────────────────
 
@@ -126,13 +147,20 @@ function renderCategoryView(categoryKey) {
         </div>
       </div>
 
-      <nav class="menu-grid">
-        ${cat.modules.map(m => `
-          <button class="card-btn" data-module="${m.id}">
-            <span class="card-icon">${icon(m.icon, 28)}</span>
-            <span class="card-title">${m.label}</span>
-            <span class="card-desc">${m.desc}</span>
-          </button>
+      <nav class="menu-groups" aria-label="${cat.title}">
+        ${cat.groups.map(g => `
+          <section class="menu-group">
+            <h3 class="menu-group-title">${g.title}</h3>
+            <div class="menu-grid">
+              ${g.modules.map(m => `
+                <button class="card-btn" data-module="${m.id}">
+                  <span class="card-icon">${icon(m.icon, 28)}</span>
+                  <span class="card-title">${m.label}</span>
+                  <span class="card-desc">${m.desc}</span>
+                </button>
+              `).join('')}
+            </div>
+          </section>
         `).join('')}
       </nav>
 

@@ -1,21 +1,25 @@
 // ═════════════════════════════════════════════════════════════════════════════
 // Archivo:     src/ipc-pdf-ops.js
 // Descripción: Handlers IPC de operaciones sobre PDF: unir, consultar información, separar,
-//              comprimir, rotar, desbloquear y convertir a estándares (PDF/A, PDF/X, PDF/UA).
+//              comprimir, rotar, desbloquear, proteger con contraseña, pasar a escala de
+//              grises o blanco y negro y convertir a estándares (PDF/A, PDF/X, PDF/UA).
 //              Todas informan del avance real por página mediante src/progress.js.
 // ═════════════════════════════════════════════════════════════════════════════
 
 const { ipcMain, app } = require('electron');
 const path = require('path');
 const fs   = require('fs');
+const os   = require('os');
 const {
   run,
+  runSpawn,
   resetCancelled,
   getIsCancelled,
   findGhostscript,
+  magickBin,
   getUniqueFilePath,
 } = require('./process-runner');
-const { countPdfPages, countUnits, createProgress, runGsWithProgress } = require('./progress');
+const { countPdfPages, countUnits, UNREADABLE_PDF, createProgress, runGsWithProgress } = require('./progress');
 const { PDFDocument, degrees } = require('pdf-lib');
 const { rotateJpegBuffer } = require('./lossless-rotate');
 
@@ -36,6 +40,8 @@ ipcMain.handle('merge-pdfs', async (event, { files, outputDir }) => {
 
   try {
     const units    = await countUnits(gs, files);
+    const unreadable = units.filter(u => !u.pages).map(u => path.basename(u.file));
+    if (unreadable.length) return { ok: false, error: `${UNREADABLE_PDF} (${unreadable.join(', ')})` };
     const progress = createProgress(event, 'merge', { totalFiles: files.length, totalPages: sumPages(units) });
     progress.start();
 
@@ -172,6 +178,7 @@ ipcMain.handle('compress-pdf', async (event, { files, profile, outputDir }) => {
     const file = files[fi];
     if (getIsCancelled()) { results.push({ file, ok: false, error: 'Cancelado' }); break; }
 
+    if (!units[fi]?.pages) { results.push({ file, ok: false, error: UNREADABLE_PDF }); continue; }
     const name       = path.basename(file, '.pdf');
     const out        = getUniqueFilePath(path.join(outputDir, `${name}-comprimido.pdf`));
     const sizeBefore = fs.existsSync(file) ? fs.statSync(file).size : 0;
@@ -307,6 +314,123 @@ ipcMain.handle('unlock-pdf', async (event, { files, password, outputDir }) => {
   return results;
 });
 
+// ── Proteger con contraseña ──────────────────────────────────────────────────
+// Ghostscript cifra con RC4 de 128 bits (revisión 3 del estándar), el máximo que ofrece
+// pdfwrite. La contraseña de permisos (propietario) es obligatoria; la de apertura
+// (usuario) es opcional. Los permisos siguen la tabla 22 de ISO 32000-1: la base -3904
+// deja a 1 los bits reservados y a 0 los de permiso; cada permiso concedido suma sus bits.
+
+const PERMISSION_BITS = {
+  print:    4 + 2048,     // Imprimir (bit 3) en alta calidad (bit 12)
+  modify:   8 + 1024,     // Modificar (bit 4) y ensamblar páginas (bit 11)
+  copy:     16 + 512,     // Copiar texto e imágenes (bit 5) y extraer para accesibilidad (bit 10)
+  annotate: 32 + 256,     // Comentar (bit 6) y rellenar formularios (bit 9)
+};
+
+function permissionsValue(perms = {}) {
+  return Object.entries(PERMISSION_BITS).reduce((p, [key, bits]) => p + (perms[key] ? bits : 0), -3904);
+}
+
+ipcMain.handle('protect-pdf', async (event, { files, userPassword = '', ownerPassword, permissions, outputDir }) => {
+  resetCancelled();
+  if (!ownerPassword) return files.map(file => ({ file, ok: false, error: 'Falta la contraseña de permisos' }));
+  if (userPassword && userPassword === ownerPassword) {
+    return files.map(file => ({ file, ok: false, error: 'Las dos contraseñas deben ser distintas' }));
+  }
+  const gs = findGhostscript();
+  const results = [];
+
+  const units    = await countUnits(gs, files);
+  const progress = createProgress(event, 'protect', { totalFiles: files.length, totalPages: sumPages(units) });
+  progress.start();
+
+  for (let fi = 0; fi < files.length; fi++) {
+    const file = files[fi];
+    if (getIsCancelled()) { results.push({ file, ok: false, error: 'Cancelado' }); break; }
+
+    if (!units[fi]?.pages) { results.push({ file, ok: false, error: UNREADABLE_PDF }); continue; }
+    const out = getUniqueFilePath(path.join(outputDir, `${path.basename(file, '.pdf')}-protegido.pdf`));
+    try {
+      await runGsWithProgress(gs, [
+        ...GS_PDFWRITE,
+        `-sOwnerPassword=${ownerPassword}`,
+        ...(userPassword ? [`-sUserPassword=${userPassword}`] : []),
+        '-dEncryptionR=3', '-dKeyLength=128', `-dPermissions=${permissionsValue(permissions)}`,
+        `-sOutputFile=${out}`, file,
+      ], {
+        onPage: page => progress.tick({
+          currentFile: fi + 1, currentFileName: path.basename(file),
+          currentPage: page, currentFilePages: units[fi]?.pages, currentOut: path.basename(out),
+        }),
+      });
+      results.push({ file, out, ok: true });
+    } catch (e) {
+      const encrypted = /password|encrypt/i.test(String(e));
+      results.push({ file, ok: false, error: encrypted ? 'El PDF ya está protegido: desbloquéalo primero' : String(e) });
+      if (getIsCancelled()) break;
+    }
+  }
+
+  progress.done();
+  return results;
+});
+
+// ── Escala de grises y blanco y negro ────────────────────────────────────────
+// «gray» convierte los colores con pdfwrite y conserva texto y vectores. «bw» rasteriza
+// cada página a 1 bit (TIFF G4 con Ghostscript) y la vuelve a PDF con ImageMagick y la
+// misma compresión G4: pensado para escaneos; el texto deja de ser seleccionable.
+
+ipcMain.handle('grayscale-pdf', async (event, { files, mode = 'gray', dpi = 300, outputDir }) => {
+  resetCancelled();
+  const gs = findGhostscript();
+  const results = [];
+  const resolution = Math.min(600, Math.max(72, parseInt(dpi, 10) || 300));
+
+  const units    = await countUnits(gs, files);
+  const progress = createProgress(event, 'grayscale', { totalFiles: files.length, totalPages: sumPages(units) });
+  progress.start();
+
+  for (let fi = 0; fi < files.length; fi++) {
+    const file = files[fi];
+    if (getIsCancelled()) { results.push({ file, ok: false, error: 'Cancelado' }); break; }
+
+    if (!units[fi]?.pages) { results.push({ file, ok: false, error: UNREADABLE_PDF }); continue; }
+    const suffix = mode === 'bw' ? 'byn' : 'grises';
+    const out = getUniqueFilePath(path.join(outputDir, `${path.basename(file, '.pdf')}-${suffix}.pdf`));
+    const onPage = page => progress.tick({
+      currentFile: fi + 1, currentFileName: path.basename(file),
+      currentPage: page, currentFilePages: units[fi]?.pages, currentOut: path.basename(out),
+    });
+    let tempTiff = null;
+
+    try {
+      if (mode === 'bw') {
+        tempTiff = path.join(os.tmpdir(), `imgpdf-byn-${process.pid}-${Date.now()}.tif`);
+        await runGsWithProgress(gs, [
+          '-dBATCH', '-dNOPAUSE', '-dSAFER', '-sDEVICE=tiffg4', `-r${resolution}`,
+          `-sOutputFile=${tempTiff}`, file,
+        ], { onPage });
+        if (getIsCancelled()) throw new Error('Cancelado');
+        await runSpawn(magickBin(), ['-density', String(resolution), tempTiff, '-compress', 'Group4', out]);
+      } else {
+        await runGsWithProgress(gs, [
+          ...GS_PDFWRITE, '-sColorConversionStrategy=Gray', `-sOutputFile=${out}`, file,
+        ], { onPage });
+      }
+      results.push({ file, out, ok: true });
+    } catch (e) {
+      const encrypted = /password|encrypt/i.test(String(e));
+      results.push({ file, ok: false, error: encrypted ? 'PDF protegido: desbloquéalo primero' : String(e) });
+      if (getIsCancelled()) break;
+    } finally {
+      if (tempTiff) fs.rm(tempTiff, { force: true }, () => {});
+    }
+  }
+
+  progress.done();
+  return results;
+});
+
 // ── Estándares PDF ───────────────────────────────────────────────────────────
 
 ipcMain.handle('convert-pdf-standard', async (event, { files, standard, outputDir }) => {
@@ -341,6 +465,7 @@ ipcMain.handle('convert-pdf-standard', async (event, { files, standard, outputDi
     const file = files[fi];
     if (getIsCancelled()) { results.push({ file, ok: false, error: 'Cancelado' }); break; }
 
+    if (!units[fi]?.pages) { results.push({ file, ok: false, error: UNREADABLE_PDF }); continue; }
     const name = path.basename(file, '.pdf');
     const out  = getUniqueFilePath(path.join(outputDir, `${name}-${suffix}.pdf`));
 

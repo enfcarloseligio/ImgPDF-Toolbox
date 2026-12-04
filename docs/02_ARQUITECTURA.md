@@ -5,7 +5,7 @@
 
 ## 🔭 Resumen
 
-Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y JavaScript sin framework ni empaquetador**. El procesamiento pesado lo hacen programas externos que se invocan como procesos: **Ghostscript** (PDF) e **ImageMagick** (imágenes). Una librería JavaScript pura, **pdf-lib**, se usa solo para ediciones de PDF que no deben reprocesar el contenido (giro de páginas y, más adelante, metadatos). Las funciones nuevas se construyen únicamente con Ghostscript e ImageMagick (ver ADR-019).
+Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y JavaScript sin framework ni empaquetador**. El procesamiento pesado lo hacen programas externos que se invocan como procesos: **Ghostscript** (PDF) e **ImageMagick** (imágenes). Una librería JavaScript pura, **pdf-lib**, se usa solo para ediciones de PDF que no deben reprocesar el contenido (giro de páginas, Organizar páginas y, más adelante, metadatos). Las funciones nuevas se construyen únicamente con Ghostscript e ImageMagick (ver ADR-019).
 
 ## 🛠️ Tecnologías
 
@@ -14,7 +14,7 @@ Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y J
 | Contenedor | Electron 33 |
 | Interfaz | HTML + CSS + JS plano (scripts globales, sin módulos ni bundler) |
 | Procesos externos | Ghostscript, ImageMagick (se detectan o se instalan al arrancar) |
-| PDF sin reprocesar | pdf-lib (giro de páginas) |
+| PDF sin reprocesar | pdf-lib (giro, orden y extracción de páginas) |
 | Persistencia | JSON en `userData` (`settings.json`) y archivos de sesión |
 | Empaquetado | electron-builder (instalador NSIS) |
 | Iconos | SVG propios con `currentColor` |
@@ -33,7 +33,7 @@ Aplicación de escritorio **Electron** (Windows) con interfaz en **HTML, CSS y J
    │
    ├── Ghostscript   (PDF: comprimir, unir, rasterizar, estándares…)
    ├── ImageMagick   (imágenes: convertir, recortar, marcas…)
-   ├── pdf-lib       (giro de páginas sin reprocesar)
+   ├── pdf-lib       (giro, orden y extracción de páginas sin reprocesar)
    └── Sistema de archivos (userData, carpeta temporal, carpeta de salida)
 ```
 
@@ -54,8 +54,8 @@ ImgPDF-Toolbox/                 ← repositorio
     │   ├── lossless-rotate.js   ←   giro de JPG por orientación EXIF (sin Electron)
     │   ├── signature-vault.js   ←   bóveda cifrada de firmas
     │   └── ipc-*.js             ←   handlers por área (sistema, conversiones,
-    │                                 PDF, anotaciones, imágenes, testado, firma,
-    │                                 flujo, vista previa)
+    │                                 PDF, páginas de PDF, anotaciones, imágenes,
+    │                                 testado, firma, flujo, vista previa)
     ├── renderer/
     │   ├── index.html           ←   carga todos los scripts en orden
     │   ├── app.js               ←   arranque, detección de herramientas, enrutador
@@ -93,6 +93,8 @@ Scripts globales cargados por `<script>` en orden. Piezas principales:
 | `core/image-gallery.js` | Listas de imágenes en miniaturas |
 | `core/output-preview.js`, `annotation-preview.js`, `image-zoom.js` | Vistas previas del resultado y zoom |
 | `core/page-tool.js`, `page-editor.js` | Visor de páginas de Testar y Firmar |
+| `core/page-thumbs.js` | Rejilla de miniaturas de páginas de PDF: seleccionar, reordenar, girar y quitar (Organizar páginas) |
+| `core/views.js` | Menús por categoría, con las herramientas agrupadas por tema (`CATEGORIES[…].groups`) |
 | `core/color-picker.js` | Selector de color (HEX, RGB, HSL) |
 | `core/layout-mode.js` | Selector Contenedor / Canvas |
 | `modules/*.js` | Una herramienta por archivo, con `renderXxx()` |

@@ -15,8 +15,7 @@
 
 ```mermaid
 flowchart LR
-  B["✅ 2.3.2<br/>Base actual"] --> C["📄 3.0.0<br/>PDF esencial"]
-  C --> D["🔎 3.1.0<br/>OCR"]
+  C["✅ 3.0.0<br/>Base actual"] --> D["🔎 3.1.0<br/>OCR"]
   D --> E["🎨 3.2.0<br/>Ajustes de imagen"]
   E --> F["🔒 3.3.0<br/>Privacidad y metadatos"]
   F --> G["📐 3.4.0<br/>Maquetación PDF"]
@@ -30,7 +29,7 @@ flowchart LR
 | 2.3.0 | 🚀 Quitar fondo avanzado, miniaturas, vistas previas, Canvas, Rotar sin pérdida | Ghostscript + ImageMagick | ✅ Publicada |
 | 2.3.1 | 🩹 Estabilización: detección de ImageMagick tras instalarlo | — | ✅ Publicada |
 | 2.3.2 | 🧽 Pulido menor y conteo de páginas en Separar PDF | — | ✅ Publicada |
-| 3.0.0 | 📄 PDF esencial | Ghostscript | 🔜 |
+| 3.0.0 | 📄 PDF esencial | Ghostscript + pdf-lib | ✅ Publicada |
 | 3.1.0 | 🔎 OCR (texto buscable) | Ghostscript (Tesseract integrado) | 🔜 |
 | 3.2.0 | 🎨 Ajustes de imagen | ImageMagick | 🔜 |
 | 3.3.0 | 🔒 Privacidad y metadatos | ImageMagick + Ghostscript | 🔜 |
@@ -53,6 +52,7 @@ flowchart LR
 - ✅ **2.3.0** Quitar fondo avanzado, miniaturas, vistas previas, modo Canvas, perfiles de DPI y calidad, Rotar sin pérdida
 - ✅ **2.3.1** Detección de ImageMagick tras instalarlo desde la app, sin reiniciar el equipo
 - ✅ **2.3.2** Conteo de páginas correcto en Separar PDF, validaciones de rangos y números, Estándares PDF con teclado y uniformidad de textos e iconos
+- ✅ **3.0.0** Menú por temas, Organizar páginas con miniaturas, Proteger con contraseña y permisos, Escala de grises y blanco y negro; los PDF ilegibles ya no se convierten en una página en blanco
 
 ---
 
@@ -90,13 +90,14 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 ## 📄 Versión 3.0.0 — PDF esencial
 
 **Preparación**
-- [ ] **T-190-0** Reorganizar el menú PDF por temas (Organizar, Convertir, Anotar, Seguridad…) en `core/views.js` `M`
-- [ ] **T-190-1** Componente reutilizable de miniaturas de páginas de PDF `M`
+- [x] **T-190-0** Menú por temas en `core/views.js` (`CATEGORIES[…].groups`): PDF en Organizar, Convertir y optimizar, Anotar, Firmar y proteger; imágenes en Convertir y optimizar, Editar, Anotar y ocultar. Grupos en dos columnas en escritorio y barra compacta con la herramienta abierta `M`
+- [x] **T-190-1** Componente de miniaturas de páginas de PDF: `core/page-thumbs.js` (`createPageGrid`) y `pdf-page-thumbnails` en `src/ipc-pdf-pages.js` (Ghostscript a 36 DPI, con caché por archivo) `M`
 
 **Funciones**
-- [ ] **T-190-2** 🗂️ **Organizar páginas:** reordenar, borrar y extraer con miniaturas `L`
-- [ ] **T-190-3** 🔐 **Proteger PDF con contraseña:** cifrado y permisos (imprimir, copiar, editar) — Ghostscript `M`
-- [ ] **T-190-4** ⚫ **PDF en escala de grises o blanco y negro** — Ghostscript `S`
+- [x] **T-190-2** 🗂️ **Organizar páginas:** reordenar (arrastre, flechas, teclado), girar, quitar y extraer las seleccionadas. Con `pdf-lib`, sin reprocesar (ADR-019 ampliada) `L`
+- [x] **T-190-3** 🔐 **Proteger PDF con contraseña:** contraseña de permisos obligatoria y de apertura opcional; permisos de imprimir, copiar, modificar y comentar. RC4 de 128 bits, el máximo de Ghostscript `M`
+- [x] **T-190-4** ⚫ **Escala de grises** (pdfwrite, conserva texto) **o blanco y negro** (1 bit con TIFF G4 y vuelta a PDF con ImageMagick) `S`
+- [x] **T-190-5** Un PDF ilegible (protegido o dañado) se descarta con aviso en Unir, Comprimir, Estándares, Foliar, Marcas, Proteger y Grises: antes Ghostscript lo convertía en una página en blanco sin dar error `S`
 
 ## 🔎 Versión 3.1.0 — OCR (texto buscable)
 

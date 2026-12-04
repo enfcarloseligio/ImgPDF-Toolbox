@@ -38,6 +38,9 @@ Todo el procesamiento ocurre **en el equipo del usuario**. La aplicación no usa
 - ImageMagick se invoca con **listas de argumentos** en las herramientas de imagen (sin shell).
 - Las rutas de salida son únicas (`getUniqueFilePath`): no se sobrescriben archivos existentes.
 - Una exportación interrumpida o cancelada no deja archivos a medias.
+- Un PDF cuyas páginas no se pueden contar (protegido con contraseña de apertura o dañado) se descarta antes de procesarlo, con un aviso (`UNREADABLE_PDF`): Ghostscript lo convertiría en una página en blanco sin dar error.
+- **Proteger PDF** cifra con RC4 de 128 bits (revisión 3), el máximo que ofrece Ghostscript; no hay AES. Los permisos (imprimir, copiar, modificar, comentar) los respetan los lectores habituales, pero otras herramientas pueden ignorarlos: para información sensible se usa la contraseña de apertura. Las contraseñas no se guardan y se pasan a Ghostscript como lista de argumentos.
+- **Organizar páginas** valida en el proceso principal la lista de páginas (números dentro del documento y giros de 0, 90, 180 o 270°).
 
 ## ⚠️ Riesgos conocidos (pendientes)
 

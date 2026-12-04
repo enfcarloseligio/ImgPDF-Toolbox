@@ -98,6 +98,6 @@ Formato: **Decisión** · **Razón** · **Consecuencias**. Las decisiones sustit
 **Consecuencias:** hay que detectar que el Ghostscript instalado tenga esos dispositivos; el OCR vuelve a rasterizar la página a la resolución elegida (300 DPI por defecto); los idiomas adicionales son archivos de datos, no programas. *Reemplaza la decisión anterior de aplazar el OCR.*
 
 ## 🧰 ADR-019 — Solo Ghostscript e ImageMagick para las funciones nuevas
-**Decisión:** toda función nueva se construye con Ghostscript e ImageMagick. La única excepción es `pdf-lib` (ya incluida), reservada a ediciones estructurales que **no deben reprocesar** el contenido del PDF: giro de páginas y metadatos.
+**Decisión:** toda función nueva se construye con Ghostscript e ImageMagick. La única excepción es `pdf-lib` (ya incluida), reservada a ediciones estructurales que **no deben reprocesar** el contenido del PDF: giro de páginas, reordenar, quitar y extraer páginas (Organizar páginas, desde 3.0.0) y metadatos.
 **Razón:** mantener el producto ligero, sin dependencias nuevas que instalar ni mantener. Ghostscript reescribe el PDF completo al guardar, lo que alteraría el contenido; `pdf-lib` edita solo la estructura.
 **Consecuencias:** cualquier dependencia nueva requiere una nueva decisión que justifique por qué no basta con los dos motores.

@@ -160,9 +160,33 @@
 }
 
 /* ── MENÚ DE TARJETAS DE MÓDULOS ─────────────────────────────────────────── */
+/* Las herramientas se agrupan por tema: un título pequeño y su rejilla de tarjetas.
+   En escritorio los grupos van en dos columnas; en tableta y móvil, uno debajo de otro. */
+.menu-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.5rem;
+}
+
+.menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.menu-group-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 0.75rem;
 }
 
@@ -202,6 +226,24 @@
 .category-view.module-active .category-title-icon svg { width: 24px; height: 24px; }
 .category-view.module-active .category-title { font-size: var(--text-h4); }
 .category-view.module-active .category-desc  { display: none; }
+
+/* Los grupos se vuelven segmentos en línea: título breve seguido de sus píldoras */
+.category-view.module-active .menu-groups {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.category-view.module-active .menu-group {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.category-view.module-active .menu-group-title { font-size: 0.68rem; }
 
 .category-view.module-active .menu-grid {
   display: flex;
@@ -256,8 +298,12 @@
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   }
 
+  .menu-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .menu-grid {
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }
 
@@ -302,8 +348,12 @@
     flex-shrink: 0;
   }
 
+  .menu-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .menu-grid {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     gap: 0.5rem;
   }
 

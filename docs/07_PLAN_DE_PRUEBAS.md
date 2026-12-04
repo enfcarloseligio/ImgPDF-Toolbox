@@ -45,13 +45,17 @@
 |---|---|
 | **PDF → IMG** | PNG y JPG; DPI y fondo; un PDF de varias páginas genera una imagen por página |
 | **Unir** | Orden exacto, reordenar con flechas y arrastre |
-| **Separar** | Una página por archivo, bloques de N y rangos (`1-5, 8, 10-12`) |
+| **Separar** | Una página por archivo, bloques de N y rangos (`1-5, 8, 10-12`); cuenta bien las páginas; rechaza página 0, rangos invertidos y páginas fuera del documento |
+| **Organizar páginas** | Miniaturas de todas las páginas; seleccionar (clic y Mayús+clic), mover con flechas, arrastre y Ctrl+← / Ctrl+→, girar (botón y R), quitar (botón y Supr); «Todas, en este orden» y «Solo las seleccionadas»; el resultado conserva texto seleccionable y peso; un PDF protegido muestra aviso |
 | **Comprimir** | Los 6 perfiles; el resultado pesa menos y se abre; un PDF con imágenes de baja resolución no se amplía |
 | **Foliar** | Vista previa fiel; prefijo, consecutivo y sello de recibido con fecha; fuente y peso |
 | **Marca texto / imagen** | Vista previa fiel; mosaico, ángulo, opacidad, posición; navegar entre páginas |
 | **Rotar** | Todas / pares / impares; el PDF conserva texto seleccionable y peso; vista previa coincide con el resultado |
 | **Desbloquear** | Quita restricciones; abre con contraseña conocida |
+| **Proteger** | Sin contraseña de permisos o con las dos iguales no deja ejecutar; con contraseña de apertura el PDF la pide; los permisos desmarcados se respetan en el lector |
+| **Grises / B y N** | Escala de grises: sin color y con texto seleccionable; Blanco y negro: 1 bit a la resolución elegida |
 | **Estándares** | Convierte a PDF/A, PDF/X, PDF/UA, PDF/E y el resultado abre |
+| **Todas (PDF protegido)** | Un PDF con contraseña de apertura da el aviso «desbloquéalo primero» y no genera una página en blanco |
 | **Testar** | Dibujar, mover, redimensionar, deshacer, copiar a todas las páginas; **el texto bajo el cuadro no es recuperable**; color de cuadro (negro por defecto y botón «Negro (predeterminado)»); avance guardado y recuperación tras cerrar |
 | **Flujo de firma** | Un solo PDF, uno por página, por rangos; nombres `pp-001`, `pp-003`… |
 | **Firmar** | Dibujar y cargar PNG con transparencia; guardar con nombre; contraseña; 5 intentos fallidos eliminan las firmas; colocar, mover, redimensionar |
@@ -104,6 +108,8 @@
 - [ ] La validación de Ghostscript tras instalar ya no falla (ruta de Program Files).
 - [ ] Rotar un PDF **no** rasteriza ni pierde texto.
 - [ ] Las herramientas con zonas de imágenes soltando varios archivos a la vez cargan todos.
+- [ ] ImageMagick se detecta tras instalarlo desde la app, sin reiniciar el equipo (2.3.1).
+- [ ] Separar PDF cuenta todas las páginas de un PDF de varias (2.3.2).
 
 ---
 
