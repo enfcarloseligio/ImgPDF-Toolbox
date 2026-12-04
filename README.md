@@ -53,6 +53,7 @@ flowchart LR
 - 👁️ **Vista previa del resultado** también en Convertir, Redimensionar, Comprimir imágenes y Rotar: se aplica el mismo proceso a la primera imagen y se ve el formato, el tamaño y el peso antes y después.
 - 🖼️ **Imágenes en miniatura:** las listas de imágenes muestran miniaturas con su tamaño y peso, y el tamaño final al redimensionar o rotar; si mezclas horizontales y verticales, las minoritarias se resaltan. Se reordenan con flechas o arrastrando.
 - 🔄 **Rotar y voltear sin recomprimir:** el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación).
+- 🕵️ **Revisa antes de compartir:** las herramientas de privacidad muestran primero lo que guarda cada archivo (ubicación de una foto, autor de un PDF, campos de un formulario) y después lo quitan.
 
 ### 🛠️ Herramientas destacadas
 
@@ -70,7 +71,7 @@ flowchart LR
 
 ### 📄 Herramientas PDF
 
-El menú agrupa las herramientas por tema: **Organizar**, **Convertir y optimizar**, **Anotar** y **Firmar y proteger**.
+El menú agrupa las herramientas por tema: **Organizar**, **Convertir y optimizar**, **Anotar**, **Firmar y proteger** y **Privacidad**.
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
@@ -91,6 +92,8 @@ El menú agrupa las herramientas por tema: **Organizar**, **Convertir y optimiza
 | 🔐 Firmar y proteger | ⬛ **Testar** | Oculta datos con cuadros sobre un visor de páginas (negro puro por defecto, con color a elegir y resoluciones de hasta 600 DPI), con deshacer, zoom y copia de un cuadro a todas las páginas. El avance se guarda solo y se puede retomar. Exporta cada página como imagen (PNG o JPG), suelta o dentro de un PDF, por lo que el contenido tapado no se puede recuperar. |
 | 🔐 Firmar y proteger | 🔒 **Proteger** | Cifra con una contraseña de permisos y, si quieres, otra para abrir; decide si se puede imprimir, copiar, modificar o comentar. |
 | 🔐 Firmar y proteger | 🔓 **Desbloquear** | Quita restricciones de propietario o abre PDFs con contraseña conocida. |
+| 🕵️ Privacidad | 🏷️ **Metadatos** | Muestra lo que guarda cada PDF (título, autor, programas, fechas, bloque XMP) y lo borra todo o edita solo los campos que cambies, sin reprocesar las páginas. Al guardar se descartan las copias antiguas que quedaban dentro del archivo. Avisa si un PDF/A dejaría de cumplir el estándar. |
+| 🕵️ Privacidad | 📎 **Aplanar** | Fija los formularios rellenados y, si quieres, las anotaciones (notas, resaltados, sellos, trazos) como parte de la página: se ven igual, pero ya no se pueden editar. Los enlaces se conservan. Antes muestra cuántos campos y anotaciones tiene cada PDF. |
 
 ### 🖼️ Herramientas de imágenes
 
@@ -111,6 +114,7 @@ El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Aju
 | 🎚️ Ajustar | 🔍 **Nitidez y ruido** | Enfocar, suavizar o reducir el ruido (por ondículas, conserva los bordes) con tres intensidades y comparación con el original. |
 | ✏️ Anotar y ocultar | 💧 **Marca texto / Marca imagen** | Las mismas marcas de agua, aplicadas a imágenes. |
 | ✏️ Anotar y ocultar | ⬛ **Testar** | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
+| ✏️ Anotar y ocultar | 📍 **Metadatos y GPS** | Muestra lo que guarda cada foto (ubicación, fecha de toma, cámara, número de serie, autor) y la guarda sin todos sus metadatos o solo sin la ubicación. Los JPG y WebP no se recomprimen y conservan su orientación y perfil de color; las fotos HEIC se guardan como JPG. |
 
 ---
 
@@ -254,8 +258,10 @@ ImgPDF-Toolbox/
 │   │   ├── background-removal.js #   Argumentos de Quitar fondo (colores y retoque)
 │   │   ├── lossless-rotate.js #   Giro, volteo y espejo de JPG sin recomprimir (orientación EXIF)
 │   │   ├── image-adjust.js    #   Argumentos de Voltear, Ajustes de color y Nitidez
+│   │   ├── image-metadata.js  #   Resumen de metadatos de imágenes y limpieza de JPG y WebP sin recomprimir
+│   │   ├── pdf-metadata.js    #   Metadatos, formularios y anotaciones de PDF con pdf-lib
 │   │   ├── font-resolver.js   #   Variante de una fuente según peso y cursiva (familia, peso, ancho)
-│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, anotaciones, imágenes, testado, firma, flujo, vista previa)
+│   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, privacidad de PDF, anotaciones, imágenes, testado, firma, flujo, vista previa)
 │   └── renderer/              # Interfaz (HTML, CSS y JS sin framework)
 │       ├── core/              #   Estado, iconos, layout por pasos, lotes, miniaturas de imágenes y de páginas de PDF, vistas previas, zoom, selector de color, editor de recorte, visor de páginas, panel de firma, utilidades, vistas
 │       ├── modules/           #   Una herramienta por archivo
@@ -277,8 +283,8 @@ ImgPDF-Toolbox/
 | 3.0.0 | 📄 PDF esencial: menú por temas, organizar páginas, proteger con contraseña, escala de grises y blanco y negro | ✅ Publicada |
 | 3.1.0 | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | ✅ Publicada |
 | 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | ✅ Publicada |
-| **3.2.1** | 🔎 OCR: catálogo completo de idiomas con buscador | ✅ Publicada |
-| 3.3.0 | 🔒 Privacidad y metadatos | 🔜 |
+| 3.2.1 | 🔎 OCR: catálogo completo de idiomas con buscador | ✅ Publicada |
+| **3.3.0** | 🔒 Privacidad y metadatos: metadatos de PDF, EXIF y GPS de fotos, aplanar formularios | ✅ Publicada |
 | 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, márgenes y tamaño de página | 🔜 |
 | 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | 🔜 |
 | 3.6.0 | 🧰 Extracción y utilidades | 🔜 |

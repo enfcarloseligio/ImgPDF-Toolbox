@@ -15,6 +15,7 @@ require('./src/ipc-conversions');
 require('./src/ipc-pdf-ops');
 require('./src/ipc-pdf-pages');
 require('./src/ipc-ocr');
+require('./src/ipc-pdf-privacy');
 require('./src/ipc-annotations');
 require('./src/ipc-images');
 require('./src/ipc-redact');

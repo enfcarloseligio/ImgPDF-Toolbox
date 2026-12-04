@@ -9,20 +9,27 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.2.1** (etiqueta `v3.2.1` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.2.1.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.3.0** (etiqueta `v3.3.0` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.3.0.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🔒 3.3.0 (privacidad y metadatos) |
+| ➡️ **Siguiente versión** | 📐 3.4.0 (maquetación de PDF) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
-`3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
+`3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.3.0
+
+- 🏷️ **Metadatos del PDF** (grupo Privacidad): muestra título, autor, programas, fechas y XMP de cada PDF; «Borrar todo» o «Editar campos» (solo se aplican los cambiados; vaciar uno lo quita). Con `pdf-lib`, sin reprocesar, y eliminando los objetos sin uso para que no queden copias antiguas. Avisa si un PDF/A dejaría de cumplir el estándar.
+- 📍 **Metadatos y GPS** (imágenes, Anotar y ocultar): ubicación en coordenadas, fecha, cámara, número de serie, autor y cuántas fotos del lote tienen GPS; quita todo o solo la ubicación. Los JPG y WebP no se recomprimen (`src/image-metadata.js`): se conservan orientación y perfil de color y, en JPG, se descartan las vistas previas añadidas tras el fin de imagen. PNG sin `-strip` para no perder el perfil de color; HEIC sale como JPG.
+- 📎 **Aplanar** (grupo Privacidad): formularios y anotaciones, o solo formularios; los enlaces se conservan. Cuenta campos y anotaciones por tipo antes de procesar.
+- 🧩 Panel común `core/file-inspector.js` y ADR-020.
 
 ## ✅ Completado en 3.2.1
 
@@ -91,6 +98,7 @@ Ninguna en curso. Falta T-1100-7 (OCR con escaneos reales) y las pruebas manuale
 - 🖱️ Sin probar con mouse real ni con archivos del Explorador: arrastre del pincel, reordenar miniaturas y soltar archivos.
 - 🛡️ Riesgos de seguridad abiertos: ver [06_SEGURIDAD](06_SEGURIDAD.md) (se cierran en la 4.0.0).
 - ✍️ El instalador no está firmado (aviso de SmartScreen).
+- 🕵️ Editar o borrar metadatos de un PDF/A le quita la conformidad (se avisa). En AVIF, TIFF, JPEG XL y HEIC, «Solo la ubicación» quita los bloques EXIF y XMP completos (en JPG, WebP y PNG se conservan las demás etiquetas). Las pruebas de EXIF se hicieron con un JPG armado a mano: falta probar con fotos reales de teléfono (T-1120-4).
 
 ## 📎 Archivos de apoyo
 
@@ -100,7 +108,7 @@ Ninguna en curso. Falta T-1100-7 (OCR con escaneos reales) y las pruebas manuale
 
 ## ➡️ Siguiente paso
 
-Iniciar 3.3.0 (privacidad y metadatos): editar o borrar metadatos de PDF, ver y limpiar EXIF y GPS de imágenes, y aplanar formularios.
+Probar Metadatos y GPS con fotos reales de teléfono (T-1120-4) y el OCR con escaneos reales (T-1100-7); después iniciar 3.4.0 (maquetación de PDF: varias páginas por hoja, márgenes y tamaño de página).
 
 ## 🔄 Cómo mantener este archivo
 

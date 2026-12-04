@@ -188,6 +188,9 @@ const moduleMap = {
   'protect':         renderProtect,
   'pdf-grayscale':   renderGrayscale,
   'ocr':             renderOcr,
+  // Privacidad
+  'pdf-metadata':    renderPdfMetadata,
+  'flatten':         renderFlatten,
   // Herramientas de imagen
   'convert-images':  renderConvertImages,
   'crop-image':      renderCropImage,
@@ -195,6 +198,7 @@ const moduleMap = {
   'flip-images':     renderFlipImages,
   'adjust-images':   renderAdjustImages,
   'sharpen-images':  renderSharpenImages,
+  'image-metadata':  renderImageMetadata,
   'compress-images': renderCompressImages,
   'remove-bg':       renderRemoveBg,
   // Testado de contenido (PDF e imagen)

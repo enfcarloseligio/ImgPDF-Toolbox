@@ -54,6 +54,8 @@
 | **Desbloquear** | Quita restricciones; abre con contraseña conocida |
 | **Proteger** | Sin contraseña de permisos o con las dos iguales no deja ejecutar; con contraseña de apertura el PDF la pide; los permisos desmarcados se respetan en el lector |
 | **OCR** | Prueba con la primera página; PDF con texto buscable que se ve igual al original; `.txt`; «PDF y texto»; varios idiomas; el buscador de idiomas muestra la lista completa al hacer clic, filtra al escribir sin distinguir acentos («nahuatl» lleva a la escritura latina) y descarga con clic o con Enter; un idioma ya instalado no aparece en la lista; una escritura completa (`script/…`) se descarga y funciona; descargar el modelo preciso; imagen escaneada desde la categoría de imágenes; un PDF protegido avisa; un Ghostscript sin OCR muestra el aviso y no deja ejecutar |
+| **Metadatos (PDF)** | El panel muestra título, autor, programas, fechas y XMP de cada PDF y resume el lote; «Borrar todo» deja el PDF sin Info ni XMP y sin restos en el archivo; «Editar» sin cambios no deja ejecutar, aplica solo los campos marcados y un campo vaciado quita el dato; con varios PDFs solo se rellenan los valores comunes; aviso de PDF/A; un PDF protegido da el aviso |
+| **Aplanar** | El panel cuenta campos y anotaciones por tipo; «Formularios y anotaciones» deja solo los enlaces; «Solo formularios» conserva las demás anotaciones; lo rellenado (texto y casillas) se ve igual tras aplanar; un PDF sin nada que aplanar lo indica |
 | **Grises / B y N** | Escala de grises: sin color y con texto seleccionable; Blanco y negro: 1 bit a la resolución elegida |
 | **Estándares** | Convierte a PDF/A, PDF/X, PDF/UA, PDF/E y el resultado abre |
 | **Todas (PDF protegido)** | Un PDF con contraseña de apertura da el aviso «desbloquéalo primero» y no genera una página en blanco |
@@ -74,6 +76,7 @@
 | **Voltear** | Espejo y volteo; JPG con orientación EXIF sin recomprimir (datos de imagen idénticos); PNG en píxeles; llega con los archivos desde Rotar y viceversa |
 | **Ajustes de color** | Brillo, contraste y saturación (deslizador y número); gris y sepia (la saturación se desactiva); sin cambios no deja ejecutar; «Restablecer»; «Antes / Después» |
 | **Nitidez y ruido** | Enfocar, suavizar y reducir ruido en baja, media y alta; «Antes / Después» |
+| **Metadatos y GPS** | El panel muestra ubicación (resaltada), fecha, cámara, número de serie y autor de cada foto y cuenta cuántas tienen GPS; «Todos los metadatos» en JPG: píxeles idénticos, se conservan orientación y perfil de color; «Solo la ubicación» en JPG conserva fecha y cámara; PNG conserva el perfil de color; WebP (con y sin pérdida) sin recomprimir y con píxeles idénticos; HEIC sale como JPG |
 | **Rotar** | PNG sin pérdida; JPG sin recomprimir (los datos de imagen no cambian; se ve girado en visor y navegador); la miniatura intercambia ancho y alto con 90° y 270° |
 | **Testar / Marcas** | Igual que sus equivalentes de PDF |
 

@@ -20,6 +20,7 @@ const ICON_LIST = [
   // Herramientas
   'merge', 'scissors', 'compress', 'hash', 'droplet', 'tag', 'rotate',
   'unlock', 'lock', 'key', 'clipboard-check', 'contrast', 'pages', 'ocr', 'flip-h', 'flip-v', 'sliders', 'focus',
+  'map-pin', 'file-info', 'layers',
   // Estado y avisos
   'check', 'check-circle', 'x-circle', 'alert', 'info', 'lightbulb', 'loader',
   // Opciones

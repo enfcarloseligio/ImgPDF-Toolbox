@@ -1,9 +1,9 @@
 // ═════════════════════════════════════════════════════════════════════════════
 // Archivo:     renderer/core/batch.js
-// Descripción: Base común de las herramientas de imagen por lotes (Convertir, Redimensionar,
-//              Comprimir, Quitar fondo): bloques HTML estándar y enlace de eventos para la
-//              lista de archivos, selección, arrastre, carpeta de salida, ejecución con
-//              progreso real, cancelación y resultados con pesos antes/después.
+// Descripción: Base común de las herramientas por lotes (Convertir, Redimensionar, Comprimir,
+//              Quitar fondo, Metadatos, Aplanar…): bloques HTML estándar y enlace de eventos
+//              para la lista de archivos, selección, arrastre, carpeta de salida, ejecución
+//              con progreso real, cancelación y resultados con pesos antes/después.
 // ═════════════════════════════════════════════════════════════════════════════
 
 // ── Bloques HTML estándar ────────────────────────────────────────────────────
@@ -38,12 +38,13 @@ function batchResultLine(r) {
 }
 
 // HTML de los resultados de un lote: correctos, omitidos (ya optimizados) y errores.
-function batchResultsHtml(results, doneVerb) {
+// noun nombra los archivos del lote en plural («imagen(es)», «PDF(s)»).
+function batchResultsHtml(results, doneVerb, noun = 'imagen(es)') {
   const done    = results.filter(r => r.ok && !r.skipped);
   const skipped = results.filter(r => r.ok && r.skipped);
   const errors  = results.filter(r => !r.ok);
-  return (done.length    ? resultBox('success', `${done.length} imagen(es) ${doneVerb}`, done.map(batchResultLine), true) : '') +
-         (skipped.length ? resultBox('info', `${skipped.length} imagen(es) sin cambios`,
+  return (done.length    ? resultBox('success', `${done.length} ${noun} ${doneVerb}`, done.map(batchResultLine), true) : '') +
+         (skipped.length ? resultBox('info', `${skipped.length} ${noun} sin cambios`,
                              skipped.map(r => `${icon('check', 14)} ${basename(r.file)} — ya estaba optimizada, no se generó archivo`)) : '') +
          (errors.length  ? resultBox('error', `${errors.length} error(es)`, errors.map(r => `${basename(r.file)}: ${r.error}`)) : '');
 }
@@ -53,14 +54,15 @@ function batchResultsHtml(results, doneVerb) {
 // Enlaza una herramienta por lotes con prefijo p. Opciones:
 //   moduleId   id del módulo en los eventos de progreso
 //   kind       tipo de archivo de entrada (clave de FILE_KINDS)
-//   runLabel   texto del botón de ejecución
+//   runLabel   texto del botón de ejecución (o función que lo devuelve, si depende de la configuración)
 //   busyLabel  texto del botón mientras se procesa
 //   doneVerb   participio para el resultado («convertidas», «redimensionadas»…)
 //   run        (files, outputDir) → Promise<resultados> con la llamada a window.api
 //   canRun     () → bool, validación adicional de la configuración
 //   onChange   (files) → void, se llama al cambiar la lista (p. ej. para información)
+//   noun       nombre de los archivos en los resultados (por omisión «imagen(es)»)
 // Devuelve { getFiles, sync }: sync() reevalúa el estado del botón tras cambiar la configuración.
-function setupBatchTool(p, { moduleId, kind = 'imageAny', runLabel, busyLabel = 'Procesando...', doneVerb, run, canRun = () => true, onChange = () => {}, target = null }) {
+function setupBatchTool(p, { moduleId, kind = 'imageAny', runLabel, busyLabel = 'Procesando...', doneVerb, noun = 'imagen(es)', run, canRun = () => true, onChange = () => {}, target = null }) {
   const $ = id => document.getElementById(id);
   const listId = `${p}-list`;
   let files = [];
@@ -124,13 +126,13 @@ function setupBatchTool(p, { moduleId, kind = 'imageAny', runLabel, busyLabel = 
     const res = await runWithProgress(moduleId, `${p}-progress`, () => run(files, state.outputDir));
     window.api.playBeep();
 
-    $(`${p}-result`).innerHTML = batchResultsHtml(res, doneVerb);
+    $(`${p}-result`).innerHTML = batchResultsHtml(res, doneVerb, noun);
     const ok = res.filter(r => r.ok && !r.skipped).length, err = res.filter(r => !r.ok).length;
-    if (ok)  notify.success(`${ok} imagen(es) ${doneVerb}.`);
+    if (ok)  notify.success(`${ok} ${noun} ${doneVerb}.`);
     if (err) notify.error(`${err} archivo(s) fallaron.`);
 
     setProcessing(false);
-    btn.textContent = runLabel;
+    btn.textContent = typeof runLabel === 'function' ? runLabel() : runLabel;
     cancel.style.display = 'none';
     sync();
   });

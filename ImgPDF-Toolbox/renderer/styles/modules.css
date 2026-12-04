@@ -1307,3 +1307,35 @@ input[type="range"]::-webkit-slider-thumb {
 }
 .lang-picker-item:hover, .lang-picker-item.is-active { background: var(--primary-soft); color: var(--primary); }
 .lang-picker-size { color: var(--text-muted); white-space: nowrap; }
+
+/* ── Revisión de archivos (herramientas de privacidad) ───────────────────── */
+.inspector { display: flex; flex-direction: column; gap: 0.6rem; }
+.inspector-select { max-width: 420px; }
+.inspector-table {
+  display: grid;
+  grid-template-columns: minmax(120px, max-content) 1fr;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: var(--text-xs);
+}
+.inspector-row { display: contents; }
+.inspector-label, .inspector-value { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--border); }
+.inspector-row:last-child .inspector-label, .inspector-row:last-child .inspector-value { border-bottom: none; }
+.inspector-label { color: var(--text-muted); background: var(--bg); }
+.inspector-value { color: var(--deep); word-break: break-word; }
+.inspector-row.is-warn .inspector-label { color: var(--error); background: var(--error-bg); }
+.inspector-row.is-warn .inspector-value { background: var(--error-bg); }
+.inspector-clean { color: var(--success); font-size: var(--text-xs); }
+.inspector-error { color: var(--error); font-size: var(--text-xs); }
+.summary-box.warn-box { background: var(--warning-bg); border-color: var(--warning-border); color: var(--deep); margin-top: 0.5rem; }
+
+/* ── Formulario de metadatos del PDF ─────────────────────────────────────── */
+.meta-form { display: grid; grid-template-columns: 1fr; gap: 0.5rem 1rem; }
+.meta-field { display: flex; flex-direction: column; gap: 0.2rem; font-size: var(--text-xs); color: var(--text-muted); }
+.meta-field .num-input { width: 100%; text-align: left; }
+.meta-field.is-dirty span { color: var(--primary); font-weight: 600; }
+.meta-field.is-dirty .num-input { border-color: var(--primary); background: var(--primary-soft); }
+@media (min-width: 768px) {
+  .meta-form { grid-template-columns: 1fr 1fr; }
+}

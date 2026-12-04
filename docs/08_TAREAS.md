@@ -15,8 +15,7 @@
 
 ```mermaid
 flowchart LR
-  E["✅ 3.2.0<br/>Base actual"] --> F["🔒 3.3.0<br/>Privacidad y metadatos"]
-  F --> G["📐 3.4.0<br/>Maquetación PDF"]
+  F["✅ 3.3.0<br/>Base actual"] --> G["📐 3.4.0<br/>Maquetación PDF"]
   G --> H["🧩 3.5.0<br/>Composición"]
   H --> I["🧰 3.6.0<br/>Extracción y utilidades"]
   I --> J["🏁 4.0.0<br/>Consolidación"]
@@ -30,7 +29,7 @@ flowchart LR
 | 3.0.0 | 📄 PDF esencial | Ghostscript + pdf-lib | ✅ Publicada |
 | 3.1.0 | 🔎 OCR (texto buscable) | Ghostscript (Tesseract integrado) | ✅ Publicada |
 | 3.2.0 | 🎨 Ajustes de imagen | ImageMagick | ✅ Publicada |
-| 3.3.0 | 🔒 Privacidad y metadatos | ImageMagick + Ghostscript | 🔜 |
+| 3.3.0 | 🔒 Privacidad y metadatos | ImageMagick + Ghostscript + pdf-lib | ✅ Publicada |
 | 3.4.0 | 📐 Maquetación de PDF | Ghostscript + ImageMagick | 🔜 |
 | 3.5.0 | 🧩 Composición de imágenes | ImageMagick | 🔜 |
 | 3.6.0 | 🧰 Extracción y utilidades | Ghostscript + ImageMagick | 🔜 |
@@ -54,6 +53,7 @@ flowchart LR
 - ✅ **3.1.0** OCR: PDF o imagen escaneada → PDF con texto buscable y/o `.txt`, idiomas descargables, modelo rápido o preciso; instaladores internos con nombres genéricos
 - ✅ **3.2.0** Ajustes de imagen: Voltear y espejar (JPG sin recomprimir), Ajustes de color y Nitidez y ruido, con comparación «Antes / Después»
 - ✅ **3.2.1** OCR: catálogo completo de Tesseract (123 idiomas y 37 escrituras) con buscador que muestra la lista al hacer clic y filtra al escribir; descargas validadas por tamaño exacto
+- ✅ **3.3.0** Privacidad: Metadatos del PDF (borrar o editar sin reprocesar, sin dejar copias antiguas), Metadatos y GPS de fotos (JPG y WebP sin recomprimir) y Aplanar formularios y anotaciones; cada herramienta muestra primero lo que guarda cada archivo
 
 ---
 
@@ -121,9 +121,10 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 
 ## 🔒 Versión 3.3.0 — Privacidad y metadatos
 
-- [ ] **T-1120-1** 🏷️ **Editar metadatos del PDF** (título, autor, fecha) o borrarlos — con `pdf-lib`, para no reprocesar el contenido `M`
-- [ ] **T-1120-2** 🧹 **Ver y limpiar EXIF y GPS** de imágenes, mostrando primero lo que se quita — ImageMagick `M`
-- [ ] **T-1120-3** 📎 **Aplanar formularios y anotaciones** de PDF — Ghostscript `M`
+- [x] **T-1120-1** 🏷️ **Editar metadatos del PDF** (título, autor, asunto, palabras clave, programas, fechas) o borrarlos — con `pdf-lib`, sin reprocesar; al guardar se eliminan los objetos sin uso para no dejar copias antiguas; aviso si es PDF/A `M`
+- [x] **T-1120-2** 🧹 **Ver y limpiar EXIF y GPS** de imágenes, mostrando primero lo que se quita (ubicación, fecha, cámara, número de serie, autor). JPG y WebP sin recomprimir (todo o solo GPS, conservando orientación y perfil de color); otros formatos con ImageMagick; HEIC sale como JPG `M`
+- [x] **T-1120-3** 📎 **Aplanar formularios y anotaciones** de PDF — Ghostscript; los enlaces se conservan; cuenta campos y anotaciones por tipo antes de procesar `M`
+- [ ] **T-1120-4** 📱 Probar Metadatos y GPS con fotos reales de teléfono (Android y iPhone, JPG y HEIC) y un formulario PDF real rellenado en Acrobat `S`
 
 ## 📐 Versión 3.4.0 — Maquetación de PDF
 

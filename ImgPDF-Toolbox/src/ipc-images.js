@@ -2,9 +2,10 @@
 // Archivo:     src/ipc-images.js
 // Descripción: Handlers IPC de las herramientas de imagen: información y vista previa,
 //              conversión entre formatos, redimensionado, compresión, recorte, borrado de
-//              fondo, voltear y espejar, ajustes de color y nitidez. Usan ImageMagick con
-//              argumentos en lista (sin pasar por el shell) e informan del avance real por
-//              archivo mediante src/progress.js.
+//              fondo, voltear y espejar, ajustes de color, nitidez y limpieza de metadatos
+//              (EXIF, XMP y ubicación GPS). Usan ImageMagick con argumentos en lista (sin
+//              pasar por el shell) e informan del avance real por archivo mediante
+//              src/progress.js.
 // ═════════════════════════════════════════════════════════════════════════════
 
 const { ipcMain, app } = require('electron');
@@ -22,6 +23,7 @@ const { createProgress } = require('./progress');
 const { cleanColors, cleanStrokes, buildRemoveBackgroundArgs } = require('./background-removal');
 const { flipOps, adjustOps, isNeutralAdjust, sharpenOps, SHARPEN_SUFFIX } = require('./image-adjust');
 const { flipJpegBuffer } = require('./lossless-rotate');
+const { summarizeMetadata, IDENTIFY_FORMAT, stripJpegMetadata, removeJpegGps, cleanWebp } = require('./image-metadata');
 
 // ── Utilidades compartidas ───────────────────────────────────────────────────
 
@@ -417,6 +419,83 @@ ipcMain.handle('image-output-preview', async (_, { tool, file, params = {} }) =>
   } catch (e) {
     return { ok: false, error: String(e.message || e) };
   }
+});
+
+// ── Metadatos y ubicación ────────────────────────────────────────────────────
+
+// Resumen de los metadatos de una imagen (ubicación, fecha, cámara, autor…).
+ipcMain.handle('image-metadata', async (_, file) => {
+  try {
+    return { ok: true, ...summarizeMetadata(await magick(['identify', '-format', IDENTIFY_FORMAT, `${file}[0]`])) };
+  } catch (e) {
+    return { ok: false, error: String(e.message || e) };
+  }
+});
+
+const METADATA_SUFFIX = { all: '-sin-metadatos', gps: '-sin-ubicacion' };
+
+// Formato de salida de la limpieza: el mismo de la imagen, salvo HEIC/HEIF, que ImageMagick solo
+// sabe leer y se guarda como JPG.
+const cleanFormat = file => (['heic', 'heif'].includes(extOf(file)) ? 'jpg' : extOf(file));
+
+// Limpia la imagen y la guarda en out. Los JPG y WebP no se recomprimen (src/image-metadata.js).
+// El resto de formatos pasa por ImageMagick, girando antes la imagen según su orientación para
+// que se siga viendo derecha sin el EXIF:
+//   «all» quita perfiles, comentarios y etiquetas EXIF y vuelve a incrustar el perfil de color.
+//   «gps» quita las etiquetas GPS y los bloques EXIF y XMP (en ellos no se puede separar la
+//   ubicación del resto); en PNG el resto de etiquetas se conserva como texto.
+// En PNG no se usa -strip, que descartaría también el perfil de color: ImageMagick escribe
+// cada etiqueta EXIF como un bloque de texto, así que se retiran una a una.
+async function cleanMetadataTo(file, out, mode, quality) {
+  if (isJpeg(file)) {
+    const buf = fs.readFileSync(file);
+    fs.writeFileSync(out, mode === 'gps' ? removeJpegGps(buf) : stripJpegMetadata(buf));
+    return;
+  }
+  if (extOf(file) === 'webp') {
+    fs.writeFileSync(out, cleanWebp(fs.readFileSync(file), mode));
+    return;
+  }
+  const outFormat = cleanFormat(file);
+  const isPng = outFormat === 'png';
+  const [exifText = '', profiles = ''] = (await magick(['identify', '-format', '%[EXIF:*]\u0001%[profiles]', `${file}[0]`])).split('\u0001');
+  const tags = exifText.split(/\r?\n/).map(line => line.split('=')[0].trim()).filter(t => t.startsWith('exif:'));
+  const unset = list => list.flatMap(t => ['+set', t]);
+
+  let icc = null;
+  try {
+    let ops;
+    if (mode === 'gps') {
+      ops = ['+profile', 'exif', '+profile', 'xmp', ...unset(tags.filter(t => t.startsWith('exif:GPS')))];
+    } else {
+      if (/\bicc\b/i.test(profiles)) {
+        icc = path.join(app.getPath('temp'), `imgpdf_icc_${process.pid}_${Date.now()}.icc`);
+        await magick([`${file}[0]`, icc]);
+      }
+      const keepIcc = icc ? ['-profile', icc] : [];
+      ops = isPng
+        ? ['+profile', '*', ...keepIcc, '+set', 'comment', ...unset(tags)]
+        : ['-strip', ...keepIcc];
+    }
+    await magick([
+      ...inputArgs(file, outFormat), '-auto-orient', ...ops,
+      ...(isPng ? ['-define', 'png:exclude-chunks=date,time'] : []),
+      ...qualityArgs(outFormat, { quality, lossless: quality >= 100 }), out,
+    ]);
+  } finally {
+    if (icc) fs.rm(icc, { force: true }, () => {});
+  }
+}
+
+ipcMain.handle('clean-image-metadata', async (event, { files, mode, quality = 100, outputDir }) => {
+  if (!METADATA_SUFFIX[mode]) return files.map(file => ({ file, ok: false, error: 'Modo no válido.' }));
+  return processFiles(event, 'image-metadata', files, async file => {
+    if (extOf(file) === 'svg') throw new Error('Los SVG no llevan metadatos de cámara ni de ubicación.');
+    const out = outPath(outputDir, file, METADATA_SUFFIX[mode], cleanFormat(file));
+    await cleanMetadataTo(file, out, mode, quality);
+    const { width, height } = await imageSize(out);
+    return { out, width, height, sizeBefore: sizeOf(file), sizeAfter: sizeOf(out) };
+  });
 });
 
 // ── Recortar ─────────────────────────────────────────────────────────────────

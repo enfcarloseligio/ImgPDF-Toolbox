@@ -39,6 +39,10 @@ const CATEGORIES = {
         { id: 'protect',          label: 'Proteger',     desc: 'Contraseña y permisos',           icon: 'lock' },
         { id: 'unlock',           label: 'Desbloquear',  desc: 'Elimina restricciones PDF',       icon: 'unlock' },
       ] },
+      { title: 'Privacidad', modules: [
+        { id: 'pdf-metadata',     label: 'Metadatos',    desc: 'Autor, programa y fechas',        icon: 'file-info' },
+        { id: 'flatten',          label: 'Aplanar',      desc: 'Fija formularios y comentarios',  icon: 'layers' },
+      ] },
     ],
   },
   'image-tools': {
@@ -67,6 +71,7 @@ const CATEGORIES = {
         { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },
         { id: 'watermark-image',  label: 'Marca imagen', desc: 'Logo o firma sobre imágenes',     icon: 'tag' },
         { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
+        { id: 'image-metadata',   label: 'Metadatos y GPS', desc: 'Ubicación, cámara y autor',    icon: 'map-pin' },
       ] },
     ],
   },

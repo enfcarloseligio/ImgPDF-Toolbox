@@ -197,6 +197,9 @@ const FILE_KINDS = {
   // Herramientas de imagen que aceptan todos los formatos que ImageMagick puede leer
   imageAny: { one: 'imagen', many: 'imágenes', none: 'Ninguna imagen seleccionada', dialogName: 'Imágenes',
               extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'tif', 'tiff', 'avif', 'heic', 'heif', 'ico', 'jxl', 'svg'] },
+  // Fotos: formatos que pueden guardar metadatos de cámara y ubicación (EXIF, XMP)
+  photo: { one: 'imagen', many: 'imágenes', none: 'Ninguna imagen seleccionada', dialogName: 'Fotos',
+           extensions: ['jpg', 'jpeg', 'png', 'webp', 'tif', 'tiff', 'avif', 'heic', 'heif', 'jxl'] },
 };
 
 // Contador de la zona: «0 PDFs», «1 PDF», «3 imágenes»…

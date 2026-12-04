@@ -132,4 +132,8 @@ function transformJpegBuffer(buf, next) {
   return Buffer.concat([buf.subarray(0, at), app1, buf.subarray(at)]);
 }
 
-module.exports = { rotateJpegBuffer, rotatedOrientation, flipJpegBuffer, flippedOrientation };
+module.exports = {
+  rotateJpegBuffer, rotatedOrientation, flipJpegBuffer, flippedOrientation,
+  // Lectura de la estructura del JPG, compartida con la limpieza de metadatos (src/image-metadata.js)
+  readSegments, findExif, findOrientationField, minimalExif,
+};

@@ -56,6 +56,9 @@ contextBridge.exposeInMainWorld('api', {
   flipImages:            (opts)       => ipcRenderer.invoke('flip-images', opts),
   adjustImages:          (opts)       => ipcRenderer.invoke('adjust-images', opts),
   sharpenImages:         (opts)       => ipcRenderer.invoke('sharpen-images', opts),
+  // Metadatos de imágenes: resumen (ubicación, cámara, autor…) y limpieza
+  imageMetadata:         (file)       => ipcRenderer.invoke('image-metadata', file),
+  cleanImageMetadata:    (opts)       => ipcRenderer.invoke('clean-image-metadata', opts),
   cropImage:             (opts)       => ipcRenderer.invoke('crop-image', opts),
   removeBackground:      (opts)       => ipcRenderer.invoke('remove-background', opts),
   removeBackgroundPreview: (opts)     => ipcRenderer.invoke('remove-background-preview', opts),
@@ -103,6 +106,10 @@ contextBridge.exposeInMainWorld('api', {
   // Protección con contraseña y escala de grises / blanco y negro
   protectPdf:            (opts)       => ipcRenderer.invoke('protect-pdf', opts),
   grayscalePdf:          (opts)       => ipcRenderer.invoke('grayscale-pdf', opts),
+  // Privacidad: metadatos y contenido interactivo del PDF, edición o borrado de metadatos y aplanado
+  pdfDetails:            (file)       => ipcRenderer.invoke('pdf-details', file),
+  pdfMetadata:           (opts)       => ipcRenderer.invoke('pdf-metadata', opts),
+  flattenPdf:            (opts)       => ipcRenderer.invoke('flatten-pdf', opts),
   // Foliado, marca de agua de imagen y estándares PDF
   applyFolio:            (opts)       => ipcRenderer.invoke('apply-folio', opts),
   watermarkImage:        (opts)       => ipcRenderer.invoke('watermark-image', opts),
