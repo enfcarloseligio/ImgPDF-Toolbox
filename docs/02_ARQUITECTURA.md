@@ -51,7 +51,8 @@ ImgPDF-Toolbox/                 ← repositorio
     │   ├── store.js             ←   preferencias en JSON
     │   ├── page-tool.js         ←   motor común de Testar y Firmar
     │   ├── background-removal.js←   argumentos de Quitar fondo (sin Electron)
-    │   ├── lossless-rotate.js   ←   giro de JPG por orientación EXIF (sin Electron)
+    │   ├── lossless-rotate.js   ←   giro y volteo de JPG por orientación EXIF (sin Electron)
+    │   ├── image-adjust.js      ←   argumentos de Voltear, Ajustes de color y Nitidez (sin Electron)
     │   ├── signature-vault.js   ←   bóveda cifrada de firmas
     │   └── ipc-*.js             ←   handlers por área (sistema, conversiones,
     │                                 PDF, páginas de PDF, OCR, anotaciones, imágenes,
@@ -74,7 +75,7 @@ ImgPDF-Toolbox/                 ← repositorio
 - **Cancelación:** `process-runner.js` registra el proceso en curso y lo mata con `taskkill /T /F`. Los handlers deben rechazar con el mensaje de cancelación.
 - **Progreso real:** cada handler cuenta las unidades por adelantado (páginas PDF o imágenes), crea un seguimiento con `createProgress` y llama a `start()`, `tick()` y `done()`. Los trabajos de Ghostscript de una sola llamada usan `runGsWithProgress`, que lee las líneas `Page N` de su salida.
 - **ImageMagick** se invoca con **listas de argumentos** (`runSpawn`), sin pasar por el shell.
-- **Lógica sin Electron:** lo que se puede probar de forma aislada vive en módulos que no importan Electron (`background-removal.js`, `lossless-rotate.js`).
+- **Lógica sin Electron:** lo que se puede probar de forma aislada vive en módulos que no importan Electron (`background-removal.js`, `lossless-rotate.js`, `image-adjust.js`).
 
 ## 🌉 Preload (`preload.js`)
 
@@ -91,7 +92,7 @@ Scripts globales cargados por `<script>` en orden. Piezas principales:
 | `core/ui-utils.js` | Cajas de archivos, botones de opción, perfiles de DPI y calidad, resultados |
 | `core/batch.js` | Base de las herramientas de imagen por lotes |
 | `core/image-gallery.js` | Listas de imágenes en miniaturas |
-| `core/output-preview.js`, `annotation-preview.js`, `image-zoom.js` | Vistas previas del resultado y zoom |
+| `core/output-preview.js`, `annotation-preview.js`, `image-zoom.js` | Vistas previas del resultado y zoom; `createOutputPreview(…, { compare: true })` agrega el selector «Después / Antes» |
 | `core/page-tool.js`, `page-editor.js` | Visor de páginas de Testar y Firmar |
 | `core/page-thumbs.js` | Rejilla de miniaturas de páginas de PDF: seleccionar, reordenar, girar y quitar (Organizar páginas) |
 | `core/views.js` | Menús por categoría, con las herramientas agrupadas por tema (`CATEGORIES[…].groups`) |

@@ -56,7 +56,12 @@ const CATEGORIES = {
         { id: 'crop-image',       label: 'Recortar',     desc: 'Libre o con proporciones',        icon: 'crop' },
         { id: 'resize-images',    label: 'Redimensionar', desc: 'Por píxeles o porcentaje',       icon: 'resize' },
         { id: 'rotate',           label: 'Rotar',        desc: 'Gira imágenes',                   icon: 'rotate' },
+        { id: 'flip-images',      label: 'Voltear',      desc: 'Espejo o de arriba abajo',        icon: 'flip-h' },
         { id: 'remove-bg',        label: 'Quitar fondo', desc: 'Por color, con vista previa',     icon: 'wand' },
+      ] },
+      { title: 'Ajustar', modules: [
+        { id: 'adjust-images',    label: 'Ajustes de color', desc: 'Brillo, contraste, gris, sepia', icon: 'sliders' },
+        { id: 'sharpen-images',   label: 'Nitidez y ruido',  desc: 'Enfocar, suavizar, quitar grano', icon: 'focus' },
       ] },
       { title: 'Anotar y ocultar', modules: [
         { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },

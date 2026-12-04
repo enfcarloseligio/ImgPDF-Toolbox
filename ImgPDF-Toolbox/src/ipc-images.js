@@ -1,9 +1,10 @@
 // ═════════════════════════════════════════════════════════════════════════════
 // Archivo:     src/ipc-images.js
 // Descripción: Handlers IPC de las herramientas de imagen: información y vista previa,
-//              conversión entre formatos, redimensionado, compresión, recorte y borrado
-//              de fondo. Usan ImageMagick con argumentos en lista (sin pasar por el shell)
-//              e informan del avance real por archivo mediante src/progress.js.
+//              conversión entre formatos, redimensionado, compresión, recorte, borrado de
+//              fondo, voltear y espejar, ajustes de color y nitidez. Usan ImageMagick con
+//              argumentos en lista (sin pasar por el shell) e informan del avance real por
+//              archivo mediante src/progress.js.
 // ═════════════════════════════════════════════════════════════════════════════
 
 const { ipcMain, app } = require('electron');
@@ -19,6 +20,8 @@ const {
 } = require('./process-runner');
 const { createProgress } = require('./progress');
 const { cleanColors, cleanStrokes, buildRemoveBackgroundArgs } = require('./background-removal');
+const { flipOps, adjustOps, isNeutralAdjust, sharpenOps, SHARPEN_SUFFIX } = require('./image-adjust');
+const { flipJpegBuffer } = require('./lossless-rotate');
 
 // ── Utilidades compartidas ───────────────────────────────────────────────────
 
@@ -313,10 +316,74 @@ ipcMain.handle('compress-images', async (event, { files, outputDir, ...opts }) =
   });
 });
 
-// ── Vista previa del resultado de Convertir, Redimensionar y Comprimir ───────
+// ── Voltear, ajustes de color y nitidez ──────────────────────────────────────
+
+// Argumentos para aplicar ops a una imagen conservando su formato (los SVG salen en PNG).
+// quality afecta solo a los formatos con pérdida (JPG, WebP, AVIF); 100 es la calidad máxima.
+function editArgs(file, out, ops, quality = 100) {
+  const outFormat = extOf(file) === 'svg' ? 'png' : extOf(file);
+  return {
+    outFormat,
+    args: [
+      ...inputArgs(file, outFormat), '-auto-orient', ...ops,
+      ...flattenArgs(outFormat),
+      ...qualityArgs(outFormat, { quality, lossless: quality >= 100 }),
+      out,
+    ],
+  };
+}
+
+const isJpeg = file => ['jpg', 'jpeg'].includes(extOf(file));
+
+// Voltea o espeja una imagen y la guarda en out. Los JPG no se recomprimen: solo cambia su
+// orientación EXIF (src/lossless-rotate.js); el resto de formatos se refleja en píxeles.
+async function flipTo(file, out, direction) {
+  if (isJpeg(file)) fs.writeFileSync(out, flipJpegBuffer(fs.readFileSync(file), direction));
+  else await magick(editArgs(file, out, flipOps(direction)).args);
+}
+
+const FLIP_SUFFIX = { horizontal: '-espejo', vertical: '-volteada' };
+
+ipcMain.handle('flip-images', async (event, { files, direction, outputDir }) => {
+  if (!FLIP_SUFFIX[direction]) return files.map(file => ({ file, ok: false, error: 'Dirección no válida.' }));
+  return processFiles(event, 'flip-images', files, async file => {
+    const out = outPath(outputDir, file, FLIP_SUFFIX[direction], editArgs(file, '', []).outFormat);
+    await flipTo(file, out, direction);
+    const { width, height } = await imageSize(out);
+    return { out, width, height, sizeBefore: sizeOf(file), sizeAfter: sizeOf(out) };
+  });
+});
+
+ipcMain.handle('adjust-images', async (event, { files, quality = 100, outputDir, ...params }) => {
+  if (isNeutralAdjust(params)) return files.map(file => ({ file, ok: false, error: 'Los ajustes no cambian la imagen.' }));
+  const ops = adjustOps(params);
+  return processFiles(event, 'adjust-images', files, async file => {
+    const { outFormat } = editArgs(file, '', ops, quality);
+    const out = outPath(outputDir, file, '-ajustada', outFormat);
+    await magick(editArgs(file, out, ops, quality).args);
+    const { width, height } = await imageSize(out);
+    return { out, width, height, sizeBefore: sizeOf(file), sizeAfter: sizeOf(out) };
+  });
+});
+
+ipcMain.handle('sharpen-images', async (event, { files, effect, level, quality = 100, outputDir }) => {
+  let ops;
+  try { ops = sharpenOps({ effect, level }); }
+  catch (e) { return files.map(file => ({ file, ok: false, error: e.message })); }
+  return processFiles(event, 'sharpen-images', files, async file => {
+    const { outFormat } = editArgs(file, '', ops, quality);
+    const out = outPath(outputDir, file, SHARPEN_SUFFIX[effect], outFormat);
+    await magick(editArgs(file, out, ops, quality).args);
+    const { width, height } = await imageSize(out);
+    return { out, width, height, sizeBefore: sizeOf(file), sizeAfter: sizeOf(out) };
+  });
+});
+
+// ── Vista previa del resultado de las herramientas de imagen por lotes ───────
 
 // Aplica a la primera imagen el mismo proceso que el lote y devuelve el resultado real para
-// verlo (con su compresión) junto con su tamaño y peso. tool: 'convert' | 'resize' | 'compress'.
+// verlo (con su compresión) junto con su tamaño y peso.
+// tool: 'convert' | 'resize' | 'compress' | 'flip' | 'adjust' | 'sharpen'.
 let outputPreviewCounter = 0;
 ipcMain.handle('image-output-preview', async (_, { tool, file, params = {} }) => {
   try {
@@ -328,12 +395,16 @@ ipcMain.handle('image-output-preview', async (_, { tool, file, params = {} }) =>
     if (tool === 'convert')       outFormat = normalizeFormat(params.format);
     else if (tool === 'resize')   outFormat = resizeArgs(file, '', params).outFormat;
     else if (tool === 'compress') outFormat = compressArgs(file, '', params).outFormat;
+    else if (['flip', 'adjust', 'sharpen'].includes(tool)) outFormat = editArgs(file, '', []).outFormat;
     else throw new Error('Herramienta de vista previa desconocida.');
 
     const out = path.join(dir, `out_${id}.${outFormat}`);
     if (tool === 'convert')  await magick(convertArgs(file, out, params));
     if (tool === 'resize')   await magick(resizeArgs(file, out, params).args);
     if (tool === 'compress') await magick(compressArgs(file, out, params).args);
+    if (tool === 'flip')     await flipTo(file, out, params.direction);
+    if (tool === 'adjust')   await magick(editArgs(file, out, adjustOps(params), params.quality).args);
+    if (tool === 'sharpen')  await magick(editArgs(file, out, sharpenOps(params), params.quality).args);
 
     // Los formatos que Chromium no muestra se decodifican a PNG: se ve lo que quedó en el archivo
     let view = out;

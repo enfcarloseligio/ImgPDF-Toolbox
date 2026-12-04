@@ -19,7 +19,7 @@ const ICON_LIST = [
   'folder', 'folder-open', 'trash', 'file', 'pdf-file', 'image-file', 'download',
   // Herramientas
   'merge', 'scissors', 'compress', 'hash', 'droplet', 'tag', 'rotate',
-  'unlock', 'lock', 'key', 'clipboard-check', 'contrast', 'pages', 'ocr',
+  'unlock', 'lock', 'key', 'clipboard-check', 'contrast', 'pages', 'ocr', 'flip-h', 'flip-v', 'sliders', 'focus',
   // Estado y avisos
   'check', 'check-circle', 'x-circle', 'alert', 'info', 'lightbulb', 'loader',
   // Opciones

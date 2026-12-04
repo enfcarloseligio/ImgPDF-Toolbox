@@ -37,12 +37,15 @@ async function renderRotate(ctx = {}) {
       <button class="btn-primary" id="run-rotate" disabled style="width:auto">Rotar archivos</button>
       <button class="btn-danger"  id="cancel-rotate" style="display:none;width:auto">Cancelar</button>
       ${counterpartButtonHtml('rotate', kind, 'Rotar')}
+      ${kind === 'image' ? `<button class="btn-secondary" id="goto-rotate-flip" style="width:auto">${iconLabel('arrow-right', 'Ir a Voltear y espejar')}</button>` : ''}
     </div>
     <div class="progress-panel" id="rotate-progress"></div>
     <div id="rotate-result"></div>
   </div>`;
   organizeModule(ws);
   bindCounterpart('rotate', kind, 'rotate');
+  document.getElementById('goto-rotate-flip')?.addEventListener('click', () =>
+    goToModule('image-tools', 'flip-images', { files }));
 
   // ── Vista previa real ────────────────────────────────────────────────────────
   // Se rota la primera página (o la imagen) del primer archivo con el mismo giro que el resultado
@@ -143,4 +146,7 @@ async function renderRotate(ctx = {}) {
     cancel.style.display = 'none';
     updateRun();
   });
+
+  // ── Archivos recibidos de otra herramienta ───────────────────────────────────
+  if (ctx.files?.length) addFiles(ctx.files);
 }

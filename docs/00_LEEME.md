@@ -4,7 +4,7 @@
 
 **Convierte, organiza y protege tus PDFs e imágenes — todo en tu equipo, sin subir nada a internet.**
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-3.1.0-0A66C2)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-3.2.0-0A66C2)
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows-0F172A)
 ![Privacidad](https://img.shields.io/badge/privacidad-100%25%20local-16A34A)
 ![Motores](https://img.shields.io/badge/motores-Ghostscript%20%2B%20ImageMagick-06B6D4)

@@ -52,7 +52,7 @@ flowchart LR
 - 🔍 **Vista previa real** de marcas de agua y foliado: la página de tu archivo con la marca aplicada con el mismo proceso que el resultado final, con navegación entre páginas.
 - 👁️ **Vista previa del resultado** también en Convertir, Redimensionar, Comprimir imágenes y Rotar: se aplica el mismo proceso a la primera imagen y se ve el formato, el tamaño y el peso antes y después.
 - 🖼️ **Imágenes en miniatura:** las listas de imágenes muestran miniaturas con su tamaño y peso, y el tamaño final al redimensionar o rotar; si mezclas horizontales y verticales, las minoritarias se resaltan. Se reordenan con flechas o arrastrando.
-- 🔄 **Rotar sin recomprimir:** el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación).
+- 🔄 **Rotar y voltear sin recomprimir:** el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación).
 
 ### 🛠️ Herramientas destacadas
 
@@ -94,7 +94,7 @@ El menú agrupa las herramientas por tema: **Organizar**, **Convertir y optimiza
 
 ### 🖼️ Herramientas de imágenes
 
-El menú agrupa las herramientas en **Convertir y optimizar**, **Editar** y **Anotar y ocultar**.
+El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Ajustar** y **Anotar y ocultar**.
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
@@ -105,7 +105,10 @@ El menú agrupa las herramientas en **Convertir y optimizar**, **Editar** y **An
 | ✂️ Editar | 📐 **Recortar** | Editor visual: mueve y redimensiona el recuadro con 8 asas, dibuja uno nuevo o escribe X, Y, ancho y alto. Proporciones 1:1, 5:4, 4:3, 3:2 y 16:9 con su versión vertical (4:5, 3:4, 2:3, 9:16) y proporción personalizada. Guarda con la calidad original o comprimida. |
 | ✂️ Editar | 📏 **Redimensionar** | Por píxeles exactos, por porcentaje o limitando el lado mayor; manteniendo la proporción o libre (puede deformar), con opción de no ampliar. |
 | ✂️ Editar | 🔄 **Rotar** | Gira imágenes en lote sin recomprimir: el PNG se gira en píxeles y el JPG solo cambia su orientación, con vista previa. |
+| ✂️ Editar | 🪞 **Voltear** | Espeja de izquierda a derecha o voltea de arriba abajo, en lote. Los JPG no se recomprimen: solo cambia su orientación, como en Rotar. |
 | ✂️ Editar | 🪄 **Quitar fondo** | Vuelve transparente un fondo de color uniforme, desde los bordes o en toda la imagen. Admite varios colores de fondo (gotero o selector con HEX, RGB y HSL), tolerancia, vista previa en vivo con zoom y un pincel para restaurar o borrar a mano. Está pensado para fondos lisos; no recorta siluetas sobre fondos complejos. |
+| 🎚️ Ajustar | 🎚️ **Ajustes de color** | Brillo, contraste y saturación con deslizadores, o tono en escala de grises o sepia; vista previa con selector «Después / Antes». |
+| 🎚️ Ajustar | 🔍 **Nitidez y ruido** | Enfocar, suavizar o reducir el ruido (por ondículas, conserva los bordes) con tres intensidades y comparación con el original. |
 | ✏️ Anotar y ocultar | 💧 **Marca texto / Marca imagen** | Las mismas marcas de agua, aplicadas a imágenes. |
 | ✏️ Anotar y ocultar | ⬛ **Testar** | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
 
@@ -249,7 +252,8 @@ ImgPDF-Toolbox/
 │   │   ├── progress.js        #   Progreso real por página
 │   │   ├── page-tool.js       #   Motor común de Testar y Firmar (sesiones, autoguardado, exportación)
 │   │   ├── background-removal.js #   Argumentos de Quitar fondo (colores y retoque)
-│   │   ├── lossless-rotate.js #   Giro de JPG sin recomprimir (orientación EXIF)
+│   │   ├── lossless-rotate.js #   Giro, volteo y espejo de JPG sin recomprimir (orientación EXIF)
+│   │   ├── image-adjust.js    #   Argumentos de Voltear, Ajustes de color y Nitidez
 │   │   ├── font-resolver.js   #   Variante de una fuente según peso y cursiva (familia, peso, ancho)
 │   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, anotaciones, imágenes, testado, firma, flujo, vista previa)
 │   └── renderer/              # Interfaz (HTML, CSS y JS sin framework)
@@ -271,8 +275,8 @@ ImgPDF-Toolbox/
 | 2.3.1 | 🩹 Estabilización: detección fiable de ImageMagick tras instalarlo | ✅ Publicada |
 | 2.3.2 | 🧽 Pulido: conteo de páginas en Separar PDF, validaciones, teclado y uniformidad | ✅ Publicada |
 | 3.0.0 | 📄 PDF esencial: menú por temas, organizar páginas, proteger con contraseña, escala de grises y blanco y negro | ✅ Publicada |
-| **3.1.0** | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | ✅ Publicada |
-| 3.2.0 | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | 🔜 |
+| 3.1.0 | 🔎 OCR: texto buscable con el Tesseract integrado en Ghostscript | ✅ Publicada |
+| **3.2.0** | 🎨 Ajustes de imagen: color, voltear, enfocar y reducir ruido | ✅ Publicada |
 | 3.3.0 | 🔒 Privacidad y metadatos | 🔜 |
 | 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, márgenes y tamaño de página | 🔜 |
 | 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | 🔜 |

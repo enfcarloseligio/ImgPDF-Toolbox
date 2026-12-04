@@ -71,6 +71,9 @@
 | **Redimensionar** | Píxeles, porcentaje, lado mayor; con y sin proporción; «no ampliar»; la miniatura muestra el tamaño final correcto |
 | **Comprimir** | Los 4 niveles; PNG reduce colores según nivel; omite lo que no se puede reducir |
 | **Quitar fondo** | Esquina automática; varios colores (gotero y selector HEX/RGB/HSL); «Desde los bordes» y «Todo el color»; tolerancia; suavizado; pincel restaurar y borrar con deshacer; el retoque solo afecta a la primera imagen |
+| **Voltear** | Espejo y volteo; JPG con orientación EXIF sin recomprimir (datos de imagen idénticos); PNG en píxeles; llega con los archivos desde Rotar y viceversa |
+| **Ajustes de color** | Brillo, contraste y saturación (deslizador y número); gris y sepia (la saturación se desactiva); sin cambios no deja ejecutar; «Restablecer»; «Antes / Después» |
+| **Nitidez y ruido** | Enfocar, suavizar y reducir ruido en baja, media y alta; «Antes / Después» |
 | **Rotar** | PNG sin pérdida; JPG sin recomprimir (los datos de imagen no cambian; se ve girado en visor y navegador); la miniatura intercambia ancho y alto con 90° y 270° |
 | **Testar / Marcas** | Igual que sus equivalentes de PDF |
 

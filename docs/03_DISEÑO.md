@@ -59,7 +59,7 @@ Cada botón define los estados **normal, hover, active y deshabilitado** según 
 
 ## 🧭 Menú de herramientas
 
-Cada categoría agrupa sus herramientas por tema con un título pequeño en mayúsculas (PDF: Organizar, Convertir y optimizar, Anotar, Firmar y proteger; imágenes: Convertir y optimizar, Editar, Anotar y ocultar). En escritorio los grupos van en dos columnas; en tableta y móvil, uno debajo de otro. Con una herramienta abierta, el menú se compacta en una barra de píldoras con el título de cada grupo delante. Una herramienta nueva se agrega al grupo de su tema en `core/views.js`.
+Cada categoría agrupa sus herramientas por tema con un título pequeño en mayúsculas (PDF: Organizar, Convertir y optimizar, Anotar, Firmar y proteger; imágenes: Convertir y optimizar, Editar, Ajustar, Anotar y ocultar). En escritorio los grupos van en dos columnas; en tableta y móvil, uno debajo de otro. Con una herramienta abierta, el menú se compacta en una barra de píldoras con el título de cada grupo delante. Una herramienta nueva se agrega al grupo de su tema en `core/views.js`.
 
 ## 🗂️ Tarjetas y estructura de herramienta
 

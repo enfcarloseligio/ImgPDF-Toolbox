@@ -1,9 +1,10 @@
 // ═════════════════════════════════════════════════════════════════════════════
 // Archivo:     src/lossless-rotate.js
-// Descripción: Giro sin pérdida de JPG. En lugar de decodificar y volver a comprimir la imagen
-//              (lo que degradaría la calidad), se cambia solo la etiqueta de orientación EXIF:
-//              los datos de la imagen quedan byte por byte como estaban y los visores la
-//              muestran girada. No depende de Electron, por lo que puede probarse aislada.
+// Descripción: Giro, volteo y espejo sin pérdida de JPG. En lugar de decodificar y volver a
+//              comprimir la imagen (lo que degradaría la calidad), se cambia solo la etiqueta de
+//              orientación EXIF: los datos de la imagen quedan byte por byte como estaban y los
+//              visores la muestran transformada. No depende de Electron, por lo que puede
+//              probarse aislada.
 // ═════════════════════════════════════════════════════════════════════════════
 
 // ── Orientación EXIF ─────────────────────────────────────────────────────────
@@ -18,6 +19,21 @@ function rotatedOrientation(current, angle) {
   let o = AFTER_CW90[current] ? current : 1;
   for (let i = 0; i < Math.round(angle / 90) % 4; i++) o = AFTER_CW90[o];
   return o;
+}
+
+// Orientación resultante tras espejar la imagen tal como se ve: «horizontal» la refleja de
+// izquierda a derecha y «vertical», de arriba abajo. Cada orientación EXIF equivale a un giro
+// de r cuartos de vuelta aplicado tras un espejo horizontal opcional; reflejar de nuevo invierte
+// el giro y cambia el espejo (tablas comprobadas contra ImageMagick con las 8 orientaciones).
+const AFTER_FLIP = {
+  horizontal: { 1: 2, 2: 1, 3: 4, 4: 3, 5: 6, 6: 5, 7: 8, 8: 7 },
+  vertical:   { 1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5 },
+};
+
+function flippedOrientation(current, direction) {
+  const table = AFTER_FLIP[direction];
+  if (!table) throw new Error('Dirección de volteo no válida.');
+  return table[AFTER_CW90[current] ? current : 1];
 }
 
 // ── Lectura de segmentos JPEG ────────────────────────────────────────────────
@@ -84,6 +100,17 @@ function minimalExif(orientation) {
 // Devuelve el JPG girado angle grados a la derecha (90, 180 o 270) sin tocar los datos de la
 // imagen: solo cambia (o añade) la orientación EXIF.
 function rotateJpegBuffer(buf, angle) {
+  return transformJpegBuffer(buf, o => rotatedOrientation(o, angle));
+}
+
+// Devuelve el JPG espejado («horizontal») o volteado («vertical») tal como se ve, sin tocar
+// los datos de la imagen.
+function flipJpegBuffer(buf, direction) {
+  return transformJpegBuffer(buf, o => flippedOrientation(o, direction));
+}
+
+// Cambia la orientación EXIF del JPG con next(orientaciónActual) → orientaciónNueva.
+function transformJpegBuffer(buf, next) {
   const segments = readSegments(buf);
   const exif = findExif(buf, segments);
   const field = exif ? findOrientationField(buf, exif) : null;
@@ -91,14 +118,13 @@ function rotateJpegBuffer(buf, angle) {
   // Caso habitual: el JPG ya trae la etiqueta y se reescribe en su sitio (mismo tamaño)
   if (field) {
     const out = Buffer.from(buf);
-    const next = rotatedOrientation(field.value, angle);
-    if (field.little) out.writeUInt16LE(next, field.pos); else out.writeUInt16BE(next, field.pos);
+    const value = next(field.value);
+    if (field.little) out.writeUInt16LE(value, field.pos); else out.writeUInt16BE(value, field.pos);
     return out;
   }
 
   // Sin etiqueta: se inserta un APP1 mínimo (sustituyendo el EXIF si no tenía orientación)
-  const orientation = rotatedOrientation(1, angle);
-  const app1 = minimalExif(orientation);
+  const app1 = minimalExif(next(1));
   if (exif) return Buffer.concat([buf.subarray(0, exif.start), app1, buf.subarray(exif.end)]);
 
   const app0 = segments.find(s => s.marker === 0xE0);
@@ -106,4 +132,4 @@ function rotateJpegBuffer(buf, angle) {
   return Buffer.concat([buf.subarray(0, at), app1, buf.subarray(at)]);
 }
 
-module.exports = { rotateJpegBuffer, rotatedOrientation };
+module.exports = { rotateJpegBuffer, rotatedOrientation, flipJpegBuffer, flippedOrientation };

@@ -135,5 +135,6 @@ function setupBatchTool(p, { moduleId, kind = 'imageAny', runLabel, busyLabel = 
     sync();
   });
 
-  return { getFiles: () => files, sync };
+  // addFiles permite precargar archivos recibidos de otra herramienta (ctx.files)
+  return { getFiles: () => files, addFiles, sync };
 }

@@ -52,6 +52,10 @@ contextBridge.exposeInMainWorld('api', {
   convertImages:         (opts)       => ipcRenderer.invoke('convert-images', opts),
   resizeImages:          (opts)       => ipcRenderer.invoke('resize-images', opts),
   compressImages:        (opts)       => ipcRenderer.invoke('compress-images', opts),
+  // Voltear y espejar, ajustes de color y nitidez
+  flipImages:            (opts)       => ipcRenderer.invoke('flip-images', opts),
+  adjustImages:          (opts)       => ipcRenderer.invoke('adjust-images', opts),
+  sharpenImages:         (opts)       => ipcRenderer.invoke('sharpen-images', opts),
   cropImage:             (opts)       => ipcRenderer.invoke('crop-image', opts),
   removeBackground:      (opts)       => ipcRenderer.invoke('remove-background', opts),
   removeBackgroundPreview: (opts)     => ipcRenderer.invoke('remove-background-preview', opts),

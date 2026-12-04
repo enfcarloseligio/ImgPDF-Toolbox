@@ -15,8 +15,7 @@
 
 ```mermaid
 flowchart LR
-  D["✅ 3.1.0<br/>Base actual"] --> E["🎨 3.2.0<br/>Ajustes de imagen"]
-  E --> F["🔒 3.3.0<br/>Privacidad y metadatos"]
+  E["✅ 3.2.0<br/>Base actual"] --> F["🔒 3.3.0<br/>Privacidad y metadatos"]
   F --> G["📐 3.4.0<br/>Maquetación PDF"]
   G --> H["🧩 3.5.0<br/>Composición"]
   H --> I["🧰 3.6.0<br/>Extracción y utilidades"]
@@ -30,7 +29,7 @@ flowchart LR
 | 2.3.2 | 🧽 Pulido menor y conteo de páginas en Separar PDF | — | ✅ Publicada |
 | 3.0.0 | 📄 PDF esencial | Ghostscript + pdf-lib | ✅ Publicada |
 | 3.1.0 | 🔎 OCR (texto buscable) | Ghostscript (Tesseract integrado) | ✅ Publicada |
-| 3.2.0 | 🎨 Ajustes de imagen | ImageMagick | 🔜 |
+| 3.2.0 | 🎨 Ajustes de imagen | ImageMagick | ✅ Publicada |
 | 3.3.0 | 🔒 Privacidad y metadatos | ImageMagick + Ghostscript | 🔜 |
 | 3.4.0 | 📐 Maquetación de PDF | Ghostscript + ImageMagick | 🔜 |
 | 3.5.0 | 🧩 Composición de imágenes | ImageMagick | 🔜 |
@@ -53,6 +52,7 @@ flowchart LR
 - ✅ **2.3.2** Conteo de páginas correcto en Separar PDF, validaciones de rangos y números, Estándares PDF con teclado y uniformidad de textos e iconos
 - ✅ **3.0.0** Menú por temas, Organizar páginas con miniaturas, Proteger con contraseña y permisos, Escala de grises y blanco y negro; los PDF ilegibles ya no se convierten en una página en blanco
 - ✅ **3.1.0** OCR: PDF o imagen escaneada → PDF con texto buscable y/o `.txt`, idiomas descargables, modelo rápido o preciso; instaladores internos con nombres genéricos
+- ✅ **3.2.0** Ajustes de imagen: Voltear y espejar (JPG sin recomprimir), Ajustes de color y Nitidez y ruido, con comparación «Antes / Después»
 
 ---
 
@@ -114,9 +114,9 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 
 ## 🎨 Versión 3.2.0 — Ajustes de imagen
 
-- [ ] **T-1110-1** 🎚️ **Ajustes de color:** brillo, contraste, saturación, gris y sepia, con vista previa `M`
-- [ ] **T-1110-2** 🔄 **Voltear y espejar** (junto a Rotar) `S`
-- [ ] **T-1110-3** 🔍 **Enfocar, suavizar y reducir ruido** con antes/después `M`
+- [x] **T-1110-1** 🎚️ **Ajustes de color:** brillo, contraste, saturación, gris y sepia, con vista previa y «Antes / Después» `M`
+- [x] **T-1110-2** 🔄 **Voltear y espejar** (junto a Rotar, enlazados en los dos sentidos). JPG sin recomprimir por orientación EXIF, comprobado con las 8 orientaciones contra ImageMagick `S`
+- [x] **T-1110-3** 🔍 **Enfocar, suavizar y reducir ruido** (máscara de enfoque, desenfoque gaussiano y ondículas) con antes/después `M`
 
 ## 🔒 Versión 3.3.0 — Privacidad y metadatos
 

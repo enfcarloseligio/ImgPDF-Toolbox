@@ -1270,3 +1270,10 @@ input[type="range"]::-webkit-slider-thumb {
   word-break: break-word;
 }
 .ocr-preview[hidden] { display: none; }
+
+/* ── Ajustes de color: deslizadores con su valor (modules/adjust-images.js) ── */
+.adj-slider .adj-label { min-width: 6.5rem; }
+.adj-slider.is-disabled { opacity: 0.45; }
+
+/* Selector «Después / Antes» de la vista previa del resultado */
+.apv-compare { margin-bottom: 0.5rem; }

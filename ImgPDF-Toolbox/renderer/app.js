@@ -192,6 +192,9 @@ const moduleMap = {
   'convert-images':  renderConvertImages,
   'crop-image':      renderCropImage,
   'resize-images':   renderResizeImages,
+  'flip-images':     renderFlipImages,
+  'adjust-images':   renderAdjustImages,
+  'sharpen-images':  renderSharpenImages,
   'compress-images': renderCompressImages,
   'remove-bg':       renderRemoveBg,
   // Testado de contenido (PDF e imagen)

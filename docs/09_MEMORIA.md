@@ -9,20 +9,27 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.1.0** (etiqueta `v3.1.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.1.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.2.0** (etiqueta `v3.2.0` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.2.0.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🎨 3.2.0 (ajustes de imagen) |
+| ➡️ **Siguiente versión** | 🔒 3.3.0 (privacidad y metadatos) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
-`3.2.0` 🎨 ajustes de imagen → `3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
+`3.3.0` 🔒 privacidad y metadatos → `3.4.0` 📐 maquetación de PDF → `3.5.0` 🧩 composición de imágenes → `3.6.0` 🧰 extracción y utilidades → `4.0.0` 🏁 consolidación.
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.2.0
+
+- 🪞 **Voltear y espejar** junto a Rotar (se pasan los archivos entre las dos). Los JPG cambian solo su orientación EXIF: comprobado con las 8 orientaciones, sin un píxel de diferencia con ImageMagick y con los datos de imagen idénticos.
+- 🎚️ **Ajustes de color:** brillo, contraste, saturación, escala de grises y sepia.
+- 🔍 **Nitidez y ruido:** enfocar, suavizar y reducir ruido en tres intensidades.
+- 👁️ La vista previa del resultado tiene un selector «Después / Antes» para comparar con el original.
 
 ## ✅ Completado en 3.1.0
 
@@ -87,7 +94,7 @@ Ninguna en curso. Falta T-1100-7 (OCR con escaneos reales) y las pruebas manuale
 
 ## ➡️ Siguiente paso
 
-Probar el OCR con escaneos reales del trabajo (T-1100-7) y después iniciar 3.2.0 (ajustes de imagen).
+Iniciar 3.3.0 (privacidad y metadatos): editar o borrar metadatos de PDF, ver y limpiar EXIF y GPS de imágenes, y aplanar formularios.
 
 ## 🔄 Cómo mantener este archivo
 
