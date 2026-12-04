@@ -1,10 +1,12 @@
 // ═════════════════════════════════════════════════════════════════════════════
 // Archivo:     renderer/core/page-editor.js
-// Descripción: Visor y editor de elementos sobre páginas para «Testar» y «Firmar». Muestra
-//              una página (imagen) con zoom y permite colocar, mover, redimensionar, borrar,
-//              copiar a todas las páginas y deshacer/rehacer. Admite dos modos: «box»
-//              (cuadros negros que se dibujan arrastrando, de forma libre) y «stamp» (firmas
-//              que se colocan con un clic y conservan su proporción). Guarda los elementos
+// Descripción: Visor y editor de elementos sobre páginas para «Testar», «Firmar» y «Editar
+//              PDF». Muestra una página (imagen) con zoom y permite colocar, mover,
+//              redimensionar, borrar, copiar a todas las páginas y deshacer/rehacer. Admite tres
+//              modos: «box» (cuadros negros que se dibujan arrastrando, de forma libre),
+//              «stamp» (firmas que se colocan con un clic y conservan su proporción) e «items»
+//              (elementos de distintos tipos —texto, formas, imágenes— que el módulo define y
+//              dibuja; la herramienta activa decide qué crea el arrastre). Guarda los elementos
 //              como fracciones (0–1) de la página, de modo que no dependen del zoom ni de la
 //              resolución de exportación.
 // ═════════════════════════════════════════════════════════════════════════════
@@ -28,12 +30,19 @@ const PAGE_CORNERS     = ['nw', 'ne', 'se', 'sw'];   // Las firmas solo se redim
 //   getStamp()    (modo stamp) firma activa { sig, aspect } o null; aspect = ancho/alto en píxeles
 //   resolveSrc(sig)  (modo stamp) URL de la imagen de una firma
 //   onNeedStamp() (modo stamp) se llama al hacer clic sin firma activa
+//   getTool()     (modo items) herramienta activa { type, defaults, clickSize? } o null para
+//                 seleccionar; clickSize { w, h } crea el elemento con un clic sin arrastrar
+//   renderContent(item, { width, height })  (modo items) HTML del contenido de un elemento;
+//                 width y height son el tamaño en pantalla de la página, en píxeles
+//   onEditText(item)  (modo items) doble clic sobre un elemento
 function createPageEditor(stage, {
   mode = 'box', onChange = () => {}, onState = () => {},
   getStamp = () => null, resolveSrc = () => '', onNeedStamp = () => {},
+  getTool = () => null, renderContent = () => '', onEditText = () => {},
   emptyText = 'Selecciona un archivo para empezar',
 } = {}) {
   const stamps = mode === 'stamp';
+  const items  = mode === 'items';
 
   stage.innerHTML = `
     <div class="ptool-empty">${emptyText}</div>
@@ -86,17 +95,22 @@ function createPageEditor(stage, {
   function applySize() {
     const available = Math.max(scroll.clientWidth - 24, 120);
     pageEl.style.width = `${Math.round(available * zoom)}px`;
+    // El contenido de los elementos (p. ej. el tamaño del texto) depende del tamaño en pantalla
+    if (items && !drag) render();
   }
 
   function render() {
     if (page < 0) { layer.innerHTML = ''; return; }
-    const handles = stamps ? PAGE_CORNERS : PAGE_HANDLES;
+    const pageSize = { width: img.clientWidth, height: img.clientHeight };
     layer.innerHTML = list().map(b => {
       const selected = b.id === sel;
+      const handles = stamps || b.keepAspect ? PAGE_CORNERS : PAGE_HANDLES;
       // Sin imagen (las firmas están bloqueadas) la firma colocada se ve como un marcador
       const src = stamps ? resolveSrc(b.sig) : '';
-      const content = !stamps ? '' : src ? `<img src="${src}" alt="" draggable="false">` : '<span class="ptool-locked">Firma bloqueada</span>';
-      return `<div class="ptool-item${stamps ? ' is-stamp' : ''}${selected ? ' is-selected' : ''}" data-id="${b.id}"
+      const content = items ? renderContent(b, pageSize)
+        : !stamps ? '' : src ? `<img src="${src}" alt="" draggable="false">` : '<span class="ptool-locked">Firma bloqueada</span>';
+      const kind = stamps ? ' is-stamp' : items ? ` is-item is-${b.type}` : '';
+      return `<div class="ptool-item${kind}${selected ? ' is-selected' : ''}" data-id="${b.id}"
         style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%">
         ${content}
         ${selected ? handles.map(h => `<span class="ptool-handle ptool-h-${h}" data-handle="${h}"></span>`).join('') : ''}
@@ -132,10 +146,12 @@ function createPageEditor(stage, {
     if (drag.mode === 'draw') {
       b.x = Math.min(drag.ax, p.x); b.y = Math.min(drag.ay, p.y);
       b.w = Math.abs(p.x - drag.ax); b.h = Math.abs(p.y - drag.ay);
+      // Líneas y flechas: hacia dónde se trazaron (arriba-derecha o abajo-derecha)
+      if (items) b.dir = (p.x - drag.ax) * (p.y - drag.ay) < 0 ? 'up' : 'down';
     } else if (drag.mode === 'move') {
       b.x = clamp(s.x + (p.x - drag.ax), 0, 1 - s.w);
       b.y = clamp(s.y + (p.y - drag.ay), 0, 1 - s.h);
-    } else if (stamps) {
+    } else if (stamps || b.keepAspect) {
       resizeStamp(b, s, drag.mode, p);
     } else {
       // Redimensionado libre: cada borde sigue al puntero sin cruzar el borde opuesto
@@ -149,6 +165,9 @@ function createPageEditor(stage, {
     // Se actualiza solo el elemento en curso para que el gesto sea fluido
     const el = layer.querySelector(`[data-id="${b.id}"]`);
     if (el) Object.assign(el.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` });
+    // Las líneas cambian de dirección mientras se trazan: se vuelve a dibujar su contenido
+    const content = el && items && drag.mode === 'draw' ? el.querySelector('.pe-content') : null;
+    if (content) content.outerHTML = renderContent(b, { width: img.clientWidth, height: img.clientHeight });
   }
 
   function startDrag(e, gesture, id) {
@@ -192,6 +211,21 @@ function createPageEditor(stage, {
       const stamp = getStamp();
       if (stamp) placeStamp(e, stamp);
       else onNeedStamp();
+    } else if (items) {
+      const tool = getTool();
+      if (!tool) {
+        // Sin herramienta de dibujo, un clic en una zona libre quita la selección
+        sel = null;
+        render();
+        onState();
+        return;
+      }
+      startDrag(e, 'draw', null);
+      const b = { id: nextId++, type: tool.type, ...tool.defaults, x: drag.ax, y: drag.ay, w: 0, h: 0, clickSize: tool.clickSize || null };
+      list().push(b);
+      sel = b.id;
+      drag.id = b.id;
+      render();
     } else {
       // Arrastre sobre una zona libre: se dibuja un cuadro nuevo
       startDrag(e, 'draw', null);                      // La instantánea del historial se toma antes de añadirlo
@@ -211,15 +245,23 @@ function createPageEditor(stage, {
     drag = null;
     try { pageEl.releasePointerCapture(e.pointerId); } catch (_) { /* ya liberado */ }
 
-    // Un clic sin arrastre no deja un cuadro vacío
+    // Un clic sin arrastre no deja un cuadro vacío; en el modo items, los elementos con
+    // tamaño por omisión (texto, corrector) se crean con ese tamaño en el punto del clic
     if (d.mode === 'draw') {
       const b = find(d.id);
       const rect = img.getBoundingClientRect();
-      const tooSmall = !b || b.w * rect.width < PAGE_MIN_DRAW || b.h * rect.height < PAGE_MIN_DRAW;
-      if (tooSmall) {
+      const isLine = b && (b.type === 'line' || b.type === 'arrow');
+      const tooSmall = !b || (isLine
+        ? Math.hypot(b.w * rect.width, b.h * rect.height) < PAGE_MIN_DRAW * 2
+        : b.w * rect.width < PAGE_MIN_DRAW || b.h * rect.height < PAGE_MIN_DRAW);
+      if (tooSmall && b?.clickSize) {
+        b.w = Math.min(b.clickSize.w, 1 - b.x);
+        b.h = Math.min(b.clickSize.h, 1 - b.y);
+      } else if (tooSmall) {
         all[page] = list().filter(x => x.id !== d.id);
         sel = null;
       }
+      if (b) delete b.clickSize;
     }
     render();
     if (snapshot() !== d.before) {
@@ -230,6 +272,10 @@ function createPageEditor(stage, {
   }
   pageEl.addEventListener('pointerup', endDrag);
   pageEl.addEventListener('pointercancel', endDrag);
+  pageEl.addEventListener('dblclick', e => {
+    const itemEl = e.target.closest('.ptool-item');
+    if (items && itemEl) onEditText(find(Number(itemEl.dataset.id)));
+  });
 
   // ── Teclado ────────────────────────────────────────────────────────────────
   scroll.addEventListener('keydown', e => {
@@ -257,11 +303,15 @@ function createPageEditor(stage, {
   new ResizeObserver(applySize).observe(scroll);
 
   // ── Exportación de los elementos ───────────────────────────────────────────
-  // Objeto { índice: [{ x, y, w, h, sig? }] } sin ids internos ni páginas vacías
+  // Objeto { índice: [{ x, y, w, h, sig? }] } sin ids internos ni páginas vacías; en el modo
+  // items, cada elemento con todas sus propiedades
   function getAll() {
     const out = {};
-    for (const [i, items] of Object.entries(all)) {
-      if (items.length) out[i] = items.map(({ x, y, w, h, sig }) => (sig ? { x, y, w, h, sig } : { x, y, w, h }));
+    for (const [i, list] of Object.entries(all)) {
+      if (!list.length) continue;
+      out[i] = items
+        ? list.map(({ id, ar, clickSize, ...rest }) => rest)
+        : list.map(({ x, y, w, h, sig }) => (sig ? { x, y, w, h, sig } : { x, y, w, h }));
     }
     return out;
   }
@@ -290,6 +340,44 @@ function createPageEditor(stage, {
 
     // Vuelve a dibujar la página actual (p. ej. al cambiar la biblioteca de firmas)
     refresh() { render(); },
+
+    // Elemento seleccionado (copia) o null
+    getSelected() {
+      const b = sel !== null && find(sel);
+      return b ? { ...b } : null;
+    },
+
+    // Cambia propiedades del elemento seleccionado. history = false agrupa una edición continua
+    // (p. ej. escribir) en el paso de deshacer que se abrió con la primera.
+    updateSelected(patch, { history = true } = {}) {
+      const b = sel !== null && find(sel);
+      if (!b) return;
+      if (history) pushHistory(snapshot());
+      Object.assign(b, patch);
+      if (b.keepAspect && b.h) b.ar = b.w / b.h;
+      render();
+      onChange(getAll());
+      onState();
+    },
+
+    // Abre un paso de deshacer para una edición continua (antes de llamar a updateSelected con
+    // history: false)
+    beginEdit() { if (sel !== null) pushHistory(snapshot()); },
+
+    // Agrega un elemento a la página actual, centrado si no trae posición, y lo selecciona
+    addItem(item) {
+      if (page < 0) return;
+      pushHistory(snapshot());
+      const b = { id: nextId++, ...item };
+      if (b.x === undefined) b.x = clamp(0.5 - b.w / 2, 0, 1 - b.w);
+      if (b.y === undefined) b.y = clamp(0.5 - b.h / 2, 0, 1 - b.h);
+      if (b.keepAspect) b.ar = b.w / b.h;
+      list().push(b);
+      sel = b.id;
+      render();
+      onChange(getAll());
+      onState();
+    },
 
     clear() {
       page = -1; all = {}; sel = null; undoStack = []; redoStack = [];

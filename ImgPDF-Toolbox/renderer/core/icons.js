@@ -23,6 +23,11 @@ const ICON_LIST = [
   'map-pin', 'file-info', 'layers', 'nup', 'page-size',
   'collage', 'tiles', 'film', 'frame',
   'extract-images', 'text-file', 'compare', 'app-icons',
+  // Navegación y ayuda
+  'search', 'help', 'keyboard',
+  // Edición de PDF
+  'form', 'edit-pdf', 'tool-select', 'tool-text', 'tool-whiteout', 'tool-highlight',
+  'tool-rect', 'tool-ellipse', 'tool-line', 'tool-arrow',
   // Estado y avisos
   'check', 'check-circle', 'x-circle', 'alert', 'info', 'lightbulb', 'loader',
   // Opciones

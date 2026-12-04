@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.6.1** (etiqueta `v3.6.1` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.6.1.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.7.0** (etiqueta `v3.7.0` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.7.0.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación) |
@@ -23,6 +23,13 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Resumen:
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.7.0
+
+- ✏️ **Editar PDF** (`src/pdf-editor.js`, `src/ipc-pdf-edit.js`, `renderer/modules/edit-pdf.js`, ADR-023): texto, corrector con borrado real opcional, imágenes, formas, flechas y resaltado, dibujados con `pdf-lib` sobre el original; páginas giradas resueltas con una matriz de transformación. Reutiliza las sesiones de `registerPageTool` (nueva opción `exportPdf`) y `renderPageTool` (`vectorExport`, `configHtml`, `exportNotes`) con el modo `items` de `core/page-editor.js`.
+- 📝 **Rellenar formulario** (`src/pdf-forms.js`): campos por página y aplanado opcional.
+- 📄 **Organizar páginas:** insertar páginas en blanco o de otro PDF.
+- 🔎 **Buscador (Ctrl+K)**, ❓ **Ayuda (F1)** y 🔔 **consulta de versiones** en GitHub (manual; revisión al abrir opcional).
 
 ## ✅ Completado en 3.6.1
 

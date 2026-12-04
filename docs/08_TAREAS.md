@@ -15,7 +15,7 @@
 
 ```mermaid
 flowchart LR
-  H["✅ 3.6.1<br/>Base actual"] --> J
+  H["✅ 3.7.0<br/>Base actual"] --> J
   J["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -32,6 +32,7 @@ flowchart LR
 | 3.5.0 | 🧩 Composición de imágenes | ImageMagick | ✅ Publicada |
 | 3.6.0 | 🧰 Extracción y utilidades | pdf-lib + Ghostscript + ImageMagick | ✅ Publicada |
 | 3.6.1 | ♿ Pulido: accesibilidad, estabilidad y arranque | — | ✅ Publicada |
+| 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, ayuda y buscador | pdf-lib + Ghostscript | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
 ---
@@ -57,6 +58,7 @@ flowchart LR
 - ✅ **3.5.0** Composición: Collage y hoja de contactos, Mosaicos, GIF o WebP animado y Marco y esquinas, con vista previa
 - ✅ **3.6.0** Extracción y utilidades: Extraer imágenes y texto de un PDF, Comparar imágenes y Juego de iconos
 - ✅ **3.6.1** Pulido a partir de una auditoría de rendimiento, accesibilidad y buenas prácticas
+- ✅ **3.7.0** Editar PDF, Rellenar formulario, insertar páginas en Organizar, buscador (Ctrl+K), Ayuda (F1) y consulta de versiones
 
 ---
 
@@ -162,6 +164,33 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 - [x] **T-1151-6** 🔊 Lectores de pantalla: `aria-hidden` en los SVG, `aria-label` en botones de ícono, `aria-pressed` en opciones, `aria-live` en progreso, resultados, avisos y vistas previas; enlace del splash como `<a>` `M`
 - [x] **T-1151-7** 🧽 Detalles: paso de revisión oculto sin archivos (Extraer imágenes, Aplanar y los dos Metadatos), la vista previa de Comparar respeta «Las dos y diferencias», el indicador de la cabecera abre «Actualizar», «2 dependencias», OCR limpia la prueba al cambiar la lista y permite copiar el texto, atajo a «PDF → IMG» y aviso de «Elige al menos un uso» en Juego de iconos `S`
 - [x] **T-1151-8** 🧹 Nombres de archivo y mensajes de error escapados en el HTML; regla duplicada de `.file-remove` eliminada `S`
+
+## ✏️ Versión 3.7.0 — Editar PDF, ayuda y buscador
+
+> [!IMPORTANT]
+> El editor **no convierte las páginas en imagen** (a diferencia de Testar y Firmar): reutiliza su visor para colocar los elementos y los dibuja con `pdf-lib` sobre el PDF original, que conserva su texto y sus vectores. Editar el texto original en su sitio (como en Word) no es posible con Ghostscript ni con `pdf-lib`; la corrección se hace tapando y escribiendo encima (ver ADR-019).
+
+**✏️ Editar PDF** (grupo nuevo en PDF, sobre `core/page-editor.js` ampliado con tipos de elemento y un panel de propiedades)
+- [x] **T-1160-1** 🔤 **Texto:** cuadros de texto con las fuentes estándar del PDF (Helvetica, Times, Courier; las del sistema requieren `@pdf-lib/fontkit`, ver ADR-023), tamaño, color, negrita, alineación y varias líneas; el texto se escribe en el panel de propiedades `L`
+- [x] **T-1160-2** 🩹 **Corrector:** rectángulo del color del fondo (tomado de la página) con texto nuevo encima; opción de **borrar de verdad** lo tapado (esa página pasa por el proceso de Testar y queda como imagen), con aviso `M`
+- [x] **T-1160-3** 🖼️ **Imágenes:** logos, sellos o fotos, con proporción y opacidad `S`
+- [x] **T-1160-4** 🔷 **Formas y resaltado:** rectángulo, elipse, línea, flecha y resaltador translúcido, con color, grosor y relleno `M`
+- [x] **T-1160-5** 💾 Guardar con `pdf-lib` (texto vectorial y seleccionable), autoguardado de la sesión y deshacer/rehacer como en Testar y Firmar `M`
+
+**📝 Rellenar formularios**
+- [x] **T-1160-6** Lista de campos del PDF (texto, casillas, opciones, listas) con su valor actual; rellenar y guardar con `pdf-lib`, y opción de aplanar al guardar `M`
+
+**📄 Organizar páginas**
+- [x] **T-1160-7** Insertar páginas en blanco (tamaño de la página vecina) o de otro PDF, en la posición elegida `M`
+
+**🧭 Navegación y ayuda**
+- [x] **T-1160-8** 🔎 **Buscador de herramientas** (Ctrl+K): escribir parte del nombre o de la descripción y abrir con Enter; flechas para elegir `M`
+- [x] **T-1160-9** ❓ **Ayuda** (botón «?» en la cabecera y F1): atajos de teclado, versión, enlaces a la documentación y créditos `S`
+- [x] **T-1160-10** 🔔 **Buscar actualizaciones de la app** desde Ayuda, consultando las etiquetas del repositorio en GitHub (no requiere publicar Release). Por privacidad es manual; la revisión al abrir la app es opcional y viene apagada `S`
+- [x] **T-1160-11** ⌨️ Atajos: Ctrl+K (buscar), F1 (ayuda), Esc (cerrar diálogos), Ctrl+Z / Ctrl+Y (deshacer y rehacer en los editores), Supr (borrar el elemento seleccionado), Alt+← (volver) `S`
+
+- [ ] **T-1160-12** 🔤 Fuentes del sistema y de Google Fonts en Editar PDF (requiere decidir si se agrega `@pdf-lib/fontkit`) `M`
+- [ ] **T-1160-13** 🧪 Probar Editar PDF y Rellenar formulario con PDFs reales del trabajo (formularios hechos en Acrobat y en Word, escaneos) `S`
 
 ## 🏁 Versión 4.0.0 — Consolidación y madurez
 

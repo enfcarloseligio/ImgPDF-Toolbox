@@ -1,11 +1,11 @@
 // ═════════════════════════════════════════════════════════════════════════════
 // Archivo:     src/ipc-system.js
 // Descripción: Handlers IPC de sistema: diálogos de archivos, verificación, instalación y
-//              actualización de ImageMagick y Ghostscript, y gestión de fuentes (del sistema
-//              y catálogo de Google Fonts).
+//              actualización de ImageMagick y Ghostscript, gestión de fuentes (del sistema
+//              y catálogo de Google Fonts) y consulta de versiones nuevas de la aplicación.
 // ═════════════════════════════════════════════════════════════════════════════
 
-const { app, ipcMain, dialog, shell } = require('electron');
+const { app, ipcMain, dialog, shell, net } = require('electron');
 const fs     = require('fs');
 const os     = require('os');
 const path   = require('path');
@@ -43,6 +43,36 @@ ipcMain.handle('select-folder', async () => {
 ipcMain.handle('app-version', () => app.getVersion());
 
 ipcMain.handle('open-url',  async (_, url) => shell.openExternal(url));
+
+// ── Versiones nuevas de la aplicación ────────────────────────────────────────
+// Consulta las etiquetas vX.Y.Z del repositorio público en GitHub (no requiere publicar
+// Release). Solo se ejecuta cuando la persona lo pide o activa la revisión al abrir: la app
+// funciona sin conexión y no envía nada más que la petición de la lista de etiquetas.
+
+const APP_REPOSITORY = 'enfcarloseligio/ImgPDF-Toolbox';
+const APP_REPOSITORY_URL = `https://github.com/${APP_REPOSITORY}`;
+
+const parseVersion = text => {
+  const m = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(String(text).trim());
+  return m ? m.slice(1).map(Number) : null;
+};
+
+ipcMain.handle('check-app-update', async () => {
+  const current = app.getVersion();
+  try {
+    const res = await net.fetch(`https://api.github.com/repos/${APP_REPOSITORY}/tags?per_page=100`, {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'ImgPDF-Toolbox' },
+    });
+    if (!res.ok) throw new Error(`GitHub respondió ${res.status}`);
+    const versions = (await res.json()).map(t => parseVersion(t.name)).filter(Boolean).sort(compareVersions);
+    const latest = versions.length ? versions[versions.length - 1] : null;
+    const mine = parseVersion(current);
+    const newer = Boolean(latest && mine && compareVersions(latest, mine) > 0);
+    return { ok: true, current, latest: latest ? latest.join('.') : current, newer, url: APP_REPOSITORY_URL };
+  } catch (e) {
+    return { ok: false, current, url: APP_REPOSITORY_URL, error: `No se pudo consultar GitHub (${String(e.message || e)}). Revisa la conexión a internet.` };
+  }
+});
 ipcMain.handle('play-beep', () => shell.beep());
 
 ipcMain.handle('open-folder', async (_, dirPath) => {

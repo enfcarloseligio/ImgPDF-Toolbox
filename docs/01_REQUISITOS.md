@@ -83,6 +83,7 @@ Resumida aquí y detallada en [08_TAREAS](08_TAREAS.md).
 | 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | ✅ Publicada |
 | 3.6.0 | 🧰 Extracción y utilidades: imágenes y texto de un PDF, comparar imágenes, juego de iconos | ✅ Publicada |
 | 3.6.1 | ♿ Pulido de accesibilidad, estabilidad y arranque | ✅ Publicada |
+| 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, buscador, ayuda y aviso de versiones | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 ## 🏆 Criterios de éxito

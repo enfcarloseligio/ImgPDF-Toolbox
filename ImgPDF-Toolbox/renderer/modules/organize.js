@@ -1,21 +1,22 @@
 // ═════════════════════════════════════════════════════════════════════════════
 // Archivo:     renderer/modules/organize.js
 // Descripción: Módulo «Organizar páginas»: muestra las páginas de un PDF en miniaturas para
-//              reordenarlas, girarlas o quitarlas, y guarda un PDF nuevo con todas las
-//              páginas en el orden mostrado o solo con las seleccionadas (extraer). Las
-//              páginas se copian sin reprocesar su contenido.
+//              reordenarlas, girarlas, quitarlas o insertar páginas en blanco o de otros PDF, y
+//              guarda un PDF nuevo con todas las páginas en el orden mostrado o solo con las
+//              seleccionadas (extraer). Las páginas se copian sin reprocesar su contenido.
 // ═════════════════════════════════════════════════════════════════════════════
 
 async function renderOrganize() {
   // ── Estado y configuración del módulo ────────────────────────────────────────
   const cfg = await loadModuleConfig('organize', { mode: 'all' });
   let file = null, thumbs = [], mode = cfg.mode;   // mode: all | selected
+  let sources = [];   // Archivos de origen: [0] es el PDF principal; los demás, los insertados
 
   // ── Plantilla de la interfaz ─────────────────────────────────────────────────
   const ws = document.getElementById('workspace');
   ws.innerHTML = `<div class="module">
     <div class="module-title">${icon('pages',22)} Organizar páginas</div>
-    <p class="module-desc">Reordena, gira, quita o extrae páginas de un PDF viendo sus miniaturas. Las páginas se copian tal cual, sin perder calidad; el archivo original no se modifica.</p>
+    <p class="module-desc">Reordena, gira, quita o extrae páginas de un PDF viendo sus miniaturas, e inserta páginas en blanco o de otro PDF. Las páginas se copian tal cual, sin perder calidad; el archivo original no se modifica.</p>
 
     ${fileZoneHtml({ zone: 'zone-org', pick: 'pick-org', clear: 'clear-org', list: 'org-file', kind: 'pdf', multiple: false })}
 
@@ -34,10 +35,12 @@ async function renderOrganize() {
         <button class="btn-secondary btn-sm" id="org-remove-sel" type="button">${iconLabel('trash', 'Quitar seleccionadas', 14)}</button>
         <button class="btn-secondary btn-sm" id="org-reverse" type="button">Invertir orden</button>
         <button class="btn-secondary btn-sm" id="org-reset" type="button">Restablecer</button>
+        <button class="btn-secondary btn-sm" id="org-insert-blank" type="button">${iconLabel('file', 'Insertar página en blanco', 14)}</button>
+        <button class="btn-secondary btn-sm" id="org-insert-pdf" type="button">${iconLabel('pdf-file', 'Insertar de otro PDF', 14)}</button>
         <span class="pgrid-status" id="org-status"></span>
       </div>
       <div id="org-grid"></div>
-      <p class="option-hint">Clic para seleccionar (Mayús+clic, un rango). Arrastra para mover. Con el teclado: Espacio selecciona, R gira, Supr quita y Ctrl+← / Ctrl+→ mueven.</p>
+      <p class="option-hint">Clic para seleccionar (Mayús+clic, un rango). Arrastra para mover. Con el teclado: Espacio selecciona, R gira, Supr quita y Ctrl+← / Ctrl+→ mueven. Las páginas insertadas van después de la última seleccionada, o al final; una página en blanco toma el tamaño de la página anterior.</p>
     </div>
 
     ${outputDirRow('org')}
@@ -70,11 +73,32 @@ async function renderOrganize() {
   onClick('org-rotate-sel',  () => grid.rotateSelected(90));
   onClick('org-remove-sel',  () => grid.removeSelected());
   onClick('org-reverse',     () => grid.reverse());
-  onClick('org-reset',       () => grid.load(thumbs));
+  onClick('org-reset',       () => { sources = file ? [file] : []; grid.load(thumbs); });
+  onClick('org-insert-blank', () => { if (file) grid.insertBlank(); });
+  onClick('org-insert-pdf',  insertFromPdf);
+
+  // Inserta todas las páginas de otro PDF; después se pueden quitar las que sobren.
+  async function insertFromPdf() {
+    if (!file) return;
+    const [other] = await pickFiles('pdf');
+    if (!other) return;
+    const btn = document.getElementById('org-insert-pdf');
+    btn.disabled = true;
+    try {
+      const res = await window.api.pdfPageThumbnails(other);
+      if (!res.ok) { notify.error(res.error || 'No se pudieron leer las páginas de ese PDF.'); return; }
+      let source = sources.indexOf(other);
+      if (source < 0) { sources.push(other); source = sources.length - 1; }
+      grid.insertPages(source, res.thumbs, basename(other));
+      notify.success(`${res.pages} página(s) de «${escapeHtml(basename(other))}» insertada(s).`);
+    } finally {
+      btn.disabled = false;
+    }
+  }
 
   // ── Carga del PDF ────────────────────────────────────────────────────────────
   function reset() {
-    file = null; thumbs = [];
+    file = null; thumbs = []; sources = [];
     document.getElementById('org-file').innerHTML = fileEmptyHtml('pdf');
     document.getElementById('clear-org').style.display = 'none';
     document.getElementById('org-result').innerHTML = '';
@@ -83,12 +107,13 @@ async function renderOrganize() {
 
   async function loadFile(path) {
     file = path;
+    sources = [path];
     await checkDefaultOutputDir(file, 'org-path');
     document.getElementById('clear-org').style.display = 'inline-block';
     document.getElementById('org-result').innerHTML = '';
     document.getElementById('org-file').innerHTML = `
       <div class="file-item">
-        <span class="file-name">${icon('file',14)} ${basename(file)}</span>
+        <span class="file-name">${icon('file',14)} ${escapeHtml(basename(file))}</span>
         <span style="font-size:0.75rem;color:var(--warning-text)" id="org-pages">${iconLabel('loader', 'Generando miniaturas...', 14)}</span>
         <button class="file-remove" id="rm-org" type="button">${icon('close',14)}</button>
       </div>`;
@@ -142,13 +167,13 @@ async function renderOrganize() {
     btn.disabled = true; btn.textContent = 'Guardando...';
 
     const res = await window.api.organizePdf({
-      file, pages, outputDir: state.outputDir, suffix: mode === 'selected' ? 'extracto' : 'organizado',
+      file, sources, pages, outputDir: state.outputDir, suffix: mode === 'selected' ? 'extracto' : 'organizado',
     });
     window.api.playBeep();
 
     document.getElementById('org-result').innerHTML = res.ok
       ? resultBox('success', `PDF guardado con ${res.pages} página(s)`, [`${icon('file',14)} ${basename(res.out)}`], true)
-      : resultBox('error', 'No se pudo guardar el PDF', [res.error]);
+      : resultBox('error', 'No se pudo guardar el PDF', [escapeHtml(res.error)]);
     if (res.ok) notify.success('PDF guardado correctamente.'); else notify.error(res.error);
 
     setProcessing(false);

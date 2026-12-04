@@ -20,6 +20,10 @@ const CATEGORIES = {
         { id: 'organize',         label: 'Organizar páginas', desc: 'Reordena, gira, quita o extrae', icon: 'pages' },
         { id: 'rotate',           label: 'Rotar',        desc: 'Gira páginas de PDF',             icon: 'rotate' },
       ] },
+      { title: 'Editar', modules: [
+        { id: 'edit-pdf',         label: 'Editar PDF',   desc: 'Texto, correcciones, imágenes y formas', icon: 'edit-pdf' },
+        { id: 'fill-form',        label: 'Rellenar formulario', desc: 'Llena los campos de un PDF', icon: 'form' },
+      ] },
       { title: 'Maquetar', modules: [
         { id: 'nup',              label: 'Páginas por hoja', desc: 'Varias por hoja o cuadernillo', icon: 'nup' },
         { id: 'page-format',      label: 'Márgenes y tamaño', desc: 'Recortar, A4/Carta o margen', icon: 'page-size' },

@@ -80,28 +80,64 @@ ipcMain.handle('pdf-page-thumbnails', async (_, file) => {
 // rotate, el giro que se suma al que ya tiene la página (0, 90, 180 o 270). Una misma
 // página puede repetirse. Los marcadores y los formularios del original no se copian.
 
-ipcMain.handle('organize-pdf', async (_, { file, pages, outputDir, suffix = 'organizado' }) => {
+// pages: [{ source, n, rotate }] (source = índice en sources; 0, el PDF principal) o
+// [{ blank: true, rotate }]. Una página en blanco toma el tamaño de la página anterior del
+// resultado (o de la siguiente, si es la primera); sin páginas vecinas, A4.
+const A4 = [595.28, 841.89];
+
+ipcMain.handle('organize-pdf', async (_, { file, sources = [file], pages, outputDir, suffix = 'organizado' }) => {
   try {
-    if (typeof file !== 'string' || !fs.existsSync(file)) return { ok: false, error: 'Archivo no encontrado' };
+    const files = Array.isArray(sources) && sources[0] === file ? sources : [file];
+    if (files.some(f => typeof f !== 'string' || !fs.existsSync(f))) return { ok: false, error: 'Archivo no encontrado' };
     if (!outputDir || !fs.existsSync(outputDir)) return { ok: false, error: 'Carpeta de salida no válida' };
     if (!Array.isArray(pages) || !pages.length) return { ok: false, error: 'No hay páginas que guardar' };
 
-    let src;
-    try { src = await PDFDocument.load(fs.readFileSync(file)); }
-    catch (e) {
-      return { ok: false, error: /encrypt/i.test(String(e)) ? 'PDF protegido: desbloquéalo primero' : `No se pudo leer el PDF: ${e.message}` };
+    const docs = [];
+    for (const f of files) {
+      try { docs.push(await PDFDocument.load(fs.readFileSync(f))); }
+      catch (e) {
+        const name = path.basename(f);
+        return { ok: false, error: /encrypt/i.test(String(e)) ? `«${name}» está protegido: desbloquéalo primero` : `No se pudo leer «${name}»: ${e.message}` };
+      }
     }
+    const src = docs[0];
 
-    const total = src.getPageCount();
-    const valid = pages.every(p => Number.isInteger(p?.n) && p.n >= 1 && p.n <= total && [0, 90, 180, 270].includes(p.rotate || 0));
+    const validRotate = p => [0, 90, 180, 270].includes(p?.rotate || 0);
+    const valid = pages.every(p => validRotate(p) && (p.blank === true
+      || (Number.isInteger(p?.source ?? 0) && docs[p.source ?? 0] && Number.isInteger(p?.n) && p.n >= 1 && p.n <= docs[p.source ?? 0].getPageCount())));
     if (!valid) return { ok: false, error: 'La lista de páginas no es válida para este PDF' };
 
-    const doc    = await PDFDocument.create();
-    const copied = await doc.copyPages(src, pages.map(p => p.n - 1));
-    copied.forEach((page, i) => {
-      const extra = pages[i].rotate || 0;
+    // Copia las páginas de cada archivo de una vez (pdf-lib comparte así los recursos repetidos)
+    const doc = await PDFDocument.create();
+    const copiedBySource = new Map();
+    for (let s = 0; s < docs.length; s++) {
+      const wanted = pages.filter(p => !p.blank && (p.source ?? 0) === s);
+      if (!wanted.length) continue;
+      const copied = await doc.copyPages(docs[s], wanted.map(p => p.n - 1));
+      copiedBySource.set(s, copied);
+    }
+    const cursor = new Map();
+    const placed = pages.map(p => {
+      if (p.blank) return null;
+      const s = p.source ?? 0, k = cursor.get(s) || 0;
+      cursor.set(s, k + 1);
+      return copiedBySource.get(s)[k];
+    });
+    const neighborSize = i => {
+      for (let j = i - 1; j >= 0; j--) if (placed[j]) return placed[j].getSize();
+      for (let j = i + 1; j < placed.length; j++) if (placed[j]) return placed[j].getSize();
+      return { width: A4[0], height: A4[1] };
+    };
+    pages.forEach((p, i) => {
+      let page = placed[i];
+      if (!page) {
+        const { width, height } = neighborSize(i);
+        page = doc.addPage([width, height]);
+      } else {
+        doc.addPage(page);
+      }
+      const extra = p.rotate || 0;
       if (extra) page.setRotation(degrees((page.getRotation().angle + extra) % 360));
-      doc.addPage(page);
     });
     const title = src.getTitle(), author = src.getAuthor();
     if (title)  doc.setTitle(title);

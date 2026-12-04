@@ -37,7 +37,13 @@ const pageToolTime   = ts => new Date(ts).toLocaleTimeString('es-MX', { hour: '2
 //   previewTopHtml        HTML que va sobre la barra de herramientas del visor
 //   shortcut(isPdf)       { label, go(outputs) } del botón de atajo, o null
 //   setup(ctrl)           se ejecuta tras construir la interfaz y devuelve las opciones
-//                         adicionales del editor ({ getStamp, resolveSrc, onNeedStamp })
+//                         adicionales del editor ({ getStamp, resolveSrc, onNeedStamp } o, en el
+//                         modo 'items', { getTool, renderContent, onEditText }); ctrl expone
+//                         $, syncUi, editor, getSession() y getPage()
+//   vectorExport          la herramienta exporta sobre el PDF original (Editar PDF): se ocultan
+//                         la resolución de trabajo y las opciones de imagen; workDpi fija la
+//                         resolución con la que se muestran las páginas
+//   exportNotes(res)      (opcional) promesa con líneas adicionales para el resultado
 async function renderPageTool(ctx, def) {
   pageToolActive?.flush();
 
@@ -49,7 +55,8 @@ async function renderPageTool(ctx, def) {
   // ── Estado y configuración del módulo ────────────────────────────────────────
   const cfg = await loadModuleConfig(P, { dpi: 300, mode: 'pdf', imageFormat: 'png', quality: 100, discard: true, fillColor: '#000000' });
   let { mode, imageFormat, discard, fillColor } = cfg;
-  let dpi = snapDpi(cfg.dpi), quality = snapQuality(cfg.quality);
+  let dpi = def.vectorExport ? (def.workDpi || 150) : snapDpi(cfg.dpi), quality = snapQuality(cfg.quality);
+  const raster = !def.vectorExport;   // opciones de exportación como imagen
 
   let session = null;       // Sesión abierta: { id, source, pages, boxes, ... }
   let currentPage = 0;
@@ -81,12 +88,12 @@ async function renderPageTool(ctx, def) {
       </div>
       <p class="option-hint">Por defecto los cuadros son negro puro (#000000). Cambia el tono si lo necesitas; se aplica al visor y al archivo exportado.</p>
     </div>` : ''}
-    ${isPdf ? `<div class="option-group">
+    ${isPdf && raster ? `<div class="option-group">
       <label>Resolución de trabajo</label>
       <div class="option-row" id="${P}-dpi"></div>
       <p class="option-hint">Se aplica al abrir el archivo. Es la nitidez con la que se rasteriza cada página: más resolución conserva más detalle y pesa más. Con PNG no hay pérdida adicional; 300 DPI o más equivale a calidad de impresión.</p>
     </div>` : ''}
-    <div class="option-group">
+    ${raster ? `<div class="option-group">
       <label>Guardar como</label>
       <div class="option-row" id="${P}-mode"></div>
       <p class="option-hint" id="${P}-mode-hint"></p>
@@ -98,7 +105,8 @@ async function renderPageTool(ctx, def) {
     <div class="option-group" id="${P}-quality-group">
       <label>Calidad del JPG</label>
       <div class="option-row" id="${P}-quality"></div>
-    </div>
+    </div>` : ''}
+    ${def.configHtml || ''}
     <div class="option-group">
       <label>Avance guardado</label>
       <label class="check-row"><input type="checkbox" id="${P}-discard"> Eliminar el avance guardado después de exportar</label>
@@ -146,7 +154,7 @@ async function renderPageTool(ctx, def) {
   const save = patch => saveModuleConfig(P, patch);
 
   // ── Editor ───────────────────────────────────────────────────────────────────
-  const ctrl = { $, syncUi: () => syncUi(), editor: null };
+  const ctrl = { $, syncUi: () => syncUi(), editor: null, getSession: () => session, getPage: () => currentPage };
   const extra = def.setup?.(ctrl) || {};
   const editor = ctrl.editor = createPageEditor($(`${P}-stage`), {
     mode: def.editorMode, emptyText: def.editorEmptyText,
@@ -232,26 +240,27 @@ async function renderPageTool(ctx, def) {
 
   // ── Opciones de salida ───────────────────────────────────────────────────────
   const updateOptions = () => {
+    if (!raster) return;
     $(`${P}-quality-group`).style.display = imageFormat === 'jpg' ? '' : 'none';
     $(`${P}-mode-hint`).textContent = mode === 'pdf' ? def.pdfHint : 'Cada página se guarda como una imagen independiente.';
   };
 
-  if (isPdf) {
+  if (isPdf && raster) {
     profilePicker($(`${P}-dpi`), dpiOptions(),
       dpi, v => { dpi = v; }, v => save({ dpi: v }));
   }
 
-  optButtons($(`${P}-mode`), [
+  if (raster) optButtons($(`${P}-mode`), [
     { label: 'PDF',              value: 'pdf'    },
     { label: 'Imágenes sueltas', value: 'images' },
   ], mode, v => { mode = v; updateOptions(); }, v => save({ mode: v }));
 
-  optButtons($(`${P}-format`), [
+  if (raster) optButtons($(`${P}-format`), [
     { label: 'PNG (sin pérdida)',  value: 'png' },
     { label: 'JPG (más ligero)',   value: 'jpg' },
   ], imageFormat, v => { imageFormat = v; updateOptions(); }, v => save({ imageFormat: v }));
 
-  profilePicker($(`${P}-quality`), qualityOptions(), quality, v => { quality = v; }, v => save({ quality: v }));
+  if (raster) profilePicker($(`${P}-quality`), qualityOptions(), quality, v => { quality = v; }, v => save({ quality: v }));
 
   // ── Color de los cuadros ─────────────────────────────────────────────────────
   if (def.fillColor) {
@@ -444,9 +453,11 @@ async function renderPageTool(ctx, def) {
 
     if (res.ok) {
       lastOutputs = res.outputs;
+      const notes = def.exportNotes ? await def.exportNotes(res) : [];
       const html = resultBox('success', def.doneTitle, [
         ...res.outputs.map(f => `${icon('file', 14)} ${pageToolEscape(basename(f))}`),
-        `${res.pages} página(s) · ${formatBytes(res.bytes)} · guardado como imagen`,
+        `${res.pages} página(s) · ${formatBytes(res.bytes)} · ${raster ? 'guardado como imagen' : 'texto y vectores conservados'}`,
+        ...notes,
         ...(res.discarded ? ['El avance guardado se eliminó.'] : []),
       ], true);
       $(`${P}-result`).innerHTML = html;

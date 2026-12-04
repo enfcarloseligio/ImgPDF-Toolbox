@@ -4,8 +4,9 @@
 //              página con su número original y permite seleccionarla (clic; Mayús+clic para
 //              un rango), girarla, quitarla y moverla con flechas o arrastrando. También se
 //              maneja con teclado: Espacio selecciona, Supr quita, R gira y Ctrl+← / Ctrl+→
-//              mueven. La rejilla no procesa el PDF: solo lleva la lista de páginas que la
-//              herramienta envía después al proceso principal.
+//              mueven. También admite páginas insertadas: en blanco o de otros PDF (cada una
+//              guarda el índice de su archivo de origen). La rejilla no procesa el PDF: solo
+//              lleva la lista de páginas que la herramienta envía después al proceso principal.
 // ═════════════════════════════════════════════════════════════════════════════
 
 // ── Componente ───────────────────────────────────────────────────────────────
@@ -13,7 +14,7 @@
 // container: elemento donde se dibuja la rejilla.
 // onChange(): se llama tras cualquier cambio (orden, selección, giro o páginas quitadas).
 function createPageGrid(container, { onChange = () => {} } = {}) {
-  let items  = [];      // [{ n, src, rotate, selected }] en el orden actual
+  let items  = [];      // [{ source, n, src, rotate, selected, blank?, from? }] en el orden actual
   let anchor = null;    // Última tarjeta seleccionada con clic (inicio de un rango con Mayús)
   let drag   = null;    // Índice de la tarjeta que se está arrastrando
 
@@ -55,6 +56,15 @@ function createPageGrid(container, { onChange = () => {} } = {}) {
   };
 
   // ── Dibujo ─────────────────────────────────────────────────────────────────
+  // Nombre de una tarjeta: «Página 3», «Página en blanco» o «otro.pdf · pág. 2».
+  const cardName = it => (it.blank ? 'Página en blanco' : it.source ? `${it.from} · pág. ${it.n}` : `Página ${it.n}`);
+
+  // Posición donde se insertan páginas nuevas: después de la última seleccionada, o al final.
+  const insertIndex = () => {
+    const last = items.map(it => it.selected).lastIndexOf(true);
+    return last >= 0 ? last + 1 : items.length;
+  };
+
   function render() {
     if (!items.length) {
       container.innerHTML = '<p class="pgrid-empty">Sin páginas. Selecciona un PDF o restablece las páginas.</p>';
@@ -62,9 +72,11 @@ function createPageGrid(container, { onChange = () => {} } = {}) {
     }
     container.innerHTML = items.map((it, i) => `
       <div class="pgrid-card${it.selected ? ' is-selected' : ''}" data-index="${i}" draggable="true" tabindex="0"
-        role="option" aria-selected="${it.selected}" aria-label="Posición ${i + 1}, página ${it.n}${it.rotate ? `, girada ${it.rotate}°` : ''}">
+        role="option" aria-selected="${it.selected}" aria-label="Posición ${i + 1}, ${escapeAttr(cardName(it))}${it.rotate ? `, girada ${it.rotate}°` : ''}">
         <div class="pgrid-thumb">
-          <img src="${escapeAttr(toFileUrl(it.src))}" alt="" draggable="false" style="transform:rotate(${it.rotate}deg)">
+          ${it.blank
+            ? `<div class="pgrid-blank" style="transform:rotate(${it.rotate}deg)"></div>`
+            : `<img src="${escapeAttr(toFileUrl(it.src))}" alt="" draggable="false" style="transform:rotate(${it.rotate}deg)">`}
           <span class="pgrid-order">${i + 1}</span>
           <span class="pgrid-check">${icon('check', 14)}</span>
           <button class="pgrid-btn pgrid-remove" type="button" tabindex="-1" title="Quitar página">${icon('close', 14)}</button>
@@ -74,7 +86,7 @@ function createPageGrid(container, { onChange = () => {} } = {}) {
             <button class="pgrid-btn pgrid-next"   type="button" tabindex="-1" title="Mover después" ${i === items.length - 1 ? 'disabled' : ''}>${icon('arrow-right', 14)}</button>
           </div>
         </div>
-        <div class="pgrid-label">Página ${it.n}${it.rotate ? ` · ${it.rotate}°` : ''}</div>
+        <div class="pgrid-label${it.source || it.blank ? ' is-inserted' : ''}" title="${escapeAttr(cardName(it))}">${escapeHtml(cardName(it))}${it.rotate ? ` · ${it.rotate}°` : ''}</div>
       </div>`).join('');
 
     container.querySelectorAll('.pgrid-card').forEach(card => bindCard(card, Number(card.dataset.index)));
@@ -133,17 +145,33 @@ function createPageGrid(container, { onChange = () => {} } = {}) {
   }
 
   // ── API pública ────────────────────────────────────────────────────────────
+  const pageSpec = ({ blank, source, n, rotate }) => (blank ? { blank: true, rotate } : { source, n, rotate });
+
   return {
     // Carga las miniaturas (rutas en orden de página) y deja todas las páginas sin girar.
     load(thumbs) {
-      items = thumbs.map((src, i) => ({ n: i + 1, src, rotate: 0, selected: false }));
+      items = thumbs.map((src, i) => ({ source: 0, n: i + 1, src, rotate: 0, selected: false }));
       anchor = null;
       changed();
     },
     clear() { items = []; anchor = null; changed(); },
-    // Páginas en el orden actual, como las espera el proceso principal: [{ n, rotate }]
-    getPages:    ()  => items.map(({ n, rotate }) => ({ n, rotate })),
-    getSelected: ()  => items.filter(it => it.selected).map(({ n, rotate }) => ({ n, rotate })),
+    // Inserta una página en blanco después de la última seleccionada (o al final).
+    insertBlank() {
+      const at = insertIndex();
+      items.splice(at, 0, { blank: true, source: 0, n: 0, rotate: 0, selected: false });
+      changed(at);
+    },
+    // Inserta las páginas de otro PDF (source = su índice en la lista de archivos de la
+    // herramienta; thumbs, sus miniaturas en orden) después de la última seleccionada.
+    insertPages(source, thumbs, name) {
+      const at = insertIndex();
+      items.splice(at, 0, ...thumbs.map((src, k) => ({ source, from: name, n: k + 1, src, rotate: 0, selected: false })));
+      changed(at);
+    },
+    // Páginas en el orden actual, como las espera el proceso principal:
+    // [{ source, n, rotate }] o [{ blank: true, rotate }]
+    getPages:    ()  => items.map(pageSpec),
+    getSelected: ()  => items.filter(it => it.selected).map(pageSpec),
     count:         () => items.length,
     selectedCount: () => items.filter(it => it.selected).length,
     selectAll(value = true) { items.forEach(it => { it.selected = value; }); changed(); },

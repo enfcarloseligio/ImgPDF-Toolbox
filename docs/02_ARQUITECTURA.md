@@ -82,7 +82,7 @@ ImgPDF-Toolbox/                 ← repositorio
 - **Cancelación:** `process-runner.js` registra el proceso en curso y lo mata con `taskkill /T /F`. Los handlers deben rechazar con el mensaje de cancelación.
 - **Progreso real:** cada handler cuenta las unidades por adelantado (páginas PDF o imágenes), crea un seguimiento con `createProgress` y llama a `start()`, `tick()` y `done()`. Los trabajos de Ghostscript de una sola llamada usan `runGsWithProgress`, que lee las líneas `Page N` de su salida.
 - **ImageMagick** se invoca con **listas de argumentos** (`runSpawn`), sin pasar por el shell.
-- **Lógica sin Electron:** lo que se puede probar de forma aislada vive en módulos que no importan Electron (`background-removal.js`, `lossless-rotate.js`, `image-adjust.js`, `image-metadata.js`, `pdf-metadata.js`, `pdf-layout.js`, `image-compose.js`, `image-utilities.js`, `pdf-images.js`).
+- **Lógica sin Electron:** lo que se puede probar de forma aislada vive en módulos que no importan Electron (`background-removal.js`, `lossless-rotate.js`, `image-adjust.js`, `image-metadata.js`, `pdf-metadata.js`, `pdf-layout.js`, `image-compose.js`, `image-utilities.js`, `pdf-images.js`, `pdf-editor.js`, `pdf-forms.js`).
 
 ## 🌉 Preload (`preload.js`)
 
@@ -105,6 +105,8 @@ Scripts globales cargados por `<script>` en orden. Piezas principales:
 | `core/language-picker.js` | Buscador de idiomas del OCR: lista completa al enfocar, filtro sin acentos y teclado (catálogo en `src/ocr-languages.js`) |
 | `core/file-inspector.js` | Panel «Lo que guarda cada archivo» de las herramientas de privacidad: consulta cada archivo una vez, resume el lote y muestra el detalle del elegido |
 | `core/layout-preview.js` | Vista previa de Páginas por hoja y Márgenes y tamaño: arma solo la hoja o página pedida, con navegación y tamaño de la hoja |
+| `core/page-editor.js` | Visor y editor sobre páginas, en tres modos: `box` (Testar), `stamp` (Firmar) e `items` (Editar PDF: elementos con tipo que el módulo dibuja con `renderContent`; la herramienta activa sale de `getTool`) |
+| `core/command-palette.js` / `core/help.js` | Buscador de herramientas (Ctrl+K) y Ayuda (F1) con atajos, documentación y consulta de versiones (`check-app-update`) |
 | `core/compose-preview.js` | Vista previa de Collage, Mosaicos y GIF animado (la animación se reproduce) y, con la opción `request`, de Comparar y Juego de iconos (canal `utility-preview`) |
 | `core/views.js` | Menús por categoría, con las herramientas agrupadas por tema (`CATEGORIES[…].groups`) |
 | `core/color-picker.js` | Selector de color (HEX, RGB, HSL) |

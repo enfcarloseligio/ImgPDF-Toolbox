@@ -675,3 +675,66 @@ a:focus-visible, input[type="checkbox"]:focus-visible, input[type="radio"]:focus
   margin-right: 0.4em; vertical-align: -0.05em;
   border: 1px solid rgba(0,0,0,0.25);
 }
+
+/* ── Buscador, ayuda y diálogos (core/command-palette.js, core/help.js) ────── */
+.header-search {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.3rem 0.5rem 0.3rem 0.75rem;
+  border: 1px solid var(--border); border-radius: 99px;
+  background: var(--surface); color: var(--text);
+  font-family: var(--font-body); font-size: var(--text-xs);
+  cursor: pointer; transition: border-color var(--t);
+}
+.header-search:hover { border-color: var(--primary); }
+.header-search:focus-visible, .btn-icon:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.btn-icon {
+  display: inline-grid; place-items: center;
+  min-width: 32px; min-height: 32px; padding: 0;
+  border: 1px solid var(--border); border-radius: 50%;
+  background: var(--surface); color: var(--text);
+  cursor: pointer; transition: border-color var(--t), color var(--t);
+}
+.btn-icon:hover { border-color: var(--primary); color: var(--primary); }
+kbd {
+  display: inline-block; padding: 0.05rem 0.4rem;
+  border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 0.75em; line-height: 1.4; white-space: nowrap;
+}
+
+.app-dialog {
+  margin: auto;
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 0; background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow-lg);
+  width: min(640px, calc(100vw - 2rem));
+}
+.app-dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+.app-dialog.palette { margin: 12vh auto auto; }
+
+.palette-search { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+.palette-input { flex: 1; border: 0; background: transparent; color: var(--deep); font-family: var(--font-body); font-size: var(--text-base); outline: none; }
+.palette-list { list-style: none; margin: 0; padding: 0.4rem; max-height: 55vh; overflow-y: auto; }
+.palette-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.7rem; border-radius: 8px; cursor: pointer; }
+.palette-item.is-active, .palette-item:hover { background: var(--primary-soft); }
+.palette-icon { color: var(--primary); display: inline-flex; }
+.palette-text { display: flex; flex-direction: column; min-width: 0; }
+.palette-text strong { color: var(--deep); font-weight: 600; font-size: var(--text-sm); }
+.palette-text small { color: var(--text-muted); font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-empty { padding: 1rem; color: var(--text-muted); font-size: var(--text-sm); text-align: center; }
+.palette-foot { margin: 0; padding: 0.5rem 1rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: var(--text-xs); }
+
+.app-dialog.help { width: min(760px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); }
+.help-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); }
+.help-head h2 { margin: 0; font-size: var(--text-h5); color: var(--deep); display: flex; align-items: center; gap: 0.5rem; }
+.help-body { padding: 0.5rem 1.25rem 1.25rem; overflow-y: auto; max-height: calc(100vh - 8rem); }
+.help-body section { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+.help-body section:last-child { border-bottom: 0; }
+.help-body h3 { margin: 0 0 0.6rem; font-size: var(--text-sm); color: var(--deep); display: flex; align-items: center; gap: 0.4rem; }
+.help-body p { margin: 0.4rem 0; font-size: var(--text-sm); }
+.help-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.help-table th { text-align: left; color: var(--text-muted); font-weight: 600; font-size: var(--text-xs); padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); }
+.help-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--bg); vertical-align: top; }
+.help-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.4rem; }
+.help-links a, .help-body p a, .help-update a { color: var(--primary); }
+.help-update:empty { display: none; }

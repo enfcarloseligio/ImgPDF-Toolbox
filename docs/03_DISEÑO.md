@@ -61,7 +61,7 @@ Cada botón define los estados **normal, hover, active y deshabilitado** según 
 
 ## 🧭 Menú de herramientas
 
-Cada categoría agrupa sus herramientas por tema con un título pequeño en mayúsculas (PDF: Organizar, Maquetar, Convertir y optimizar, Anotar, Firmar y proteger, Extraer, Privacidad; imágenes: Convertir y optimizar, Editar, Ajustar, Componer, Utilidades, Anotar y ocultar). En escritorio los grupos van en dos columnas; en tableta y móvil, uno debajo de otro. Con una herramienta abierta, el menú se compacta en una barra de píldoras con el título de cada grupo delante. Una herramienta nueva se agrega al grupo de su tema en `core/views.js`.
+Cada categoría agrupa sus herramientas por tema con un título pequeño en mayúsculas (PDF: Organizar, Maquetar, Convertir y optimizar, Anotar, Editar, Firmar y proteger, Extraer, Privacidad; imágenes: Convertir y optimizar, Editar, Ajustar, Componer, Utilidades, Anotar y ocultar). En escritorio los grupos van en dos columnas; en tableta y móvil, uno debajo de otro. Con una herramienta abierta, el menú se compacta en una barra de píldoras con el título de cada grupo delante. Una herramienta nueva se agrega al grupo de su tema en `core/views.js`.
 
 ## 🗂️ Tarjetas y estructura de herramienta
 
@@ -124,6 +124,7 @@ Todas las herramientas que las ofrecen usan los mismos perfiles, con nombre, ico
 - **Teclado y foco:** controles alcanzables con teclado y anillo de foco visible (`--focus-ring` en `:focus-visible`; enlaces y casillas con `outline`). Un control nuevo se agrega a la lista de `:focus-visible` de `global.css`; nunca `outline: none` sin alternativa.
 - **Lectores de pantalla:** los íconos SVG llevan `aria-hidden`; los botones de solo ícono, `aria-label`; los botones de opción (`optButtons`), `aria-pressed`; progreso, resultados, avisos y vistas previas se anuncian con `aria-live` (los errores, con `role="alert"`).
 - **Tamaño de los botones:** mínimo 24 × 24 px de área (WCAG 2.5.8), también los de quitar, mover y cerrar.
+- **Atajos:** la lista para las personas está en `core/help.js` (`HELP_SHORTCUTS`) y los atajos globales en `bindShortcuts` de `app.js`: se cambian juntos. Los diálogos usan `<dialog>` (Esc los cierra y el foco queda dentro).
 - **Pasos vacíos:** un bloque que solo tiene sentido con archivos se muestra u oculta con `setBlockVisible`, que oculta el paso completo si no tiene nada más.
 - **Arrastrar y soltar:** nunca detener la propagación de `dragenter` / `dragover` (rompe la carga de varios archivos).
 

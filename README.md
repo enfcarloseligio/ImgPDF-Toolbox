@@ -46,6 +46,8 @@ flowchart LR
 - ↔️ **Contenedor o Canvas:** un selector en la cabecera alterna entre un ancho cómodo de lectura y todo el ancho de la ventana (con un pequeño margen lateral) para ver mejor los visores; se recuerda entre sesiones.
 - 💾 **Configuración recordada** por herramienta y última carpeta de salida.
 - 🏷️ **Versión a la vista:** la versión de la aplicación aparece en la pantalla de inicio, junto al título y en el pie.
+- 🔎 **Buscador de herramientas (Ctrl+K):** escribe parte del nombre o de lo que quieres hacer y abre la herramienta con Enter.
+- ❓ **Ayuda (F1):** atajos de teclado, versión, enlaces a la documentación y botón para **buscar actualizaciones** en GitHub (solo cuando lo pides; la revisión al abrir es opcional y viene apagada).
 
 ### 💎 Calidad y vistas previas
 
@@ -72,16 +74,18 @@ flowchart LR
 
 ### 📄 Herramientas PDF
 
-El menú agrupa las herramientas por tema: **Organizar**, **Maquetar**, **Convertir y optimizar**, **Anotar**, **Firmar y proteger**, **Extraer** y **Privacidad**.
+El menú agrupa las herramientas por tema: **Organizar**, **Editar**, **Maquetar**, **Convertir y optimizar**, **Anotar**, **Firmar y proteger**, **Extraer** y **Privacidad**.
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
 | 🗂️ Organizar | 🔗 **Unir PDFs** | Fusiona varios documentos en el orden exacto que definas. |
 | 🗂️ Organizar | ✂️ **Separar PDF** | Una página por archivo, bloques de N páginas o rangos personalizados (`1-5, 8, 10-12`), validados contra el total de páginas. |
-| 🗂️ Organizar | 🧩 **Organizar páginas** | Muestra las páginas en miniaturas para reordenarlas (arrastrando, con flechas o con el teclado), girarlas o quitarlas, y guarda todas en el nuevo orden o solo las seleccionadas. Las páginas se copian sin reprocesar, sin perder calidad. |
+| 🗂️ Organizar | 🧩 **Organizar páginas** | Muestra las páginas en miniaturas para reordenarlas (arrastrando, con flechas o con el teclado), girarlas o quitarlas, **insertar páginas en blanco o de otro PDF**, y guarda todas en el nuevo orden o solo las seleccionadas. Las páginas se copian sin reprocesar, sin perder calidad. |
 | 📐 Maquetar | 🔲 **Páginas por hoja** | Acomoda 2, 4, 6, 9 o 16 páginas en cada hoja (como el original, A4, Carta, Oficio o A3), eligiendo sola la orientación que deja las páginas más grandes; márgenes, orden por filas o columnas y marco opcional. También arma **cuadernillos** para imprimir a doble cara y doblar. Las páginas siguen siendo vectoriales; vista previa hoja por hoja. |
 | 📐 Maquetar | ⛶ **Márgenes y tamaño** | Recorta el blanco alrededor del contenido de cada página, cambia las páginas a A4, Carta, Oficio, A3 o A5 escalando el contenido, o agrega un margen para encuadernar. Conserva enlaces y formularios; vista previa página por página. |
 | 🗂️ Organizar | 🔄 **Rotar** | Gira todas las páginas, solo pares o solo impares, sin recomprimir: el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación). |
+| ✏️ Editar | ✏️ **Editar PDF** | Agrega sobre las páginas **texto** (Helvetica, Times o Courier, con tamaño, color, negrita, cursiva y alineación), **correcciones** (tapa con el color del papel y escribe encima; con «borrado real», lo tapado desaparece del archivo), **imágenes**, rectángulos, elipses, líneas, flechas y **resaltado**. El texto agregado sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no se reprocesa. Deshacer, rehacer, copiar a todas las páginas y avance guardado solo. |
+| ✏️ Editar | 📝 **Rellenar formulario** | Lista los campos de un PDF con formulario (texto, casillas, opciones y listas) por página, guarda lo escrito y, si quieres, lo aplana para que ya no se pueda editar. |
 | ⚙️ Convertir y optimizar | 🖼️ **PDF → IMG** | Exporta cada página como PNG o JPG con resolución (DPI), calidad JPG y fondo configurables. |
 | ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
 | ⚙️ Convertir y optimizar | 📑 **Estándares** | Convierte a PDF/A-1b, 2b, 3b y 4, PDF/X-1a y X-3, PDF/UA-1 y PDF/E-1. |
@@ -274,6 +278,8 @@ ImgPDF-Toolbox/
 │   │   ├── pdf-layout.js      #   Páginas por hoja, cuadernillo, márgenes y tamaño de página con pdf-lib
 │   │   ├── image-compose.js   #   Argumentos de Collage, Mosaicos, GIF animado y Marco
 │   │   ├── image-utilities.js #   Argumentos de Comparar y Juego de iconos
+│   │   ├── pdf-editor.js      #   Elementos de Editar PDF y su dibujo vectorial con pdf-lib
+│   │   ├── pdf-forms.js       #   Lectura y llenado de formularios de PDF
 │   │   ├── pdf-images.js      #   Lectura de las imágenes incrustadas en un PDF con pdf-lib
 │   │   ├── font-resolver.js   #   Variante de una fuente según peso y cursiva (familia, peso, ancho)
 │   │   └── ipc-*.js           #   Handlers por área (sistema, conversiones, PDF, páginas de PDF, OCR, privacidad y maquetación de PDF, anotaciones, imágenes, composición, extracción y utilidades, testado, firma, flujo, vista previa)
@@ -303,7 +309,8 @@ ImgPDF-Toolbox/
 | 3.4.0 | 📐 Maquetación de PDF: varias páginas por hoja, cuadernillo, márgenes y tamaño de página; versión visible en la app | ✅ Publicada |
 | 3.5.0 | 🧩 Composición de imágenes: collage, mosaicos, GIF, marcos | ✅ Publicada |
 | 3.6.0 | 🧰 Extracción y utilidades: imágenes y texto de un PDF, comparar imágenes, juego de iconos | ✅ Publicada |
-| **3.6.1** | ♿ Pulido: arranque más rápido, accesibilidad (contraste, foco, lectores de pantalla), la app nunca queda trabada si una operación falla, ventana protegida y una sola copia abierta | ✅ Publicada |
+| 3.6.1 | ♿ Pulido: arranque más rápido, accesibilidad (contraste, foco, lectores de pantalla), la app nunca queda trabada si una operación falla, ventana protegida y una sola copia abierta | ✅ Publicada |
+| **3.7.0** | ✏️ Editar PDF, rellenar formularios, insertar páginas, buscador (Ctrl+K), ayuda (F1) y aviso de versiones | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 El plan detallado, tarea por tarea, está en [`docs/08_TAREAS.md`](docs/08_TAREAS.md).

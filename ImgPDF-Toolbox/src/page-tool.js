@@ -129,7 +129,11 @@ function sanitizePages(items, pageCount, cleanItem) {
 //                  error para impedir la exportación (p. ej. si faltan recursos)
 //   afterExport    (opcional) (contexto) → libera lo preparado en beforeExport; se ejecuta
 //                  siempre, también si la exportación falla o se cancela
-function registerPageTool({ channel, moduleId, dirName, suffix, emptyMessage, sanitizeItems, composeArgs, beforeExport, afterExport }) {
+//   exportPdf      (opcional) exportación propia que sustituye a la de imágenes:
+//                  ({ session, items, outputDir, base, tempDir, sessionDir, progress }) → [archivos]
+//                  (Editar PDF la usa para dibujar con pdf-lib sobre el PDF original)
+// Devuelve { sessionDir(id), readSession(id) } para los handlers propios de la herramienta.
+function registerPageTool({ channel, moduleId, dirName, suffix, emptyMessage, sanitizeItems, composeArgs, beforeExport, afterExport, exportPdf }) {
   // Guardia contra operaciones simultáneas (abrir o exportar)
   let busy = false;
 
@@ -332,6 +336,21 @@ function registerPageTool({ channel, moduleId, dirName, suffix, emptyMessage, sa
       if (!Object.keys(clean).length) throw new Error(emptyMessage);
       if (beforeExport) exportContext = await beforeExport(clean);
 
+      if (exportPdf) {
+        fs.mkdirSync(tempDir, { recursive: true });
+        const progress = createProgress(event, moduleId, { totalFiles: 1, totalPages: s.pages.length, unit: 'páginas' });
+        progress.start();
+        const base = path.basename(s.source, path.extname(s.source)) + suffix;
+        const outputs = await exportPdf({ session: s, items: clean, outputDir, base, tempDir, sessionDir: sessionDir(id), progress });
+        created.push(...outputs);
+        progress.done();
+        if (discard) removeSession(id);
+        return {
+          ok: true, outputs, pages: s.pages.length, discarded: !!discard,
+          bytes: outputs.reduce((n, f) => n + (fs.existsSync(f) ? fs.statSync(f).size : 0), 0),
+        };
+      }
+
       const q = Math.min(Math.max(Math.round(Number(quality)) || 90, 1), 100);
       const fmt = imageFormat === 'jpg' ? 'jpg' : 'png';
       const enc = encodeArgs({ mode, imageFormat: fmt, quality: q, dpi: s.dpi });
@@ -391,6 +410,8 @@ function registerPageTool({ channel, moduleId, dirName, suffix, emptyMessage, sa
       try { fs.rmSync(tempDir, { recursive: true, force: true }); } catch (_) {}
     }
   });
+
+  return { sessionDir, readSession };
 }
 
 // ── Exportaciones ────────────────────────────────────────────────────────────

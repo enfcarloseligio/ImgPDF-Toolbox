@@ -87,6 +87,8 @@
         </div>
       </div>
       <div class="header-actions">
+        <button type="button" class="header-search" id="btn-palette" title="Buscar una herramienta (Ctrl+K)" aria-label="Buscar una herramienta (Ctrl+K)">
+          <span data-icon="search" data-size="16"></span> Buscar <kbd>Ctrl+K</kbd></button>
         <div class="layout-toggle" role="group" aria-label="Ancho del área de trabajo">
           <button type="button" class="layout-btn" data-layout-mode="container" title="Contenedor: ancho limitado, más cómodo de leer">
             <span data-icon="layout-container" data-size="16"></span> Contenedor</button>
@@ -97,6 +99,8 @@
           <span class="status-dot checking"></span>
           <span class="status-label">Verificando...</span>
         </div>
+        <button type="button" class="btn-icon header-help" id="btn-help" title="Ayuda (F1)" aria-label="Ayuda (F1)">
+          <span data-icon="help" data-size="20"></span></button>
       </div>
     </header>
 
@@ -134,6 +138,8 @@
   <script src="core/annotation-preview.js"></script>
   <script src="core/notifications.js"></script>
   <script src="core/views.js"></script>
+  <script src="core/command-palette.js"></script>
+  <script src="core/help.js"></script>
   <!-- ── Módulos funcionales ── -->
   <script src="modules/img-to-pdf.js"></script>
   <script src="modules/pdf-to-img.js"></script>
@@ -166,6 +172,8 @@
   <script src="modules/tiles.js"></script>
   <script src="modules/gif.js"></script>
   <script src="modules/frame-images.js"></script>
+  <script src="modules/edit-pdf.js"></script>
+  <script src="modules/fill-form.js"></script>
   <script src="modules/extract-images.js"></script>
   <script src="modules/extract-text.js"></script>
   <script src="modules/compare-images.js"></script>

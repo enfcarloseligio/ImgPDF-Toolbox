@@ -57,6 +57,8 @@ contextBridge.exposeInMainWorld('api', {
   flipImages:            (opts)       => ipcRenderer.invoke('flip-images', opts),
   adjustImages:          (opts)       => ipcRenderer.invoke('adjust-images', opts),
   sharpenImages:         (opts)       => ipcRenderer.invoke('sharpen-images', opts),
+  // Versiones nuevas de la aplicación (consulta manual a GitHub)
+  checkAppUpdate:        ()           => ipcRenderer.invoke('check-app-update'),
   // Composición: collage, mosaicos, animación (con vista previa) y marco
   makeCollage:           (opts)       => ipcRenderer.invoke('make-collage', opts),
   makeTiles:             (opts)       => ipcRenderer.invoke('make-tiles', opts),
@@ -121,6 +123,20 @@ contextBridge.exposeInMainWorld('api', {
   pdfDetails:            (file)       => ipcRenderer.invoke('pdf-details', file),
   pdfMetadata:           (opts)       => ipcRenderer.invoke('pdf-metadata', opts),
   flattenPdf:            (opts)       => ipcRenderer.invoke('flatten-pdf', opts),
+  // Edición de PDF: formularios
+  pdfFormFields:         (file)       => ipcRenderer.invoke('pdf-form-fields', file),
+  pdfFormFill:           (opts)       => ipcRenderer.invoke('pdf-form-fill', opts),
+  // Edición de PDF: editor sobre el visor de páginas (sesiones como Testar y Firmar)
+  peditListSessions:     ()           => ipcRenderer.invoke('pedit-list-sessions'),
+  peditFindSession:      (opts)       => ipcRenderer.invoke('pedit-find-session', opts),
+  peditLoadSession:      (opts)       => ipcRenderer.invoke('pedit-load-session', opts),
+  peditOpen:             (opts)       => ipcRenderer.invoke('pedit-open', opts),
+  peditSave:             (opts)       => ipcRenderer.invoke('pedit-save', opts),
+  peditDiscard:          (opts)       => ipcRenderer.invoke('pedit-discard', opts),
+  peditExport:           (opts)       => ipcRenderer.invoke('pedit-export', opts),
+  peditExportNotes:      ()           => ipcRenderer.invoke('pedit-export-notes'),
+  peditAssetsDir:        (opts)       => ipcRenderer.invoke('pedit-assets-dir', opts),
+  peditAddImage:         (opts)       => ipcRenderer.invoke('pedit-add-image', opts),
   // Extracción: imágenes incrustadas (con su resumen) y texto de un PDF
   pdfImagesScan:         (file)       => ipcRenderer.invoke('pdf-images-scan', file),
   extractPdfImages:      (opts)       => ipcRenderer.invoke('extract-pdf-images', opts),

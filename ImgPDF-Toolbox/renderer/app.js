@@ -161,6 +161,8 @@ function initApp() {
   updateStatusBadge();
   bindFooterLinks();
   bindStatusBadge();
+  bindShortcuts();
+  autoUpdateCheck().catch(() => {});
 
   // Cargar Home al entrar
   showView('home');
@@ -187,6 +189,23 @@ function updateStatusBadge() {
     `Ghostscript: ${t.ghostscript ? t.gsVersion : 'No detectado'}`,
     `winget: ${t.winget ? 'Disponible' : 'No disponible'}`,
   ].join('\n');
+}
+
+// ── Atajos de teclado y botones de la cabecera ───────────────────────────────
+// Ctrl+K abre el buscador, F1 la ayuda y Alt+← vuelve a la pantalla anterior. La lista para
+// las personas está en core/help.js (HELP_SHORTCUTS): se actualiza junto con esta función.
+
+function bindShortcuts() {
+  document.getElementById('btn-palette').addEventListener('click', openCommandPalette);
+  document.getElementById('btn-help').addEventListener('click', openHelp);
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); }
+    else if (e.key === 'F1') { e.preventDefault(); openHelp(); }
+    else if (e.altKey && e.key === 'ArrowLeft' && !document.querySelector('dialog[open]')) {
+      e.preventDefault();
+      document.getElementById('btn-back')?.click();
+    }
+  });
 }
 
 // El indicador de la cabecera abre «Actualizar», con el ratón o con el teclado.
@@ -227,6 +246,9 @@ const moduleMap = {
   // Privacidad
   'pdf-metadata':    renderPdfMetadata,
   'flatten':         renderFlatten,
+  // Edición de PDF
+  'edit-pdf':        renderEditPdf,
+  'fill-form':       renderFillForm,
   // Extracción
   'extract-images':  renderExtractImages,
   'extract-text':    renderExtractText,
