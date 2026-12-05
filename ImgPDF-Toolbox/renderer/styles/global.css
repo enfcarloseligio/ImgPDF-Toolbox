@@ -296,6 +296,22 @@ code {
 }
 .brand-version:empty { display: none; }
 
+/* Aviso discreto de versión nueva junto a la versión; lleva a la vista Actualizar */
+.brand-update {
+  margin-left: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.brand-update:hover { color: var(--primary); text-decoration: underline; }
+.brand-update[hidden] { display: none; }
+
 .brand-sub {
   font-family: var(--font-body);
   font-size: var(--text-sm);

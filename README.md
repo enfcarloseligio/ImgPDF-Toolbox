@@ -48,7 +48,7 @@ flowchart LR
 - 💾 **Configuración recordada** por herramienta y última carpeta de salida.
 - 🏷️ **Versión a la vista:** la versión de la aplicación aparece en la pantalla de inicio, junto al título y en el pie.
 - 🔎 **Buscador de herramientas (Ctrl+K):** escribe parte del nombre o de lo que quieres hacer y abre la herramienta con Enter.
-- ❓ **Ayuda (F1):** atajos de teclado, versión, enlaces a la documentación y botón para **buscar actualizaciones** en GitHub (solo cuando lo pides; la revisión al abrir es opcional y viene apagada).
+- ❓ **Ayuda (F1):** atajos de teclado, versión, enlaces a la documentación y botón para **buscar actualizaciones** en GitHub. Al abrir, la app también lo revisa y, si hay una versión nueva, lo indica en gris junto a su versión en la cabecera; esa revisión se puede apagar en la Ayuda.
 
 ### 💎 Calidad y vistas previas
 
@@ -306,7 +306,7 @@ ImgPDF-Toolbox/
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.3)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.4)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -314,7 +314,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.3 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.4 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -338,7 +338,8 @@ flowchart LR
 | 3.8.0 | 🔔 Actualizar avisa si hay una versión nueva de la app; Testar pasa a Privacidad en PDF e imágenes; comprobación de dependencias antes de empaquetar | ✅ Publicada |
 | 3.8.1 | 🧭 Menú en cuatro temas por categoría, de lo más usado a lo menos usado, y giro de la firma arrastrando una bolita | ✅ Publicada |
 | 3.8.2 | 🎯 Menú personalizado: las herramientas que más usas pasan a la izquierda de su tema | ✅ Publicada |
-| **3.8.3** | 📝 Extraer texto como Markdown o HTML; el recuadro de la firma gira con ella | ✅ Publicada |
+| 3.8.3 | 📝 Extraer texto como Markdown o HTML; el recuadro de la firma gira con ella | ✅ Publicada |
+| **3.8.4** | 🔔 Al abrir, la app avisa en la cabecera si hay una versión nueva | ✅ Publicada |
 | 3.9.0 | ✏️ Editar PDF más completo: formas, flechas, resaltado y corrector configurables | 🔜 |
 | 3.10.0 | 📋 Crear formularios propios | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
@@ -349,7 +350,7 @@ El plan detallado, tarea por tarea, está en [`docs/08_TAREAS.md`](docs/08_TAREA
 
 ## 🔒 Privacidad
 
-ImgPDF Toolbox no usa servidores propios, no recopila datos ni requiere cuenta. Las únicas conexiones de red son opcionales y puntuales: consultar la última versión publicada de ImageMagick y Ghostscript, descargar una tipografía de Google Fonts cuando la eliges y descargar un idioma del OCR (del repositorio oficial de Tesseract) cuando lo pides. Los documentos nunca salen de tu equipo: el reconocimiento de texto también es local.
+ImgPDF Toolbox no usa servidores propios, no recopila datos ni requiere cuenta. Las únicas conexiones de red son opcionales y puntuales: al abrir, consultar en GitHub si hay una versión nueva de ImgPDF Toolbox (solo la lista de versiones; se apaga en la Ayuda), consultar la última versión publicada de ImageMagick y Ghostscript, descargar una tipografía de Google Fonts cuando la eliges y descargar un idioma del OCR (del repositorio oficial de Tesseract) cuando lo pides. Los documentos nunca salen de tu equipo: el reconocimiento de texto también es local.
 
 ---
 

@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.8.3** (etiqueta `v3.8.3` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.8.3.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.8.4** (etiqueta `v3.8.4` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.8.4.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | ✏️ 3.9.0 (Editar PDF más completo), 📋 3.10.0 (crear formularios) y 🏁 4.0.0 (consolidación) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.8.3) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.8.4) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.8.4
+
+- 🔔 **Revisión de versión al abrir, activada por omisión** (`autoUpdateCheck` en `core/help.js`; solo `autoUpdateCheck: false` la apaga) y **aviso en la cabecera** (`#brand-update` en `index.html`, `showUpdateNotice`), que lleva a Actualizar. Lo actualizan también la búsqueda de Ayuda y la de Actualizar. Pendiente: Release de GitHub con el instalador para descargarlo directo (T-384-3).
 
 ## ✅ Completado en 3.8.3
 
