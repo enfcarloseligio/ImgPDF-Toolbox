@@ -302,10 +302,10 @@ function renderFileList(containerId, files, onRemove) {
 }
 
 // ── renderOrderedFileList ────────────────────────────────────────────────────
-// Lista con flechas ↑↓, drag-handle y botón eliminar.
-// Soporta archivos duplicados (mismo path en varias posiciones).
+// Lista con flechas ↑↓, drag-handle, soporte de teclado (Ctrl+↑ / Ctrl+↓ y Supr) y botón eliminar.
+// Soporta archivos duplicados (mismo path en varias posiciones) y metadatos opcionales por fila.
 function renderOrderedFileList(containerId, files, onChange, options = {}) {
-  const { showDrag = true, showArrows = true } = options;
+  const { showDrag = true, showArrows = true, renderMeta = null } = options;
   const list = document.getElementById(containerId);
   if (!list) return;
 
@@ -323,31 +323,54 @@ function renderOrderedFileList(containerId, files, onChange, options = {}) {
     return renderImageGallery(list, files, { onChange });
   }
 
+  // Devuelve el foco al control equivalente tras reordenar o quitar con teclado
+  const restoreFocus = (targetIndex, preferredSelector) => {
+    requestAnimationFrame(() => {
+      const targetList = document.getElementById(containerId);
+      if (!targetList) return;
+      const rows = targetList.querySelectorAll('.file-item');
+      if (!rows.length) {
+        targetList.closest('.file-zone')?.querySelector('button')?.focus();
+        return;
+      }
+      const row = rows[Math.max(0, Math.min(targetIndex, rows.length - 1))];
+      if (!row) return;
+      const preferred = row.querySelector(preferredSelector);
+      const fallback = row.querySelector('.btn-order:not(:disabled), .file-remove');
+      (preferred && !preferred.disabled ? preferred : fallback)?.focus();
+    });
+  };
+
   list.innerHTML = '';
 
   files.forEach((f, i) => {
     const item = document.createElement('div');
     item.className = 'file-item';
     item.dataset.index = i;
+    const name = basename(f);
+    const posLabel = `(${i + 1} de ${files.length})`;
 
     const dragHtml = showDrag
-      ? `<span class="file-drag-handle" draggable="true" title="Arrastrar para reordenar">${icon('drag-handle', 14)}</span>`
+      ? `<span class="file-drag-handle" draggable="true" title="Arrastrar para reordenar" aria-hidden="true">${icon('drag-handle', 14)}</span>`
       : '';
 
+    const metaHtml = typeof renderMeta === 'function' ? (renderMeta(f, i) || '') : '';
+
     const arrowsHtml = showArrows
-      ? `<button class="btn-order btn-order-up" type="button" title="Subir" aria-label="Subir ${escapeAttr(basename(f))}" ${i === 0 ? 'disabled' : ''}>${icon('arrow-up', 14)}</button>
-         <button class="btn-order btn-order-down" type="button" title="Bajar" aria-label="Bajar ${escapeAttr(basename(f))}" ${i === files.length - 1 ? 'disabled' : ''}>${icon('arrow-down', 14)}</button>`
+      ? `<button class="btn-order btn-order-up" type="button" title="Subir (Ctrl+↑)" aria-label="Subir ${escapeAttr(name)} ${posLabel}" ${i === 0 ? 'disabled' : ''}>${icon('arrow-up', 14)}</button>
+         <button class="btn-order btn-order-down" type="button" title="Bajar (Ctrl+↓)" aria-label="Bajar ${escapeAttr(name)} ${posLabel}" ${i === files.length - 1 ? 'disabled' : ''}>${icon('arrow-down', 14)}</button>`
       : '';
 
     item.innerHTML = `
-      <div style="display:flex;align-items:center;overflow:hidden;flex:1;gap:0.35rem">
+      <div style="display:flex;align-items:center;overflow:hidden;flex:1;gap:0.35rem;min-width:0">
         ${dragHtml}
         <span class="file-order" style="font-weight:600;font-size:0.8rem;color:var(--primary);min-width:1.2rem">${i + 1}.</span>
-        <span class="file-name" title="${escapeAttr(f)}">${icon('file', 14)} ${escapeHtml(basename(f))}</span>
+        <span class="file-name" title="${escapeAttr(f)}">${icon('file', 14)} ${escapeHtml(name)}</span>
       </div>
+      ${metaHtml ? `<div class="file-meta">${metaHtml}</div>` : ''}
       <div class="file-actions" style="display:flex;align-items:center;gap:0.35rem;margin-left:0.5rem">
         ${arrowsHtml}
-        <button class="file-remove" type="button" title="Quitar" aria-label="Quitar ${escapeAttr(basename(f))}">${icon('close', 14)}</button>
+        <button class="file-remove" type="button" title="Quitar (Supr)" aria-label="Quitar ${escapeAttr(name)} ${posLabel}">${icon('close', 14)}</button>
       </div>`;
 
     const handle  = item.querySelector('.file-drag-handle');
@@ -355,25 +378,55 @@ function renderOrderedFileList(containerId, files, onChange, options = {}) {
     const btnDown = item.querySelector('.btn-order-down');
     const btnRm   = item.querySelector('.file-remove');
 
+    const moveUp = () => {
+      if (i <= 0) return;
+      [files[i - 1], files[i]] = [files[i], files[i - 1]];
+      onChange(files);
+      restoreFocus(i - 1, '.btn-order-up');
+    };
+
+    const moveDown = () => {
+      if (i >= files.length - 1) return;
+      [files[i], files[i + 1]] = [files[i + 1], files[i]];
+      onChange(files);
+      restoreFocus(i + 1, '.btn-order-down');
+    };
+
+    const removeItem = () => {
+      files.splice(i, 1);
+      onChange(files);
+      restoreFocus(Math.min(i, files.length - 1), '.file-remove');
+    };
+
     if (btnUp) {
       btnUp.addEventListener('click', e => {
         e.stopPropagation();
-        [files[i - 1], files[i]] = [files[i], files[i - 1]];
-        onChange(files);
+        moveUp();
       });
     }
     if (btnDown) {
       btnDown.addEventListener('click', e => {
         e.stopPropagation();
-        [files[i], files[i + 1]] = [files[i + 1], files[i]];
-        onChange(files);
+        moveDown();
       });
     }
 
     btnRm.addEventListener('click', e => {
       e.stopPropagation();
-      files.splice(i, 1);
-      onChange(files);
+      removeItem();
+    });
+
+    item.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.altKey) && e.key === 'ArrowUp' && showArrows) {
+        e.preventDefault();
+        moveUp();
+      } else if ((e.ctrlKey || e.altKey) && e.key === 'ArrowDown' && showArrows) {
+        e.preventDefault();
+        moveDown();
+      } else if (e.key === 'Delete') {
+        e.preventDefault();
+        removeItem();
+      }
     });
 
     if (handle) {
