@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Anotar › Marca imagen** · **Herramientas Imágenes › Anotar y ocultar › Marca imagen**. También puedes pulsar `Ctrl+K` y escribir «marca imagen».
 
+![Marca de agua de imagen en ImgPDF Toolbox](../img/marca-de-agua-imagen.webp)
+
 ## 🎯 Para qué sirve
 
 Coloca una imagen (de preferencia un **PNG con fondo transparente**) sobre cada página o imagen: el logotipo de tu institución, un sello o una leyenda gráfica. La vista previa muestra el resultado real.

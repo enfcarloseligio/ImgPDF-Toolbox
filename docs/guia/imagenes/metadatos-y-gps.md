@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Anotar y ocultar › Metadatos y GPS**. También puedes pulsar `Ctrl+K` y escribir «metadatos».
 
+![Metadatos y GPS en ImgPDF Toolbox](../img/metadatos-y-gps.webp)
+
 ## 🎯 Para qué sirve
 
 Las fotos guardan datos que no se ven: **dónde** se tomaron (coordenadas GPS), cuándo, con qué cámara o teléfono, su número de serie y el autor. Esta herramienta te los muestra primero y después guarda una copia sin ellos. El original no se modifica.

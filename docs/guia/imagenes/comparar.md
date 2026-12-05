@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Utilidades › Comparar**. También puedes pulsar `Ctrl+K` y escribir «comparar».
 
+![Comparar en ImgPDF Toolbox](../img/comparar.webp)
+
 ## 🎯 Para qué sirve
 
 Compara la **primera imagen de la lista** (la referencia) con cada una de las demás y marca en rojo lo que cambió, con el porcentaje de píxeles distintos. Útil para revisar un diseño corregido o una captura antes y después.

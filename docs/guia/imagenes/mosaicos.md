@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Componer › Mosaicos**. También puedes pulsar `Ctrl+K` y escribir «mosaicos».
 
+![Mosaicos en ImgPDF Toolbox](../img/mosaicos.webp)
+
 ## 🎯 Para qué sirve
 
 Divide una imagen en piezas del mismo tamaño, por ejemplo para un **carrusel** o una cuadrícula en redes sociales. Las piezas se numeran de izquierda a derecha y de arriba abajo, y la vista previa muestra las líneas de corte.

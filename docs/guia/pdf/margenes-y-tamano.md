@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Maquetar › Márgenes y tamaño**. También puedes pulsar `Ctrl+K` y escribir «márgenes».
 
+![Márgenes y tamaño en ImgPDF Toolbox](../img/margenes-y-tamano.webp)
+
 ## 🎯 Para qué sirve
 
 Ajusta el área de las páginas sin perder calidad: recorta los márgenes vacíos, lleva todas las páginas a un tamaño estándar (escalando el contenido) o agrega un margen. Conserva enlaces y formularios.

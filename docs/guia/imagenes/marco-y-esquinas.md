@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Componer › Marco y esquinas**. También puedes pulsar `Ctrl+K` y escribir «marco».
 
+![Marco y esquinas en ImgPDF Toolbox](../img/marco-y-esquinas.webp)
+
 ## 🎯 Para qué sirve
 
 Da un acabado uniforme a capturas y fotos, en lote: borde de color, esquinas redondeadas y una sombra suave. Compara con el original antes de guardar.

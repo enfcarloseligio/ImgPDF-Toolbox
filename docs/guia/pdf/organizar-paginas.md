@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Organizar › Organizar páginas**. También puedes pulsar `Ctrl+K` y escribir «organizar».
 
+![Organizar páginas en ImgPDF Toolbox](../img/organizar-paginas.webp)
+
 ## 🎯 Para qué sirve
 
 Muestra todas las páginas del PDF en miniatura para que las acomodes como en una mesa de trabajo. Las páginas se copian sin reprocesar, así que no pierden calidad, y el original no se modifica.

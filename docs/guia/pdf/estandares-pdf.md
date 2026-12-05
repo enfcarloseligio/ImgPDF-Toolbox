@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › Estándares**. También puedes pulsar `Ctrl+K` y escribir «estándares».
 
+![Estándares PDF en ImgPDF Toolbox](../img/estandares-pdf.webp)
+
 ## 🎯 Para qué sirve
 
 Algunos trámites y archivos institucionales exigen un estándar específico, sobre todo **PDF/A** para conservación a largo plazo. Esta herramienta convierte el documento al estándar que elijas.

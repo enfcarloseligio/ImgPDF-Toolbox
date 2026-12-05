@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Editar › Rellenar formulario**. También puedes pulsar `Ctrl+K` y escribir «formulario».
 
+![Rellenar formulario en ImgPDF Toolbox](../img/rellenar-formulario.webp)
+
 ## 🎯 Para qué sirve
 
 Detecta los campos de un PDF con formulario (solicitudes, registros, constancias) y los muestra ordenados por página para que los llenes: texto, casillas, opciones y listas. Se guarda un PDF nuevo; el original no se modifica.

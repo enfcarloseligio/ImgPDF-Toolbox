@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Firmar**. También puedes pulsar `Ctrl+K` y escribir «firmar».
 
+![Firmar en ImgPDF Toolbox](../img/firmar.webp)
+
 ## 🎯 Para qué sirve
 
 Guarda una o varias firmas en una **bóveda cifrada** con contraseña y colócalas sobre las páginas del documento en un visor. Solo ves el nombre de cada firma hasta que la pones en la página, y tu avance se guarda solo por si se cierra la app.

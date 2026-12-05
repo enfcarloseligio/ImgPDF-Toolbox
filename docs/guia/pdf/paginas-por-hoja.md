@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Maquetar › Páginas por hoja**. También puedes pulsar `Ctrl+K` y escribir «páginas por hoja».
 
+![Páginas por hoja en ImgPDF Toolbox](../img/paginas-por-hoja.webp)
+
 ## 🎯 Para qué sirve
 
 Reduce y acomoda varias páginas en cada hoja (2, 4, 6, 9 o 16) o prepara un **cuadernillo** para imprimir a doble cara y doblar por la mitad. Las páginas siguen siendo vectoriales, así que el texto no pierde nitidez.

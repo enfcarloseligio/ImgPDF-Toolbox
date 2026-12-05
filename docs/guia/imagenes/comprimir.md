@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Convertir y optimizar › Comprimir**. También puedes pulsar `Ctrl+K` y escribir «comprimir».
 
+![Comprimir imágenes en ImgPDF Toolbox](../img/comprimir.webp)
+
 ## 🎯 Para qué sirve
 
 Baja el peso de tus fotos e imágenes con cuatro niveles de compresión. La vista previa muestra el peso antes y después, y si una imagen ya está optimizada, se omite.

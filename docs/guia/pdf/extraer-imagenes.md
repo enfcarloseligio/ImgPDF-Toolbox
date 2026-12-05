@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Extraer › Extraer imágenes**. También puedes pulsar `Ctrl+K` y escribir «extraer imágenes».
 
+![Extraer imágenes en ImgPDF Toolbox](../img/extraer-imagenes.webp)
+
 ## 🎯 Para qué sirve
 
 Saca las imágenes que están **dentro** del PDF tal como fueron insertadas, cada una una sola vez aunque se repita en varias páginas. Se crea una carpeta por PDF. Antes de procesar, el panel cuenta cuántas imágenes tiene cada archivo.

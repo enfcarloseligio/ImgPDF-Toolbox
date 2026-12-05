@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › PDF → IMG**. También puedes pulsar `Ctrl+K` y escribir «pdf a imagen».
 
+![PDF → IMG en ImgPDF Toolbox](../img/pdf-a-imagenes.webp)
+
 ## 🎯 Para qué sirve
 
 Convierte las páginas de tus PDF en imágenes, con la resolución, la calidad y el fondo que elijas.

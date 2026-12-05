@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Organizar › Rotar** · **Herramientas Imágenes › Editar › Rotar**. También puedes pulsar `Ctrl+K` y escribir «rotar».
 
+![Rotar en ImgPDF Toolbox](../img/rotar.webp)
+
 ## 🎯 Para qué sirve
 
 Gira muchos archivos a la vez. En un **PDF**, el texto, las fuentes y las imágenes quedan igual: solo cambia la orientación de las páginas. En una **imagen JPG**, los datos se conservan intactos y solo cambia su orientación; los **PNG** se giran en píxeles, sin pérdida.

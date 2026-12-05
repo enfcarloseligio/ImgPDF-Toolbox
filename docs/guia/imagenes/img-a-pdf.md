@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Convertir y optimizar › IMG → PDF**. También puedes pulsar `Ctrl+K` y escribir «imagen a pdf».
 
+![IMG → PDF en ImgPDF Toolbox](../img/img-a-pdf.webp)
+
 ## 🎯 Para qué sirve
 
 Pasa fotos, escaneos o capturas a PDF, en el orden de la lista. Con la calidad **100 %** la imagen no se recomprime: el PDF conserva los píxeles exactos.

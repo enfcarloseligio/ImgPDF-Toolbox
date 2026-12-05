@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Flujo de firma**. También puedes pulsar `Ctrl+K` y escribir «flujo de firma».
 
+![Flujo de firma en ImgPDF Toolbox](../img/flujo-de-firma.webp)
+
 ## 🎯 Para qué sirve
 
 Hace en un paso lo que antes eran dos (PDF → imágenes → PDF): deja firmas, sellos y anotaciones **incrustados como parte de la página**, sin capas que se puedan separar. El resultado puede salir junto, por página o por rangos.

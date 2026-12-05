@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Anotar › Foliar**. También puedes pulsar `Ctrl+K` y escribir «foliar».
 
+![Foliar en ImgPDF Toolbox](../img/foliar.webp)
+
 ## 🎯 Para qué sirve
 
 Agrega a cada página una numeración o un folio con el formato que necesites, en la posición, tipografía y color que elijas. La vista previa muestra tu documento con el folio aplicado.

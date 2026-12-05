@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Testar** · **Herramientas Imágenes › Anotar y ocultar › Testar**. También puedes pulsar `Ctrl+K` y escribir «testar».
 
+![Testar en ImgPDF Toolbox](../img/testar.webp)
+
 ## 🎯 Para qué sirve
 
 Testar es tapar información confidencial (nombres, CURP, domicilios, firmas) antes de publicar o compartir un documento. Dibujas cuadros sobre un visor y, al exportar, **cada página se convierte en imagen**: bajo los cuadros no queda texto ni imagen que se pueda recuperar. Tu avance se guarda solo: si se cierra la app o se va la luz, lo retomas con **Continuar donde lo dejé**.

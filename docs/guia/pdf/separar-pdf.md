@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Organizar › Separar PDF**. También puedes pulsar `Ctrl+K` y escribir «separar».
 
+![Separar PDF en ImgPDF Toolbox](../img/separar-pdf.webp)
+
 ## 🎯 Para qué sirve
 
 Corta un documento en archivos más pequeños. La app cuenta las páginas al cargar el PDF y comprueba que los rangos que escribas existan.

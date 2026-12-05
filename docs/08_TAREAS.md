@@ -248,7 +248,7 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 **📚 Documentación**
 - [x] **T-380-5** 📖 [Guía de usuario](guia/herramientas-pdf.md): índices de PDF e imágenes y una página por herramienta, enlazada desde el README `M`
 - [x] **T-380-6** 📸 Capturas del README actualizadas a la 3.7.1 `S`
-- [ ] **T-380-7** Capturas dentro de la guía de usuario (una por herramienta), con los mismos archivos de ejemplo neutros `M`
+- [x] **T-380-7** Capturas dentro de la guía de usuario: una por herramienta (solo el área de la herramienta, en WebP, en `guia/img/`), con archivos de ejemplo neutros `M`
 
 ## 🏁 Versión 4.0.0 — Consolidación y madurez
 

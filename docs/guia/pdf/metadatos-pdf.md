@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Privacidad › Metadatos**. También puedes pulsar `Ctrl+K` y escribir «metadatos».
 
+![Metadatos del PDF en ImgPDF Toolbox](../img/metadatos-pdf.webp)
+
 ## 🎯 Para qué sirve
 
 Un PDF guarda datos que no se ven en las páginas: título, autor, programa con que se hizo, fechas y un bloque XMP. Esta herramienta te los muestra y te deja borrarlos todos o corregir solo algunos, **sin tocar las páginas**. Al guardar también se descartan las copias antiguas que quedaban dentro del archivo.

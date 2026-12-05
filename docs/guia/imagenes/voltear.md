@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Editar › Voltear**. También puedes pulsar `Ctrl+K` y escribir «voltear».
 
+![Voltear en ImgPDF Toolbox](../img/voltear.webp)
+
 ## 🎯 Para qué sirve
 
 Crea el reflejo de tus imágenes, en lote. Los **JPG** conservan sus datos intactos: solo cambia su orientación, sin recomprimirlos.

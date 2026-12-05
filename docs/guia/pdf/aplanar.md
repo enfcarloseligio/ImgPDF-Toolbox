@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Privacidad › Aplanar**. También puedes pulsar `Ctrl+K` y escribir «aplanar».
 
+![Aplanar en ImgPDF Toolbox](../img/aplanar.webp)
+
 ## 🎯 Para qué sirve
 
 Convierte los campos de formulario y las anotaciones (notas, resaltados, sellos, trazos) en parte del dibujo de la página: se ven igual, pero ya no se pueden editar ni borrar. Los enlaces se conservan. Antes te muestra cuántos campos y anotaciones tiene cada PDF.

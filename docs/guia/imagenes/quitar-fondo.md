@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Editar › Quitar fondo**. También puedes pulsar `Ctrl+K` y escribir «quitar fondo».
 
+![Quitar fondo en ImgPDF Toolbox](../img/quitar-fondo.webp)
+
 ## 🎯 Para qué sirve
 
 Elimina un fondo de color uniforme (blanco, de estudio o pantalla verde) y lo deja transparente. Funciona muy bien con fondos lisos; **no recorta siluetas sobre fondos complejos** (una persona en la calle, por ejemplo).

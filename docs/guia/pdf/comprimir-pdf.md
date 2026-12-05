@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › Comprimir**. También puedes pulsar `Ctrl+K` y escribir «comprimir».
 
+![Comprimir PDF en ImgPDF Toolbox](../img/comprimir-pdf.webp)
+
 ## 🎯 Para qué sirve
 
 Baja el peso del documento reduciendo la resolución de sus imágenes al perfil que elijas. Las imágenes nunca se amplían y el archivo original no se modifica.

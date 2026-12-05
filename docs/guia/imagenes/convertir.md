@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Convertir y optimizar › Convertir**. También puedes pulsar `Ctrl+K` y escribir «convertir».
 
+![Convertir en ImgPDF Toolbox](../img/convertir.webp)
+
 ## 🎯 Para qué sirve
 
 Convierte imágenes de un formato a otro, en lote. Lee también HEIC (fotos de iPhone), SVG y otros formatos. Las originales no se modifican.

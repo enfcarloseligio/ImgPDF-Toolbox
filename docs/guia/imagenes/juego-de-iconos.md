@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Utilidades › Juego de iconos**. También puedes pulsar `Ctrl+K` y escribir «iconos».
 
+![Juego de iconos en ImgPDF Toolbox](../img/juego-de-iconos.webp)
+
 ## 🎯 Para qué sirve
 
 A partir de un logotipo crea, en una carpeta, todos los tamaños de icono que piden un sitio web, Windows, las tiendas de apps y las redes sociales. Funciona mejor con una imagen **cuadrada** en PNG o SVG de al menos **512 px**.

@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Editar › Redimensionar**. También puedes pulsar `Ctrl+K` y escribir «redimensionar».
 
+![Redimensionar en ImgPDF Toolbox](../img/redimensionar.webp)
+
 ## 🎯 Para qué sirve
 
 Ajusta el tamaño de muchas imágenes a la vez. La lista muestra el tamaño final de cada una y la vista previa aplica el proceso a la primera.

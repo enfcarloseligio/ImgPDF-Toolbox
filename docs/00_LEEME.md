@@ -66,10 +66,10 @@ Para quien **usa** la app (no para quien la programa): qué hace cada herramient
 | 📄 [Herramientas PDF](guia/herramientas-pdf.md) | Las 25 herramientas de PDF por grupo, con una página para cada una en `guia/pdf/` |
 | 🖼️ [Herramientas de imágenes](guia/herramientas-imagenes.md) | Las 21 herramientas de imagen por grupo, con una página para cada una en `guia/imagenes/` |
 
-Las cinco herramientas que están en las dos categorías (Rotar, OCR, las dos marcas de agua y Testar) tienen una sola página en `guia/comunes/`, enlazada desde los dos índices. Cada página enlaza de vuelta a su índice y a la herramienta anterior y siguiente.
+Las cinco herramientas que están en las dos categorías (Rotar, OCR, las dos marcas de agua y Testar) tienen una sola página en `guia/comunes/`, enlazada desde los dos índices. Cada página enlaza de vuelta a su índice y a la herramienta anterior y siguiente, y muestra una captura de la herramienta (`guia/img/`, en WebP).
 
 > [!IMPORTANT]
-> Al cambiar una herramienta (opciones, textos o botones), se actualiza también su página de la guía.
+> Al cambiar una herramienta (opciones, textos o botones), se actualiza también su página de la guía y, si cambia cómo se ve, su captura.
 
 ## 🚀 Empezar rápido
 

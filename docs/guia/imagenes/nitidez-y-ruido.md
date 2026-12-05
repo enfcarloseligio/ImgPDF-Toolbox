@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Ajustar › Nitidez y ruido**. También puedes pulsar `Ctrl+K` y escribir «nitidez».
 
+![Nitidez y ruido en ImgPDF Toolbox](../img/nitidez-y-ruido.webp)
+
 ## 🎯 Para qué sirve
 
 Enfoca imágenes un poco borrosas, suaviza detalles o reduce el grano de fotos tomadas con poca luz. La reducción de ruido conserva los bordes. Compara con el original antes de guardar.

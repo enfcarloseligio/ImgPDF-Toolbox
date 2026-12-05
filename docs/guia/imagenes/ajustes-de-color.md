@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Ajustar › Ajustes de color**. También puedes pulsar `Ctrl+K` y escribir «ajustes de color».
 
+![Ajustes de color en ImgPDF Toolbox](../img/ajustes-de-color.webp)
+
 ## 🎯 Para qué sirve
 
 Mejora fotos oscuras, deslavadas o con colores apagados, en lote. La vista previa tiene un selector **«Después / Antes»** para comparar con el original antes de guardar.

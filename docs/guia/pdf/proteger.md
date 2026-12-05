@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Proteger**. También puedes pulsar `Ctrl+K` y escribir «proteger».
 
+![Proteger en ImgPDF Toolbox](../img/proteger.webp)
+
 ## 🎯 Para qué sirve
 
 Agrega una contraseña de **permisos** (obligatoria) y, si quieres, otra para **abrir** el documento. Con los permisos decides si quien lo abra puede imprimir, copiar, modificar o comentar.

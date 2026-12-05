@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Organizar › Unir PDFs**. También puedes pulsar `Ctrl+K` y escribir «unir».
 
+![Unir PDFs en ImgPDF Toolbox](../img/unir-pdfs.webp)
+
 ## 🎯 Para qué sirve
 
 Combina dos o más archivos PDF en uno nuevo. Las páginas se copian tal cual, sin perder calidad, y los archivos originales no se modifican.

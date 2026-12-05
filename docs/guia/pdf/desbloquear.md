@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Desbloquear**. También puedes pulsar `Ctrl+K` y escribir «desbloquear».
 
+![Desbloquear en ImgPDF Toolbox](../img/desbloquear.webp)
+
 ## 🎯 Para qué sirve
 
 Genera una copia del PDF sin protección, para poder imprimirlo, editarlo, unirlo o convertirlo.

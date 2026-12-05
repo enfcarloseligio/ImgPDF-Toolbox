@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Editar › Editar PDF**. También puedes pulsar `Ctrl+K` y escribir «editar».
 
+![Editar PDF en ImgPDF Toolbox](../img/editar-pdf.webp)
+
 ## 🎯 Para qué sirve
 
 Abre el PDF en un visor y te deja poner encima texto, correcciones, imágenes, rectángulos, elipses, líneas, flechas y resaltado. El texto que agregas sigue siendo texto (se puede buscar y seleccionar) y el resto del documento no se reprocesa. Tu avance se guarda solo.

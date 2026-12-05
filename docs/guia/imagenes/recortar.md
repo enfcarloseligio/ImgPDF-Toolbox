@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Editar › Recortar**. También puedes pulsar `Ctrl+K` y escribir «recortar».
 
+![Recortar en ImgPDF Toolbox](../img/recortar.webp)
+
 ## 🎯 Para qué sirve
 
 Elige la zona que quieres conservar arrastrando un recuadro sobre la imagen, o escribe los valores exactos. Puedes fijar una proporción para que se mantenga al ajustar el recuadro.

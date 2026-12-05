@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Anotar › Marca texto** · **Herramientas Imágenes › Anotar y ocultar › Marca texto**. También puedes pulsar `Ctrl+K` y escribir «marca texto».
 
+![Marca de agua de texto en ImgPDF Toolbox](../img/marca-de-agua-texto.webp)
+
 ## 🎯 Para qué sirve
 
 Agrega un texto como «COPIA», «CONFIDENCIAL» o «USO INTERNO» sobre cada página o imagen. La **vista previa** muestra tu propio archivo con la marca aplicada, con el mismo proceso del resultado final.

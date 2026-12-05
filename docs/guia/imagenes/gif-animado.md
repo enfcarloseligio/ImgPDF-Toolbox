@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas Imágenes › Componer › GIF animado**. También puedes pulsar `Ctrl+K` y escribir «gif».
 
+![GIF animado en ImgPDF Toolbox](../img/gif-animado.webp)
+
 ## 🎯 Para qué sirve
 
 Une una serie de imágenes en un **GIF** o un **WebP animado**, en el orden de la lista. El lienzo toma la forma de la primera imagen y la vista previa reproduce la animación.

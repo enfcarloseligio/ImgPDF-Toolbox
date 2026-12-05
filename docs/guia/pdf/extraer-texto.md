@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Extraer › Extraer texto**. También puedes pulsar `Ctrl+K` y escribir «extraer texto».
 
+![Extraer texto en ImgPDF Toolbox](../img/extraer-texto.webp)
+
 ## 🎯 Para qué sirve
 
 Copia todo el texto de un PDF digital (o de un escaneo que ya pasó por OCR) a un archivo `.txt` que puedes abrir con el Bloc de notas, Word o cualquier editor.

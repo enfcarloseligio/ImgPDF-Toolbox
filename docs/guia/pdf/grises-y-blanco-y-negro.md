@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › Grises / B y N**. También puedes pulsar `Ctrl+K` y escribir «grises».
 
+![Grises / B y N en ImgPDF Toolbox](../img/grises-y-blanco-y-negro.webp)
+
 ## 🎯 Para qué sirve
 
 Convierte el documento a escala de grises (conserva el texto y los vectores) o a blanco y negro puro de 1 bit, ideal para escaneos de texto muy ligeros.

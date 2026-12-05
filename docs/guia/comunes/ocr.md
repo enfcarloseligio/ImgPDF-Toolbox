@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › OCR** · **Herramientas Imágenes › Convertir y optimizar › OCR**. También puedes pulsar `Ctrl+K` y escribir «ocr».
 
+![OCR: texto buscable en ImgPDF Toolbox](../img/ocr.webp)
+
 ## 🎯 Para qué sirve
 
 Un PDF escaneado o una foto de un documento son solo imágenes: no puedes buscar una palabra ni copiar un párrafo. El OCR (reconocimiento óptico de caracteres) lee el texto y genera un **PDF que se ve igual, pero con texto buscable y seleccionable**, un archivo `.txt`, o ambos. Todo se procesa en tu equipo con el motor Tesseract integrado en Ghostscript.
