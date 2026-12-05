@@ -18,7 +18,7 @@ Numeración [Semantic Versioning](https://semver.org/lang/es/) `MAYOR.MENOR.PARC
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.3)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.4)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -26,7 +26,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.3 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.4 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -50,6 +50,7 @@ flowchart LR
 | 3.8.1 | 🧭 Menú en cuatro temas por categoría y giro de la firma arrastrando | — | ✅ Publicada |
 | 3.8.2 | 🎯 Menú personalizado según el uso de cada persona | — | ✅ Publicada |
 | 3.8.3 | 📝 Extraer texto como Markdown o HTML y recuadro girado de la firma | Ghostscript | ✅ Publicada |
+| 3.8.4 | 🔔 Revisión de versión al abrir y aviso en la cabecera | — | ✅ Publicada |
 | 3.9.0 | ✏️ Editar PDF más completo (formas, flechas, resaltado y corrector configurables) | pdf-lib | 🔜 |
 | 3.10.0 | 📋 Crear formularios propios | pdf-lib | 🔜 |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
@@ -97,6 +98,7 @@ flowchart LR
 - ✅ **3.8.1** Menú en cuatro temas por categoría (PDF: Organizar, Convertir, Editar y Seguridad; imágenes: Convertir, Editar, Crear y Seguridad), de lo más usado a lo menos usado, y giro de la firma arrastrando una bolita
 - ✅ **3.8.2** Menú personalizado: dentro de cada tema, las herramientas que más abre cada persona pasan a la izquierda; se puede restablecer el orden original en Ayuda (F1)
 - ✅ **3.8.3** Extraer texto como Markdown o HTML (títulos, párrafos, incisos y notas reconstruidos, sin encabezados repetidos) y recuadro de la firma que gira con ella
+- ✅ **3.8.4** Al abrir, la app revisa si hay una versión nueva (se puede apagar en Ayuda) y lo avisa en gris junto a su versión en la cabecera; el aviso lleva a Actualizar
 
 ---
 
@@ -275,6 +277,12 @@ A partir de la retroalimentación de quienes usan la app: «hay tantas cosas que
 
 - [x] **T-383-1** 📝 **Formato de Extraer texto:** `.txt` (como antes), **Markdown** o **HTML**. En Markdown y HTML se reconstruyen títulos (Libro, Título, Capítulo, Sección, Transitorios, líneas en mayúsculas y apartados numerados), párrafos unidos aunque el PDF los corte en renglones, incisos (I., II bis., a), 1), guiones), «**Artículo 5o.-**» en negritas y notas de reforma («Fracción reformada DOF…») en cursiva; se quitan los encabezados y pies que se repiten en las páginas (ADR-025, `src/text-structure.js`). Probado con la Ley General de Salud (Cámara de Diputados) y con un texto con formato de NOM `M`
 - [x] **T-383-2** 🔄 **El recuadro de la firma gira con ella** (línea punteada, esquinas y bolita), así se ve su orientación; al cambiar el tamaño de una firma girada, la esquina opuesta se queda en su lugar `S`
+
+## 🔔 Versión 3.8.4 — Aviso de versión nueva en la cabecera
+
+- [x] **T-384-1** 🔔 **Revisión al abrir activada por omisión** (antes venía apagada): consulta la lista de versiones en GitHub al iniciar; se apaga en Ayuda (F1). Solo un «false» guardado en `autoUpdateCheck` la desactiva `S`
+- [x] **T-384-2** 🏷️ **Aviso en la cabecera:** «(nueva versión disponible)» en gris junto a la versión; al pasar el mouse dice cuál es y al hacer clic abre Actualizar. Sin mensaje emergente. También se actualiza al buscar desde Ayuda o desde Actualizar `S`
+- [ ] **T-384-3** 📦 **Descargar el instalador ya empaquetado:** publicar cada versión como Release de GitHub con su `ImgPDF Toolbox Setup X.Y.Z.exe` y que «Descargar ImgPDF Toolbox» lleve directo a él (decisión del autor: el Release se publica solo si él lo pide) `M`
 
 ## ✏️ Versión 3.9.0 — Editar PDF más completo
 

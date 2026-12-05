@@ -57,7 +57,7 @@ function buildHelpDialog() {
 
       <section>
         <h3>${iconLabel('update', 'Versión', 18)}</h3>
-        <p>Tienes <strong data-app-version></strong>. La app funciona sin conexión; solo consulta si hay una versión nueva cuando tú lo pides.</p>
+        <p>Tienes <strong data-app-version></strong>. Al abrirse, la app consulta en GitHub si hay una versión nueva (solo la lista de versiones; puedes desactivarlo abajo). Todo lo demás funciona sin conexión.</p>
         <div class="btn-row">
           <button type="button" class="btn-secondary btn-sm" id="help-check">${iconLabel('globe', 'Buscar actualizaciones', 14)}</button>
         </div>
@@ -101,7 +101,8 @@ function buildHelpDialog() {
   });
 
   const auto = dlg.querySelector('#help-auto');
-  window.api.storeGet(HELP_AUTO_CHECK_KEY).then(v => { auto.checked = v === true; });
+  // Activada por omisión desde la 3.8.4: solo un «false» guardado la apaga
+  window.api.storeGet(HELP_AUTO_CHECK_KEY).then(v => { auto.checked = v !== false; });
   auto.addEventListener('change', () => window.api.storeSet(HELP_AUTO_CHECK_KEY, auto.checked));
   return dlg;
 }
@@ -127,12 +128,33 @@ async function runUpdateCheck(target = null) {
     else if (res.newer) target.innerHTML = `${iconLabel('alert', `Hay una versión nueva: <strong>${escapeHtml(res.latest)}</strong> (tienes ${escapeHtml(res.current)}).`, 14)} <a href="#" data-url="${escapeAttr(res.url)}">Ver en GitHub</a>`;
     else target.innerHTML = `<span class="text-success">${iconLabel('check-circle', `Tienes la versión más reciente (${escapeHtml(res.current)}).`, 14)}</span>`;
   }
+  showUpdateNotice(res);
   return res;
 }
 
-// Revisión al abrir la app, solo si la persona la activó; avisa únicamente si hay una nueva.
+// Aviso junto a la versión de la cabecera: «(nueva versión disponible)» en gris, que lleva a
+// Actualizar. Se muestra u oculta con cada consulta que sí llegó a GitHub.
+function showUpdateNotice(res) {
+  const btn = document.getElementById('brand-update');
+  if (!btn || !res?.ok) return;
+  btn.hidden = !res.newer;
+  if (res.newer) btn.title = `Hay una versión nueva: ${res.latest} (tienes ${res.current}). Abrir Actualizar`;
+}
+
+function bindUpdateNotice() {
+  document.getElementById('brand-update')?.addEventListener('click', () => {
+    if (state.isProcessing) {
+      notify.warning('Hay una operación en curso. Espera o cancélala antes de cambiar de vista.');
+      return;
+    }
+    if (helpDialog?.open) helpDialog.close();
+    showView('update');
+  });
+}
+
+// Revisión al abrir la app (activada por omisión; se apaga en Ayuda). Solo marca la cabecera.
 async function autoUpdateCheck() {
-  if ((await window.api.storeGet(HELP_AUTO_CHECK_KEY)) !== true) return;
-  const res = await runUpdateCheck();
-  if (res.ok && res.newer) notify.info(`Hay una versión nueva de ImgPDF Toolbox: ${escapeHtml(res.latest)}. Ábrela desde Ayuda (F1).`, 8000);
+  bindUpdateNotice();
+  if ((await window.api.storeGet(HELP_AUTO_CHECK_KEY)) === false) return;
+  await runUpdateCheck();
 }

@@ -23,7 +23,7 @@ Todo el procesamiento ocurre **en el equipo del usuario**. La aplicación no usa
 - El renderer solo accede al sistema mediante `window.api` (preload), una función por canal IPC.
 
 ### 🔒 Datos y privacidad
-- **Sin telemetría ni cuentas.** Las únicas conexiones de red son opcionales y puntuales: consulta de versiones de ImageMagick y Ghostscript (API de GitHub) descarga de una tipografía de Google Fonts elegida por el usuario y descarga de un idioma del OCR pedido por el usuario. El OCR es local: los documentos no se envían a ningún servicio.
+- **Sin telemetría ni cuentas.** Las únicas conexiones de red son opcionales y puntuales: al abrir la app, la consulta de la lista de versiones de ImgPDF Toolbox en GitHub (activada por omisión desde la 3.8.4; se apaga en Ayuda; no envía datos del equipo ni de los documentos), consulta de versiones de ImageMagick y Ghostscript (API de GitHub) descarga de una tipografía de Google Fonts elegida por el usuario y descarga de un idioma del OCR pedido por el usuario. El OCR es local: los documentos no se envían a ningún servicio.
 - **Testar** rasteriza las páginas y funde los cuadros con los píxeles: el contenido tapado **no se puede recuperar** del archivo exportado.
 - **Imágenes:** Testar descarta los metadatos (EXIF, GPS) del resultado.
 - **Rotar** no altera el contenido, solo la rotación o la orientación.

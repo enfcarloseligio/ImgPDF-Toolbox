@@ -95,6 +95,7 @@ function renderUpdate() {
       window.api.checkAppUpdate().catch(e => ({ ok: false, error: errorText(e) })),
     ]);
     window.api.playBeep();
+    showUpdateNotice(appRes);
 
     const keys = Object.keys(TOOL_LABELS);
     const pending = keys.filter(k => res[k].status === 'available');
