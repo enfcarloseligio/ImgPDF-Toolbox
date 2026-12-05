@@ -17,7 +17,7 @@ const SIGPAD_MARGIN  = 6;     // Margen transparente alrededor de la firma expor
 
 // Crea el panel dentro de container. onChange() se llama al añadir, deshacer o borrar trazos.
 function createSignaturePad(container, { color = '#111827', width = 3, onChange = () => {} } = {}) {
-  container.innerHTML = '<canvas class="sigpad-canvas"></canvas><span class="sigpad-hint">Firma aquí</span>';
+  container.innerHTML = '<canvas class="sigpad-canvas" role="img" aria-label="Área para dibujar tu firma"></canvas><span class="sigpad-line" aria-hidden="true"></span><span class="sigpad-hint">Firma aquí</span>';
   const canvas = container.querySelector('.sigpad-canvas');
   const hint   = container.querySelector('.sigpad-hint');
   const ctx    = canvas.getContext('2d');

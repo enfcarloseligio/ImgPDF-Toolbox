@@ -29,39 +29,72 @@ const SIGN_STATUS_POLL = 15000;   // Cada cuánto se comprueba si la bóveda se 
 // ── Panel de firma ───────────────────────────────────────────────────────────
 
 const SIGN_PANEL_HTML = `<div class="sig-panel">
-  <div class="sig-draw">
+  <div class="sig-library">
+    <div class="sig-library-head">
+      <span class="sig-library-title">Mis firmas</span>
+      <button class="btn-secondary btn-sm" id="sg-toggle-draw" type="button" aria-expanded="false" aria-controls="sg-draw-wrap">Nueva firma</button>
+    </div>
+    <div id="sg-vault"></div>
+  </div>
+  <div class="sig-draw" id="sg-draw-wrap" hidden>
     <div class="sigpad" id="sg-pad"></div>
     <div class="sig-controls">
-      <div class="option-row" id="sg-color"></div>
-      <div class="option-row" id="sg-width"></div>
-      <div class="option-row">
-        <button class="btn-toggle" id="sg-undo" type="button" disabled>Deshacer trazo</button>
-        <button class="btn-toggle" id="sg-clear" type="button" disabled>Borrar</button>
+      <div class="sig-toolbar">
+        <div class="option-row" id="sg-color" aria-label="Color de tinta"></div>
+        <div class="option-row" id="sg-width" aria-label="Grosor del trazo"></div>
+        <div class="option-row">
+          <button class="btn-toggle" id="sg-undo" type="button" disabled>Deshacer trazo</button>
+          <button class="btn-toggle" id="sg-clear" type="button" disabled>Borrar</button>
+        </div>
       </div>
       <div class="sig-save">
-        <input type="text" class="num-input sig-name" id="sg-name" placeholder="Nombre de la firma" maxlength="40" autocomplete="off">
+        <input type="text" class="num-input sig-name" id="sg-name" placeholder="Nombre de la firma (ej.: Mi rúbrica)" aria-label="Nombre de la firma" maxlength="40" autocomplete="off">
         <button class="btn-secondary btn-sm" id="sg-save" type="button" disabled>Guardar y usar</button>
         <button class="btn-secondary btn-sm" id="sg-import" type="button" title="Carga un PNG con fondo transparente">${iconLabel('folder-open', 'Cargar PNG', 14)}</button>
       </div>
     </div>
   </div>
-  <div class="sig-library">
-    <span class="sig-library-title">Mis firmas</span>
-    <div id="sg-vault"></div>
-  </div>
 </div>
 <div class="sig-adjust" id="sg-adjust" hidden>
-  <span class="sig-library-title">Firma seleccionada · giro</span>
-  <div class="option-row">
-    <button class="btn-toggle" type="button" data-rot="-90" title="Girar 90° a la izquierda">↺ 90°</button>
-    <button class="btn-toggle" type="button" data-rot="-1" title="Girar 1° a la izquierda">−1°</button>
-    <input type="number" class="num-input" id="sg-rot" min="-180" max="180" step="0.5" value="0" aria-label="Giro en grados">
-    <button class="btn-toggle" type="button" data-rot="1" title="Girar 1° a la derecha">+1°</button>
-    <button class="btn-toggle" type="button" data-rot="90" title="Girar 90° a la derecha">↻ 90°</button>
+  <div class="sig-adjust-row">
+    <span class="pe-badge">Firma seleccionada</span>
+    <span class="pe-label">Giro</span>
+    <div class="pe-btn-group">
+      <button class="pe-icon-btn" type="button" data-rot="-90" title="Girar 90° a la izquierda">↺ 90°</button>
+      <button class="pe-icon-btn" type="button" data-rot="-1" title="Girar 1° a la izquierda">−1°</button>
+      <button class="pe-icon-btn" type="button" data-rot="1" title="Girar 1° a la derecha">+1°</button>
+      <button class="pe-icon-btn" type="button" data-rot="90" title="Girar 90° a la derecha">↻ 90°</button>
+    </div>
+    <span class="pe-group">
+      <input type="number" class="num-input pe-size-input" id="sg-rot" min="-180" max="180" step="0.5" value="0" aria-label="Giro en grados">
+      <span class="pe-unit">°</span>
+    </span>
     <button class="btn-toggle" type="button" data-rot="reset" title="Dejar sin giro">Enderezar</button>
   </div>
-  <p class="option-hint">La siguiente firma que coloques en este documento usará este tamaño y giro; las que ya pusiste no cambian.</p>
+  <p class="option-hint">Arrastra las esquinas para cambiar el tamaño (conserva proporción) o la bolita superior para girar (con Mayús, de 15° en 15°). La siguiente firma que coloques recordará este tamaño y giro.</p>
 </div>`;
+
+function sigPasswordFieldHtml(id, placeholder, autocomplete) {
+  return `<div class="sig-pw-field">
+    <input type="password" class="num-input" id="${id}" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="${autocomplete}">
+    <button class="sig-pw-toggle" type="button" data-pw-for="${id}" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar u ocultar contraseña">${icon('eye', 14)}</button>
+  </div>`;
+}
+
+function bindSigPasswordToggles(root) {
+  root.querySelectorAll('[data-pw-for]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById(btn.dataset.pwFor);
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(show));
+      btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      btn.innerHTML = icon(show ? 'eye-off' : 'eye', 14);
+      inp.focus();
+    });
+  });
+}
 
 // Construye el panel de dibujo y la bóveda de firmas. Devuelve las opciones del editor que le
 // permiten saber qué firma colocar y qué imagen mostrar.
@@ -76,9 +109,26 @@ function setupSignPanel(ctrl) {
   let active = null;    // Id de la firma que se coloca con cada clic
   let creating = false; // Se está mostrando el formulario para crear la contraseña
   let changing = false; // Se está mostrando el formulario para cambiar la contraseña
+  let drawOpen = null;  // null = automático (abierto si no hay bóveda, plegado si ya existe)
   let pending = null;   // Acción que continúa cuando la bóveda queda desbloqueada
   let rules = [];       // Reglas de una contraseña segura (las da el proceso principal)
   window.api.signerPasswordCheck({ password: '' }).then(r => { if (r.ok) rules = r.problems; });
+
+  function syncDrawPanel() {
+    const open = drawOpen === null ? !vault.exists : drawOpen;
+    const wrap = $('sg-draw-wrap'), toggle = $('sg-toggle-draw');
+    if (wrap) wrap.hidden = !open;
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Ocultar panel de dibujo' : 'Nueva firma';
+    }
+  }
+  $('sg-toggle-draw').addEventListener('click', () => {
+    const currentlyOpen = drawOpen === null ? !vault.exists : drawOpen;
+    drawOpen = !currentlyOpen;
+    syncDrawPanel();
+    if (drawOpen) $('sg-name')?.focus();
+  });
 
   // ── Dibujo ─────────────────────────────────────────────────────────────────
   const pad = createSignaturePad($('sg-pad'), { color: penColor, width: penWidth, onChange: syncPad });
@@ -185,9 +235,10 @@ function setupSignPanel(ctrl) {
     await loadLibrary();
     active = res.signature.id;
     $('sg-name').value = '';
+    drawOpen = false;
     renderVault();
     ctrl.editor?.refresh();
-    notify.success(`Firma «${res.signature.name}» guardada. Haz clic sobre la página para colocarla.`);
+    notify.success(`Firma «${res.signature.name}» guardada. Haz clic sobre la página (o pulsa «Colocar en página») para insertarla.`);
   }
 
   $('sg-save').addEventListener('click', () => {
@@ -210,27 +261,42 @@ function setupSignPanel(ctrl) {
     whenUnlocked(async () => onSaved(await window.api.signerSignaturesImport({ file: picked[0], name })));
   });
 
+  function placeActiveSignature() {
+    if (!ctrl.editor?.hasPage()) { notify.info('Abre primero un PDF para colocar tu firma.'); return; }
+    const s = library.find(x => x.id === active);
+    if (!s || !images[s.id]) { notify.info('Elige una firma por su nombre para colocarla.'); return; }
+    const imgEl = document.querySelector('#sign-stage .ptool-img');
+    const pageAspect = (imgEl && imgEl.naturalWidth && imgEl.naturalHeight) ? imgEl.naturalWidth / imgEl.naturalHeight : 0.77;
+    const aspect = s.width / s.height;
+    let w = 0.28, h = w * pageAspect / aspect;
+    if (h > 0.5) { h = 0.5; w = h * aspect / pageAspect; }
+    ctrl.editor.addItem({ sig: s.id, w, h, ar: w / h, keepAspect: true });
+    document.querySelector('#sign-stage .ptool-scroll')?.focus({ preventScroll: true });
+  }
+
   // ── Bóveda en pantalla ─────────────────────────────────────────────────────
   // Se muestra solo lo que corresponde al estado: crear contraseña, desbloquear o la lista de
   // nombres. Las firmas nunca aparecen en miniatura.
   function renderVault() {
     const box = $('sg-vault');
     if (!box) return;
+    syncDrawPanel();
 
     if (changing && vault.unlocked) {
       box.innerHTML = `<div class="sig-vault-form">
         <p class="sig-vault-text">${vault.mustChange
           ? '<strong>Cambia tu contraseña.</strong> La actual ya no cumple las reglas de seguridad; tus firmas se podrán usar en cuanto la cambies.'
           : '<strong>Cambiar la contraseña.</strong> Tus firmas se vuelven a cifrar con la nueva.'}</p>
-        <input type="password" class="num-input" id="sg-cur" placeholder="Contraseña actual" autocomplete="current-password">
-        <input type="password" class="num-input" id="sg-new1" placeholder="Contraseña nueva" autocomplete="new-password">
+        ${sigPasswordFieldHtml('sg-cur', 'Contraseña actual', 'current-password')}
+        ${sigPasswordFieldHtml('sg-new1', 'Contraseña nueva', 'new-password')}
         <ul class="sig-rules" id="sg-rules"></ul>
-        <input type="password" class="num-input" id="sg-new2" placeholder="Repite la contraseña nueva" autocomplete="new-password">
+        ${sigPasswordFieldHtml('sg-new2', 'Repite la contraseña nueva', 'new-password')}
         <div class="option-row">
           <button class="btn-primary btn-sm" id="sg-change" type="button">Cambiar contraseña</button>
           ${vault.mustChange ? '' : '<button class="btn-secondary btn-sm" id="sg-change-cancel" type="button">Cancelar</button>'}
         </div>
       </div>`;
+      bindSigPasswordToggles(box);
       bindRules($('sg-new1'), $('sg-rules'));
       $('sg-change').addEventListener('click', onChangePassword);
       $('sg-new2').addEventListener('keydown', e => { if (e.key === 'Enter') onChangePassword(); });
@@ -240,16 +306,17 @@ function setupSignPanel(ctrl) {
 
     if (creating) {
       box.innerHTML = `<div class="sig-vault-form">
-        <p class="sig-vault-text"><strong>Protege tus firmas con una contraseña.</strong> Se guardan cifradas y no se muestran: solo verás su nombre. Si fallas la contraseña ${vault.maxFailures} veces en ${vault.windowMinutes} minutos, se eliminan todas las firmas guardadas.</p>
-        <input type="password" class="num-input" id="sg-pw1" placeholder="Contraseña" autocomplete="new-password">
+        <p class="sig-vault-text"><strong>Protege tus firmas con una contraseña.</strong> Se guardan cifradas en tu equipo y solo verás su nombre hasta colocarlas. Si se falla la contraseña ${vault.maxFailures} veces en ${vault.windowMinutes} minutos, se eliminan todas las firmas guardadas.</p>
+        ${sigPasswordFieldHtml('sg-pw1', 'Contraseña', 'new-password')}
         <ul class="sig-rules" id="sg-rules"></ul>
-        <input type="password" class="num-input" id="sg-pw2" placeholder="Repite la contraseña" autocomplete="new-password">
+        ${sigPasswordFieldHtml('sg-pw2', 'Repite la contraseña', 'new-password')}
         <div class="option-row">
           <button class="btn-primary btn-sm" id="sg-create" type="button">Crear y guardar</button>
           <button class="btn-secondary btn-sm" id="sg-create-cancel" type="button">Cancelar</button>
         </div>
         <p class="option-hint">La contraseña no se puede recuperar: si la olvidas, tendrás que eliminar tus firmas y cargarlas de nuevo.</p>
       </div>`;
+      bindSigPasswordToggles(box);
       bindRules($('sg-pw1'), $('sg-rules'));
       $('sg-create').addEventListener('click', onCreate);
       $('sg-pw2').addEventListener('keydown', e => { if (e.key === 'Enter') onCreate(); });
@@ -258,43 +325,47 @@ function setupSignPanel(ctrl) {
     }
 
     if (!vault.exists) {
-      box.innerHTML = '<p class="option-hint">Aún no tienes firmas guardadas. Al guardar la primera se te pedirá una contraseña para protegerlas.</p>';
+      box.innerHTML = `<p class="option-hint"><strong>Primera vez:</strong> 1) dibuja tu firma abajo o carga un PNG transparente, 2) ponle un nombre y pulsa <strong>Guardar y usar</strong>, 3) crea la contraseña que cifrará tu bóveda.</p>`;
       return;
     }
 
     if (!vault.unlocked) {
+      const lowAttempts = vault.attemptsLeft <= 2;
       box.innerHTML = `<div class="sig-vault-form">
-        <p class="sig-vault-text">Tus firmas están protegidas. Escribe tu contraseña para usarlas.</p>
+        <p class="sig-vault-text">Tus firmas están cifradas. Escribe tu contraseña para desbloquearlas.</p>
         <div class="sig-save">
-          <input type="password" class="num-input" id="sg-pw" placeholder="Contraseña" autocomplete="current-password">
+          ${sigPasswordFieldHtml('sg-pw', 'Contraseña', 'current-password')}
           <button class="btn-primary btn-sm" id="sg-unlock" type="button">Desbloquear</button>
         </div>
-        <p class="option-hint" id="sg-attempts">Quedan ${vault.attemptsLeft} intento(s): al agotarlos se eliminan todas las firmas guardadas.</p>
-        <button class="btn-link" id="sg-forgot" type="button">Olvidé mi contraseña</button>
+        <p class="option-hint${lowAttempts ? ' sig-attempts-warn' : ''}" id="sg-attempts">Quedan ${vault.attemptsLeft} de ${vault.maxFailures} intento(s) en ${vault.windowMinutes} min: al agotarlos se eliminan todas las firmas guardadas.</p>
+        <button class="btn-link" id="sg-forgot" type="button">Olvidé mi contraseña (empezar de nuevo)</button>
       </div>`;
+      bindSigPasswordToggles(box);
       $('sg-unlock').addEventListener('click', onUnlock);
       $('sg-pw').addEventListener('keydown', e => { if (e.key === 'Enter') onUnlock(); });
       $('sg-forgot').addEventListener('click', onForgot);
       return;
     }
 
+    const canPlace = !!(active && ctrl.editor?.hasPage());
     box.innerHTML = `${library.length
       ? `<div class="sig-names">${library.map(s => `<div class="sig-row${s.id === active ? ' is-active' : ''}">
-          <button class="sig-use" type="button" data-sig="${s.id}" title="Usar esta firma">${icon('sign', 14)} <span>${pageToolEscape(s.name)}</span></button>
-          <button class="sig-del" type="button" data-del="${s.id}" title="Eliminar firma">${icon('close', 12)}</button>
+          <button class="sig-use" type="button" data-sig="${s.id}" aria-pressed="${s.id === active}" title="Usar esta firma">${icon('sign', 14)} <span>${pageToolEscape(s.name)}</span></button>
+          <button class="sig-del" type="button" data-del="${s.id}" title="Eliminar firma" aria-label="Eliminar firma ${pageToolEscape(s.name)}">${icon('close', 12)}</button>
         </div>`).join('')}</div>`
-      : '<span class="file-empty">No hay firmas guardadas</span>'}
+      : '<span class="file-empty">No hay firmas guardadas. Pulsa «Nueva firma» para dibujar o cargar un PNG.</span>'}
       <div class="option-row">
+        ${library.length ? `<button class="btn-primary btn-sm" id="sg-place" type="button" ${canPlace ? '' : 'disabled'} title="Coloca la firma elegida en el centro de la página actual">Colocar en página</button>` : ''}
         <button class="btn-toggle" id="sg-lock" type="button">${iconLabel('lock', 'Bloquear', 14)}</button>
         <button class="btn-toggle" id="sg-change-open" type="button">${iconLabel('key', 'Cambiar contraseña', 14)}</button>
       </div>
       <p class="option-hint">${library.length
-        ? (active ? 'Haz clic sobre la página para colocar la firma elegida; arrástrala para moverla y usa las esquinas para cambiar su tamaño.' : 'Elige una firma por su nombre para colocarla. No se muestra hasta que la coloques en el documento.')
-        : 'Dibuja una firma o carga un PNG y ponle un nombre.'}
-        Se bloquea sola tras ${vault.idleMinutes} min sin usarla.</p>`;
+        ? (active ? 'Haz clic sobre la página (o pulsa «Colocar en página») para insertar tu firma. Se bloquea sola tras ' + vault.idleMinutes + ' min sin usarla.' : 'Elige una firma por su nombre para colocarla. Se bloquea sola tras ' + vault.idleMinutes + ' min sin usarla.')
+        : 'Se bloquea sola tras ' + vault.idleMinutes + ' min sin usarla.'}</p>`;
 
     box.querySelectorAll('[data-sig]').forEach(btn => btn.addEventListener('click', () => { active = btn.dataset.sig; renderVault(); }));
     box.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => onDelete(btn)));
+    $('sg-place')?.addEventListener('click', placeActiveSignature);
     $('sg-lock').addEventListener('click', onLock);
     $('sg-change-open').addEventListener('click', () => { changing = true; renderVault(); $('sg-cur')?.focus(); });
   }
@@ -350,12 +421,20 @@ function setupSignPanel(ctrl) {
     const btn = $('sg-forgot');
     if (!btn.dataset.armed) {
       btn.dataset.armed = '1';
-      btn.textContent = 'Se eliminarán todas tus firmas. Pulsa de nuevo para confirmar';
-      setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Olvidé mi contraseña'; } }, 5000);
+      btn.classList.add('is-armed');
+      btn.textContent = 'Se eliminarán todas tus firmas guardadas. Pulsa de nuevo para confirmar';
+      setTimeout(() => {
+        if (btn.isConnected) {
+          delete btn.dataset.armed;
+          btn.classList.remove('is-armed');
+          btn.textContent = 'Olvidé mi contraseña (empezar de nuevo)';
+        }
+      }, 6000);
       return;
     }
     await window.api.signerVaultReset();
     await refreshStatus();
+    drawOpen = true;
     pending = null;
     applyLocked();
     notify.info('Se eliminaron las firmas guardadas. Puedes guardar una nueva con otra contraseña.');
@@ -412,7 +491,12 @@ function setupSignPanel(ctrl) {
 
   // ── Opciones del editor ────────────────────────────────────────────────────
   return {
-    onState: () => { ctrl.syncUi(); syncAdjust(); },
+    onState: () => {
+      ctrl.syncUi();
+      syncAdjust();
+      const placeBtn = $('sg-place');
+      if (placeBtn) placeBtn.disabled = !(active && ctrl.editor?.hasPage());
+    },
     getStamp: () => {
       const s = library.find(x => x.id === active);
       return s && images[s.id] ? { sig: s.id, aspect: s.width / s.height } : null;
@@ -431,11 +515,13 @@ async function renderSign(ctx = {}) {
     title: 'Firmar', titleIcon: 'sign', previewTitle: 'Área de trabajo',
 
     // ── Textos ─────────────────────────────────────────────────────────────────
-    description: () => 'Dibuja tu firma o carga un PNG con transparencia, guárdala con un nombre y colócala con un clic sobre las páginas del PDF. Tus firmas se guardan cifradas y protegidas con contraseña: solo ves su nombre hasta que las colocas en el documento.',
+    description: () => 'Coloca tu firma autógrafa digitalizada (dibujada o PNG transparente) sobre las páginas del PDF. Tus firmas se guardan cifradas con contraseña y solo ves su nombre hasta colocarlas. No sustituye a una firma electrónica avanzada (e.firma).',
     itemNoun: 'firma(s)',
     runLabel: 'Exportar firmado', doneTitle: 'Archivo firmado',
-    pdfHint: 'Cada página se guarda como imagen dentro de un PDF, con la firma incrustada en la página.',
-    infoIdle: 'Abre un PDF, elige una firma y haz clic sobre la página para colocarla.',
+    pdfHint: 'Cada página se guarda como imagen dentro de un PDF, con la firma incrustada sin posibilidad de separarla.',
+    infoIdle: 'Abre un PDF, desbloquea o crea tu firma y haz clic sobre la página para colocarla.',
+    emptyActionHint: 'Coloca al menos una firma sobre el PDF.',
+    kbdHint: 'Teclado sobre la página: Flechas para mover (Mayús = más rápido) · Supr para quitar · Esc para deseleccionar · Ctrl+Z / Ctrl+Y para deshacer o rehacer.',
     removeLabel: 'Quitar firma', removeTitle: 'Quita la firma seleccionada',
 
     // ── Editor: firmas que se colocan con un clic y conservan su proporción ────
