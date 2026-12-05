@@ -27,9 +27,9 @@ Corta un documento en archivos más pequeños. La app cuenta las páginas al car
 
 1. Agrega **un** PDF (botón **Seleccionar** o arrastrándolo). Verás cuántas páginas detectó.
 2. Elige el **modo de separación** y, si aplica, el tamaño de bloque o los rangos.
-3. Revisa el resumen: te dice cuántos archivos van a salir.
+3. Revisa el resumen: te dice cuántos archivos van a salir, cómo se llamarán y qué páginas lleva cada uno. Si un rango está mal escrito o se sale del documento, te avisa al momento.
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Ejecutar separación**.
+5. Pulsa **Separar PDF**.
 
 ## ⚙️ Opciones
 

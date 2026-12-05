@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.3** (etiqueta `v3.10.3` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.3.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.4** (etiqueta `v3.10.4` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.4.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.3) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.4) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.4
+
+- 🎨 **Unir y Separar:** `renderOrderedFileList` (compartida) acepta `renderMeta` por fila, reordena con Ctrl+↑/↓ y quita con Supr conservando el foco; Unir muestra páginas por archivo y total (con `getPdfInfo`), marca los PDF protegidos o dañados y explica por qué no se puede unir; Separar anuncia cuántos archivos saldrán con sus nombres y páginas, valida los rangos al escribir (fuera del documento, invertidos, formato) y avisa de las páginas que quedan fuera. Lighthouse 100/100 en Unir, Separar, Imagen a PDF y Collage; pruebas reales de unión y de los tres modos de separación.
 
 ## ✅ Completado en 3.10.3
 
