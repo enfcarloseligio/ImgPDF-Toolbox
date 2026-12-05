@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Desbloquear**. También puedes pulsar `Ctrl+K` y escribir «desbloquear».
+> 📍 **Dónde está:** **Herramientas PDF › Seguridad › Desbloquear**. También puedes pulsar `Ctrl+K` y escribir «desbloquear».
 
 ![Desbloquear en ImgPDF Toolbox](../img/desbloquear.webp)
 
@@ -40,6 +40,6 @@ Genera una copia del PDF sin protección, para poder imprimirlo, editarlo, unirl
 
 <div align="center">
 
-[← Proteger](proteger.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Extraer imágenes →](extraer-imagenes.md)
+[← Proteger](proteger.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Testar →](../comunes/testar.md)
 
 </div>

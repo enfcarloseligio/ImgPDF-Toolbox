@@ -75,7 +75,7 @@ Resumida aquí y detallada en [08_TAREAS](08_TAREAS.md). Cada número mayor es u
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.0 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 Versiones desde la 2.3.0:
@@ -95,6 +95,9 @@ Versiones desde la 2.3.0:
 | 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, buscador, ayuda y aviso de versiones | ✅ Publicada |
 | 3.7.1 | 🔤 Fuentes en Editar PDF, Google Fonts corregido y mejoras de Firmar | ✅ Publicada |
 | 3.8.0 | 🔔 Aviso de versión de la app en Actualizar, Testar en Privacidad (PDF e imágenes) y comprobación antes de empaquetar | ✅ Publicada |
+| 3.8.1 | 🧭 Menú en cuatro temas por categoría, de lo más usado a lo menos usado, y giro de la firma arrastrando | ✅ Publicada |
+| 3.9.0 | ✏️ Editar PDF más completo: color, grosor y relleno de formas, flechas y resaltado; colores del corrector; girar y editar lo ya colocado | 🔜 |
+| 3.10.0 | 📋 Crear formularios propios: texto corto o largo, opción única, opción múltiple y listas | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 ## 🏆 Criterios de éxito

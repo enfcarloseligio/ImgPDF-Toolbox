@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Utilidades › Comparar**. También puedes pulsar `Ctrl+K` y escribir «comparar».
+> 📍 **Dónde está:** **Herramientas Imágenes › Crear › Comparar**. También puedes pulsar `Ctrl+K` y escribir «comparar».
 
 ![Comparar en ImgPDF Toolbox](../img/comparar.webp)
 
@@ -44,6 +44,6 @@ Compara la **primera imagen de la lista** (la referencia) con cada una de las de
 
 <div align="center">
 
-[← Marco y esquinas](marco-y-esquinas.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Juego de iconos →](juego-de-iconos.md)
+[← Juego de iconos](juego-de-iconos.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Testar →](../comunes/testar.md)
 
 </div>

@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Firmar**. También puedes pulsar `Ctrl+K` y escribir «firmar».
+> 📍 **Dónde está:** **Herramientas PDF › Seguridad › Firmar**. También puedes pulsar `Ctrl+K` y escribir «firmar».
 
 ![Firmar en ImgPDF Toolbox](../img/firmar.webp)
 
@@ -22,7 +22,7 @@ Guarda una o varias firmas en una **bóveda cifrada** con contraseña y colócal
 1. Abre un PDF.
 2. La primera vez, crea tu firma: dibújala a mano (color y grosor) o carga un **PNG con fondo transparente**, ponle un nombre y define la **contraseña** de la bóveda.
 3. Elige la firma por su nombre y haz **clic sobre la página** para colocarla.
-4. Muévela, gírala o cámbiale el tamaño (conserva su proporción). Puedes copiarla a todas las páginas.
+4. Muévela, cámbiale el tamaño desde las esquinas (conserva su proporción) o **gírala arrastrando en círculo la bolita** que aparece encima de la firma seleccionada. Puedes copiarla a todas las páginas.
 5. Elige cómo guardar (PDF completo, por bloques o por rangos, o imágenes) y pulsa **Exportar firmado**.
 
 ## ⚙️ Opciones
@@ -31,6 +31,7 @@ Guarda una o varias firmas en una **bóveda cifrada** con contraseña y colócal
 |---|---|
 | **Dibujar firma** | Trazo en negro, azul tinta o azul marino; grosor fino, medio o grueso. |
 | **Cargar PNG** | Usa una firma escaneada con fondo transparente. |
+| **Girar** | Arrastra en círculo la bolita de arriba de la firma: con `Mayús` gira de 15° en 15° y, sin ella, se ajusta sola a 0°, 90° y 180° al acercarse. También puedes escribir los grados o usar ↺ 90°, −1°, +1°, ↻ 90° y Enderezar. |
 | **Tamaño y giro recordados** | La siguiente firma que coloques usa el último tamaño y giro que ajustaste. |
 | **Resolución de trabajo** | Nitidez con la que se convierte cada página; 300 DPI o más equivale a calidad de impresión. |
 | **Guardar como** | PDF o imágenes sueltas (PNG sin pérdida o JPG más ligero). |
@@ -54,6 +55,6 @@ Guarda una o varias firmas en una **bóveda cifrada** con contraseña y colócal
 
 <div align="center">
 
-[← Marca de agua de imagen](../comunes/marca-de-agua-imagen.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Flujo de firma →](flujo-de-firma.md)
+[← Páginas por hoja](paginas-por-hoja.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Proteger →](proteger.md)
 
 </div>

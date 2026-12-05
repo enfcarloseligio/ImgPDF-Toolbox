@@ -56,6 +56,6 @@ Elimina un fondo de color uniforme (blanco, de estudio o pantalla verde) y lo de
 
 <div align="center">
 
-[← Voltear](voltear.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Ajustes de color →](ajustes-de-color.md)
+[← Redimensionar](redimensionar.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Rotar →](../comunes/rotar.md)
 
 </div>

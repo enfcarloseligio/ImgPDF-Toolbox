@@ -18,42 +18,34 @@ const CATEGORIES = {
         { id: 'merge',            label: 'Unir PDFs',    desc: 'Fusiona en orden',                icon: 'merge' },
         { id: 'split',            label: 'Separar PDF',  desc: 'Páginas, bloques o rangos',       icon: 'scissors' },
         { id: 'organize',         label: 'Organizar páginas', desc: 'Reordena, gira, quita o extrae', icon: 'pages' },
-        { id: 'rotate',           label: 'Rotar',        desc: 'Gira páginas de PDF',             icon: 'rotate' },
+      ] },
+      { title: 'Convertir', modules: [
+        { id: 'compress',         label: 'Comprimir',    desc: 'Reduce el peso del PDF',          icon: 'compress' },
+        { id: 'pdf-to-img',       label: 'PDF → IMG',    desc: 'Extrae páginas como imagen',      icon: 'pdf-file' },
+        { id: 'ocr',              label: 'OCR',          desc: 'Texto buscable en escaneos',      icon: 'ocr' },
+        { id: 'extract-text',     label: 'Extraer texto',    desc: 'El texto del PDF en un .txt', icon: 'text-file' },
+        { id: 'extract-images',   label: 'Extraer imágenes', desc: 'Fotos y logos del PDF, sin recomprimir', icon: 'extract-images' },
+        { id: 'pdf-grayscale',    label: 'Grises / B y N', desc: 'Quita el color o pasa a 1 bit', icon: 'contrast' },
+        { id: 'pdf-standards',    label: 'Estándares',   desc: 'PDF/A, PDF/X, PDF/UA',            icon: 'clipboard-check' },
       ] },
       { title: 'Editar', modules: [
         { id: 'edit-pdf',         label: 'Editar PDF',   desc: 'Texto, correcciones, imágenes y formas', icon: 'edit-pdf' },
         { id: 'fill-form',        label: 'Rellenar formulario', desc: 'Llena los campos de un PDF', icon: 'form' },
-      ] },
-      { title: 'Maquetar', modules: [
-        { id: 'nup',              label: 'Páginas por hoja', desc: 'Varias por hoja o cuadernillo', icon: 'nup' },
-        { id: 'page-format',      label: 'Márgenes y tamaño', desc: 'Recortar, A4/Carta o margen', icon: 'page-size' },
-      ] },
-      { title: 'Convertir y optimizar', modules: [
-        { id: 'pdf-to-img',       label: 'PDF → IMG',    desc: 'Extrae páginas como imagen',      icon: 'pdf-file' },
-        { id: 'compress',         label: 'Comprimir',    desc: 'Reduce el peso del PDF',          icon: 'compress' },
-        { id: 'pdf-standards',    label: 'Estándares',   desc: 'PDF/A, PDF/X, PDF/UA',            icon: 'clipboard-check' },
-        { id: 'pdf-grayscale',    label: 'Grises / B y N', desc: 'Quita el color o pasa a 1 bit', icon: 'contrast' },
-        { id: 'ocr',              label: 'OCR',          desc: 'Texto buscable en escaneos',      icon: 'ocr' },
-      ] },
-      { title: 'Anotar', modules: [
+        { id: 'rotate',           label: 'Rotar',        desc: 'Gira páginas de PDF',             icon: 'rotate' },
         { id: 'folio',            label: 'Foliar',       desc: 'Numeración y sellos',             icon: 'hash' },
         { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },
         { id: 'watermark-image',  label: 'Marca imagen', desc: 'Logo o firma sobre documentos',   icon: 'tag' },
+        { id: 'page-format',      label: 'Márgenes y tamaño', desc: 'Recortar, A4/Carta o margen', icon: 'page-size' },
+        { id: 'nup',              label: 'Páginas por hoja', desc: 'Varias por hoja o cuadernillo', icon: 'nup' },
       ] },
-      { title: 'Firmar y proteger', modules: [
+      { title: 'Seguridad', modules: [
         { id: 'sign',             label: 'Firmar',       desc: 'Dibuja y coloca tu firma',        icon: 'sign' },
-        { id: 'sign-flow',        label: 'Flujo de firma', desc: 'PDF → imágenes → PDF, por rangos', icon: 'convert' },
         { id: 'protect',          label: 'Proteger',     desc: 'Contraseña y permisos',           icon: 'lock' },
         { id: 'unlock',           label: 'Desbloquear',  desc: 'Elimina restricciones PDF',       icon: 'unlock' },
-      ] },
-      { title: 'Extraer', modules: [
-        { id: 'extract-images',   label: 'Extraer imágenes', desc: 'Fotos y logos del PDF, sin recomprimir', icon: 'extract-images' },
-        { id: 'extract-text',     label: 'Extraer texto',    desc: 'El texto del PDF en un .txt', icon: 'text-file' },
-      ] },
-      { title: 'Privacidad', modules: [
         { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
         { id: 'pdf-metadata',     label: 'Metadatos',    desc: 'Autor, programa y fechas',        icon: 'file-info' },
         { id: 'flatten',          label: 'Aplanar',      desc: 'Fija formularios y comentarios',  icon: 'layers' },
+        { id: 'sign-flow',        label: 'Flujo de firma', desc: 'PDF → imágenes → PDF, por rangos', icon: 'convert' },
       ] },
     ],
   },
@@ -62,38 +54,32 @@ const CATEGORIES = {
     desc:  'Procesa, ajusta y convierte tus imágenes',
     icon:  'image-tools',
     groups: [
-      { title: 'Convertir y optimizar', modules: [
+      { title: 'Convertir', modules: [
         { id: 'img-to-pdf',       label: 'IMG → PDF',    desc: 'Convierte imágenes a PDF',        icon: 'image-file' },
-        { id: 'convert-images',   label: 'Convertir',    desc: 'PNG, JPG, WebP, AVIF y más',      icon: 'convert' },
         { id: 'compress-images',  label: 'Comprimir',    desc: 'Reduce el peso de las imágenes',  icon: 'compress' },
+        { id: 'convert-images',   label: 'Convertir',    desc: 'PNG, JPG, WebP, AVIF y más',      icon: 'convert' },
         { id: 'ocr',              label: 'OCR',          desc: 'Escaneo a PDF con texto',         icon: 'ocr' },
       ] },
       { title: 'Editar', modules: [
         { id: 'crop-image',       label: 'Recortar',     desc: 'Libre o con proporciones',        icon: 'crop' },
         { id: 'resize-images',    label: 'Redimensionar', desc: 'Por píxeles o porcentaje',       icon: 'resize' },
-        { id: 'rotate',           label: 'Rotar',        desc: 'Gira imágenes',                   icon: 'rotate' },
-        { id: 'flip-images',      label: 'Voltear',      desc: 'Espejo o de arriba abajo',        icon: 'flip-h' },
         { id: 'remove-bg',        label: 'Quitar fondo', desc: 'Por color, con vista previa',     icon: 'wand' },
-      ] },
-      { title: 'Ajustar', modules: [
+        { id: 'rotate',           label: 'Rotar',        desc: 'Gira imágenes',                   icon: 'rotate' },
         { id: 'adjust-images',    label: 'Ajustes de color', desc: 'Brillo, contraste, gris, sepia', icon: 'sliders' },
-        { id: 'sharpen-images',   label: 'Nitidez y ruido',  desc: 'Enfocar, suavizar, quitar grano', icon: 'focus' },
-      ] },
-      { title: 'Componer', modules: [
-        { id: 'collage',          label: 'Collage',      desc: 'Varias imágenes en una',          icon: 'collage' },
-        { id: 'tiles',            label: 'Mosaicos',     desc: 'Divide en piezas iguales',        icon: 'tiles' },
-        { id: 'gif',              label: 'GIF animado',  desc: 'Animación con varias imágenes',   icon: 'film' },
-        { id: 'frame-images',     label: 'Marco y esquinas', desc: 'Borde, esquinas y sombra',    icon: 'frame' },
-      ] },
-      { title: 'Utilidades', modules: [
-        { id: 'compare-images',   label: 'Comparar',     desc: 'Marca lo que cambió entre dos', icon: 'compare' },
-        { id: 'icon-set',         label: 'Juego de iconos', desc: 'Favicon, Windows, apps y redes', icon: 'app-icons' },
-      ] },
-      { title: 'Anotar', modules: [
+        { id: 'flip-images',      label: 'Voltear',      desc: 'Espejo o de arriba abajo',        icon: 'flip-h' },
         { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },
         { id: 'watermark-image',  label: 'Marca imagen', desc: 'Logo o firma sobre imágenes',     icon: 'tag' },
+        { id: 'sharpen-images',   label: 'Nitidez y ruido',  desc: 'Enfocar, suavizar, quitar grano', icon: 'focus' },
       ] },
-      { title: 'Privacidad', modules: [
+      { title: 'Crear', modules: [
+        { id: 'collage',          label: 'Collage',      desc: 'Varias imágenes en una',          icon: 'collage' },
+        { id: 'gif',              label: 'GIF animado',  desc: 'Animación con varias imágenes',   icon: 'film' },
+        { id: 'frame-images',     label: 'Marco y esquinas', desc: 'Borde, esquinas y sombra',    icon: 'frame' },
+        { id: 'tiles',            label: 'Mosaicos',     desc: 'Divide en piezas iguales',        icon: 'tiles' },
+        { id: 'icon-set',         label: 'Juego de iconos', desc: 'Favicon, Windows, apps y redes', icon: 'app-icons' },
+        { id: 'compare-images',   label: 'Comparar',     desc: 'Marca lo que cambió entre dos', icon: 'compare' },
+      ] },
+      { title: 'Seguridad', modules: [
         { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
         { id: 'image-metadata',   label: 'Metadatos y GPS', desc: 'Ubicación, cámara y autor',    icon: 'map-pin' },
       ] },

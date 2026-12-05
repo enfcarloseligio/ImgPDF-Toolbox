@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › PDF → IMG**. También puedes pulsar `Ctrl+K` y escribir «pdf a imagen».
+> 📍 **Dónde está:** **Herramientas PDF › Convertir › PDF → IMG**. También puedes pulsar `Ctrl+K` y escribir «pdf a imagen».
 
 ![PDF → IMG en ImgPDF Toolbox](../img/pdf-a-imagenes.webp)
 
@@ -47,6 +47,6 @@ Convierte las páginas de tus PDF en imágenes, con la resolución, la calidad y
 
 <div align="center">
 
-[← Márgenes y tamaño](margenes-y-tamano.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Comprimir PDF →](comprimir-pdf.md)
+[← Comprimir PDF](comprimir-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [OCR: texto buscable →](../comunes/ocr.md)
 
 </div>

@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Convertir y optimizar › Comprimir**. También puedes pulsar `Ctrl+K` y escribir «comprimir».
+> 📍 **Dónde está:** **Herramientas Imágenes › Convertir › Comprimir**. También puedes pulsar `Ctrl+K` y escribir «comprimir».
 
 ![Comprimir imágenes en ImgPDF Toolbox](../img/comprimir.webp)
 
@@ -46,6 +46,6 @@ Baja el peso de tus fotos e imágenes con cuatro niveles de compresión. La vist
 
 <div align="center">
 
-[← Convertir](convertir.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [OCR →](../comunes/ocr.md)
+[← IMG → PDF](img-a-pdf.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Convertir →](convertir.md)
 
 </div>

@@ -117,6 +117,7 @@ function createPageEditor(stage, {
         style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%">
         ${content}
         ${selected ? handles.map(h => `<span class="ptool-handle ptool-h-${h}" data-handle="${h}"></span>`).join('') : ''}
+        ${selected && stamps && src ? '<span class="ptool-rotate" data-rotate title="Arrastra en círculo para girar la firma (con Mayús, de 15° en 15°)"></span>' : ''}
       </div>`;
     }).join('');
   }
@@ -140,7 +141,26 @@ function createPageEditor(stage, {
     b.x = west ? ax - w : ax; b.y = north ? ay - h : ay; b.w = w; b.h = h;
   }
 
+  // Ángulo del puntero alrededor del centro de la firma, en grados (0 = arriba, sentido del reloj)
+  function pointerAngle(e) {
+    return Math.atan2(e.clientX - drag.cx, drag.cy - e.clientY) * 180 / Math.PI;
+  }
+
+  // Giro con el tirador: suma al giro inicial lo que el puntero ha rodado desde que se tomó.
+  // Con Mayús va de 15° en 15°; sin ella se imanta a 0°, 90°, 180° y 270° a menos de 4°.
+  function applyRotate(e) {
+    const b = find(drag.id);
+    if (!b) return;
+    let rot = (drag.start.rot || 0) + pointerAngle(e) - drag.a0;
+    if (e.shiftKey) rot = Math.round(rot / 15) * 15;
+    else if (Math.abs(rot - Math.round(rot / 90) * 90) < 4) rot = Math.round(rot / 90) * 90;
+    b.rot = Math.round(((((rot + 180) % 360) + 360) % 360 - 180) * 10) / 10;
+    const im = layer.querySelector(`[data-id="${b.id}"] > img`);
+    if (im) im.style.transform = b.rot ? `rotate(${b.rot}deg)` : '';
+  }
+
   function applyDrag(e) {
+    if (drag.mode === 'rotate') { applyRotate(e); return; }
     const p = pointInPage(e);
     const b = find(drag.id);
     if (!b) return;
@@ -204,7 +224,15 @@ function createPageEditor(stage, {
     const handle = e.target.closest('.ptool-handle')?.dataset.handle;
     const itemEl = e.target.closest('.ptool-item');
 
-    if (handle && itemEl) {
+    if (e.target.closest('[data-rotate]') && itemEl) {
+      // Tirador de giro: el centro de la firma en pantalla es el eje del gesto
+      startDrag(e, 'rotate', Number(itemEl.dataset.id));
+      const r = itemEl.getBoundingClientRect();
+      drag.cx = r.left + r.width / 2;
+      drag.cy = r.top + r.height / 2;
+      drag.a0 = pointerAngle(e);
+      itemEl.classList.add('is-rotating');
+    } else if (handle && itemEl) {
       startDrag(e, handle, Number(itemEl.dataset.id));
     } else if (itemEl) {
       sel = Number(itemEl.dataset.id);

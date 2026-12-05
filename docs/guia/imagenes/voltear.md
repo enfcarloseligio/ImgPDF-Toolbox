@@ -44,6 +44,6 @@ Crea el reflejo de tus imágenes, en lote. Los **JPG** conservan sus datos intac
 
 <div align="center">
 
-[← Rotar](../comunes/rotar.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Quitar fondo →](quitar-fondo.md)
+[← Ajustes de color](ajustes-de-color.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Marca texto →](../comunes/marca-de-agua-texto.md)
 
 </div>

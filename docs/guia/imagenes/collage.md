@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Componer › Collage**. También puedes pulsar `Ctrl+K` y escribir «collage».
+> 📍 **Dónde está:** **Herramientas Imágenes › Crear › Collage**. También puedes pulsar `Ctrl+K` y escribir «collage».
 
 ![Collage en ImgPDF Toolbox](../img/collage.webp)
 
@@ -41,6 +41,6 @@ Acomoda varias imágenes en una rejilla, en el orden de la lista. Como **hoja de
 
 <div align="center">
 
-[← Nitidez y ruido](nitidez-y-ruido.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Mosaicos →](mosaicos.md)
+[← Nitidez y ruido](nitidez-y-ruido.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [GIF animado →](gif-animado.md)
 
 </div>

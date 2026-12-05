@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › Comprimir**. También puedes pulsar `Ctrl+K` y escribir «comprimir».
+> 📍 **Dónde está:** **Herramientas PDF › Convertir › Comprimir**. También puedes pulsar `Ctrl+K` y escribir «comprimir».
 
 ![Comprimir PDF en ImgPDF Toolbox](../img/comprimir-pdf.webp)
 
@@ -54,6 +54,6 @@ Baja el peso del documento reduciendo la resolución de sus imágenes al perfil 
 
 <div align="center">
 
-[← PDF → IMG](pdf-a-imagenes.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Estándares PDF →](estandares-pdf.md)
+[← Organizar páginas](organizar-paginas.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [PDF → IMG →](pdf-a-imagenes.md)
 
 </div>

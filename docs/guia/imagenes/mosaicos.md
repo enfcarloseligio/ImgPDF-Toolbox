@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Componer › Mosaicos**. También puedes pulsar `Ctrl+K` y escribir «mosaicos».
+> 📍 **Dónde está:** **Herramientas Imágenes › Crear › Mosaicos**. También puedes pulsar `Ctrl+K` y escribir «mosaicos».
 
 ![Mosaicos en ImgPDF Toolbox](../img/mosaicos.webp)
 
@@ -38,6 +38,6 @@ Divide una imagen en piezas del mismo tamaño, por ejemplo para un **carrusel** 
 
 <div align="center">
 
-[← Collage](collage.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [GIF animado →](gif-animado.md)
+[← Marco y esquinas](marco-y-esquinas.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Juego de iconos →](juego-de-iconos.md)
 
 </div>

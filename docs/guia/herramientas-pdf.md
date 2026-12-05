@@ -31,84 +31,56 @@ flowchart LR
 
 ### 🗂️ Organizar
 
-_Juntar, partir, reordenar y girar páginas._
+_Juntar, partir y reordenar páginas._
 
 | Herramienta | Qué hace |
 |---|---|
 | 🔗 [**Unir PDFs**](pdf/unir-pdfs.md) | Junta varios PDF en uno solo, en el orden que elijas. |
 | ✂️ [**Separar PDF**](pdf/separar-pdf.md) | Parte un PDF en varios: página por página, en bloques o por rangos. |
 | 🧩 [**Organizar páginas**](pdf/organizar-paginas.md) | Reordena, gira, quita o extrae páginas viendo sus miniaturas; inserta páginas en blanco o de otro PDF. |
-| 🔄 [**Rotar**](comunes/rotar.md) | Gira todas las páginas, solo las pares o solo las impares, sin recomprimir. |
+
+### 🔄 Convertir
+
+_Cambiar de formato, aligerar, reconocer texto y extraer contenido._
+
+| Herramienta | Qué hace |
+|---|---|
+| 🗜️ [**Comprimir PDF**](pdf/comprimir-pdf.md) | Reduce el peso de tus PDF con seis perfiles de calidad. |
+| 🖼️ [**PDF → IMG**](pdf/pdf-a-imagenes.md) | Exporta cada página como imagen PNG o JPG. |
+| 🔎 [**OCR: texto buscable**](comunes/ocr.md) | Reconoce el texto de un escaneo para poder buscarlo, seleccionarlo y copiarlo. |
+| 📝 [**Extraer texto**](pdf/extraer-texto.md) | Guarda el texto de un PDF en un archivo .txt. |
+| 🖼️ [**Extraer imágenes**](pdf/extraer-imagenes.md) | Guarda las fotos, logotipos y escaneos que contiene un PDF, en su resolución original. |
+| ◐ [**Grises / B y N**](pdf/grises-y-blanco-y-negro.md) | Quita el color: escala de grises o blanco y negro puro. |
+| 📑 [**Estándares PDF**](pdf/estandares-pdf.md) | Convierte a PDF/A, PDF/X, PDF/UA o PDF/E. |
 
 ### ✏️ Editar
 
-_Escribir, corregir y rellenar sobre el PDF._
+_Escribir, girar, anotar, numerar y acomodar las páginas._
 
 | Herramienta | Qué hace |
 |---|---|
 | ✏️ [**Editar PDF**](pdf/editar-pdf.md) | Agrega texto, correcciones, imágenes, formas, flechas y resaltado sobre las páginas. |
 | 📝 [**Rellenar formulario**](pdf/rellenar-formulario.md) | Llena los campos de un PDF con formulario y, si quieres, fija lo escrito. |
-
-### 📐 Maquetar
-
-_Acomodar las páginas en la hoja para imprimir._
-
-| Herramienta | Qué hace |
-|---|---|
-| 🔲 [**Páginas por hoja**](pdf/paginas-por-hoja.md) | Acomoda 2 a 16 páginas en cada hoja o arma un cuadernillo para imprimir y doblar. |
-| ⛶ [**Márgenes y tamaño**](pdf/margenes-y-tamano.md) | Recorta el blanco sobrante, pasa las páginas a un tamaño estándar o agrega margen. |
-
-### ⚙️ Convertir y optimizar
-
-_Cambiar de formato, aligerar y normalizar._
-
-| Herramienta | Qué hace |
-|---|---|
-| 🖼️ [**PDF → IMG**](pdf/pdf-a-imagenes.md) | Exporta cada página como imagen PNG o JPG. |
-| 🗜️ [**Comprimir PDF**](pdf/comprimir-pdf.md) | Reduce el peso de tus PDF con seis perfiles de calidad. |
-| 📑 [**Estándares PDF**](pdf/estandares-pdf.md) | Convierte a PDF/A, PDF/X, PDF/UA o PDF/E. |
-| ◐ [**Grises / B y N**](pdf/grises-y-blanco-y-negro.md) | Quita el color: escala de grises o blanco y negro puro. |
-| 🔎 [**OCR: texto buscable**](comunes/ocr.md) | Reconoce el texto de un escaneo para poder buscarlo, seleccionarlo y copiarlo. |
-
-### 🖋️ Anotar
-
-_Numerar, foliar y poner marcas de agua._
-
-| Herramienta | Qué hace |
-|---|---|
+| 🔄 [**Rotar**](comunes/rotar.md) | Gira todas las páginas, solo las pares o solo las impares, sin recomprimir. |
 | 🔢 [**Foliar**](pdf/foliar.md) | Numera páginas, pone folios consecutivos o sellos de recibido con fecha. |
 | 💧 [**Marca de agua de texto**](comunes/marca-de-agua-texto.md) | Estampa un texto («COPIA», «CONFIDENCIAL»…) con la fuente, color, ángulo y posición que elijas. |
 | 🏷️ [**Marca de agua de imagen**](comunes/marca-de-agua-imagen.md) | Superpone un logotipo o sello sobre cada página. |
+| ⛶ [**Márgenes y tamaño**](pdf/margenes-y-tamano.md) | Recorta el blanco sobrante, pasa las páginas a un tamaño estándar o agrega margen. |
+| 🔲 [**Páginas por hoja**](pdf/paginas-por-hoja.md) | Acomoda 2 a 16 páginas en cada hoja o arma un cuadernillo para imprimir y doblar. |
 
-### 🔐 Firmar y proteger
+### 🔐 Seguridad
 
-_Firmar y controlar quién puede abrir o cambiar el PDF._
+_Firmar, proteger y ocultar datos._
 
 | Herramienta | Qué hace |
 |---|---|
 | ✍️ [**Firmar**](pdf/firmar.md) | Dibuja o carga tu firma, guárdala protegida y colócala con un clic. |
-| 🔁 [**Flujo de firma**](pdf/flujo-de-firma.md) | Convierte el PDF a imágenes y lo vuelve a armar en PDF en un solo paso. |
 | 🔒 [**Proteger**](pdf/proteger.md) | Cifra con contraseña y decide si se puede imprimir, copiar, modificar o comentar. |
 | 🔓 [**Desbloquear**](pdf/desbloquear.md) | Quita restricciones o abre un PDF del que conoces la contraseña. |
-
-### 📤 Extraer
-
-_Sacar las imágenes o el texto de un PDF._
-
-| Herramienta | Qué hace |
-|---|---|
-| 🖼️ [**Extraer imágenes**](pdf/extraer-imagenes.md) | Guarda las fotos, logotipos y escaneos que contiene un PDF, en su resolución original. |
-| 📝 [**Extraer texto**](pdf/extraer-texto.md) | Guarda el texto de un PDF en un archivo .txt. |
-
-### 🕵️ Privacidad
-
-_Ocultar datos y quitar lo que el archivo dice de ti._
-
-| Herramienta | Qué hace |
-|---|---|
 | ⬛ [**Testar**](comunes/testar.md) | Oculta datos sensibles con cuadros negros; lo tapado se elimina de verdad. |
 | 🏷️ [**Metadatos del PDF**](pdf/metadatos-pdf.md) | Revisa y borra o corrige el autor, los programas y las fechas que guarda un PDF. |
 | 📎 [**Aplanar**](pdf/aplanar.md) | Fija formularios y comentarios como parte de la página para que ya no se editen. |
+| 🔁 [**Flujo de firma**](pdf/flujo-de-firma.md) | Convierte el PDF a imágenes y lo vuelve a armar en PDF en un solo paso. |
 
 ## 🤔 ¿Qué herramienta uso?
 

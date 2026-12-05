@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › OCR** · **Herramientas Imágenes › Convertir y optimizar › OCR**. También puedes pulsar `Ctrl+K` y escribir «ocr».
+> 📍 **Dónde está:** **Herramientas PDF › Convertir › OCR** · **Herramientas Imágenes › Convertir › OCR**. También puedes pulsar `Ctrl+K` y escribir «ocr».
 
 ![OCR: texto buscable en ImgPDF Toolbox](../img/ocr.webp)
 

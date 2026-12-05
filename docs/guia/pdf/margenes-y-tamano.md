@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Maquetar › Márgenes y tamaño**. También puedes pulsar `Ctrl+K` y escribir «márgenes».
+> 📍 **Dónde está:** **Herramientas PDF › Editar › Márgenes y tamaño**. También puedes pulsar `Ctrl+K` y escribir «márgenes».
 
 ![Márgenes y tamaño en ImgPDF Toolbox](../img/margenes-y-tamano.webp)
 
@@ -41,6 +41,6 @@ Ajusta el área de las páginas sin perder calidad: recorta los márgenes vacío
 
 <div align="center">
 
-[← Páginas por hoja](paginas-por-hoja.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [PDF → IMG →](pdf-a-imagenes.md)
+[← Marca de agua de imagen](../comunes/marca-de-agua-imagen.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Páginas por hoja →](paginas-por-hoja.md)
 
 </div>

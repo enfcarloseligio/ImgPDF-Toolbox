@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Convertir y optimizar › Convertir**. También puedes pulsar `Ctrl+K` y escribir «convertir».
+> 📍 **Dónde está:** **Herramientas Imágenes › Convertir › Convertir**. También puedes pulsar `Ctrl+K` y escribir «convertir».
 
 ![Convertir en ImgPDF Toolbox](../img/convertir.webp)
 
@@ -52,6 +52,6 @@ Convierte imágenes de un formato a otro, en lote. Lee también HEIC (fotos de i
 
 <div align="center">
 
-[← IMG → PDF](img-a-pdf.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Comprimir →](comprimir.md)
+[← Comprimir](comprimir.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [OCR →](../comunes/ocr.md)
 
 </div>

@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › Estándares**. También puedes pulsar `Ctrl+K` y escribir «estándares».
+> 📍 **Dónde está:** **Herramientas PDF › Convertir › Estándares**. También puedes pulsar `Ctrl+K` y escribir «estándares».
 
 ![Estándares PDF en ImgPDF Toolbox](../img/estandares-pdf.webp)
 
@@ -45,6 +45,6 @@ Algunos trámites y archivos institucionales exigen un estándar específico, so
 
 <div align="center">
 
-[← Comprimir PDF](comprimir-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Grises / B y N →](grises-y-blanco-y-negro.md)
+[← Grises / B y N](grises-y-blanco-y-negro.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Editar PDF →](editar-pdf.md)
 
 </div>
