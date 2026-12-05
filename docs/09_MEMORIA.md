@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.1** (etiqueta `v3.10.1` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.1.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.2** (etiqueta `v3.10.2` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.2.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.1) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.2) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.2
+
+- 🎨 **Formularios:** Crear formulario muestra en el visor el grupo y la opción de cada botón y casilla (casilla «Mostrar nombres y opciones», solo en pantalla), el grupo activo antes de colocar, etiquetas `<label for>` y muestras de 24 px, enlace a Editar PDF y atajo «Probar en Rellenar formulario»; al guardar, cada campo lleva `/TU` (nombre para lectores de pantalla, técnica PDF12 de WCAG). Rellenar formulario: etiquetas legibles, buscador y filtro por página, listas editables cuando el campo lo permite, asociación correcta de casillas y grupos de opción, bordes con 3:1 y aviso al aplanar. Lighthouse 100/100 en las dos, con y sin archivo.
 
 ## ✅ Completado en 3.10.1
 

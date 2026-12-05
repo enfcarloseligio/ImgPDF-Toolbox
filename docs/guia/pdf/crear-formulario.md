@@ -11,6 +11,8 @@
 > [!TIP]
 > 📍 **Dónde está:** **Herramientas PDF › Editar › Crear formulario**. También puedes pulsar `Ctrl+K` y escribir «formulario».
 
+![Crear formulario en ImgPDF Toolbox](../img/crear-formulario.webp)
+
 ## 🎯 Para qué sirve
 
 Coloca sobre las páginas de un PDF campos para llenar y los guarda como **campos reales del PDF**: cualquiera puede llenarlos en [Rellenar formulario](rellenar-formulario.md), en Acrobat, en el navegador o en su lector de PDF. Se guarda un PDF nuevo; el original no se modifica.
@@ -33,11 +35,12 @@ Coloca sobre las páginas de un PDF campos para llenar y los guarda como **campo
 | **Lista** | Lista desplegable: escribe una opción por renglón. Con **Permitir otra**, además se puede escribir una respuesta distinta. |
 | **Nombre** | Identifica la respuesta (por ejemplo «Nombre completo»). Si repites un nombre en otra página, ambos campos muestran lo mismo: útil para el nombre en cada hoja. |
 | **Obligatorio, borde y fondo** | Marca los campos que no se pueden dejar vacíos y elige si llevan borde y fondo de color. |
+| **Mostrar nombres y opciones sobre la página** | En la configuración: junto a cada casilla y botón se ve su grupo y su opción, para no confundirlos mientras diseñas. Solo se ve en pantalla; no se imprime en el PDF. |
 
 ## 💡 Consejos
 
 - Las preguntas y los textos fijos se escriben con [Editar PDF](editar-pdf.md); aquí solo van los espacios para responder.
-- Prueba el resultado en [Rellenar formulario](rellenar-formulario.md) antes de repartirlo.
+- Al guardar, el botón **Probar en Rellenar formulario** abre el resultado para comprobarlo antes de repartirlo.
 - «En todas las páginas» repite el campo seleccionado en cada hoja con el mismo nombre.
 
 ## ⚠️ Ten en cuenta
