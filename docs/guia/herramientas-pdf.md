@@ -2,7 +2,7 @@
 
 # 📄 Herramientas PDF
 
-**25 herramientas para organizar, editar, convertir, firmar y proteger tus PDF, sin que salgan de tu computadora.**
+**26 herramientas para organizar, editar, convertir, firmar y proteger tus PDF, sin que salgan de tu computadora.**
 
 [🖼️ Herramientas de imágenes](herramientas-imagenes.md) · [📘 README](../../README.md) · [📚 Documentación](../00_LEEME.md)
 
@@ -64,6 +64,7 @@ _Escribir, girar, anotar, numerar y acomodar las páginas._
 |---|---|
 | ✏️ [**Editar PDF**](pdf/editar-pdf.md) | Agrega texto, correcciones, imágenes, formas, flechas y resaltado sobre las páginas. |
 | 📝 [**Rellenar formulario**](pdf/rellenar-formulario.md) | Llena los campos de un PDF con formulario y, si quieres, fija lo escrito. |
+| 🧾 [**Crear formulario**](pdf/crear-formulario.md) | Agrega a un PDF campos para llenar: respuesta corta o larga, casillas, opción única y listas. |
 | 🔄 [**Rotar**](comunes/rotar.md) | Gira todas las páginas, solo las pares o solo las impares, sin recomprimir. |
 | 🔢 [**Foliar**](pdf/foliar.md) | Numera páginas, pone folios consecutivos o sellos de recibido con fecha. |
 | 💧 [**Marca de agua de texto**](comunes/marca-de-agua-texto.md) | Estampa un texto («COPIA», «CONFIDENCIAL»…) con la fuente, color, ángulo y posición que elijas. |
@@ -95,6 +96,7 @@ _Firmar, proteger y ocultar datos._
 | Copiar o buscar texto en un escaneo | [OCR](comunes/ocr.md) |
 | Corregir un dato o escribir sobre el PDF | [Editar PDF](pdf/editar-pdf.md) |
 | Llenar una solicitud en PDF | [Rellenar formulario](pdf/rellenar-formulario.md) |
+| Hacer un formato en PDF que otros puedan llenar | [Crear formulario](pdf/crear-formulario.md) |
 | Poner mi firma | [Firmar](pdf/firmar.md) |
 | Ocultar datos personales antes de compartir | [Testar](comunes/testar.md) y después [Metadatos del PDF](pdf/metadatos-pdf.md) |
 | Numerar o foliar un expediente | [Foliar](pdf/foliar.md) |

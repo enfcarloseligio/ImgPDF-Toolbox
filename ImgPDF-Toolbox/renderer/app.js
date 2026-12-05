@@ -249,6 +249,7 @@ const moduleMap = {
   // Edición de PDF
   'edit-pdf':        renderEditPdf,
   'fill-form':       renderFillForm,
+  'create-form':     renderCreateForm,
   // Extracción
   'extract-images':  renderExtractImages,
   'extract-text':    renderExtractText,
