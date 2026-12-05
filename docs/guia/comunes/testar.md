@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Privacidad › Testar** · **Herramientas Imágenes › Privacidad › Testar**. También puedes pulsar `Ctrl+K` y escribir «testar».
+> 📍 **Dónde está:** **Herramientas PDF › Seguridad › Testar** · **Herramientas Imágenes › Seguridad › Testar**. También puedes pulsar `Ctrl+K` y escribir «testar».
 
 ![Testar en ImgPDF Toolbox](../img/testar.webp)
 

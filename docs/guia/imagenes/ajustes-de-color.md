@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Ajustar › Ajustes de color**. También puedes pulsar `Ctrl+K` y escribir «ajustes de color».
+> 📍 **Dónde está:** **Herramientas Imágenes › Editar › Ajustes de color**. También puedes pulsar `Ctrl+K` y escribir «ajustes de color».
 
 ![Ajustes de color en ImgPDF Toolbox](../img/ajustes-de-color.webp)
 
@@ -37,6 +37,6 @@ Mejora fotos oscuras, deslavadas o con colores apagados, en lote. La vista previ
 
 <div align="center">
 
-[← Quitar fondo](quitar-fondo.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Nitidez y ruido →](nitidez-y-ruido.md)
+[← Rotar](../comunes/rotar.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Voltear →](voltear.md)
 
 </div>

@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Extraer › Extraer imágenes**. También puedes pulsar `Ctrl+K` y escribir «extraer imágenes».
+> 📍 **Dónde está:** **Herramientas PDF › Convertir › Extraer imágenes**. También puedes pulsar `Ctrl+K` y escribir «extraer imágenes».
 
 ![Extraer imágenes en ImgPDF Toolbox](../img/extraer-imagenes.webp)
 
@@ -41,6 +41,6 @@ Saca las imágenes que están **dentro** del PDF tal como fueron insertadas, cad
 
 <div align="center">
 
-[← Desbloquear](desbloquear.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Extraer texto →](extraer-texto.md)
+[← Extraer texto](extraer-texto.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Grises / B y N →](grises-y-blanco-y-negro.md)
 
 </div>

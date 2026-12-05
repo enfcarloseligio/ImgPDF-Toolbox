@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Anotar › Foliar**. También puedes pulsar `Ctrl+K` y escribir «foliar».
+> 📍 **Dónde está:** **Herramientas PDF › Editar › Foliar**. También puedes pulsar `Ctrl+K` y escribir «foliar».
 
 ![Foliar en ImgPDF Toolbox](../img/foliar.webp)
 
@@ -51,6 +51,6 @@ Agrega a cada página una numeración o un folio con el formato que necesites, e
 
 <div align="center">
 
-[← OCR: texto buscable](../comunes/ocr.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Marca de agua de texto →](../comunes/marca-de-agua-texto.md)
+[← Rotar](../comunes/rotar.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Marca de agua de texto →](../comunes/marca-de-agua-texto.md)
 
 </div>

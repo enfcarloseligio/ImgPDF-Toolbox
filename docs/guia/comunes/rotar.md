@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Organizar › Rotar** · **Herramientas Imágenes › Editar › Rotar**. También puedes pulsar `Ctrl+K` y escribir «rotar».
+> 📍 **Dónde está:** **Herramientas PDF › Editar › Rotar** · **Herramientas Imágenes › Editar › Rotar**. También puedes pulsar `Ctrl+K` y escribir «rotar».
 
 ![Rotar en ImgPDF Toolbox](../img/rotar.webp)
 

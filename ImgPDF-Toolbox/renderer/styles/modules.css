@@ -1414,6 +1414,31 @@ textarea.text-input { resize: vertical; min-height: 4.5rem; }
 .sig-adjust .num-input { width: 80px; }
 .ptool-item.is-stamp > img { transform-origin: center; }
 
+/* Tirador de giro: bolita sobre un palito encima de la firma seleccionada; se arrastra en círculo */
+.ptool-rotate {
+  position: absolute;
+  left: calc(50% - 8px);
+  top: -34px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--accent);
+  cursor: grab;
+  touch-action: none;
+}
+.ptool-rotate::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 100%;
+  width: 2px;
+  height: 18px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.ptool-item.is-rotating, .ptool-item.is-rotating .ptool-rotate { cursor: grabbing; }
+
 /* ── Editar PDF: descarga de Google Fonts en el panel de propiedades (modules/edit-pdf.js) ── */
 .pe-gf[hidden] { display: none; }
 .pe-gf .pe-inline { flex-wrap: wrap; }

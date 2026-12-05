@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Convertir y optimizar › Grises / B y N**. También puedes pulsar `Ctrl+K` y escribir «grises».
+> 📍 **Dónde está:** **Herramientas PDF › Convertir › Grises / B y N**. También puedes pulsar `Ctrl+K` y escribir «grises».
 
 ![Grises / B y N en ImgPDF Toolbox](../img/grises-y-blanco-y-negro.webp)
 
@@ -41,6 +41,6 @@ Convierte el documento a escala de grises (conserva el texto y los vectores) o a
 
 <div align="center">
 
-[← Estándares PDF](estandares-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [OCR: texto buscable →](../comunes/ocr.md)
+[← Extraer imágenes](extraer-imagenes.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Estándares PDF →](estandares-pdf.md)
 
 </div>

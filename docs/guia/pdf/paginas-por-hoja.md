@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Maquetar › Páginas por hoja**. También puedes pulsar `Ctrl+K` y escribir «páginas por hoja».
+> 📍 **Dónde está:** **Herramientas PDF › Editar › Páginas por hoja**. También puedes pulsar `Ctrl+K` y escribir «páginas por hoja».
 
 ![Páginas por hoja en ImgPDF Toolbox](../img/paginas-por-hoja.webp)
 
@@ -44,6 +44,6 @@ Reduce y acomoda varias páginas en cada hoja (2, 4, 6, 9 o 16) o prepara un **c
 
 <div align="center">
 
-[← Rellenar formulario](rellenar-formulario.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Márgenes y tamaño →](margenes-y-tamano.md)
+[← Márgenes y tamaño](margenes-y-tamano.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Firmar →](firmar.md)
 
 </div>

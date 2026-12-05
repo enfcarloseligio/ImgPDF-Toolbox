@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Privacidad › Metadatos**. También puedes pulsar `Ctrl+K` y escribir «metadatos».
+> 📍 **Dónde está:** **Herramientas PDF › Seguridad › Metadatos**. También puedes pulsar `Ctrl+K` y escribir «metadatos».
 
 ![Metadatos del PDF en ImgPDF Toolbox](../img/metadatos-pdf.webp)
 

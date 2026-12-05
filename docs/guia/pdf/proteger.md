@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Proteger**. También puedes pulsar `Ctrl+K` y escribir «proteger».
+> 📍 **Dónde está:** **Herramientas PDF › Seguridad › Proteger**. También puedes pulsar `Ctrl+K` y escribir «proteger».
 
 ![Proteger en ImgPDF Toolbox](../img/proteger.webp)
 
@@ -47,6 +47,6 @@ Agrega una contraseña de **permisos** (obligatoria) y, si quieres, otra para **
 
 <div align="center">
 
-[← Flujo de firma](flujo-de-firma.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Desbloquear →](desbloquear.md)
+[← Firmar](firmar.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Desbloquear →](desbloquear.md)
 
 </div>

@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Ajustar › Nitidez y ruido**. También puedes pulsar `Ctrl+K` y escribir «nitidez».
+> 📍 **Dónde está:** **Herramientas Imágenes › Editar › Nitidez y ruido**. También puedes pulsar `Ctrl+K` y escribir «nitidez».
 
 ![Nitidez y ruido en ImgPDF Toolbox](../img/nitidez-y-ruido.webp)
 
@@ -44,6 +44,6 @@ Enfoca imágenes un poco borrosas, suaviza detalles o reduce el grano de fotos t
 
 <div align="center">
 
-[← Ajustes de color](ajustes-de-color.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Collage →](collage.md)
+[← Marca imagen](../comunes/marca-de-agua-imagen.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Collage →](collage.md)
 
 </div>

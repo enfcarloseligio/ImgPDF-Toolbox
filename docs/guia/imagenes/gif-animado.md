@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Componer › GIF animado**. También puedes pulsar `Ctrl+K` y escribir «gif».
+> 📍 **Dónde está:** **Herramientas Imágenes › Crear › GIF animado**. También puedes pulsar `Ctrl+K` y escribir «gif».
 
 ![GIF animado en ImgPDF Toolbox](../img/gif-animado.webp)
 
@@ -40,6 +40,6 @@ Une una serie de imágenes en un **GIF** o un **WebP animado**, en el orden de l
 
 <div align="center">
 
-[← Mosaicos](mosaicos.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Marco y esquinas →](marco-y-esquinas.md)
+[← Collage](collage.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Marco y esquinas →](marco-y-esquinas.md)
 
 </div>

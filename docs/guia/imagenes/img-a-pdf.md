@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Convertir y optimizar › IMG → PDF**. También puedes pulsar `Ctrl+K` y escribir «imagen a pdf».
+> 📍 **Dónde está:** **Herramientas Imágenes › Convertir › IMG → PDF**. También puedes pulsar `Ctrl+K` y escribir «imagen a pdf».
 
 ![IMG → PDF en ImgPDF Toolbox](../img/img-a-pdf.webp)
 
@@ -48,6 +48,6 @@ Pasa fotos, escaneos o capturas a PDF, en el orden de la lista. Con la calidad *
 
 <div align="center">
 
-[🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Convertir →](convertir.md)
+[🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Comprimir →](comprimir.md)
 
 </div>

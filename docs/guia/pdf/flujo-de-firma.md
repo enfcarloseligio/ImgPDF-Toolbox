@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Flujo de firma**. También puedes pulsar `Ctrl+K` y escribir «flujo de firma».
+> 📍 **Dónde está:** **Herramientas PDF › Seguridad › Flujo de firma**. También puedes pulsar `Ctrl+K` y escribir «flujo de firma».
 
 ![Flujo de firma en ImgPDF Toolbox](../img/flujo-de-firma.webp)
 
@@ -54,6 +54,6 @@ Hace en un paso lo que antes eran dos (PDF → imágenes → PDF): deja firmas, 
 
 <div align="center">
 
-[← Firmar](firmar.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Proteger →](proteger.md)
+[← Aplanar](aplanar.md) · [📄 Herramientas PDF](../herramientas-pdf.md)
 
 </div>

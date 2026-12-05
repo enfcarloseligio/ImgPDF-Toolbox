@@ -9,20 +9,26 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.8.0** (etiqueta `v3.8.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.8.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.8.1** (etiqueta `v3.8.1` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.8.1.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación) |
+| ➡️ **Siguiente versión** | ✏️ 3.9.0 (Editar PDF más completo), 📋 3.10.0 (crear formularios) y 🏁 4.0.0 (consolidación) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.8.0) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.8.1) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.8.1
+
+- 🗂️ **Menú en cuatro temas** por categoría, de lo más usado a lo menos usado (`CATEGORIES` en `core/views.js`). La propuesta la hizo Gemini como encargo de experiencia de usuario (investigó los menús de iLovePDF, Smallpdf, Acrobat, PDF24 e iLoveIMG) y se validó que las 25 y 21 herramientas quedaran intactas.
+- 🔄 **Girar la firma arrastrando** (`core/page-editor.js`, gesto `rotate`): bolita sobre un palito encima de la firma seleccionada; Mayús de 15° en 15°; se ajusta sola a 0°, 90° y 180°.
+- 📖 La guía toma el menú de `menu.py` (scripts del contexto): índices, navegación y «Dónde está» salen del mismo orden.
 
 ## ✅ Completado en 3.8.0
 

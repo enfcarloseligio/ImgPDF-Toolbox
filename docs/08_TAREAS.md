@@ -18,7 +18,7 @@ Numeración [Semantic Versioning](https://semver.org/lang/es/) `MAYOR.MENOR.PARC
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.0)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.1)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -26,7 +26,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.0 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -47,6 +47,9 @@ flowchart LR
 | 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, ayuda y buscador | pdf-lib + Ghostscript | ✅ Publicada |
 | 3.7.1 | 🔤 Fuentes en Editar PDF, Google Fonts corregido y mejoras de Firmar | pdf-lib + fontkit + ImageMagick | ✅ Publicada |
 | 3.8.0 | 🔔 Aviso de versión de la app en Actualizar, Testar en Privacidad y comprobación antes de empaquetar | — | ✅ Publicada |
+| 3.8.1 | 🧭 Menú en cuatro temas por categoría y giro de la firma arrastrando | — | ✅ Publicada |
+| 3.9.0 | ✏️ Editar PDF más completo (formas, flechas, resaltado y corrector configurables) | pdf-lib | 🔜 |
+| 3.10.0 | 📋 Crear formularios propios | pdf-lib | 🔜 |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
 ---
@@ -89,6 +92,7 @@ flowchart LR
 - ✅ **3.7.0** Editar PDF, Rellenar formulario, insertar páginas en Organizar, buscador (Ctrl+K), Ayuda (F1) y consulta de versiones
 - ✅ **3.7.1** Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, tamaño recordado, exportación por bloques o rangos y contraseña segura
 - ✅ **3.8.0** La pantalla Actualizar avisa si hay una versión nueva de la app; Testar pasa a Privacidad (PDF e imágenes) y «Anotar y ocultar» se divide en Anotar y Privacidad; botones «Ir a … en PDF / en imágenes»; comprobación de dependencias antes de empaquetar
+- ✅ **3.8.1** Menú en cuatro temas por categoría (PDF: Organizar, Convertir, Editar y Seguridad; imágenes: Convertir, Editar, Crear y Seguridad), de lo más usado a lo menos usado, y giro de la firma arrastrando una bolita
 
 ---
 
@@ -250,6 +254,30 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 - [x] **T-380-5** 📖 [Guía de usuario](guia/herramientas-pdf.md): índices de PDF e imágenes y una página por herramienta, enlazada desde el README `M`
 - [x] **T-380-6** 📸 Capturas del README actualizadas a la 3.7.1 `S`
 - [x] **T-380-7** Capturas dentro de la guía de usuario: una por herramienta (solo el área de la herramienta, en WebP, en `guia/img/`), con archivos de ejemplo neutros `M`
+
+## 🧭 Versión 3.8.1 — Menú en cuatro temas y giro de la firma
+
+A partir de la retroalimentación de quienes usan la app: «hay tantas cosas que es difícil saber dónde están» (8 grupos en PDF) y «girar la firma con grados no se siente natural».
+
+- [x] **T-381-1** 🗂️ **Menú en cuatro temas por categoría**, de lo más usado a lo menos usado (grupos y herramientas): PDF en **Organizar, Convertir, Editar y Seguridad**; imágenes en **Convertir, Editar, Crear y Seguridad**. Las herramientas compartidas quedan en grupos del mismo nombre (Rotar y las marcas de agua en Editar, OCR en Convertir, Testar en Seguridad). Propuesta de experiencia de usuario basada en los menús de iLovePDF, Smallpdf, Acrobat, PDF24 e iLoveIMG; solo cambia `CATEGORIES` en `core/views.js` `S`
+- [x] **T-381-2** 🔄 **Girar la firma arrastrando:** una bolita sobre un palito encima de la firma seleccionada; se arrastra en círculo, con `Mayús` de 15° en 15° y, sin ella, se ajusta sola a 0°, 90° y 180° al acercarse. Se puede deshacer y la siguiente firma recuerda el giro `S`
+
+## ✏️ Versión 3.9.0 — Editar PDF más completo
+
+Retroalimentación: «no se siente como un editor de PDF». Lo que hoy falta, herramienta por herramienta:
+
+- [ ] **T-390-1** 🎨 **Formas configurables:** rectángulo y elipse con color de borde, grosor y relleno (con o sin relleno y su color), antes y después de colocarlas `M`
+- [ ] **T-390-2** ➡️ **Flechas y líneas editables:** cambiar color y grosor de una ya colocada, y girarla o mover sus extremos `M`
+- [ ] **T-390-3** 🖍️ **Resaltar con color a elegir** (amarillo por defecto) `S`
+- [ ] **T-390-4** ⬜ **Corrector con colores:** blanco, negro puro, oscuro `#202020` y uno libre; aclarar en la interfaz que tapa (y que «Borrar de verdad» elimina lo de abajo) `S`
+- [ ] **T-390-5** 🖱️ **Seleccionar lo que ya trae el PDF** (texto e imágenes existentes) para moverlo, borrarlo o cambiarlo. Requiere investigar qué se puede hacer con `pdf-lib` sin reprocesar el documento y documentarlo como decisión (ADR) `L`
+
+## 📋 Versión 3.10.0 — Crear formularios
+
+Retroalimentación: «rellenar formulario también lo hace el navegador; me gustaría crear mis propios formularios».
+
+- [ ] **T-3100-1** 📋 **Crear formulario:** agregar a un PDF campos de texto de respuesta corta o larga, casillas de opción múltiple, opción única (botones de radio) y listas desplegables, con nombre, tamaño y posición; se guardan como campos reales del PDF (`pdf-lib`) `L`
+- [ ] **T-3100-2** 🔁 Que un formulario creado se pueda abrir después en **Rellenar formulario** y en cualquier lector de PDF `S`
 
 ## 🏁 Versión 4.0.0 — Consolidación y madurez
 

@@ -43,6 +43,6 @@ Ajusta el tamaño de muchas imágenes a la vez. La lista muestra el tamaño fina
 
 <div align="center">
 
-[← Recortar](recortar.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Rotar →](../comunes/rotar.md)
+[← Recortar](recortar.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Quitar fondo →](quitar-fondo.md)
 
 </div>

@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Privacidad › Aplanar**. También puedes pulsar `Ctrl+K` y escribir «aplanar».
+> 📍 **Dónde está:** **Herramientas PDF › Seguridad › Aplanar**. También puedes pulsar `Ctrl+K` y escribir «aplanar».
 
 ![Aplanar en ImgPDF Toolbox](../img/aplanar.webp)
 
@@ -40,6 +40,6 @@ Convierte los campos de formulario y las anotaciones (notas, resaltados, sellos,
 
 <div align="center">
 
-[← Metadatos del PDF](metadatos-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md)
+[← Metadatos del PDF](metadatos-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Flujo de firma →](flujo-de-firma.md)
 
 </div>

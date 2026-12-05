@@ -57,6 +57,6 @@ Muestra todas las páginas del PDF en miniatura para que las acomodes como en un
 
 <div align="center">
 
-[← Separar PDF](separar-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Rotar →](../comunes/rotar.md)
+[← Separar PDF](separar-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Comprimir PDF →](comprimir-pdf.md)
 
 </div>

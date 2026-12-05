@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Utilidades › Juego de iconos**. También puedes pulsar `Ctrl+K` y escribir «iconos».
+> 📍 **Dónde está:** **Herramientas Imágenes › Crear › Juego de iconos**. También puedes pulsar `Ctrl+K` y escribir «iconos».
 
 ![Juego de iconos en ImgPDF Toolbox](../img/juego-de-iconos.webp)
 
@@ -46,6 +46,6 @@ A partir de un logotipo crea, en una carpeta, todos los tamaños de icono que pi
 
 <div align="center">
 
-[← Comparar](comparar.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Marca texto →](../comunes/marca-de-agua-texto.md)
+[← Mosaicos](mosaicos.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Comparar →](comparar.md)
 
 </div>

@@ -19,6 +19,7 @@
 - [ ] Si la validación falla tras instalar, aparece el aviso con el botón «Reiniciar aplicación», que reinicia y las detecta.
 - [ ] «Continuar sin instalar» permite entrar sin las herramientas y las funciones afectadas avisan.
 - [ ] La barra de estado de herramientas de la cabecera refleja el estado real.
+- [ ] El menú de cada categoría muestra cuatro temas (PDF: Organizar, Convertir, Editar y Seguridad; imágenes: Convertir, Editar, Crear y Seguridad) con todas sus herramientas (25 y 21) (3.8.1).
 - [ ] **Actualizar** muestra ImgPDF Toolbox con su versión; «Buscar actualizaciones» informa de la app, ImageMagick y Ghostscript, y si hay una versión nueva de la app ofrece «Descargar ImgPDF Toolbox» (3.8.0).
 
 ## 🧱 2. Estructura general (todas las herramientas)
