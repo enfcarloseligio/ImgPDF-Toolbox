@@ -34,16 +34,29 @@ function esMayusculas(t) {
 
 // Renglones que se repiten arriba o abajo en al menos la mitad de las páginas (encabezados y
 // pies: nombre del documento, institución, «Últimas reformas…», número de página).
+// Un renglón que también aparece en medio de las páginas es texto del documento, no encabezado;
+// se toleran pocas apariciones (p. ej. el título en la primera página).
+// Además, un encabezado o pie ocupa siempre el mismo lugar: se cuenta cada renglón junto con su
+// posición desde arriba (a0…a5) o desde abajo (z0…z3).
 function renglonesRepetidos(paginas) {
   if (paginas.length < 3) return new Set();
-  const cuenta = new Map();
+  const cuenta = new Map(), enMedio = new Map();
   for (const lineas of paginas) {
-    const llenas = lineas.map(limpia).filter(Boolean);
-    const borde = new Set([...llenas.slice(0, 6), ...llenas.slice(-4)].map(normaliza));
-    borde.forEach(n => cuenta.set(n, (cuenta.get(n) || 0) + 1));
+    const llenas = lineas.map(limpia).filter(Boolean).map(normaliza);
+    const vistos = new Set();
+    llenas.slice(0, 6).forEach((n, i) => vistos.add(`a${i}|${n}`));
+    llenas.slice(-4).forEach((n, i, arr) => vistos.add(`z${arr.length - 1 - i}|${n}`));
+    vistos.forEach(k => cuenta.set(k, (cuenta.get(k) || 0) + 1));
+    llenas.slice(6, -4).forEach(n => enMedio.set(n, (enMedio.get(n) || 0) + 1));
   }
   const minimo = Math.max(3, Math.ceil(paginas.length * 0.5));
-  return new Set([...cuenta].filter(([, n]) => n >= minimo).map(([t]) => t));
+  const tolerancia = Math.max(1, Math.floor(paginas.length * 0.1));
+  const fuera = new Set();
+  for (const [k, n] of cuenta) {
+    const t = k.slice(k.indexOf('|') + 1);
+    if (n >= minimo && (enMedio.get(t) || 0) <= tolerancia) fuera.add(t);
+  }
+  return fuera;
 }
 
 // Longitud típica de un renglón lleno (percentil 85): un renglón mucho más corto que termina en
@@ -65,7 +78,7 @@ function clasifica(t) {
   const art = t.match(ARTICULO);
   if (art) return { type: 'para', lead: limpia(art[1]), text: art[2] };
   const num = t.match(NUMERADO);
-  if (num && t.length <= 90 && !/[.;,]$/.test(t) && /^[A-ZÁÉÍÓÚÑ¿¡]/.test(num[2])) {
+  if (num && t.length <= 90 && !/[.;,:]$/.test(t) && /^[A-ZÁÉÍÓÚÑ¿¡]/.test(num[2])) {
     const nivel = Math.min(1 + num[1].split('.').length, 4);
     return { type: 'heading', level: nivel, text: t, numbered: true };
   }
