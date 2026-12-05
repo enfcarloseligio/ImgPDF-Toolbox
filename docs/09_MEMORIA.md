@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.0** (etiqueta `v3.10.0` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.0.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.1** (etiqueta `v3.10.1` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.1.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.0) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.1) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.1
+
+- 🎨 **Base común:** tokens de contraste AA en `global.css` (`--text`, `--text-muted`, `--border-control`, `--success`, `--warning`, `--error`), `.sr-only`, foco visible y objetivos de 24 px o más; menos espacio vertical en `.app-container`, `.step`, `.file-zone` y `.action-bar` (`modules.css`); en `ui-utils.js`, `aria-label` en los botones de orden y quitar, `buildFontPicker` con nombres accesibles, `createProgressPanel` con `role="progressbar"` y porcentaje, `resultBox` con la carpeta de destino, avisos de archivos omitidos al arrastrar y la utilidad `labeledFieldHtml` (campo con etiqueta asociada) para las siguientes partes; `batch.js` explica por qué el botón principal está deshabilitado; el indicador de ImageMagick y Ghostscript del encabezado es un `<button>` y Buscar usa su texto visible como nombre. Lighthouse: 100/100 en el inicio y en 37 de las 42 herramientas; las 5 restantes (Foliar, Marca texto, Marca imagen, Recortar, Quitar fondo) tienen campos propios sin etiqueta que se corrigen en sus partes.
 
 ## ✅ Completado en 3.10.0
 

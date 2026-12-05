@@ -143,7 +143,7 @@ async function renderWatermarkImage(ctx = {}) {
         <div class="file-item">
           <img class="mark-thumb-sm" id="mark-thumb-img" src="${toFileUrl(filePath)}" alt="">
           <span class="file-name" title="${filePath}">${basename(filePath)}</span>
-          <button class="file-remove" id="rm-mark" title="Quitar">${icon('close', 14)}</button>
+          <button class="file-remove" id="rm-mark" type="button" title="Quitar" aria-label="Quitar ${escapeAttr(basename(filePath))}">${icon('close', 14)}</button>
         </div>`;
       document.getElementById('rm-mark').addEventListener('click', () => setMark(null));
     } else {

@@ -69,7 +69,7 @@ function renderSplit() {
       <div class="file-item">
         <span class="file-name">${icon('file',14)} ${basename(file)}</span>
         <span style="font-size:0.75rem;color:var(--warning-text)" id="calc-pages">${iconLabel('loader', 'Analizando páginas...', 14)}</span>
-        <button class="file-remove" id="rm-split">${icon('close',14)}</button>
+        <button class="file-remove" id="rm-split" type="button" title="Quitar" aria-label="Quitar ${escapeAttr(basename(file))}">${icon('close',14)}</button>
       </div>`;
     document.getElementById('rm-split').addEventListener('click', reset);
 

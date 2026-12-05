@@ -5,24 +5,35 @@
    ═════════════════════════════════════════════════════════════════════════════ */
 
 /* ── Módulo base ─────────────────────────────────────────────────────────── */
-.module { width: 100%; display: flex; flex-direction: column; gap: 1rem; }
+.module { width: 100%; display: flex; flex-direction: column; gap: 0.75rem; }
 
-.module-head { display: flex; flex-direction: column; gap: 0.25rem; }
+.module-head { display: flex; flex-direction: column; gap: 0.2rem; }
 .module-head .module-desc { margin-top: 0; }
 
 /* ── Estructura por pasos (core/layout.js) ───────────────────────────────── */
-/* Cada paso es una tarjeta con cabecera numerada: archivos, configuración,
-   vista previa y carpeta de salida, siempre en ese orden. */
+/* Cada paso es una tarjeta con cabecera numerada: archivos, carpeta de salida,
+   configuración y vista previa, siempre en ese orden. */
 .step {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  padding: 0.95rem 1.25rem 1.15rem;
+  padding: 0.7rem 1rem 0.8rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.55rem;
 }
+
+/* Paso de carpeta de salida compacto en una fila para liberar altura vertical */
+.step-output {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 1rem;
+}
+.step-output .step-head { flex-shrink: 0; }
+.step-body-output { flex: 1; min-width: 240px; }
 
 .step-head { display: flex; align-items: center; gap: 0.6rem; }
 
@@ -49,7 +60,7 @@
   line-height: 1.3;
 }
 
-.step-body { display: flex; flex-direction: column; gap: 1rem; }
+.step-body { display: flex; flex-direction: column; gap: 0.65rem; }
 
 /* Configuración: cada grupo de opciones ocupa el ancho de su contenido y los grupos se
    acomodan uno junto a otro, aprovechando todo el ancho. Al achicar la ventana los que ya no
@@ -60,7 +71,7 @@
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 1rem 2rem;
+  gap: 0.7rem 1.5rem;
   align-items: flex-start;
 }
 .step-body-config > .option-group { flex: 0 1 auto; max-width: 100%; min-width: 0; }
@@ -101,18 +112,25 @@
 /* Barra de acciones: queda fija al pie mientras el módulo es más alto que la ventana */
 .action-bar {
   position: sticky;
-  bottom: 0.75rem;
+  bottom: 0.5rem;
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.8rem 1.1rem;
-  background: rgba(255, 255, 255, 0.94);
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.10);
 }
+
+.action-hint {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.action-hint:empty { display: none; }
 
 .module-title {
   font-family: var(--font-heading);
@@ -149,9 +167,10 @@
 
 .opt-btn {
   background: var(--bg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 6px;
-  padding: 0.38rem 0.85rem;
+  min-height: 30px;
+  padding: 0.3rem 0.75rem;
   font-family: var(--font-body);
   font-size: var(--text-xs);
   color: var(--text);
@@ -163,16 +182,17 @@
 
 /* ── Zona de archivos ────────────────────────────────────────────────────── */
 .file-zone {
-  border: 2px dashed var(--border);
+  border: 2px dashed var(--border-control);
   border-radius: var(--radius);
-  padding: 0.8rem 1rem;
+  background: var(--bg);
+  padding: 0.55rem 0.85rem;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   /* Las líneas se apilan desde arriba: zonas hermanas de distinta altura quedan alineadas */
   align-content: flex-start;
-  gap: 0.6rem 0.9rem;
+  gap: 0.45rem 0.75rem;
   transition: border-color var(--t), background var(--t);
 }
 .file-zone:hover    { border-color: var(--accent); }
@@ -271,7 +291,7 @@
 
 /* ── Inputs numéricos y de texto ─────────────────────────────────────────── */
 .num-input {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 6px;
   padding: 0.38rem 0.6rem;
   font-family: var(--font-body);
@@ -312,7 +332,8 @@
 .result-box.info    { background: var(--info-bg);    border: 1px solid var(--info-border);    color: var(--info-text); }
 
 .result-title { font-family: var(--font-heading); font-weight: 600; font-size: var(--text-sm); }
-.result-item  { font-size: var(--text-xs); opacity: 0.85; }
+.result-item  { font-size: var(--text-xs); opacity: 0.92; }
+.result-dir   { font-size: var(--text-xs); opacity: 0.9; word-break: break-all; margin-top: 0.15rem; }
 
 /* ── Barra de progreso ───────────────────────────────────────────────────── */
 .progress-bar  { height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
@@ -386,7 +407,7 @@
 /* ── Select de fuentes ───────────────────────────────────────────────────── */
 select.font-select {
   width: 100%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 6px;
   padding: 0.4rem 0.6rem;
   font-family: var(--font-body);
@@ -419,7 +440,7 @@ select.font-select:focus-visible { box-shadow: var(--focus-ring); }
   width: 26px;
   height: 26px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 4px;
   background: var(--surface);
   color: var(--primary);
@@ -462,8 +483,8 @@ select.font-select:focus-visible { box-shadow: var(--focus-ring); }
   color: var(--text-muted);
   cursor: pointer;
   padding: 0;
-  min-width: 24px;
-  min-height: 24px;
+  min-width: 26px;
+  min-height: 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -574,8 +595,9 @@ select.font-select:focus-visible { box-shadow: var(--focus-ring); }
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.38rem 0.75rem;
-  border: 1px solid var(--border);
+  min-height: 30px;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border-control);
   border-radius: 6px;
   background: var(--bg);
   color: var(--text);

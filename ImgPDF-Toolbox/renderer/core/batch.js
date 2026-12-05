@@ -17,9 +17,10 @@ function batchFilesHtml(p, kind = 'imageAny') {
 function batchActionsHtml(p, runLabel, extraButtons = '') {
   return `${outputDirRow(p)}
     <div class="btn-row">
-      <button class="btn-primary" id="run-${p}" disabled style="width:auto">${runLabel}</button>
-      <button class="btn-danger"  id="cancel-${p}" style="display:none;width:auto">Cancelar</button>
+      <button class="btn-primary" id="run-${p}" type="button" disabled style="width:auto">${runLabel}</button>
+      <button class="btn-danger"  id="cancel-${p}" type="button" style="display:none;width:auto">Cancelar</button>
       ${extraButtons}
+      <span class="action-hint" id="${p}-hint" aria-live="polite"></span>
     </div>
     <div class="progress-panel" id="${p}-progress" role="status" aria-live="polite"></div>
     <div id="${p}-result" aria-live="polite"></div>`;
@@ -46,7 +47,7 @@ function batchResultsHtml(results, doneVerb, noun = 'imagen(es)', line = batchRe
   const errors  = results.filter(r => !r.ok);
   return (done.length    ? resultBox('success', `${done.length} ${noun} ${doneVerb}`, done.map(line), true) : '') +
          (skipped.length ? resultBox('info', `${skipped.length} ${noun} sin cambios`,
-                             skipped.map(r => `${icon('check', 14)} ${basename(r.file)} — ya estaba optimizada, no se generó archivo`)) : '') +
+                             skipped.map(r => `${icon('check', 14)} ${escapeHtml(basename(r.file))} — ya estaba optimizada, no se generó archivo`)) : '') +
          (errors.length  ? resultBox('error', `${errors.length} error(es)`, errors.map(r => (r.file ? `${escapeHtml(basename(r.file))}: ` : '') + escapeHtml(r.error))) : '');
 }
 
@@ -73,9 +74,18 @@ function setupBatchTool(p, { moduleId, kind = 'imageAny', runLabel, busyLabel = 
 
   // ── Estado de los controles ────────────────────────────────────────────────
   function sync() {
-    $(`run-${p}`).disabled     = !(files.length && state.outputDir && canRun() && !state.isProcessing);
+    const canConfig = canRun();
+    $(`run-${p}`).disabled     = !(files.length && state.outputDir && canConfig && !state.isProcessing);
     $(`clear-${p}`).style.display = files.length ? 'inline-block' : 'none';
     $(`${p}-badge`).textContent   = fileCountText(files.length, kind);
+    const hintEl = $(`${p}-hint`);
+    if (hintEl) {
+      if (state.isProcessing) hintEl.textContent = '';
+      else if (!files.length) hintEl.textContent = 'Agrega al menos un archivo para continuar.';
+      else if (!state.outputDir) hintEl.textContent = 'Selecciona una carpeta de salida para continuar.';
+      else if (!canConfig) hintEl.textContent = 'Completa la configuración para continuar.';
+      else hintEl.textContent = '';
+    }
     if (target) refreshImageGallery(listId);
   }
 

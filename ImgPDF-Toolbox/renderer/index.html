@@ -87,7 +87,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" class="header-search" id="btn-palette" title="Buscar una herramienta (Ctrl+K)" aria-label="Buscar una herramienta (Ctrl+K)">
+        <button type="button" class="header-search" id="btn-palette" title="Buscar una herramienta (Ctrl+K)" aria-keyshortcuts="Control+K">
           <span data-icon="search" data-size="16"></span> Buscar <kbd>Ctrl+K</kbd></button>
         <div class="layout-toggle" role="group" aria-label="Ancho del área de trabajo">
           <button type="button" class="layout-btn" data-layout-mode="container" title="Contenedor: ancho limitado, más cómodo de leer">
@@ -95,10 +95,11 @@
           <button type="button" class="layout-btn" data-layout-mode="canvas" title="Canvas: todo el ancho de la ventana, ideal para ver mejor los visores">
             <span data-icon="layout-canvas" data-size="16"></span> Canvas</button>
         </div>
-        <div class="tools-status" id="tools-status" title="Estado de herramientas" role="button" tabindex="0" aria-label="Estado de ImageMagick y Ghostscript: abrir Actualizar">
-          <span class="status-dot checking"></span>
+        <button type="button" class="tools-status" id="tools-status" title="Estado de ImageMagick y Ghostscript: abrir Actualizar">
+          <span class="status-dot checking" aria-hidden="true"></span>
           <span class="status-label">Verificando...</span>
-        </div>
+          <span class="sr-only"> — Estado de herramientas, abrir Actualizar</span>
+        </button>
         <button type="button" class="btn-icon header-help" id="btn-help" title="Ayuda (F1)" aria-label="Ayuda (F1)">
           <span data-icon="help" data-size="20"></span></button>
       </div>

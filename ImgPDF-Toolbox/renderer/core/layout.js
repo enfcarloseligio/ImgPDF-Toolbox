@@ -104,6 +104,8 @@ function organizeModule(ws) {
   if (groups.actions.length) {
     const bar = document.createElement('div');
     bar.className = 'action-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Acciones de la herramienta');
     // El panel de progreso va encima de los botones
     const isProgress = el => el.matches('.progress-panel');
     [...groups.actions.filter(isProgress), ...groups.actions.filter(el => !isProgress(el))]
