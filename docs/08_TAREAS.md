@@ -327,6 +327,28 @@ Retroalimentación: «rellenar formulario también lo hace el navegador; me gust
 - [x] **T-3100-1** 📋 **Crear formulario:** agregar a un PDF campos de texto de respuesta corta o larga, casillas de opción múltiple, opción única (botones de radio) y listas desplegables, con nombre, tamaño y posición; se guardan como campos reales del PDF (`pdf-lib`) `L`
 - [x] **T-3100-2** 🔁 Que un formulario creado se pueda abrir después en **Rellenar formulario** y en cualquier lector de PDF `S`
 
+## 🎨 Versiones 3.10.1 a 3.10.17 — Experiencia de usuario, herramienta por herramienta
+
+Cada parte revisa una a tres herramientas con el mismo criterio que la barra de Editar PDF (3.9.1): controles compactos y en el orden en que se usan, nombres claros, valores por omisión investigados, coherencia entre herramientas y accesibilidad, sin romper sesiones, configuraciones ni archivos de salida. Cada cambio se documenta con los estándares y las fuentes en que se basa.
+
+- [ ] **3.10.1** Base común: tarjetas Archivos, Carpeta de salida y Configuración, barra de acción, progreso y resultado
+- [ ] **3.10.2** Crear formulario y Rellenar formulario
+- [ ] **3.10.3** Firmar y Testar
+- [ ] **3.10.4** Unir PDFs y Separar PDF
+- [ ] **3.10.5** Organizar páginas
+- [ ] **3.10.6** Comprimir PDF y Comprimir imágenes
+- [ ] **3.10.7** PDF → IMG e IMG → PDF
+- [ ] **3.10.8** OCR y Extraer texto
+- [ ] **3.10.9** Extraer imágenes, Grises / B y N y Estándares
+- [ ] **3.10.10** Marca texto, Marca imagen y Foliar
+- [ ] **3.10.11** Rotar, Márgenes y tamaño y Páginas por hoja
+- [ ] **3.10.12** Proteger, Desbloquear, Metadatos, Aplanar y Flujo de firma
+- [ ] **3.10.13** Recortar, Redimensionar y Voltear
+- [ ] **3.10.14** Ajustes de color, Nitidez y ruido y Quitar fondo
+- [ ] **3.10.15** Convertir imágenes y Metadatos y GPS
+- [ ] **3.10.16** Collage y GIF animado
+- [ ] **3.10.17** Marco y esquinas, Mosaicos, Juego de iconos y Comparar
+
 ## 🏁 Versión 4.0.0 — Consolidación y madurez
 
 La versión mayor cierra la ruta: ninguna función nueva grande, sino **solidez**.
