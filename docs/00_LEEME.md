@@ -51,10 +51,25 @@ flowchart TD
 
 | Si quieres… | Mira en |
 |---|---|
-| 🗺️ La **planificación de versiones** y sus tareas | [09 TAREAS](08_TAREAS.md) (detalle) · [02 REQUISITOS](01_REQUISITOS.md) (solo un resumen) |
-| 📍 En qué punto estamos **hoy** | [10 MEMORIA](09_MEMORIA.md) (no lleva el plan: enlaza a TAREAS) |
-| 🧱 Lo que **no debe cambiar** sin pensarlo | [06 DECISIONES](05_DECISIONES.md) |
-| ✅ Saber si una tarea **quedó bien** | [08 PLAN DE PRUEBAS](07_PLAN_DE_PRUEBAS.md) |
+| 🗺️ La **planificación de versiones** y sus tareas | [08 TAREAS](08_TAREAS.md) (detalle) · [01 REQUISITOS](01_REQUISITOS.md) (solo un resumen) |
+| 📍 En qué punto estamos **hoy** | [09 MEMORIA](09_MEMORIA.md) (no lleva el plan: enlaza a TAREAS) |
+| 🧱 Lo que **no debe cambiar** sin pensarlo | [05 DECISIONES](05_DECISIONES.md) |
+| ✅ Saber si una tarea **quedó bien** | [07 PLAN DE PRUEBAS](07_PLAN_DE_PRUEBAS.md) |
+| 📖 Cómo se **usa** cada herramienta | [Guía de usuario](guia/herramientas-pdf.md) |
+
+## 📖 Guía de usuario
+
+Para quien **usa** la app (no para quien la programa): qué hace cada herramienta y cómo se usa, paso a paso. Está en [`guia/`](guia/herramientas-pdf.md):
+
+| Índice | Contenido |
+|---|---|
+| 📄 [Herramientas PDF](guia/herramientas-pdf.md) | Las 25 herramientas de PDF por grupo, con una página para cada una en `guia/pdf/` |
+| 🖼️ [Herramientas de imágenes](guia/herramientas-imagenes.md) | Las 21 herramientas de imagen por grupo, con una página para cada una en `guia/imagenes/` |
+
+Las cinco herramientas que están en las dos categorías (Rotar, OCR, las dos marcas de agua y Testar) tienen una sola página en `guia/comunes/`, enlazada desde los dos índices. Cada página enlaza de vuelta a su índice y a la herramienta anterior y siguiente.
+
+> [!IMPORTANT]
+> Al cambiar una herramienta (opciones, textos o botones), se actualiza también su página de la guía.
 
 ## 🚀 Empezar rápido
 
@@ -69,3 +84,4 @@ flowchart TD
 - 🎨 `identidad enfcarloseligio.md` — identidad visual original.
 - 🔣 `ICONOS.txt` — dónde se usa cada icono y cómo reemplazarlo.
 - 🖼️ `docs/img/` — capturas del README.
+- 📖 `docs/guia/` — guía de usuario (ver arriba).

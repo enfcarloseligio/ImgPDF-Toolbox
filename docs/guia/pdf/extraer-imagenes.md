@@ -1,0 +1,44 @@
+<div align="center">
+
+# 🖼️ Extraer imágenes
+
+**Guarda las fotos, logotipos y escaneos que contiene un PDF, en su resolución original.**
+
+[📄 Herramientas PDF](../herramientas-pdf.md)
+
+</div>
+
+> [!TIP]
+> 📍 **Dónde está:** **Herramientas PDF › Extraer › Extraer imágenes**. También puedes pulsar `Ctrl+K` y escribir «extraer imágenes».
+
+## 🎯 Para qué sirve
+
+Saca las imágenes que están **dentro** del PDF tal como fueron insertadas, cada una una sola vez aunque se repita en varias páginas. Se crea una carpeta por PDF. Antes de procesar, el panel cuenta cuántas imágenes tiene cada archivo.
+
+## 🪜 Paso a paso
+
+1. Agrega tus PDF con **Seleccionar** o arrastrándolos a la zona de archivos.
+2. Revisa el conteo de imágenes de cada PDF.
+3. Elige el **formato** y si omites las imágenes pequeñas.
+4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
+5. Pulsa **Extraer imágenes**.
+
+## ⚙️ Opciones
+
+| Opción | Qué hace |
+|---|---|
+| **Original** | Las fotos JPEG salen tal como están dentro del PDF, sin recomprimir; las demás como PNG, con su transparencia. |
+| **Todo en PNG** | Todas las imágenes en PNG. |
+| **Omitir imágenes pequeñas** | Descarta las de menos de 50 px: líneas, viñetas y adornos. |
+
+## 💡 Consejos
+
+- Si lo que quieres es la **página completa** como imagen, usa [PDF → IMG](pdf-a-imagenes.md).
+
+---
+
+<div align="center">
+
+[← Desbloquear](desbloquear.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Extraer texto →](extraer-texto.md)
+
+</div>

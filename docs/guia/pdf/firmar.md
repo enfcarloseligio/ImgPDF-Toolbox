@@ -1,0 +1,57 @@
+<div align="center">
+
+# ✍️ Firmar
+
+**Dibuja o carga tu firma, guárdala protegida con contraseña y colócala con un clic sobre el PDF.**
+
+[📄 Herramientas PDF](../herramientas-pdf.md)
+
+</div>
+
+> [!TIP]
+> 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Firmar**. También puedes pulsar `Ctrl+K` y escribir «firmar».
+
+## 🎯 Para qué sirve
+
+Guarda una o varias firmas en una **bóveda cifrada** con contraseña y colócalas sobre las páginas del documento en un visor. Solo ves el nombre de cada firma hasta que la pones en la página, y tu avance se guarda solo por si se cierra la app.
+
+## 🪜 Paso a paso
+
+1. Abre un PDF.
+2. La primera vez, crea tu firma: dibújala a mano (color y grosor) o carga un **PNG con fondo transparente**, ponle un nombre y define la **contraseña** de la bóveda.
+3. Elige la firma por su nombre y haz **clic sobre la página** para colocarla.
+4. Muévela, gírala o cámbiale el tamaño (conserva su proporción). Puedes copiarla a todas las páginas.
+5. Elige cómo guardar (PDF completo, por bloques o por rangos, o imágenes) y pulsa **Exportar firmado**.
+
+## ⚙️ Opciones
+
+| Opción | Qué hace |
+|---|---|
+| **Dibujar firma** | Trazo en negro, azul tinta o azul marino; grosor fino, medio o grueso. |
+| **Cargar PNG** | Usa una firma escaneada con fondo transparente. |
+| **Tamaño y giro recordados** | La siguiente firma que coloques usa el último tamaño y giro que ajustaste. |
+| **Resolución de trabajo** | Nitidez con la que se convierte cada página; 300 DPI o más equivale a calidad de impresión. |
+| **Guardar como** | PDF o imágenes sueltas (PNG sin pérdida o JPG más ligero). |
+| **Dividir el PDF** | Documento completo, bloques fijos o rangos (`1-3, 5, 8-10`). |
+
+## 💡 Consejos
+
+- Para firmar muchas páginas iguales (por ejemplo, cada hoja de un expediente), coloca la firma una vez y usa **copiar a todas las páginas**.
+- Al exportar, cada página se guarda como imagen con la firma incrustada: nadie puede separar la firma del documento.
+
+## ⚠️ Ten en cuenta
+
+> [!IMPORTANT]
+> La contraseña de la bóveda **no se puede recuperar**: si la olvidas, tendrás que eliminar tus firmas y cargarlas de nuevo.
+>
+> Por seguridad, si se escribe mal la contraseña 5 veces en 10 minutos, **se eliminan todas las firmas guardadas**. La bóveda se bloquea sola tras unos minutos sin usarla.
+>
+> Esta es una firma **autógrafa digitalizada** (la imagen de tu firma), no una firma electrónica avanzada (e.firma).
+
+---
+
+<div align="center">
+
+[← Marca de agua de imagen](../comunes/marca-de-agua-imagen.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Flujo de firma →](flujo-de-firma.md)
+
+</div>

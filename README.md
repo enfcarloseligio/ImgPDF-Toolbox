@@ -12,7 +12,7 @@
 ![Motores](https://img.shields.io/badge/motores-Ghostscript%20%2B%20ImageMagick-06B6D4)
 ![Documentación](https://img.shields.io/badge/documentaci%C3%B3n-en%20espa%C3%B1ol-F59E0B)
 
-[✨ Características](#-características) · [🧰 Herramientas](#-herramientas) · [📸 Capturas](#-capturas) · [📥 Instalación](#-instalación) · [🔧 Desarrollo](#-desarrollo) · [🧭 Hoja de ruta](#-hoja-de-ruta) · [📚 Documentación](#-documentación)
+[✨ Características](#-características) · [🧰 Herramientas](#-herramientas) · [📸 Capturas](#-capturas) · [📥 Instalación](#-instalación) · [🔧 Desarrollo](#-desarrollo) · [🧭 Hoja de ruta](#-hoja-de-ruta) · [📖 Guía de usuario](docs/guia/herramientas-pdf.md) · [📚 Documentación](#-documentación)
 
 ![Pantalla de inicio de ImgPDF Toolbox](docs/img/inicio.png)
 
@@ -72,37 +72,40 @@ flowchart LR
 
 ## 🧰 Herramientas
 
+> [!TIP]
+> 📖 **¿Cómo se usa cada una?** La [guía de usuario](docs/guia/herramientas-pdf.md) explica paso a paso todas las herramientas: [📄 Herramientas PDF](docs/guia/herramientas-pdf.md) · [🖼️ Herramientas de imágenes](docs/guia/herramientas-imagenes.md). Cada nombre de las tablas lleva a su página.
+
 ### 📄 Herramientas PDF
 
 El menú agrupa las herramientas por tema: **Organizar**, **Editar**, **Maquetar**, **Convertir y optimizar**, **Anotar**, **Firmar y proteger**, **Extraer** y **Privacidad**.
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
-| 🗂️ Organizar | 🔗 **Unir PDFs** | Fusiona varios documentos en el orden exacto que definas. |
-| 🗂️ Organizar | ✂️ **Separar PDF** | Una página por archivo, bloques de N páginas o rangos personalizados (`1-5, 8, 10-12`), validados contra el total de páginas. |
-| 🗂️ Organizar | 🧩 **Organizar páginas** | Muestra las páginas en miniaturas para reordenarlas (arrastrando, con flechas o con el teclado), girarlas o quitarlas, **insertar páginas en blanco o de otro PDF**, y guarda todas en el nuevo orden o solo las seleccionadas. Las páginas se copian sin reprocesar, sin perder calidad. |
-| 📐 Maquetar | 🔲 **Páginas por hoja** | Acomoda 2, 4, 6, 9 o 16 páginas en cada hoja (como el original, A4, Carta, Oficio o A3), eligiendo sola la orientación que deja las páginas más grandes; márgenes, orden por filas o columnas y marco opcional. También arma **cuadernillos** para imprimir a doble cara y doblar. Las páginas siguen siendo vectoriales; vista previa hoja por hoja. |
-| 📐 Maquetar | ⛶ **Márgenes y tamaño** | Recorta el blanco alrededor del contenido de cada página, cambia las páginas a A4, Carta, Oficio, A3 o A5 escalando el contenido, o agrega un margen para encuadernar. Conserva enlaces y formularios; vista previa página por página. |
-| 🗂️ Organizar | 🔄 **Rotar** | Gira todas las páginas, solo pares o solo impares, sin recomprimir: el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación). |
-| ✏️ Editar | ✏️ **Editar PDF** | Agrega sobre las páginas **texto** (Helvetica, Times, Courier, las fuentes de tu equipo o de Google Fonts, con tamaño, color, negrita, cursiva y alineación), **correcciones** (tapa con el color del papel y escribe encima; con «borrado real», lo tapado desaparece del archivo), **imágenes**, rectángulos, elipses, líneas, flechas y **resaltado**. El texto agregado sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no se reprocesa. Deshacer, rehacer, copiar a todas las páginas y avance guardado solo. |
-| ✏️ Editar | 📝 **Rellenar formulario** | Lista los campos de un PDF con formulario (texto, casillas, opciones y listas) por página, guarda lo escrito y, si quieres, lo aplana para que ya no se pueda editar. |
-| ⚙️ Convertir y optimizar | 🖼️ **PDF → IMG** | Exporta cada página como PNG o JPG con resolución (DPI), calidad JPG y fondo configurables. |
-| ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
-| ⚙️ Convertir y optimizar | 📑 **Estándares** | Convierte a PDF/A-1b, 2b, 3b y 4, PDF/X-1a y X-3, PDF/UA-1 y PDF/E-1. |
-| ⚙️ Convertir y optimizar | ◐ **Grises / B y N** | Escala de grises que conserva el texto y los vectores, o blanco y negro puro (1 bit) a la resolución elegida, ideal para escaneos ligeros. |
-| ⚙️ Convertir y optimizar | 🔎 **OCR** | Reconoce el texto de PDFs escaneados y genera un PDF que se ve igual pero con texto buscable y seleccionable, un `.txt` o ambos. Idiomas a elegir: español e inglés incluidos y cualquiera de los 123 idiomas y 37 escrituras de Tesseract, que se buscan y descargan desde la app, modelo rápido o preciso, 150–600 DPI, grises o color, compresión que conserva el texto y una prueba con la primera página antes de procesar todo. |
-| ✏️ Anotar | 🔢 **Foliar** | Numeración de páginas, folios consecutivos o con prefijo, sellos de recibido con fecha; tipografía, peso y cursiva a elegir. |
-| ✏️ Anotar | 💧 **Marca texto** | Marca de agua de texto: tipografía y peso, orientación, color, opacidad, mosaico y posición. |
-| ✏️ Anotar | 🏷️ **Marca imagen** | Marca de agua con logo o firma: tamaño, opacidad, ángulo, mosaico y márgenes. |
-| 🔐 Firmar y proteger | ✍️ **Firmar** | Dibuja tu firma a mano (color y grosor) o carga un PNG con transparencia, guárdala con un nombre y colócala con un clic sobre las páginas: se mueve, se gira, se redimensiona manteniendo su proporción y se copia a todas las páginas; la siguiente firma toma el último tamaño y giro. Las firmas se guardan cifradas con una contraseña segura (que puedes cambiar) y solo se ven por su nombre hasta que las colocas; con 5 contraseñas erróneas en 10 minutos se eliminan. El avance del documento se guarda solo. Exporta como PDF completo, por bloques o por rangos, o como imágenes. |
-| 🔐 Firmar y proteger | 🔁 **Flujo de firma** | Convierte el PDF a imágenes (PNG o JPG, DPI y fondo a elegir) y lo vuelve a armar en PDF en un solo paso: un solo PDF, uno por página o uno por cada N páginas. Cada PDF lleva el número de su primera página (`pp-001`, `pp-003`…), de modo que una hoja fuera de orden se nota al instante. |
-| 🔐 Firmar y proteger | ⬛ **Testar** | Oculta datos con cuadros sobre un visor de páginas (negro puro por defecto, con color a elegir y resoluciones de hasta 600 DPI), con deshacer, zoom y copia de un cuadro a todas las páginas. El avance se guarda solo y se puede retomar. Exporta cada página como imagen (PNG o JPG), suelta o dentro de un PDF, por lo que el contenido tapado no se puede recuperar. |
-| 🔐 Firmar y proteger | 🔒 **Proteger** | Cifra con una contraseña de permisos y, si quieres, otra para abrir; decide si se puede imprimir, copiar, modificar o comentar. |
-| 🔐 Firmar y proteger | 🔓 **Desbloquear** | Quita restricciones de propietario o abre PDFs con contraseña conocida. |
-| 📤 Extraer | 🖼️ **Extraer imágenes** | Guarda las fotos, logotipos y escaneos incrustados en el PDF, en su resolución original y cada uno una sola vez aunque se repita: las JPEG tal cual están dentro (sin recomprimir) y las demás como PNG, con su transparencia. El panel cuenta las imágenes de cada PDF antes de procesar; las de menos de 50 px se pueden omitir. |
-| 📤 Extraer | 📝 **Extraer texto** | Guarda el texto de un PDF digital o ya pasado por OCR en un `.txt` (UTF-8), con las páginas rotuladas, o en un archivo por página. Avisa si un PDF casi no tiene texto (un escaneo) y sugiere el OCR. |
-| 🕵️ Privacidad | 🏷️ **Metadatos** | Muestra lo que guarda cada PDF (título, autor, programas, fechas, bloque XMP) y lo borra todo o edita solo los campos que cambies, sin reprocesar las páginas. Al guardar se descartan las copias antiguas que quedaban dentro del archivo. Avisa si un PDF/A dejaría de cumplir el estándar. |
-| 🕵️ Privacidad | 📎 **Aplanar** | Fija los formularios rellenados y, si quieres, las anotaciones (notas, resaltados, sellos, trazos) como parte de la página: se ven igual, pero ya no se pueden editar. Los enlaces se conservan. Antes muestra cuántos campos y anotaciones tiene cada PDF. |
+| 🗂️ Organizar | 🔗 [**Unir PDFs**](docs/guia/pdf/unir-pdfs.md) | Fusiona varios documentos en el orden exacto que definas. |
+| 🗂️ Organizar | ✂️ [**Separar PDF**](docs/guia/pdf/separar-pdf.md) | Una página por archivo, bloques de N páginas o rangos personalizados (`1-5, 8, 10-12`), validados contra el total de páginas. |
+| 🗂️ Organizar | 🧩 [**Organizar páginas**](docs/guia/pdf/organizar-paginas.md) | Muestra las páginas en miniaturas para reordenarlas (arrastrando, con flechas o con el teclado), girarlas o quitarlas, **insertar páginas en blanco o de otro PDF**, y guarda todas en el nuevo orden o solo las seleccionadas. Las páginas se copian sin reprocesar, sin perder calidad. |
+| 📐 Maquetar | 🔲 [**Páginas por hoja**](docs/guia/pdf/paginas-por-hoja.md) | Acomoda 2, 4, 6, 9 o 16 páginas en cada hoja (como el original, A4, Carta, Oficio o A3), eligiendo sola la orientación que deja las páginas más grandes; márgenes, orden por filas o columnas y marco opcional. También arma **cuadernillos** para imprimir a doble cara y doblar. Las páginas siguen siendo vectoriales; vista previa hoja por hoja. |
+| 📐 Maquetar | ⛶ [**Márgenes y tamaño**](docs/guia/pdf/margenes-y-tamano.md) | Recorta el blanco alrededor del contenido de cada página, cambia las páginas a A4, Carta, Oficio, A3 o A5 escalando el contenido, o agrega un margen para encuadernar. Conserva enlaces y formularios; vista previa página por página. |
+| 🗂️ Organizar | 🔄 [**Rotar**](docs/guia/comunes/rotar.md) | Gira todas las páginas, solo pares o solo impares, sin recomprimir: el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación). |
+| ✏️ Editar | ✏️ [**Editar PDF**](docs/guia/pdf/editar-pdf.md) | Agrega sobre las páginas **texto** (Helvetica, Times, Courier, las fuentes de tu equipo o de Google Fonts, con tamaño, color, negrita, cursiva y alineación), **correcciones** (tapa con el color del papel y escribe encima; con «borrado real», lo tapado desaparece del archivo), **imágenes**, rectángulos, elipses, líneas, flechas y **resaltado**. El texto agregado sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no se reprocesa. Deshacer, rehacer, copiar a todas las páginas y avance guardado solo. |
+| ✏️ Editar | 📝 [**Rellenar formulario**](docs/guia/pdf/rellenar-formulario.md) | Lista los campos de un PDF con formulario (texto, casillas, opciones y listas) por página, guarda lo escrito y, si quieres, lo aplana para que ya no se pueda editar. |
+| ⚙️ Convertir y optimizar | 🖼️ [**PDF → IMG**](docs/guia/pdf/pdf-a-imagenes.md) | Exporta cada página como PNG o JPG con resolución (DPI), calidad JPG y fondo configurables. |
+| ⚙️ Convertir y optimizar | 🗜️ [**Comprimir**](docs/guia/pdf/comprimir-pdf.md) | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
+| ⚙️ Convertir y optimizar | 📑 [**Estándares**](docs/guia/pdf/estandares-pdf.md) | Convierte a PDF/A-1b, 2b, 3b y 4, PDF/X-1a y X-3, PDF/UA-1 y PDF/E-1. |
+| ⚙️ Convertir y optimizar | ◐ [**Grises / B y N**](docs/guia/pdf/grises-y-blanco-y-negro.md) | Escala de grises que conserva el texto y los vectores, o blanco y negro puro (1 bit) a la resolución elegida, ideal para escaneos ligeros. |
+| ⚙️ Convertir y optimizar | 🔎 [**OCR**](docs/guia/comunes/ocr.md) | Reconoce el texto de PDFs escaneados y genera un PDF que se ve igual pero con texto buscable y seleccionable, un `.txt` o ambos. Idiomas a elegir: español e inglés incluidos y cualquiera de los 123 idiomas y 37 escrituras de Tesseract, que se buscan y descargan desde la app, modelo rápido o preciso, 150–600 DPI, grises o color, compresión que conserva el texto y una prueba con la primera página antes de procesar todo. |
+| ✏️ Anotar | 🔢 [**Foliar**](docs/guia/pdf/foliar.md) | Numeración de páginas, folios consecutivos o con prefijo, sellos de recibido con fecha; tipografía, peso y cursiva a elegir. |
+| ✏️ Anotar | 💧 [**Marca texto**](docs/guia/comunes/marca-de-agua-texto.md) | Marca de agua de texto: tipografía y peso, orientación, color, opacidad, mosaico y posición. |
+| ✏️ Anotar | 🏷️ [**Marca imagen**](docs/guia/comunes/marca-de-agua-imagen.md) | Marca de agua con logo o firma: tamaño, opacidad, ángulo, mosaico y márgenes. |
+| 🔐 Firmar y proteger | ✍️ [**Firmar**](docs/guia/pdf/firmar.md) | Dibuja tu firma a mano (color y grosor) o carga un PNG con transparencia, guárdala con un nombre y colócala con un clic sobre las páginas: se mueve, se gira, se redimensiona manteniendo su proporción y se copia a todas las páginas; la siguiente firma toma el último tamaño y giro. Las firmas se guardan cifradas con una contraseña segura (que puedes cambiar) y solo se ven por su nombre hasta que las colocas; con 5 contraseñas erróneas en 10 minutos se eliminan. El avance del documento se guarda solo. Exporta como PDF completo, por bloques o por rangos, o como imágenes. |
+| 🔐 Firmar y proteger | 🔁 [**Flujo de firma**](docs/guia/pdf/flujo-de-firma.md) | Convierte el PDF a imágenes (PNG o JPG, DPI y fondo a elegir) y lo vuelve a armar en PDF en un solo paso: un solo PDF, uno por página o uno por cada N páginas. Cada PDF lleva el número de su primera página (`pp-001`, `pp-003`…), de modo que una hoja fuera de orden se nota al instante. |
+| 🔐 Firmar y proteger | ⬛ [**Testar**](docs/guia/comunes/testar.md) | Oculta datos con cuadros sobre un visor de páginas (negro puro por defecto, con color a elegir y resoluciones de hasta 600 DPI), con deshacer, zoom y copia de un cuadro a todas las páginas. El avance se guarda solo y se puede retomar. Exporta cada página como imagen (PNG o JPG), suelta o dentro de un PDF, por lo que el contenido tapado no se puede recuperar. |
+| 🔐 Firmar y proteger | 🔒 [**Proteger**](docs/guia/pdf/proteger.md) | Cifra con una contraseña de permisos y, si quieres, otra para abrir; decide si se puede imprimir, copiar, modificar o comentar. |
+| 🔐 Firmar y proteger | 🔓 [**Desbloquear**](docs/guia/pdf/desbloquear.md) | Quita restricciones de propietario o abre PDFs con contraseña conocida. |
+| 📤 Extraer | 🖼️ [**Extraer imágenes**](docs/guia/pdf/extraer-imagenes.md) | Guarda las fotos, logotipos y escaneos incrustados en el PDF, en su resolución original y cada uno una sola vez aunque se repita: las JPEG tal cual están dentro (sin recomprimir) y las demás como PNG, con su transparencia. El panel cuenta las imágenes de cada PDF antes de procesar; las de menos de 50 px se pueden omitir. |
+| 📤 Extraer | 📝 [**Extraer texto**](docs/guia/pdf/extraer-texto.md) | Guarda el texto de un PDF digital o ya pasado por OCR en un `.txt` (UTF-8), con las páginas rotuladas, o en un archivo por página. Avisa si un PDF casi no tiene texto (un escaneo) y sugiere el OCR. |
+| 🕵️ Privacidad | 🏷️ [**Metadatos**](docs/guia/pdf/metadatos-pdf.md) | Muestra lo que guarda cada PDF (título, autor, programas, fechas, bloque XMP) y lo borra todo o edita solo los campos que cambies, sin reprocesar las páginas. Al guardar se descartan las copias antiguas que quedaban dentro del archivo. Avisa si un PDF/A dejaría de cumplir el estándar. |
+| 🕵️ Privacidad | 📎 [**Aplanar**](docs/guia/pdf/aplanar.md) | Fija los formularios rellenados y, si quieres, las anotaciones (notas, resaltados, sellos, trazos) como parte de la página: se ven igual, pero ya no se pueden editar. Los enlaces se conservan. Antes muestra cuántos campos y anotaciones tiene cada PDF. |
 
 ### 🖼️ Herramientas de imágenes
 
@@ -110,26 +113,26 @@ El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Aju
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
-| ⚙️ Convertir y optimizar | 📄 **IMG → PDF** | Convierte PNG y JPG a PDF. «Original» conserva los píxeles sin recomprimir; el resto aplica compresión proporcional. Un PDF por imagen, todas en un solo PDF o por rangos (un PDF cada N imágenes, nombrado con su primera imagen). |
-| ⚙️ Convertir y optimizar | 🔀 **Convertir** | Cambia el formato entre PNG, JPG, WebP, AVIF, JPEG XL, TIFF, BMP, GIF e ICO (con tamaños de icono). Controla calidad, modo sin pérdida, fondo de la transparencia y metadatos. Lee además HEIC, SVG y otros. |
-| ⚙️ Convertir y optimizar | 🗜️ **Comprimir** | Cuatro niveles de compresión (95, 75, 50 y 25), vista previa con peso antes y después, conversión opcional a WebP o JPG, límite de tamaño y limpieza de metadatos. Omite lo que no se puede reducir más. |
-| ⚙️ Convertir y optimizar | 🔎 **OCR** | La misma herramienta para fotos o escaneos en imagen (PNG, JPG, TIFF y más): genera un PDF con texto buscable o un `.txt`. |
-| ✂️ Editar | 📐 **Recortar** | Editor visual: mueve y redimensiona el recuadro con 8 asas, dibuja uno nuevo o escribe X, Y, ancho y alto. Proporciones 1:1, 5:4, 4:3, 3:2 y 16:9 con su versión vertical (4:5, 3:4, 2:3, 9:16) y proporción personalizada. Guarda con la calidad original o comprimida. |
-| ✂️ Editar | 📏 **Redimensionar** | Por píxeles exactos, por porcentaje o limitando el lado mayor; manteniendo la proporción o libre (puede deformar), con opción de no ampliar. |
-| ✂️ Editar | 🔄 **Rotar** | Gira imágenes en lote sin recomprimir: el PNG se gira en píxeles y el JPG solo cambia su orientación, con vista previa. |
-| ✂️ Editar | 🪞 **Voltear** | Espeja de izquierda a derecha o voltea de arriba abajo, en lote. Los JPG no se recomprimen: solo cambia su orientación, como en Rotar. |
-| ✂️ Editar | 🪄 **Quitar fondo** | Vuelve transparente un fondo de color uniforme, desde los bordes o en toda la imagen. Admite varios colores de fondo (gotero o selector con HEX, RGB y HSL), tolerancia, vista previa en vivo con zoom y un pincel para restaurar o borrar a mano. Está pensado para fondos lisos; no recorta siluetas sobre fondos complejos. |
-| 🎚️ Ajustar | 🎚️ **Ajustes de color** | Brillo, contraste y saturación con deslizadores, o tono en escala de grises o sepia; vista previa con selector «Después / Antes». |
-| 🎚️ Ajustar | 🔍 **Nitidez y ruido** | Enfocar, suavizar o reducir el ruido (por ondículas, conserva los bordes) con tres intensidades y comparación con el original. |
-| 🧩 Componer | 🖼️ **Collage** | Junta varias imágenes en una rejilla en el orden de la lista: columnas automáticas o fijas, cada imagen completa o rellenando su celda, separación, fondo (también transparente) y PNG o JPG. Como **hoja de contactos**, lleva el nombre de cada archivo. |
-| 🧩 Componer | 🧱 **Mosaicos** | Corta cada imagen en piezas iguales (carrusel de 3, 2 × 2, 3 × 3 o columnas y filas a elegir), numeradas en orden de lectura; la vista previa muestra las líneas de corte. |
-| 🧩 Componer | 🎞️ **GIF animado** | Convierte una lista ordenada de imágenes en un GIF o WebP animado: duración de cada imagen, repetición, tamaño y fondo; la vista previa reproduce la animación. |
-| 🧩 Componer | 🔲 **Marco y esquinas** | Borde del color que elijas, esquinas redondeadas y sombra suave, en lote, con comparación «Antes / Después». |
-| 🧰 Utilidades | 🔬 **Comparar** | Compara la primera imagen con cada una de las demás y marca en rojo lo que cambió, con el porcentaje de píxeles distintos; sensibilidad exacta, normal (ignora el ruido de volver a guardar un JPG) o tolerante; solo las diferencias o las dos imágenes y las diferencias juntas. Si los tamaños no coinciden, escala la segunda. |
-| 🧰 Utilidades | 🧿 **Juego de iconos** | Desde un logotipo genera en una carpeta los iconos de un sitio web (`favicon.ico`, PNG, Apple, Android, `site.webmanifest` y las etiquetas del `<head>`), de Windows (`.ico` de 16 a 256 px), de las tiendas de apps y las fotos de perfil de redes; ajusta o recorta imágenes no cuadradas, con fondo y margen. Vista previa en círculo y a 48, 32 y 16 px. |
-| ✏️ Anotar y ocultar | 💧 **Marca texto / Marca imagen** | Las mismas marcas de agua, aplicadas a imágenes. |
-| ✏️ Anotar y ocultar | ⬛ **Testar** | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
-| ✏️ Anotar y ocultar | 📍 **Metadatos y GPS** | Muestra lo que guarda cada foto (ubicación, fecha de toma, cámara, número de serie, autor) y la guarda sin todos sus metadatos o solo sin la ubicación. Los JPG y WebP no se recomprimen y conservan su orientación y perfil de color; las fotos HEIC se guardan como JPG. |
+| ⚙️ Convertir y optimizar | 📄 [**IMG → PDF**](docs/guia/imagenes/img-a-pdf.md) | Convierte PNG y JPG a PDF. «Original» conserva los píxeles sin recomprimir; el resto aplica compresión proporcional. Un PDF por imagen, todas en un solo PDF o por rangos (un PDF cada N imágenes, nombrado con su primera imagen). |
+| ⚙️ Convertir y optimizar | 🔀 [**Convertir**](docs/guia/imagenes/convertir.md) | Cambia el formato entre PNG, JPG, WebP, AVIF, JPEG XL, TIFF, BMP, GIF e ICO (con tamaños de icono). Controla calidad, modo sin pérdida, fondo de la transparencia y metadatos. Lee además HEIC, SVG y otros. |
+| ⚙️ Convertir y optimizar | 🗜️ [**Comprimir**](docs/guia/imagenes/comprimir.md) | Cuatro niveles de compresión (95, 75, 50 y 25), vista previa con peso antes y después, conversión opcional a WebP o JPG, límite de tamaño y limpieza de metadatos. Omite lo que no se puede reducir más. |
+| ⚙️ Convertir y optimizar | 🔎 [**OCR**](docs/guia/comunes/ocr.md) | La misma herramienta para fotos o escaneos en imagen (PNG, JPG, TIFF y más): genera un PDF con texto buscable o un `.txt`. |
+| ✂️ Editar | 📐 [**Recortar**](docs/guia/imagenes/recortar.md) | Editor visual: mueve y redimensiona el recuadro con 8 asas, dibuja uno nuevo o escribe X, Y, ancho y alto. Proporciones 1:1, 5:4, 4:3, 3:2 y 16:9 con su versión vertical (4:5, 3:4, 2:3, 9:16) y proporción personalizada. Guarda con la calidad original o comprimida. |
+| ✂️ Editar | 📏 [**Redimensionar**](docs/guia/imagenes/redimensionar.md) | Por píxeles exactos, por porcentaje o limitando el lado mayor; manteniendo la proporción o libre (puede deformar), con opción de no ampliar. |
+| ✂️ Editar | 🔄 [**Rotar**](docs/guia/comunes/rotar.md) | Gira imágenes en lote sin recomprimir: el PNG se gira en píxeles y el JPG solo cambia su orientación, con vista previa. |
+| ✂️ Editar | 🪞 [**Voltear**](docs/guia/imagenes/voltear.md) | Espeja de izquierda a derecha o voltea de arriba abajo, en lote. Los JPG no se recomprimen: solo cambia su orientación, como en Rotar. |
+| ✂️ Editar | 🪄 [**Quitar fondo**](docs/guia/imagenes/quitar-fondo.md) | Vuelve transparente un fondo de color uniforme, desde los bordes o en toda la imagen. Admite varios colores de fondo (gotero o selector con HEX, RGB y HSL), tolerancia, vista previa en vivo con zoom y un pincel para restaurar o borrar a mano. Está pensado para fondos lisos; no recorta siluetas sobre fondos complejos. |
+| 🎚️ Ajustar | 🎚️ [**Ajustes de color**](docs/guia/imagenes/ajustes-de-color.md) | Brillo, contraste y saturación con deslizadores, o tono en escala de grises o sepia; vista previa con selector «Después / Antes». |
+| 🎚️ Ajustar | 🔍 [**Nitidez y ruido**](docs/guia/imagenes/nitidez-y-ruido.md) | Enfocar, suavizar o reducir el ruido (por ondículas, conserva los bordes) con tres intensidades y comparación con el original. |
+| 🧩 Componer | 🖼️ [**Collage**](docs/guia/imagenes/collage.md) | Junta varias imágenes en una rejilla en el orden de la lista: columnas automáticas o fijas, cada imagen completa o rellenando su celda, separación, fondo (también transparente) y PNG o JPG. Como **hoja de contactos**, lleva el nombre de cada archivo. |
+| 🧩 Componer | 🧱 [**Mosaicos**](docs/guia/imagenes/mosaicos.md) | Corta cada imagen en piezas iguales (carrusel de 3, 2 × 2, 3 × 3 o columnas y filas a elegir), numeradas en orden de lectura; la vista previa muestra las líneas de corte. |
+| 🧩 Componer | 🎞️ [**GIF animado**](docs/guia/imagenes/gif-animado.md) | Convierte una lista ordenada de imágenes en un GIF o WebP animado: duración de cada imagen, repetición, tamaño y fondo; la vista previa reproduce la animación. |
+| 🧩 Componer | 🔲 [**Marco y esquinas**](docs/guia/imagenes/marco-y-esquinas.md) | Borde del color que elijas, esquinas redondeadas y sombra suave, en lote, con comparación «Antes / Después». |
+| 🧰 Utilidades | 🔬 [**Comparar**](docs/guia/imagenes/comparar.md) | Compara la primera imagen con cada una de las demás y marca en rojo lo que cambió, con el porcentaje de píxeles distintos; sensibilidad exacta, normal (ignora el ruido de volver a guardar un JPG) o tolerante; solo las diferencias o las dos imágenes y las diferencias juntas. Si los tamaños no coinciden, escala la segunda. |
+| 🧰 Utilidades | 🧿 [**Juego de iconos**](docs/guia/imagenes/juego-de-iconos.md) | Desde un logotipo genera en una carpeta los iconos de un sitio web (`favicon.ico`, PNG, Apple, Android, `site.webmanifest` y las etiquetas del `<head>`), de Windows (`.ico` de 16 a 256 px), de las tiendas de apps y las fotos de perfil de redes; ajusta o recorta imágenes no cuadradas, con fondo y margen. Vista previa en círculo y a 48, 32 y 16 px. |
+| ✏️ Anotar y ocultar | 💧 💧 [**Marca texto**](docs/guia/comunes/marca-de-agua-texto.md) / [**Marca imagen**](docs/guia/comunes/marca-de-agua-imagen.md) | Las mismas marcas de agua, aplicadas a imágenes. |
+| ✏️ Anotar y ocultar | ⬛ [**Testar**](docs/guia/comunes/testar.md) | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
+| ✏️ Anotar y ocultar | 📍 [**Metadatos y GPS**](docs/guia/imagenes/metadatos-y-gps.md) | Muestra lo que guarda cada foto (ubicación, fecha de toma, cámara, número de serie, autor) y la guarda sin todos sus metadatos o solo sin la ubicación. Los JPG y WebP no se recomprimen y conservan su orientación y perfil de color; las fotos HEIC se guardan como JPG. |
 
 ---
 
@@ -353,6 +356,9 @@ ImgPDF Toolbox no usa servidores propios, no recopila datos ni requiere cuenta. 
 ---
 
 ## 📚 Documentación
+
+> [!NOTE]
+> 📖 **Para quien usa la app:** la [guía de usuario](docs/guia/herramientas-pdf.md) explica cada herramienta paso a paso ([PDF](docs/guia/herramientas-pdf.md) · [imágenes](docs/guia/herramientas-imagenes.md)).
 
 La documentación del proyecto está en la carpeta [`docs/`](docs/00_LEEME.md), en español y numerada en orden de lectura:
 
