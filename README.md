@@ -88,7 +88,7 @@ El menú agrupa las herramientas en cuatro temas, de lo más usado a lo menos us
 | 🔄 Convertir | 🗜️ [**Comprimir**](docs/guia/pdf/comprimir-pdf.md) | Reduce el peso con seis perfiles de resolución (72, 150, 200, 300, 400 y 600 DPI: pantalla, digital, estándar, impresión, alta definición y máxima). Nunca amplía las imágenes. |
 | 🔄 Convertir | 🖼️ [**PDF → IMG**](docs/guia/pdf/pdf-a-imagenes.md) | Exporta cada página como PNG o JPG con resolución (DPI), calidad JPG y fondo configurables. |
 | 🔄 Convertir | 🔎 [**OCR**](docs/guia/comunes/ocr.md) | Reconoce el texto de PDFs escaneados y genera un PDF que se ve igual pero con texto buscable y seleccionable, un `.txt` o ambos. Idiomas a elegir: español e inglés incluidos y cualquiera de los 123 idiomas y 37 escrituras de Tesseract, que se buscan y descargan desde la app, modelo rápido o preciso, 150–600 DPI, grises o color, compresión que conserva el texto y una prueba con la primera página antes de procesar todo. |
-| 🔄 Convertir | 📝 [**Extraer texto**](docs/guia/pdf/extraer-texto.md) | Guarda el texto de un PDF digital o ya pasado por OCR en un `.txt` (UTF-8), con las páginas rotuladas, o en un archivo por página. Avisa si un PDF casi no tiene texto (un escaneo) y sugiere el OCR. |
+| 🔄 Convertir | 📝 [**Extraer texto**](docs/guia/pdf/extraer-texto.md) | Guarda el texto de un PDF digital o ya pasado por OCR como `.txt`, **Markdown** o **HTML**, en un archivo o uno por página. En Markdown y HTML reconstruye títulos, párrafos, incisos y artículos y quita los encabezados repetidos: ideal para pasar leyes y normas a Markdown. Avisa si un PDF casi no tiene texto (un escaneo) y sugiere el OCR. |
 | 🔄 Convertir | 🖼️ [**Extraer imágenes**](docs/guia/pdf/extraer-imagenes.md) | Guarda las fotos, logotipos y escaneos incrustados en el PDF, en su resolución original y cada uno una sola vez aunque se repita: las JPEG tal cual están dentro (sin recomprimir) y las demás como PNG, con su transparencia. El panel cuenta las imágenes de cada PDF antes de procesar; las de menos de 50 px se pueden omitir. |
 | 🔄 Convertir | ◐ [**Grises / B y N**](docs/guia/pdf/grises-y-blanco-y-negro.md) | Escala de grises que conserva el texto y los vectores, o blanco y negro puro (1 bit) a la resolución elegida, ideal para escaneos ligeros. |
 | 🔄 Convertir | 📑 [**Estándares**](docs/guia/pdf/estandares-pdf.md) | Convierte a PDF/A-1b, 2b, 3b y 4, PDF/X-1a y X-3, PDF/UA-1 y PDF/E-1. |
@@ -306,7 +306,7 @@ ImgPDF-Toolbox/
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.2)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.3)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -314,7 +314,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.2 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.3 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -337,7 +337,8 @@ flowchart LR
 | 3.7.1 | 🔤 Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, exportación por rangos y contraseña segura | ✅ Publicada |
 | 3.8.0 | 🔔 Actualizar avisa si hay una versión nueva de la app; Testar pasa a Privacidad en PDF e imágenes; comprobación de dependencias antes de empaquetar | ✅ Publicada |
 | 3.8.1 | 🧭 Menú en cuatro temas por categoría, de lo más usado a lo menos usado, y giro de la firma arrastrando una bolita | ✅ Publicada |
-| **3.8.2** | 🎯 Menú personalizado: las herramientas que más usas pasan a la izquierda de su tema | ✅ Publicada |
+| 3.8.2 | 🎯 Menú personalizado: las herramientas que más usas pasan a la izquierda de su tema | ✅ Publicada |
+| **3.8.3** | 📝 Extraer texto como Markdown o HTML; el recuadro de la firma gira con ella | ✅ Publicada |
 | 3.9.0 | ✏️ Editar PDF más completo: formas, flechas, resaltado y corrector configurables | 🔜 |
 | 3.10.0 | 📋 Crear formularios propios | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |

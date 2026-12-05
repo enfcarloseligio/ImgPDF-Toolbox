@@ -22,7 +22,7 @@ Guarda una o varias firmas en una **bóveda cifrada** con contraseña y colócal
 1. Abre un PDF.
 2. La primera vez, crea tu firma: dibújala a mano (color y grosor) o carga un **PNG con fondo transparente**, ponle un nombre y define la **contraseña** de la bóveda.
 3. Elige la firma por su nombre y haz **clic sobre la página** para colocarla.
-4. Muévela, cámbiale el tamaño desde las esquinas (conserva su proporción) o **gírala arrastrando en círculo la bolita** que aparece encima de la firma seleccionada. Puedes copiarla a todas las páginas.
+4. Muévela, cámbiale el tamaño desde las esquinas (conserva su proporción) o **gírala arrastrando en círculo la bolita** que aparece encima de la firma seleccionada; el recuadro gira con ella, así ves su orientación. Puedes copiarla a todas las páginas.
 5. Elige cómo guardar (PDF completo, por bloques o por rangos, o imágenes) y pulsa **Exportar firmado**.
 
 ## ⚙️ Opciones

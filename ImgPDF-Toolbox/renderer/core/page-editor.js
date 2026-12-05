@@ -109,12 +109,13 @@ function createPageEditor(stage, {
       const handles = stamps || b.keepAspect ? PAGE_CORNERS : PAGE_HANDLES;
       // Sin imagen (las firmas están bloqueadas) la firma colocada se ve como un marcador
       const src = stamps ? resolveSrc(b.sig) : '';
-      const turn = b.rot ? ` style="transform:rotate(${b.rot}deg)"` : '';
+      // Una firma girada gira con su recuadro, esquinas y tirador: así se ve hacia dónde quedó
+      const turn = stamps && b.rot ? `;transform:rotate(${b.rot}deg)` : '';
       const content = items ? renderContent(b, pageSize)
-        : !stamps ? '' : src ? `<img src="${src}" alt="" draggable="false"${turn}>` : '<span class="ptool-locked">Firma bloqueada</span>';
+        : !stamps ? '' : src ? `<img src="${src}" alt="" draggable="false">` : '<span class="ptool-locked">Firma bloqueada</span>';
       const kind = stamps ? ' is-stamp' : items ? ` is-item is-${b.type}` : '';
       return `<div class="ptool-item${kind}${selected ? ' is-selected' : ''}" data-id="${b.id}"
-        style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%">
+        style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%${turn}">
         ${content}
         ${selected ? handles.map(h => `<span class="ptool-handle ptool-h-${h}" data-handle="${h}"></span>`).join('') : ''}
         ${selected && stamps && src ? '<span class="ptool-rotate" data-rotate title="Arrastra en círculo para girar la firma (con Mayús, de 15° en 15°)"></span>' : ''}
@@ -155,16 +156,38 @@ function createPageEditor(stage, {
     if (e.shiftKey) rot = Math.round(rot / 15) * 15;
     else if (Math.abs(rot - Math.round(rot / 90) * 90) < 4) rot = Math.round(rot / 90) * 90;
     b.rot = Math.round(((((rot + 180) % 360) + 360) % 360 - 180) * 10) / 10;
-    const im = layer.querySelector(`[data-id="${b.id}"] > img`);
-    if (im) im.style.transform = b.rot ? `rotate(${b.rot}deg)` : '';
+    const el = layer.querySelector(`[data-id="${b.id}"]`);
+    if (el) el.style.transform = b.rot ? `rotate(${b.rot}deg)` : '';
+  }
+
+  // Firma girada: lleva el puntero al marco de la firma sin girar (alrededor del centro inicial),
+  // para que las esquinas giradas sigan funcionando como esquinas.
+  function unrotatePoint(p, s, rot) {
+    const W = img.clientWidth, H = img.clientHeight, a = -rot * Math.PI / 180;
+    const cx = (s.x + s.w / 2) * W, cy = (s.y + s.h / 2) * H;
+    const dx = p.x * W - cx, dy = p.y * H - cy;
+    return { x: (cx + dx * Math.cos(a) - dy * Math.sin(a)) / W, y: (cy + dx * Math.sin(a) + dy * Math.cos(a)) / H };
+  }
+
+  // Tras redimensionar una firma girada, la desplaza para que la esquina opuesta se quede donde
+  // estaba en pantalla (al cambiar el tamaño cambia el centro de giro).
+  function keepRotatedAnchor(b, s, rot) {
+    const W = img.clientWidth, H = img.clientHeight, a = rot * Math.PI / 180;
+    const dcx = ((s.x + s.w / 2) - (b.x + b.w / 2)) * W, dcy = ((s.y + s.h / 2) - (b.y + b.h / 2)) * H;
+    // d = (I − R)·(centro inicial − centro nuevo)
+    const dx = dcx - (dcx * Math.cos(a) - dcy * Math.sin(a));
+    const dy = dcy - (dcx * Math.sin(a) + dcy * Math.cos(a));
+    b.x += dx / W; b.y += dy / H;
   }
 
   function applyDrag(e) {
     if (drag.mode === 'rotate') { applyRotate(e); return; }
-    const p = pointInPage(e);
+    let p = pointInPage(e);
     const b = find(drag.id);
     if (!b) return;
     const s = drag.start;
+    const turned = stamps && b.rot && drag.mode !== 'move' && drag.mode !== 'draw';
+    if (turned) p = unrotatePoint(p, s, b.rot);
 
     if (drag.mode === 'draw') {
       b.x = Math.min(drag.ax, p.x); b.y = Math.min(drag.ay, p.y);
@@ -176,6 +199,7 @@ function createPageEditor(stage, {
       b.y = clamp(s.y + (p.y - drag.ay), 0, 1 - s.h);
     } else if (stamps || b.keepAspect) {
       resizeStamp(b, s, drag.mode, p);
+      if (turned) keepRotatedAnchor(b, s, b.rot);
     } else {
       // Redimensionado libre: cada borde sigue al puntero sin cruzar el borde opuesto
       let l = s.x, r = s.x + s.w, t = s.y, bt = s.y + s.h;

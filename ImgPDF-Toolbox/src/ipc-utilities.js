@@ -2,10 +2,10 @@
 // Archivo:     src/ipc-utilities.js
 // Descripción: Handlers IPC de extracción y utilidades: extraer las imágenes incrustadas en
 //              un PDF (sin reprocesar las JPEG), extraer su texto con el dispositivo txtwrite
-//              de Ghostscript, comparar imágenes marcando las diferencias y generar un juego
-//              de iconos, más la vista previa de las dos últimas. Los argumentos de
-//              ImageMagick están en src/image-utilities.js y la lectura del PDF en
-//              src/pdf-images.js.
+//              de Ghostscript (como .txt, Markdown o HTML), comparar imágenes marcando las
+//              diferencias y generar un juego de iconos, más la vista previa de las dos últimas.
+//              Los argumentos de ImageMagick están en src/image-utilities.js, la lectura del PDF
+//              en src/pdf-images.js y la estructura del texto en src/text-structure.js.
 // ═════════════════════════════════════════════════════════════════════════════
 
 const { ipcMain, app } = require('electron');
@@ -14,6 +14,7 @@ const fs   = require('fs');
 const { runSpawn, magickBin, findGhostscript, resetCancelled, getIsCancelled, getUniqueFilePath } = require('./process-runner');
 const { countUnits, UNREADABLE_PDF, createProgress, runGsWithProgress } = require('./progress');
 const { listPdfImages, imageContent } = require('./pdf-images');
+const { textoEstructurado, repetidosDe } = require('./text-structure');
 const {
   compareOptions, compareInputArgs, differenceMaskArgs, maskPercentArgs, highlightArgs, sideBySideArgs,
   iconOptions, masterArgs, resizeArgs, icoArgs, iconFiles, webManifest, headSnippet, iconPreviewParts,
@@ -165,8 +166,12 @@ ipcMain.handle('extract-pdf-images', async (event, { files, mode = 'original', s
 
 // ── Texto de un PDF ──────────────────────────────────────────────────────────
 
-ipcMain.handle('extract-pdf-text', async (event, { files, mode = 'single', pageHeaders = true, outputDir }) => {
+// format: 'txt' (texto tal cual, con BOM para el Bloc de notas), 'md' (Markdown) o 'html'. En
+// Markdown y HTML se reconstruyen títulos, párrafos e incisos y se quitan encabezados y pies
+// repetidos (src/text-structure.js).
+ipcMain.handle('extract-pdf-text', async (event, { files, mode = 'single', pageHeaders = true, format = 'txt', outputDir }) => {
   resetCancelled();
+  const ext = ['md', 'html'].includes(format) ? format : 'txt';
   const gs = findGhostscript();
   const results  = [];
   const units    = await countUnits(gs, files);
@@ -187,7 +192,7 @@ ipcMain.handle('extract-pdf-text', async (event, { files, mode = 'single', pageH
       ], {
         onPage: page => progress.tick({
           currentFile: fi + 1, currentFileName: path.basename(file),
-          currentPage: page, currentFilePages: units[fi].pages, currentOut: `${baseOf(file)}.txt`,
+          currentPage: page, currentFilePages: units[fi].pages, currentOut: `${baseOf(file)}.${ext}`,
         }),
       });
       const pages = fs.readdirSync(tmp).filter(f => /^p\d{4}\.txt$/.test(f)).sort()
@@ -195,7 +200,19 @@ ipcMain.handle('extract-pdf-text', async (event, { files, mode = 'single', pageH
       const chars = pages.reduce((n, t) => n + t.replace(/\s/g, '').length, 0);
 
       let out;
-      if (mode === 'pages') {
+      const titulo = baseOf(file);
+      if (ext !== 'txt') {
+        // Markdown o HTML: UTF-8 sin BOM (los editores y los navegadores lo leen sin problema)
+        if (mode === 'pages') {
+          out = freeDir(outputDir, `${titulo}-texto`);
+          const repetidos = repetidosDe(pages);
+          pages.forEach((text, i) => fs.writeFileSync(path.join(out, `pagina-${pad(i + 1, 3)}.${ext}`),
+            textoEstructurado([text], ext, `${titulo} · página ${i + 1}`, { repetidos }), 'utf8'));
+        } else {
+          out = getUniqueFilePath(path.join(outputDir, `${titulo}.${ext}`));
+          fs.writeFileSync(out, textoEstructurado(pages, ext, titulo, { marcarPaginas: pageHeaders }), 'utf8');
+        }
+      } else if (mode === 'pages') {
         out = freeDir(outputDir, `${baseOf(file)}-texto`);
         pages.forEach((text, i) => fs.writeFileSync(path.join(out, `pagina-${pad(i + 1, 3)}.txt`), Buffer.concat([BOM, Buffer.from(`${text}\n`, 'utf8')])));
       } else {
