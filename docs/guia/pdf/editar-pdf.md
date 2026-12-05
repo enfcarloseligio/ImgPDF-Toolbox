@@ -28,15 +28,16 @@ Abre el PDF en un visor y te deja poner encima texto, correcciones, imágenes, r
 1. Abre un PDF. Se muestra en el visor.
 2. Elige una herramienta en la barra de arriba de la página: **Texto**, **Corrector**, **Resaltar**, **Rectángulo**, **Elipse**, **Línea**, **Flecha** o **Imagen**.
 3. Haz clic o arrastra sobre la página para colocar el elemento.
-4. Con **Seleccionar** eliges un elemento para moverlo; sus opciones (color, grosor, relleno, texto) aparecen en **Propiedades**, justo debajo de las herramientas. Doble clic sobre un texto para editarlo.
-5. Al terminar, pulsa **Guardar PDF**.
+4. Con **Seleccionar** eliges un elemento para moverlo; sus opciones (color, grosor, relleno, estilo) aparecen en la barra de **Propiedades**, justo debajo de las herramientas.
+5. El texto se escribe **directo en su recuadro**: al crearlo ya puedes escribir; después, doble clic (o `Enter`) para volver a editarlo y `Esc` o un clic fuera para terminar.
+6. Al terminar, pulsa **Guardar PDF**.
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Texto** | Fuente estándar (Sans/Helvetica, Serif/Times o Monoespaciada/Courier), una fuente instalada en tu equipo o una de Google Fonts; tamaño en puntos, color, negrita, cursiva y alineación. |
-| **Corrector** | Tapa para escribir encima: blanco, negro puro, oscuro (#202020), el color de la página («Tomar el color de la página») o el que elijas. Con **«Borrar de verdad lo que tapa»**, lo tapado desaparece del archivo. |
+| **Texto** | Fuente estándar (Sans/Helvetica, Serif/Times o Monoespaciada/Courier), una fuente instalada en tu equipo o una de Google Fonts; tamaño en puntos y color; botones **N** (negrita) y *C* (cursiva) y alineación a la izquierda, al centro, a la derecha o **justificada**. |
+| **Corrector** | Es un **corrector, no un testado**: tapa con blanco, negro puro, oscuro (#202020), crema, el color de la página («Tomar el color») o el que elijas, y encima puedes poner un **Texto**. Lo de abajo **sigue en el archivo** y el recuadro se puede quitar después. Con **«Borrar de verdad lo que tapa»**, lo tapado desaparece del archivo. |
 | **Resaltar** | Marca un fragmento como con marcatextos: amarillo, verde, rosa, azul u otro color, con la opacidad que elijas. |
 | **Rectángulo y Elipse** | Color de la línea, grosor (pt), relleno y opacidad; elegir un color de relleno lo activa. |
 | **Línea y Flecha** | Color, grosor y opacidad. Se trazan del inicio a la punta y, ya colocadas, se giran o se alargan **arrastrando cualquiera de sus dos extremos** (la flecha puede apuntar a cualquier lado). |

@@ -44,12 +44,19 @@ const EDIT_FONTS = {
 
 // Colores de un clic de cada campo (el selector libre sigue disponible)
 const EDIT_SWATCHES = {
-  text:      [['#000000', 'Negro'], ['#1E3A8A', 'Azul tinta'], ['#DC2626', 'Rojo'], ['#374151', 'Gris oscuro']],
-  stroke:    [['#DC2626', 'Rojo'], ['#000000', 'Negro'], ['#2563EB', 'Azul'], ['#16A34A', 'Verde']],
-  shapeFill: [['#FEE2E2', 'Rojo claro'], ['#FEF9C3', 'Amarillo claro'], ['#DBEAFE', 'Azul claro'], ['#FFFFFF', 'Blanco']],
-  highlight: [['#FDE047', 'Amarillo'], ['#86EFAC', 'Verde'], ['#F9A8D4', 'Rosa'], ['#93C5FD', 'Azul']],
-  whiteout:  [['#FFFFFF', 'Blanco'], ['#000000', 'Negro puro'], ['#202020', 'Oscuro (#202020)']],
+  text:      [['#000000', 'Negro'], ['#1E3A8A', 'Azul tinta'], ['#DC2626', 'Rojo'], ['#16A34A', 'Verde'], ['#475569', 'Gris oscuro']],
+  stroke:    [['#DC2626', 'Rojo'], ['#2563EB', 'Azul'], ['#000000', 'Negro'], ['#16A34A', 'Verde'], ['#EA580C', 'Naranja']],
+  shapeFill: [['#FEF9C3', 'Amarillo claro'], ['#FEE2E2', 'Rojo claro'], ['#DBEAFE', 'Azul claro'], ['#DCFCE7', 'Verde claro'], ['#FFFFFF', 'Blanco']],
+  highlight: [['#FDE047', 'Amarillo'], ['#86EFAC', 'Verde'], ['#93C5FD', 'Azul'], ['#F9A8D4', 'Rosa'], ['#D8B4FE', 'Morado']],
+  whiteout:  [['#FFFFFF', 'Blanco'], ['#000000', 'Negro puro'], ['#202020', 'Oscuro'], ['#F5F5F4', 'Papel crema']],
 };
+
+const EDIT_ALIGNS = [
+  { value: 'left',    icon: 'align-left',    label: 'Alinear a la izquierda' },
+  { value: 'center',  icon: 'align-center',  label: 'Centrar' },
+  { value: 'right',   icon: 'align-right',   label: 'Alinear a la derecha' },
+  { value: 'justify', icon: 'align-justify', label: 'Justificar' },
+];
 
 const EDIT_TEXT_PADDING = 2;   // margen interior del texto, en puntos (igual que src/pdf-editor.js)
 const EDIT_GF_WEIGHTS = [300, 400, 500, 600, 700, 800];
@@ -95,33 +102,37 @@ async function renderEditPdf(ctx = {}) {
     vectorExport: true, workDpi: 150,
 
     // ── Textos ─────────────────────────────────────────────────────────────────
-    description: () => 'Agrega texto, correcciones, imágenes, formas y resaltados sobre las páginas de un PDF. El texto que agregues sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no cambia. Tu avance se guarda solo.',
+    description: () => 'Agrega texto, correcciones, imágenes, formas y resaltados sobre las páginas de un PDF. El texto que agregues sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no cambia. El corrector tapa, pero lo de abajo sigue en el archivo: para ocultar datos de forma definitiva usa Testar. Tu avance se guarda solo.',
     itemNoun: 'elemento(s)',
     runLabel: 'Guardar PDF', doneTitle: 'PDF editado',
-    infoIdle: 'Abre un PDF, elige una herramienta y arrastra sobre la página (Texto y Corrector también con un clic).',
+    infoIdle: 'Abre un PDF, elige una herramienta y arrastra sobre la página (Texto y Corrector también con un clic; doble clic en un texto para editarlo).',
     removeLabel: 'Quitar', removeTitle: 'Quita el elemento seleccionado',
     editorMode: 'items', editorEmptyText: 'Selecciona un PDF para empezar a editar',
 
-    // ── Barra de herramientas y panel de propiedades ───────────────────────────
-    // Las propiedades van debajo de las herramientas, junto a la página donde se trabaja
+    // ── Barra de herramientas y barra contextual de propiedades ────────────────
+    // La barra de propiedades se muestra solo cuando hay una herramienta activa o un elemento
+    // seleccionado, en una fila compacta justo encima de la página.
     previewTopHtml: `<div class="pe-tools" role="toolbar" aria-label="Herramientas de edición">
       ${EDIT_TOOLS.map(t => `<button type="button" class="pe-tool" data-tool="${t.id}" aria-pressed="${t.id === 'select'}" title="${t.label}">${icon(t.icon, 18)}<span>${t.label}</span></button>`).join('')}
     </div>
-    <section class="pe-props-bar" id="pe-props-group" aria-labelledby="pe-props-title">
-      <div class="pe-props-title" id="pe-props-title">Propiedades</div>
-      <div id="pe-props"></div>
+    <section class="pe-props-bar" id="pe-props-group" aria-label="Propiedades" hidden>
+      <div class="pe-props" id="pe-props"></div>
     </section>`,
 
     setup(c) {
       ctrl = c;
       bindToolbar();
       loadEditFontLists().then(() => refreshPanel(true));
-      // El panel sigue a la selección: cada cambio de estado del editor actualiza los controles
-      // del visor (syncUi) y, si cambió el elemento seleccionado, el panel de propiedades
+      // La barra sigue a la selección: cada cambio de estado del editor actualiza los controles
+      // del visor (syncUi) y, si cambió el elemento seleccionado, las propiedades visibles.
       return {
         getTool, renderContent,
         onState: () => { ctrl.syncUi(); refreshPanel(); },
-        onEditText: () => document.getElementById('pe-text')?.focus(),
+        onEditText: it => {
+          if (it && (it.type === 'text' || (it.type === 'whiteout' && it.text))) {
+            ctrl.editor.startTextEdit(it.id);
+          }
+        },
       };
     },
 
@@ -143,6 +154,7 @@ async function renderEditPdf(ctx = {}) {
   }
 
   function setTool(id) {
+    ctrl?.editor?.finishTextEdit();
     tool = id;
     document.querySelectorAll('.pe-tool').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === id)));
     document.getElementById('pedit-stage')?.classList.toggle('pe-drawing', id !== 'select');
@@ -195,7 +207,7 @@ async function renderEditPdf(ctx = {}) {
     return pageSize.height / (pg.height * 72 / session.dpi);
   }
 
-  function renderContent(it, pageSize) {
+  function renderContent(it, pageSize, { editing = false } = {}) {
     const k = pxPerPoint(pageSize);
     const W = it.w * pageSize.width, H = it.h * pageSize.height;
     // Con un archivo de fuente, el peso y la cursiva los da el propio archivo
@@ -206,9 +218,13 @@ async function renderEditPdf(ctx = {}) {
       (fileFont ? ';font-variant-ligatures:none' : '');   // sin ligaduras, igual que src/pdf-editor.js
     switch (it.type) {
       case 'text':
-        return `<div class="pe-content pe-text" style="${textStyle()}">${escapeHtml(it.text)}</div>`;
+        return editing
+          ? `<textarea class="pe-content pe-text pe-text-editor" style="${textStyle()}" spellcheck="false" aria-label="Texto del recuadro">${escapeHtml(it.text)}</textarea>`
+          : `<div class="pe-content pe-text" style="${textStyle()}">${escapeHtml(it.text)}</div>`;
       case 'whiteout':
-        return `<div class="pe-content pe-text" style="background:${it.fill};${textStyle()}">${escapeHtml(it.text)}</div>`;
+        return editing
+          ? `<textarea class="pe-content pe-text pe-text-editor" style="background:${it.fill};${textStyle()}" spellcheck="false" aria-label="Texto del recuadro">${escapeHtml(it.text)}</textarea>`
+          : `<div class="pe-content pe-text" style="background:${it.fill};${textStyle()}">${escapeHtml(it.text)}</div>`;
       case 'highlight':
         return `<div class="pe-content pe-highlight" style="background:${it.fill};opacity:${it.opacity}"></div>`;
       case 'image': {
@@ -248,50 +264,54 @@ async function renderEditPdf(ctx = {}) {
   // Edita el elemento seleccionado o, si no hay ninguno, los valores con los que la herramienta
   // activa creará los siguientes (se recuerdan entre sesiones).
 
-  // Campo de color: muestras de un clic, selector libre y código hexadecimal
+  // Campo de color compacto: muestras circulares de un clic, selector libre y hexadecimal
   function colorField(id, value, label, presets = []) {
     const swatches = presets.map(([hexValue, name]) =>
-      `<button type="button" class="pe-swatch${hexValue.toLowerCase() === String(value).toLowerCase() ? ' is-current' : ''}" data-for="${id}" data-color="${hexValue}" title="${name}" aria-label="${name}" style="background:${hexValue}"></button>`).join('');
-    return `<div class="pe-field"><span>${label}</span>
-    <span class="pe-color">${swatches}<input type="color" id="${id}" value="${value}" title="Otro color" aria-label="${label}: otro color"><input type="text" class="num-input pe-hex" data-for="${id}" value="${value}" maxlength="7" spellcheck="false" aria-label="${label} en hexadecimal"></span></div>`;
+      `<button type="button" class="pe-swatch${hexValue.toLowerCase() === String(value).toLowerCase() ? ' is-current' : ''}" data-for="${id}" data-color="${hexValue}" title="${name}" aria-label="${label ? `${label}: ` : ''}${name}" style="background:${hexValue}"></button>`).join('');
+    return `<div class="pe-group">${label ? `<span class="pe-label">${label}</span>` : ''}
+      <span class="pe-color">${swatches}<input type="color" id="${id}" value="${value}" title="Otro color" aria-label="${label || 'Color'}: otro color"><input type="text" class="num-input pe-hex" data-for="${id}" value="${value}" maxlength="7" spellcheck="false" aria-label="${label || 'Color'} en hexadecimal"></span></div>`;
   }
 
-  function propsHtml(type, v) {
+  function propsHtml(type, v, isItem) {
     const parts = [];
-    if (type === 'text' || type === 'whiteout') {
-      parts.push(`<label class="pe-field pe-wide"><span>Texto</span><textarea class="text-input" id="pe-text" rows="3" placeholder="${type === 'whiteout' ? 'Texto que va encima (opcional)' : 'Escribe aquí'}">${escapeHtml(v.text)}</textarea></label>`);
-      parts.push(`<label class="pe-field pe-wide"><span>Fuente</span><select class="text-input" id="pe-font">${fontOptionsHtml(v)}</select></label>`);
-      parts.push(`<div class="pe-field pe-wide pe-gf" id="pe-gf" hidden><span>Google Fonts</span><span class="pe-inline">
+    const name = EDIT_TOOLS.find(t => t.id === type)?.label || '';
+    parts.push(`<span class="pe-badge" title="${isItem ? 'Elemento seleccionado' : 'Valores para los nuevos elementos'}">${name}${isItem ? '' : ' · nuevo'}</span>`);
+
+    if (type === 'text') {
+      const fileFont = v.font === 'file';
+      const styleTip = fileFont ? 'Lo define el archivo de la fuente' : '';
+      parts.push(`<div class="pe-group"><select class="text-input pe-font-select" id="pe-font" aria-label="Fuente" title="Fuente">${fontOptionsHtml(v)}</select></div>`);
+      parts.push(`<div class="pe-group"><input type="number" class="num-input pe-size-input" id="pe-size" min="4" max="144" step="0.5" value="${v.size}" aria-label="Tamaño en puntos" title="Tamaño (pt)"><span class="pe-unit">pt</span></div>`);
+      parts.push(`<div class="pe-btn-group" role="group" aria-label="Estilo">
+        <button type="button" class="pe-icon-btn pe-style-bold" id="pe-bold" aria-pressed="${!fileFont && v.bold}" aria-label="Negrita" title="${styleTip || 'Negrita'}"${fileFont ? ' disabled' : ''}>N</button>
+        <button type="button" class="pe-icon-btn pe-style-italic" id="pe-italic" aria-pressed="${!fileFont && v.italic}" aria-label="Cursiva" title="${styleTip || 'Cursiva'}"${fileFont ? ' disabled' : ''}>C</button>
+      </div>`);
+      parts.push(`<div class="pe-btn-group" id="pe-align" role="group" aria-label="Alineación">
+        ${EDIT_ALIGNS.map(a => `<button type="button" class="pe-icon-btn" data-align="${a.value}" aria-pressed="${v.align === a.value}" aria-label="${a.label}" title="${a.label}">${icon(a.icon, 16)}</button>`).join('')}
+      </div>`);
+      parts.push(colorField('pe-color', v.color, 'Color', EDIT_SWATCHES.text));
+      parts.push(`<div class="pe-group pe-gf" id="pe-gf" hidden><span class="pe-label">Google Fonts</span>
         <input type="text" class="text-input" id="pe-gf-family" list="pe-gf-list" placeholder="Familia, p. ej. Roboto" autocomplete="off">
         <datalist id="pe-gf-list">${editFontFiles.catalog.slice(0, 2000).map(f => `<option value="${escapeAttr(f)}">`).join('')}</datalist>
         <select class="text-input pe-gf-weight" id="pe-gf-weight" aria-label="Peso">${EDIT_GF_WEIGHTS.map(w => `<option value="${w}"${w === 400 ? ' selected' : ''}>${w}</option>`).join('')}</select>
-        <button type="button" class="btn-secondary btn-sm" id="pe-gf-load">Descargar</button></span></div>`);
-      parts.push(`<label class="pe-field"><span>Tamaño (pt)</span><input type="number" class="num-input" id="pe-size" min="4" max="144" step="0.5" value="${v.size}"></label>`);
-      parts.push(colorField('pe-color', v.color, 'Color del texto', EDIT_SWATCHES.text));
-      parts.push(v.font === 'file'
-        ? `<div class="pe-field"><span>Estilo</span><span class="option-hint">Lo da el archivo de la fuente (elige otra variante para negrita o cursiva).</span></div>`
-        : `<div class="pe-field"><span>Estilo</span><span class="pe-inline">
-        <label class="check-row"><input type="checkbox" id="pe-bold" ${v.bold ? 'checked' : ''}> Negrita</label>
-        <label class="check-row"><input type="checkbox" id="pe-italic" ${v.italic ? 'checked' : ''}> Cursiva</label></span></div>`);
-      parts.push(`<div class="pe-field"><span>Alineación</span><div class="option-row" id="pe-align"></div></div>`);
+        <button type="button" class="btn-secondary btn-sm" id="pe-gf-load">Descargar</button></div>`);
     }
     if (type === 'whiteout') {
-      parts.push(colorField('pe-fill', v.fill, 'Color del fondo', EDIT_SWATCHES.whiteout));
-      parts.push(`<div class="pe-field pe-wide"><button type="button" class="btn-secondary btn-sm" id="pe-sample">${iconLabel('droplet', 'Tomar el color de la página', 14)}</button></div>`);
-      parts.push(`<label class="check-row pe-wide"><input type="checkbox" id="pe-erase" ${v.erase ? 'checked' : ''}> Borrar de verdad lo que tapa (esa página se guardará como imagen y su texto ya no se podrá seleccionar)</label>`);
+      parts.push(colorField('pe-fill', v.fill, 'Fondo', EDIT_SWATCHES.whiteout));
+      parts.push(`<button type="button" class="btn-secondary btn-sm pe-sample-btn" id="pe-sample" title="Toma el color del papel alrededor del recuadro seleccionado"${isItem ? '' : ' disabled'}>${iconLabel('droplet', 'Tomar color', 14)}</button>`);
+      parts.push(`<label class="check-row pe-check" title="Sin esta opción, lo tapado sigue en el archivo (se puede copiar o buscar). Con ella, esta página se guarda como imagen y lo tapado desaparece"><input type="checkbox" id="pe-erase" ${v.erase ? 'checked' : ''}> Borrar de verdad lo que tapa</label>`);
     }
     if (type === 'highlight') parts.push(colorField('pe-fill', v.fill, 'Color', EDIT_SWATCHES.highlight));
     if (['rect', 'ellipse', 'line', 'arrow'].includes(type)) {
-      parts.push(colorField('pe-stroke', v.stroke, 'Color de la línea', EDIT_SWATCHES.stroke));
-      parts.push(`<label class="pe-field"><span>Grosor (pt)</span><input type="number" class="num-input" id="pe-strokew" min="${type === 'line' || type === 'arrow' ? 0.5 : 0}" max="20" step="0.5" value="${v.strokeWidth}"></label>`);
+      parts.push(colorField('pe-stroke', v.stroke, 'Línea', EDIT_SWATCHES.stroke));
+      parts.push(`<div class="pe-group"><span class="pe-label">Grosor</span><input type="number" class="num-input pe-size-input" id="pe-strokew" min="${type === 'line' || type === 'arrow' ? 0.5 : 0}" max="20" step="0.5" value="${v.strokeWidth}" aria-label="Grosor en puntos"><span class="pe-unit">pt</span></div>`);
     }
     if (type === 'rect' || type === 'ellipse') {
-      parts.push(`<label class="check-row"><input type="checkbox" id="pe-hasfill" ${v.fill !== 'none' ? 'checked' : ''}> Relleno</label>`);
-      parts.push(colorField('pe-fill', v.fill !== 'none' ? v.fill : '#fee2e2', 'Color del relleno', EDIT_SWATCHES.shapeFill));
+      parts.push(`<div class="pe-group"><label class="check-row pe-check"><input type="checkbox" id="pe-hasfill" ${v.fill !== 'none' ? 'checked' : ''}> Relleno</label>${colorField('pe-fill', v.fill !== 'none' ? v.fill : '#fee2e2', '', EDIT_SWATCHES.shapeFill)}</div>`);
     }
     if (['image', 'highlight', 'rect', 'ellipse', 'line', 'arrow'].includes(type)) {
       const min = type === 'highlight' ? 0.1 : 0.05, max = type === 'highlight' ? 0.8 : 1;
-      parts.push(`<label class="pe-field pe-wide"><span>Opacidad</span><span class="pe-inline"><input type="range" id="pe-opacity" min="${min}" max="${max}" step="0.05" value="${v.opacity}"><output id="pe-opacity-out">${Math.round(v.opacity * 100)} %</output></span></label>`);
+      parts.push(`<div class="pe-group pe-opacity-group"><span class="pe-label">Opacidad</span><input type="range" id="pe-opacity" min="${min}" max="${max}" step="0.05" value="${v.opacity}" aria-label="Opacidad"><output class="pe-unit" id="pe-opacity-out">${Math.round(v.opacity * 100)} %</output></div>`);
     }
     return parts.join('');
   }
@@ -320,23 +340,22 @@ async function renderEditPdf(ctx = {}) {
   }
 
   function refreshPanel(force = false) {
+    const bar = document.getElementById('pe-props-group');
     const box = document.getElementById('pe-props');
-    if (!box || !ctrl) return;
+    if (!bar || !box || !ctrl) return;
     const sel = ctrl.editor?.getSelected();
     const key = sel ? `item-${sel.id}` : `tool-${tool}`;
     if (!force && key === panelFor) return;
     panelFor = key;
     const type = sel ? sel.type : tool;
-    const title = document.getElementById('pe-props-title');
-    if (!EDIT_DEFAULTS[type] || type === 'image' && !sel) {
-      title.textContent = 'Propiedades';
-      box.innerHTML = `<p class="option-hint">Elige una herramienta arriba de la página o selecciona un elemento para cambiar su color, tamaño o texto. Doble clic sobre un texto para editarlo aquí.</p>`;
+    if (!EDIT_DEFAULTS[type] || (type === 'image' && !sel)) {
+      bar.hidden = true;
+      box.innerHTML = '';
       return;
     }
     const v = sel || defaults[type];
-    const name = EDIT_TOOLS.find(t => t.id === type)?.label || '';
-    title.textContent = sel ? `Elemento seleccionado: ${name}` : `${name}: valores para los nuevos`;
-    box.innerHTML = `<div class="pe-props">${propsHtml(type, v)}</div>`;
+    bar.hidden = false;
+    box.innerHTML = propsHtml(type, v, !!sel);
     bindPanel(type, v, !!sel);
   }
 
@@ -352,9 +371,6 @@ async function renderEditPdf(ctx = {}) {
     };
     const on = (id, ev, fn) => $(id)?.addEventListener(ev, fn);
 
-    // Texto: edición continua en un solo paso de deshacer
-    on('pe-text', 'focus', () => { if (isItem) ctrl.editor.beginEdit(); });
-    on('pe-text', 'input', e => apply({ text: e.target.value }, { history: false }));
     on('pe-font', 'change', e => {
       if (e.target.value === 'gf') { $('pe-gf').hidden = false; $('pe-gf-family').focus(); return; }
       $('pe-gf').hidden = true;
@@ -376,18 +392,29 @@ async function renderEditPdf(ctx = {}) {
       refreshPanel(true);
     });
     on('pe-size', 'change', e => apply({ size: Math.min(Math.max(numInputValue(e.target, v.size), 4), 144) }));
-    on('pe-bold', 'change', e => apply({ bold: e.target.checked }));
-    on('pe-italic', 'change', e => apply({ italic: e.target.checked }));
+    const bindToggle = (id, prop) => on(id, 'click', e => {
+      const btn = e.currentTarget;
+      const next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(next));
+      apply({ [prop]: next });
+    });
+    bindToggle('pe-bold', 'bold');
+    bindToggle('pe-italic', 'italic');
+    on('pe-align', 'click', e => {
+      const btn = e.target.closest('[data-align]');
+      if (!btn) return;
+      $('pe-align').querySelectorAll('[data-align]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      apply({ align: btn.dataset.align });
+    });
     on('pe-erase', 'change', e => apply({ erase: e.target.checked }));
     on('pe-strokew', 'change', e => apply({ strokeWidth: Math.min(Math.max(numInputValue(e.target, v.strokeWidth), 0), 20) }));
     on('pe-hasfill', 'change', e => apply({ fill: e.target.checked ? $('pe-fill').value : 'none' }));
     on('pe-opacity', 'focus', () => { if (isItem) ctrl.editor.beginEdit(); });
     on('pe-opacity', 'input', e => { $('pe-opacity-out').textContent = `${Math.round(e.target.value * 100)} %`; apply({ opacity: Number(e.target.value) }, { history: false }); });
-    if ($('pe-align')) optButtons($('pe-align'), [
-      { label: 'Izquierda', value: 'left' }, { label: 'Centro', value: 'center' }, { label: 'Derecha', value: 'right' },
-    ], v.align, a => apply({ align: a }));
 
-    // Colores: selector nativo y código hexadecimal sincronizados
+    // Colores: selector nativo, muestras circulares y código hexadecimal sincronizados
+    const markSwatches = (id, value) => document.querySelectorAll(`.pe-swatch[data-for="${id}"]`)
+      .forEach(sw => sw.classList.toggle('is-current', sw.dataset.color.toLowerCase() === String(value).toLowerCase()));
     const colorProp = { 'pe-color': 'color', 'pe-fill': 'fill', 'pe-stroke': 'stroke' };
     Object.entries(colorProp).forEach(([id, prop]) => {
       const input = $(id), hexBox = document.querySelector(`.pe-hex[data-for="${id}"]`);
@@ -396,18 +423,16 @@ async function renderEditPdf(ctx = {}) {
         if (prop === 'fill' && $('pe-hasfill') && !$('pe-hasfill').checked) return;
         apply({ [prop]: value });
       };
-      const marca = value => document.querySelectorAll(`.pe-swatch[data-for="${id}"]`)
-        .forEach(sw => sw.classList.toggle('is-current', sw.dataset.color.toLowerCase() === String(value).toLowerCase()));
-      input.addEventListener('change', () => { hexBox.value = input.value; marca(input.value); set(input.value); });
+      input.addEventListener('change', () => { hexBox.value = input.value; markSwatches(id, input.value); set(input.value); });
       hexBox.addEventListener('change', () => {
         const value = normalizeHex(hexBox.value);
         if (!value) { hexBox.value = input.value; return; }
-        input.value = value; hexBox.value = value; marca(value); set(value);
+        input.value = value; hexBox.value = value; markSwatches(id, value); set(value);
       });
       // Muestra de un clic; en las formas, elegir un relleno también lo activa
       document.querySelectorAll(`.pe-swatch[data-for="${id}"]`).forEach(sw => sw.addEventListener('click', () => {
         const value = sw.dataset.color.toLowerCase();
-        input.value = value; hexBox.value = value; marca(value);
+        input.value = value; hexBox.value = value; markSwatches(id, value);
         if (prop === 'fill' && $('pe-hasfill') && !$('pe-hasfill').checked) $('pe-hasfill').checked = true;
         apply({ [prop]: value });
       }));
@@ -419,6 +444,7 @@ async function renderEditPdf(ctx = {}) {
       if (!value) { notify.warning('No se pudo tomar el color de la página.'); return; }
       $('pe-fill').value = value;
       document.querySelector('.pe-hex[data-for="pe-fill"]').value = value;
+      markSwatches('pe-fill', value);
       apply({ fill: value });
     });
   }
