@@ -208,7 +208,7 @@ function bindShortcuts() {
   });
 }
 
-// El indicador de la cabecera abre «Actualizar», con el ratón o con el teclado.
+// El indicador de la cabecera (un botón) abre «Actualizar».
 function bindStatusBadge() {
   const badge = document.getElementById('tools-status');
   const open = () => {
@@ -216,7 +216,6 @@ function bindStatusBadge() {
     showView('update');
   };
   badge.addEventListener('click', open);
-  badge.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 }
 
 // ── Cargador de módulos ──────────────────────────────────────────────────────

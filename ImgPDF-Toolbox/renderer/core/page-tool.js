@@ -390,7 +390,7 @@ async function renderPageTool(ctx, def) {
     editor.open(s.boxes);
     $(`${P}-list`).innerHTML = `<div class="file-item">
       <span class="file-name" title="${pageToolEscape(s.source)}">${icon('file', 14)} ${pageToolEscape(basename(s.source))}</span>
-      <button class="file-remove" id="rm-${P}" title="Cerrar (el avance queda guardado)">${icon('close', 14)}</button></div>`;
+      <button class="file-remove" id="rm-${P}" type="button" title="Cerrar (el avance queda guardado)" aria-label="Cerrar ${pageToolEscape(basename(s.source))}">${icon('close', 14)}</button></div>`;
     $(`rm-${P}`).addEventListener('click', () => reset());
     $(`${P}-result`).innerHTML = '';
     goToPage(currentPage);

@@ -115,7 +115,7 @@ async function renderOrganize() {
       <div class="file-item">
         <span class="file-name">${icon('file',14)} ${escapeHtml(basename(file))}</span>
         <span style="font-size:0.75rem;color:var(--warning-text)" id="org-pages">${iconLabel('loader', 'Generando miniaturas...', 14)}</span>
-        <button class="file-remove" id="rm-org" type="button">${icon('close',14)}</button>
+        <button class="file-remove" id="rm-org" type="button" title="Quitar" aria-label="Quitar ${escapeAttr(basename(file))}">${icon('close',14)}</button>
       </div>`;
     document.getElementById('rm-org').addEventListener('click', reset);
     grid.clear();
@@ -125,13 +125,13 @@ async function renderOrganize() {
     const pagesEl = document.getElementById('org-pages');
     if (!res.ok) {
       pagesEl.innerHTML = iconLabel('x-circle', 'Error al leer el PDF', 14);
-      pagesEl.style.color = 'var(--error)';
+      pagesEl.style.color = 'var(--error-text)';
       notify.error(res.error || 'No se pudieron generar las miniaturas del PDF.');
       return;
     }
     thumbs = res.thumbs;
     pagesEl.innerHTML = iconLabel('check-circle', res.pages === 1 ? '1 página' : `${res.pages} páginas`, 14);
-    pagesEl.style.color = 'var(--success)';
+    pagesEl.style.color = 'var(--success-text)';
     grid.load(thumbs);
   }
 

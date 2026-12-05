@@ -199,7 +199,7 @@ async function renderCropImage() {
     await checkDefaultOutputDir(path, 'crop-path');
     $('crop-list').innerHTML = `<div class="file-item">
       <span class="file-name" title="${path}">${icon('file', 14)} ${basename(path)}</span>
-      <button class="file-remove" id="rm-crop" title="Quitar">${icon('close', 14)}</button></div>`;
+      <button class="file-remove" id="rm-crop" type="button" title="Quitar" aria-label="Quitar ${escapeAttr(basename(path))}">${icon('close', 14)}</button></div>`;
     $('rm-crop').addEventListener('click', reset);
     $('crop-result').innerHTML = '';
 

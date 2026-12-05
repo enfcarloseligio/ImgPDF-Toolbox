@@ -123,10 +123,12 @@ const RESULT_ICONS = { success: 'check-circle', error: 'x-circle', warning: 'ale
 
 function resultBox(type, title, items = [], canOpenFolder = false) {
   const id  = canOpenFolder && state.outputDir ? `open-dir-${Date.now()}` : null;
-  const btn = id ? `<button class="btn-open-dir" id="${id}">${iconLabel('folder-open', 'Abrir carpeta de salida')}</button>` : '';
+  const dir = id ? `<div class="result-dir">Carpeta: ${escapeHtml(state.outputDir)}</div>` : '';
+  const btn = id ? `<button class="btn-open-dir" type="button" id="${id}" title="${escapeAttr(state.outputDir)}">${iconLabel('folder-open', 'Abrir carpeta de salida')}</button>` : '';
   const html = `<div class="result-box ${type}">
     <div class="result-title">${icon(RESULT_ICONS[type], 16)} ${title}</div>
     ${items.map(i => `<div class="result-item">${i}</div>`).join('')}
+    ${dir}
     ${btn}
   </div>`;
   if (id) {
@@ -163,7 +165,7 @@ function createProgressPanel(containerId) {
             <span class="progress-label">Preparando…</span>
             <span class="progress-count">0 / ${data.totalPages || 0} ${unit}</span>
           </div>
-          <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso de la operación"><div class="progress-fill" style="width:0%"></div></div>
           <div class="progress-detail"></div>`;
         if (data.phase === 'start') return;
       }
@@ -173,7 +175,8 @@ function createProgressPanel(containerId) {
       const pct   = data.phase === 'done' ? 100 : (total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0);
 
       el.querySelector('.progress-fill').style.width = `${pct}%`;
-      el.querySelector('.progress-count').textContent = `${done} / ${total} ${unit}`;
+      el.querySelector('.progress-bar')?.setAttribute('aria-valuenow', String(pct));
+      el.querySelector('.progress-count').textContent = total > 0 ? `${pct}% · ${done} / ${total} ${unit}` : `${done} / ${total} ${unit}`;
 
       if (data.phase === 'done') {
         el.querySelector('.progress-label').textContent = 'Completado';
@@ -256,8 +259,8 @@ function fileZoneHtml({ zone, pick, clear, badge, list, kind = 'pdf', multiple =
   return `<div class="file-zone" id="${zone}" data-kind="${kind}">
       ${badge ? `<div class="file-zone-header"><span class="file-count-badge" id="${badge}">${fileCountText(0, kind)}</span></div>` : ''}
       <div class="btn-row">
-        <button class="btn-secondary" id="${pick}">${icon('folder-open', 16)} Seleccionar ${noun}</button>
-        <button class="btn-secondary" id="${clear}" style="display:none">${icon('trash', 16)} Limpiar</button>
+        <button class="btn-secondary" type="button" id="${pick}">${icon('folder-open', 16)} Seleccionar ${noun}</button>
+        <button class="btn-secondary" type="button" id="${clear}" style="display:none">${icon('trash', 16)} Limpiar</button>
         <span class="drop-hint">O arrastra y suelta aquí</span>
       </div>
       <div class="file-list" id="${list}">${fileEmptyHtml(kind)}</div>
@@ -269,8 +272,8 @@ function fileZoneHtml({ zone, pick, clear, badge, list, kind = 'pdf', multiple =
 function outputDirRow(id) {
   const saved = state.outputDir || 'No seleccionada';
   return `<div class="output-row">
-    <button class="btn-secondary btn-sm" id="${id}-pick">${iconLabel('folder', 'Seleccionar carpeta')}</button>
-    <span class="output-path" id="${id}-path">${saved}</span>
+    <button class="btn-secondary btn-sm" type="button" id="${id}-pick">${iconLabel('folder', 'Seleccionar carpeta')}</button>
+    <span class="output-path" id="${id}-path" title="${escapeAttr(saved)}">${escapeHtml(saved)}</span>
   </div>`;
 }
 
@@ -332,8 +335,8 @@ function renderOrderedFileList(containerId, files, onChange, options = {}) {
       : '';
 
     const arrowsHtml = showArrows
-      ? `<button class="btn-order btn-order-up"  title="Subir"  ${i === 0 ? 'disabled' : ''}>${icon('arrow-up', 14)}</button>
-         <button class="btn-order btn-order-down" title="Bajar"  ${i === files.length - 1 ? 'disabled' : ''}>${icon('arrow-down', 14)}</button>`
+      ? `<button class="btn-order btn-order-up" type="button" title="Subir" aria-label="Subir ${escapeAttr(basename(f))}" ${i === 0 ? 'disabled' : ''}>${icon('arrow-up', 14)}</button>
+         <button class="btn-order btn-order-down" type="button" title="Bajar" aria-label="Bajar ${escapeAttr(basename(f))}" ${i === files.length - 1 ? 'disabled' : ''}>${icon('arrow-down', 14)}</button>`
       : '';
 
     item.innerHTML = `
@@ -344,7 +347,7 @@ function renderOrderedFileList(containerId, files, onChange, options = {}) {
       </div>
       <div class="file-actions" style="display:flex;align-items:center;gap:0.35rem;margin-left:0.5rem">
         ${arrowsHtml}
-        <button class="file-remove" title="Quitar">${icon('close', 14)}</button>
+        <button class="file-remove" type="button" title="Quitar" aria-label="Quitar ${escapeAttr(basename(f))}">${icon('close', 14)}</button>
       </div>`;
 
     const handle  = item.querySelector('.file-drag-handle');
@@ -497,12 +500,16 @@ function bindDragDrop(zoneId, extensions, onDrop) {
     const index = getDropIndex(zone, e);
     clearDropIndicator(zone);
 
-    const paths = Array.from(e.dataTransfer.files)
-      .map(f => window.api.getFilePath(f))
-      .filter(p => p && extensions.includes(p.split('.').pop().toLowerCase()));
+    const dropped = Array.from(e.dataTransfer.files).map(f => window.api.getFilePath(f)).filter(Boolean);
+    const paths = dropped.filter(p => extensions.includes(p.split('.').pop().toLowerCase()));
+    const rejected = dropped.length - paths.length;
 
-    if (paths.length) onDrop(paths, index ?? undefined);
-    else notify.warning(`Solo se aceptan: ${extensions.join(', ').toUpperCase()}`);
+    if (paths.length) {
+      onDrop(paths, index ?? undefined);
+      if (rejected > 0) notify.warning(`${rejected} archivo(s) omitido(s): solo se aceptan ${extensions.join(', ').toUpperCase()}.`);
+    } else {
+      notify.warning(`Tipo de archivo no admitido. Formatos aceptados: ${extensions.join(', ').toUpperCase()}.`);
+    }
   });
 }
 
@@ -578,11 +585,11 @@ function buildFontPicker(opts) {
       picker.innerHTML = `
         <div style="display:flex;gap:0.5rem;align-items:center">
           <input type="text" id="${opts.pickerId}-search" class="num-input"
-            style="width:240px;text-align:left" placeholder="Buscar fuente...">
+            style="width:240px;text-align:left" placeholder="Buscar fuente..." aria-label="Buscar fuente del sistema">
           <span style="font-size:0.78rem;color:var(--text-muted)">${fonts.length} fuentes detectadas</span>
         </div>
-        <select id="${opts.pickerId}-select" size="5"
-          style="width:100%;margin-top:0.4rem;border:1px solid var(--border);
+        <select id="${opts.pickerId}-select" size="5" aria-label="Fuente tipográfica del sistema"
+          style="width:100%;margin-top:0.4rem;border:1px solid var(--border-control);
                  border-radius:6px;padding:0.35rem 0.5rem;font-size:0.83rem;
                  background:var(--bg);color:var(--deep)">
         </select>`;
@@ -624,13 +631,13 @@ function buildFontPicker(opts) {
         <div style="position:relative;width:320px">
           <input type="text" id="${opts.pickerId}-gf-family" class="num-input"
             style="width:100%;text-align:left;height:36px;padding:0.38rem 0.75rem;font-size:0.84rem"
-            placeholder="Buscar familia tipográfica..." autocomplete="off">
+            placeholder="Buscar familia tipográfica..." aria-label="Buscar familia en Google Fonts" autocomplete="off">
           <div id="${opts.pickerId}-gf-suggestions" style="
             display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:99999;
             background:#fff;border:1px solid var(--border);border-radius:6px;
             box-shadow:0 8px 20px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div>
         </div>
-        <button class="btn-secondary btn-sm" id="${opts.pickerId}-gf-load"
+        <button class="btn-secondary btn-sm" type="button" id="${opts.pickerId}-gf-load"
           style="height:36px;padding:0 0.9rem">Cargar fuente</button>
         <span id="${opts.pickerId}-gf-status" style="font-size:0.76rem;color:var(--text-muted)"></span>
       </div>`;
@@ -695,7 +702,7 @@ function buildFontPicker(opts) {
 // label, el nombre de la herramienta (p. ej. «Rotar» → «Ir a Rotar en imágenes»).
 function counterpartButtonHtml(P, kind, label) {
   const target = kind === 'image' ? 'en PDF' : 'en imágenes';
-  return `<button class="btn-secondary" id="goto-${P}" style="width:auto">${iconLabel('arrow-right', `Ir a ${label} ${target}`)}</button>`;
+  return `<button class="btn-secondary" type="button" id="goto-${P}" style="width:auto">${iconLabel('arrow-right', `Ir a ${label} ${target}`)}</button>`;
 }
 
 // Enlaza el botón anterior: abre targetModule en la categoría contraria a kind.
@@ -767,3 +774,10 @@ const IMAGE_LEVELS = [
   { value: 'medium',   icon: 'book',    label: 'Reducida',          hint: 'Calidad 50: ahorro notable de peso. En PNG reduce a 128 colores.' },
   { value: 'max',      icon: 'monitor', label: 'Máxima compresión', hint: 'Calidad 25: el menor peso posible. En PNG reduce a 64 colores; se nota en degradados.' },
 ];
+
+// ── Campos etiquetados accesibles ────────────────────────────────────────────
+// Genera un campo de formulario con su <label for="id"> asociado explícitamente (WCAG 4.1.2).
+function labeledFieldHtml({ id, label, inputHtml, hint = '' }) {
+  const hintHtml = hint ? `<p class="option-hint">${escapeHtml(hint)}</p>` : '';
+  return `<div class="option-group"><label for="${escapeAttr(id)}">${escapeHtml(label)}</label>${inputHtml}${hintHtml}</div>`;
+}
