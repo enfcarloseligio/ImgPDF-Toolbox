@@ -3,7 +3,7 @@
 > [!NOTE]
 > Foto del momento: qué está hecho, qué falta y qué sigue. Se **actualiza al cerrar cada sesión de trabajo importante**. El plan completo está en [08_TAREAS](08_TAREAS.md) y las decisiones permanentes en [05_DECISIONES](05_DECISIONES.md).
 
-**📅 Última actualización:** 4 de diciembre de 2026
+**📅 Última actualización:** 5 de diciembre de 2026
 
 ## 📍 Estado actual
 
@@ -13,16 +13,24 @@
 | 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.7.1.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación) |
+| ➡️ **Siguiente versión** | 🔔 3.8.0 (Actualizar, menú y pulido) y después 🏁 4.0.0 (consolidación) |
 
 ## 🗺️ Hoja de ruta
 
 El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.7.1) y, a continuación:
 
+`3.8.0` 🔔 aviso de versión en Actualizar, menú simétrico entre PDF e imágenes, textos de los botones «Ir a…» y comprobación antes de empaquetar.
+
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Documentación (5 de diciembre de 2026)
+
+- 📖 **Guía de usuario** en [`guia/`](guia/herramientas-pdf.md): índices de PDF e imágenes («Cómo se usan», tablas por grupo, «¿Qué herramienta uso?») y una página por herramienta (20 de PDF, 16 de imágenes y 5 compartidas en `guia/comunes/`), con los textos y botones reales de cada módulo. El README enlaza cada herramienta a su página.
+- 📸 **Capturas del README** tomadas de la 3.7.1 con Playwright (`_electron`, carpeta de datos aparte), con archivos de ejemplo neutros.
+- 🗺️ **Ruta por etapas** documentada en el README, [01_REQUISITOS](01_REQUISITOS.md), [04_REGLAS](04_REGLAS.md) y [08_TAREAS](08_TAREAS.md).
 
 ## ✅ Completado en 3.7.1
 

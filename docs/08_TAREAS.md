@@ -46,6 +46,7 @@ flowchart LR
 | 3.6.1 | ♿ Pulido: accesibilidad, estabilidad y arranque | — | ✅ Publicada |
 | 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, ayuda y buscador | pdf-lib + Ghostscript | ✅ Publicada |
 | 3.7.1 | 🔤 Fuentes en Editar PDF, Google Fonts corregido y mejoras de Firmar | pdf-lib + fontkit + ImageMagick | ✅ Publicada |
+| 3.8.0 | 🔔 Aviso de versión en Actualizar, menú simétrico y comprobación antes de empaquetar | — | 🔜 |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
 ---
@@ -231,6 +232,23 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 - [x] **T-1161-4** 📐 **Tamaño y giro recordados:** la siguiente firma del documento se coloca con el último tamaño y giro ajustados; cambiar una firma no altera las ya colocadas. Cada documento empieza con los valores por omisión `S`
 - [x] **T-1161-5** 📑 **Dividir la exportación:** documento completo, bloques fijos de N páginas o rangos (`1-3, 5`), un PDF por bloque o rango (`-pp-1-3`); las páginas fuera de los rangos no se procesan. La opción está en el motor de herramientas de página y la activa Firmar (`splitExport`) `M`
 - [x] **T-1161-6** 🔐 **Contraseña segura y cambio de contraseña:** al menos 8 caracteres con mayúscula, minúscula, número y carácter especial, con la lista de reglas marcada mientras se escribe. «Cambiar contraseña» vuelve a cifrar cada firma con la clave nueva (escribe aparte y reemplaza al final). Una bóveda creada con una contraseña débil se desbloquea, pero sus firmas no se usan hasta cambiarla `M`
+
+## 🔔 Versión 3.8.0 — Actualizar, menú y pulido
+
+**🔔 Actualizar**
+- [ ] **T-380-1** La pantalla **Actualizar** muestra también **ImgPDF Toolbox**: versión instalada, la más reciente en GitHub (la misma consulta de etiquetas de Ayuda, `check-app-update`) y el enlace para descargarla. Hoy solo revisa ImageMagick y Ghostscript `S`
+
+**🗂️ Menú**
+- [ ] **T-380-2** Revisar los grupos para que PDF e imágenes sean simétricos: «Metadatos y GPS» está en «Anotar y ocultar» (imágenes) aunque en PDF existe el grupo «Privacidad»; «Testar» está en «Firmar y proteger» (PDF) y en «Anotar y ocultar» (imágenes); «PDF → IMG» y «Extraer imágenes» quedan en grupos distintos. Al cambiar un grupo, actualizar la [guía de usuario](guia/herramientas-pdf.md) `S`
+- [ ] **T-380-3** Textos de los botones que llevan a la misma herramienta de la otra categoría: hoy dicen, por ejemplo, «Ir a Marca texto imagen» (`counterpartButtonHtml` en `core/ui-utils.js`); deben decir «Ir a Marca texto en imágenes» o «… en PDF» `S`
+
+**📦 Publicación**
+- [ ] **T-380-4** Comprobación antes de empaquetar: `"prebuild": "npm ls --omit=dev"` en `package.json`, para que `npm run build` falle si falta una dependencia (el primer instalador 3.7.1 de un equipo sin `npm ci` salió sin `@pdf-lib/fontkit`) `S`
+
+**📚 Documentación**
+- [x] **T-380-5** 📖 [Guía de usuario](guia/herramientas-pdf.md): índices de PDF e imágenes y una página por herramienta, enlazada desde el README `M`
+- [x] **T-380-6** 📸 Capturas del README actualizadas a la 3.7.1 `S`
+- [ ] **T-380-7** Capturas dentro de la guía de usuario (una por herramienta), con los mismos archivos de ejemplo neutros `M`
 
 ## 🏁 Versión 4.0.0 — Consolidación y madurez
 

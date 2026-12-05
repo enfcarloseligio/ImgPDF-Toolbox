@@ -331,6 +331,7 @@ flowchart LR
 | 3.6.1 | ♿ Pulido: arranque más rápido, accesibilidad (contraste, foco, lectores de pantalla), la app nunca queda trabada si una operación falla, ventana protegida y una sola copia abierta | ✅ Publicada |
 | 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, buscador (Ctrl+K), ayuda (F1) y aviso de versiones | ✅ Publicada |
 | **3.7.1** | 🔤 Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, exportación por rangos y contraseña segura | ✅ Publicada |
+| 3.8.0 | 🔔 Aviso de versión nueva en Actualizar, menú más simétrico entre PDF e imágenes y comprobación antes de empaquetar | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 El plan detallado, tarea por tarea, está en [`docs/08_TAREAS.md`](docs/08_TAREAS.md).

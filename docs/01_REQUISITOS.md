@@ -94,6 +94,7 @@ Versiones desde la 2.3.0:
 | 3.6.1 | ♿ Pulido de accesibilidad, estabilidad y arranque | ✅ Publicada |
 | 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, buscador, ayuda y aviso de versiones | ✅ Publicada |
 | 3.7.1 | 🔤 Fuentes en Editar PDF, Google Fonts corregido y mejoras de Firmar | ✅ Publicada |
+| 3.8.0 | 🔔 Aviso de versión en Actualizar, menú simétrico y comprobación antes de empaquetar | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 ## 🏆 Criterios de éxito
