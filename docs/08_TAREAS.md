@@ -18,7 +18,7 @@ Numeración [Semantic Versioning](https://semver.org/lang/es/) `MAYOR.MENOR.PARC
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.9.0)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.9.1)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -26,7 +26,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.9.0 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.9.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -53,6 +53,7 @@ flowchart LR
 | 3.8.4 | 🔔 Revisión de versión al abrir y aviso en la cabecera | — | ✅ Publicada |
 | 3.8.5 | 🩹 Correcciones de Extraer texto en Markdown y HTML | — | ✅ Publicada |
 | 3.9.0 | ✏️ Editar PDF más fácil (propiedades junto a la página, colores de un clic, flechas por extremos) | pdf-lib | ✅ Publicada |
+| 3.9.1 | 🩹 Editar PDF compacto: se escribe directo sobre la página, botones N y C, alineación con íconos (con justificado) y el corrector solo con sus opciones | pdf-lib | ✅ Publicada |
 | 3.10.0 | 📋 Crear formularios propios | pdf-lib | 🔜 |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
@@ -102,6 +103,7 @@ flowchart LR
 - ✅ **3.8.4** Al abrir, la app revisa si hay una versión nueva (se puede apagar en Ayuda) y lo avisa en gris junto a su versión en la cabecera; el aviso lleva a Actualizar
 - ✅ **3.8.5** Extraer texto en Markdown y HTML: los encabezados y pies se reconocen por su posición fija (ya no se pierden renglones del cuerpo) y los apartados que terminan en dos puntos no salen como título
 - ✅ **3.9.0** Editar PDF: propiedades junto a la página, colores de un clic (también corrector y resaltado) y flechas y líneas que se giran desde sus extremos
+- ✅ **3.9.1** Editar PDF compacto: se escribe directo sobre la página, botones N y C, alineación con íconos (con justificado) y el corrector solo con sus opciones
 
 ---
 
@@ -302,6 +304,16 @@ Al revisarlo, el color, el grosor y el relleno ya existían, pero en un panel de
 - [x] **T-390-2** ➡️ **Flechas y líneas desde sus extremos:** dos tiradores redondos; cada extremo se arrastra a cualquier lado (la punta de la flecha ya puede apuntar a la izquierda, `flip`), sin recuadro alrededor `M`
 - [x] **T-390-3** 🖍️ **Colores de un clic** en cada campo: resaltado (amarillo, verde, rosa, azul), líneas y formas (rojo, negro, azul, verde), rellenos claros y texto; el selector libre sigue disponible. Elegir un relleno lo activa `S`
 - [x] **T-390-4** ⬜ **Corrector:** blanco, negro puro y oscuro `#202020` de un clic, color libre y «Tomar el color de la página» `S`
+
+## 🩹 Versión 3.9.1 — Editar PDF compacto
+
+Retroalimentación sobre la 3.9.0: el panel de propiedades era muy grande y empujaba la página. La propuesta la hizo Gemini (encargo con edición) y Claude Code la validó.
+
+- [x] **T-391-1** 📏 Barra de propiedades de una sola fila, que se oculta en «Seleccionar» sin nada elegido `S`
+- [x] **T-391-2** ⌨️ El texto se escribe directo en su recuadro (al crearlo, con doble clic, `Enter` o `F2`; `Esc` o clic fuera para terminar) `M`
+- [x] **T-391-3** 🅽 Botones **N** (negrita) y *C* (cursiva) y alineación con íconos: izquierda, centro, derecha y **justificado**, también al exportar `S`
+- [x] **T-391-4** ⚪ Muestras de color en círculo y colores por omisión revisados en editores de PDF conocidos `S`
+- [x] **T-391-5** ⬜ El corrector muestra solo sus opciones (blanco, negro puro, `#202020`, crema y libre). Se queda el nombre **Corrector**: tapa, pero lo de abajo sigue en el archivo y se puede quitar; para ocultar de forma definitiva está **Testar** `S`
 
 ## 🔬 Investigación — Editar lo que ya trae el PDF
 

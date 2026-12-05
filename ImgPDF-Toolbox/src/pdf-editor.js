@@ -24,7 +24,7 @@ const fs = require('fs');
 const TYPES = ['text', 'whiteout', 'image', 'rect', 'ellipse', 'line', 'arrow', 'highlight'];
 const FONTS = ['sans', 'serif', 'mono', 'file'];
 const FONT_FILE = /\.(ttf|otf)$/i;   // font: 'file' lleva la ruta de un archivo de fuente
-const ALIGNS = ['left', 'center', 'right'];
+const ALIGNS = ['left', 'center', 'right', 'justify'];
 
 const clamp = (v, min, max, def) => {
   const n = Number(v);
@@ -215,16 +215,39 @@ async function drawText(page, it, box, getFont, problems) {
   const font = await getFont(it);
   const size = it.size, lineHeight = size * 1.2;
   const maxWidth = Math.max(box.width - 2 * TEXT_PADDING, size);
-  const lines = encodable(font, it.text, problems).split(/\r?\n/).flatMap(p => wrapParagraph(font, size, p, maxWidth));
+  const paragraphs = encodable(font, it.text, problems).split(/\r?\n/);
   const ascent = font.heightAtSize(size, { descender: false });
   let baseline = box.top - TEXT_PADDING - ascent;
-  for (const line of lines) {
-    const w = font.widthOfTextAtSize(line, size);
-    const x = it.align === 'center' ? box.left + (box.width - w) / 2
-            : it.align === 'right' ? box.left + box.width - TEXT_PADDING - w
-            : box.left + TEXT_PADDING;
-    page.drawText(line, { x, y: baseline, size, font, color: hex(it.color) });
-    baseline -= lineHeight;
+  const textColor = hex(it.color);
+  for (const paragraph of paragraphs) {
+    const lines = wrapParagraph(font, size, paragraph, maxWidth);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const isLast = i === lines.length - 1;
+      // Justificado: reparte el espacio sobrante entre palabras, salvo en la última línea del párrafo
+      if (it.align === 'justify' && !isLast) {
+        const words = line.trim().split(/\s+/).filter(Boolean);
+        if (words.length > 1) {
+          const wordsWidth = words.reduce((acc, word) => acc + font.widthOfTextAtSize(word, size), 0);
+          const gap = (maxWidth - wordsWidth) / (words.length - 1);
+          if (gap > 0) {
+            let cx = box.left + TEXT_PADDING;
+            for (const word of words) {
+              page.drawText(word, { x: cx, y: baseline, size, font, color: textColor });
+              cx += font.widthOfTextAtSize(word, size) + gap;
+            }
+            baseline -= lineHeight;
+            continue;
+          }
+        }
+      }
+      const w = font.widthOfTextAtSize(line, size);
+      const x = it.align === 'center' ? box.left + (box.width - w) / 2
+              : it.align === 'right' ? box.left + box.width - TEXT_PADDING - w
+              : box.left + TEXT_PADDING;
+      page.drawText(line, { x, y: baseline, size, font, color: textColor });
+      baseline -= lineHeight;
+    }
   }
 }
 

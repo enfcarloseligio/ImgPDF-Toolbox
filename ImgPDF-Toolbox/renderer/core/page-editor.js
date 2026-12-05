@@ -67,6 +67,8 @@ function createPageEditor(stage, {
   let undoStack = [];
   let redoStack = [];
   let drag = null;         // Gesto en curso
+  let editingId = null;    // Modo items: id del elemento cuyo texto se edita sobre la página
+  let editBefore = null;   // Instantánea previa a la edición de texto en curso
   let stampMemory = null;  // Modo stamp: último tamaño (fracción del ancho) y giro ajustados en el
                            // documento; la siguiente firma se coloca con ellos
 
@@ -98,7 +100,42 @@ function createPageEditor(stage, {
     const available = Math.max(scroll.clientWidth - 24, 120);
     pageEl.style.width = `${Math.round(available * zoom)}px`;
     // El contenido de los elementos (p. ej. el tamaño del texto) depende del tamaño en pantalla
-    if (items && !drag) render();
+    if (items && !drag && editingId === null) render();
+  }
+
+  // ── Edición directa de texto sobre la página (modo items) ──────────────────
+  function finishTextEdit({ refocus = false } = {}) {
+    if (editingId === null) return;
+    const before = editBefore;
+    editingId = null;
+    editBefore = null;
+    if (before !== null && snapshot() !== before) {
+      pushHistory(before);
+      onChange(getAll());
+    }
+    render();
+    onState();
+    if (refocus) scroll.focus({ preventScroll: true });
+  }
+
+  function startTextEdit(id, { selectAll = false } = {}) {
+    if (!items) return;
+    const b = find(id);
+    if (!b) return;
+    if (editingId !== null && editingId !== id) finishTextEdit();
+    sel = id;
+    editingId = id;
+    editBefore = snapshot();
+    render();
+    onState();
+    const ta = layer.querySelector(`[data-id="${id}"] .pe-text-editor`);
+    if (!ta) { editingId = null; editBefore = null; return; }
+    ta.focus({ preventScroll: true });
+    if (selectAll) ta.select();
+    else {
+      const end = ta.value.length;
+      ta.setSelectionRange(end, end);
+    }
   }
 
   // ── Líneas y flechas: se editan desde sus dos extremos ─────────────────────
@@ -137,16 +174,31 @@ function createPageEditor(stage, {
       const src = stamps ? resolveSrc(b.sig) : '';
       // Una firma girada gira con su recuadro, esquinas y tirador: así se ve hacia dónde quedó
       const turn = stamps && b.rot ? `;transform:rotate(${b.rot}deg)` : '';
-      const content = items ? renderContent(b, pageSize)
+      const editing = items && b.id === editingId;
+      const content = items ? renderContent(b, pageSize, { editing })
         : !stamps ? '' : src ? `<img src="${src}" alt="" draggable="false">` : '<span class="ptool-locked">Firma bloqueada</span>';
       const kind = stamps ? ' is-stamp' : items ? ` is-item is-${b.type}` : '';
-      return `<div class="ptool-item${kind}${selected ? ' is-selected' : ''}" data-id="${b.id}"
+      return `<div class="ptool-item${kind}${selected ? ' is-selected' : ''}${editing ? ' is-editing' : ''}" data-id="${b.id}"
         style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%${turn}">
         ${content}
         ${selected ? (isSegment(b) ? segmentHandles(b) : handles.map(h => `<span class="ptool-handle ptool-h-${h}" data-handle="${h}"></span>`).join('')) : ''}
         ${selected && stamps && src ? '<span class="ptool-rotate" data-rotate title="Arrastra en círculo para girar la firma (con Mayús, de 15° en 15°)"></span>' : ''}
       </div>`;
     }).join('');
+    if (editingId !== null) {
+      const ta = layer.querySelector(`[data-id="${editingId}"] .pe-text-editor`);
+      if (ta) {
+        ta.addEventListener('input', () => {
+          const b = find(editingId);
+          if (!b) return;
+          b.text = ta.value;
+          onChange(getAll());
+        });
+        ta.addEventListener('blur', () => {
+          if (editingId !== null) finishTextEdit();
+        });
+      }
+    }
   }
 
   // Posición del puntero como fracción de la página
@@ -281,8 +333,14 @@ function createPageEditor(stage, {
 
   pageEl.addEventListener('pointerdown', e => {
     if (page < 0 || e.button !== 0) return;
+    if (e.target.closest('.pe-text-editor')) return;
     const handle = e.target.closest('.ptool-handle')?.dataset.handle;
     const itemEl = e.target.closest('.ptool-item');
+    if (editingId !== null) {
+      finishTextEdit();
+      // Un clic fuera de cualquier elemento cierra la edición sin dibujar uno nuevo
+      if (!handle && !itemEl) return;
+    }
 
     if (e.target.closest('[data-rotate]') && itemEl) {
       // Tirador de giro: el centro de la firma en pantalla es el eje del gesto
@@ -366,22 +424,37 @@ function createPageEditor(stage, {
       onChange(getAll());
     }
     onState();
+    // Al crear un recuadro de texto se abre la escritura directa con el texto inicial seleccionado
+    if (items && d.mode === 'draw') {
+      const created = find(d.id);
+      if (created && created.type === 'text') startTextEdit(created.id, { selectAll: true });
+    }
   }
   pageEl.addEventListener('pointerup', endDrag);
   pageEl.addEventListener('pointercancel', endDrag);
   pageEl.addEventListener('dblclick', e => {
+    if (e.target.closest('.pe-text-editor')) return;
     const itemEl = e.target.closest('.ptool-item');
     if (items && itemEl) onEditText(find(Number(itemEl.dataset.id)));
   });
 
   // ── Teclado ────────────────────────────────────────────────────────────────
   scroll.addEventListener('keydown', e => {
+    if (editingId !== null) {
+      if (e.key === 'Escape') { e.preventDefault(); finishTextEdit({ refocus: true }); }
+      return;
+    }
     const key = e.key.toLowerCase();
     if ((e.ctrlKey || e.metaKey) && key === 'z') { e.preventDefault(); e.shiftKey ? api.redo() : api.undo(); return; }
     if ((e.ctrlKey || e.metaKey) && key === 'y') { e.preventDefault(); api.redo(); return; }
     if (key === 'escape') { sel = null; render(); onState(); return; }
     if (sel === null) return;
 
+    if (items && (key === 'enter' || key === 'f2')) {
+      const b = find(sel);
+      if (b) { e.preventDefault(); onEditText(b); }
+      return;
+    }
     if (key === 'delete' || key === 'backspace') { e.preventDefault(); api.removeSelected(); return; }
 
     const step = e.shiftKey ? 0.01 : 0.002;
@@ -417,6 +490,7 @@ function createPageEditor(stage, {
   const api = {
     // Inicia una sesión con los elementos guardados (o vacía) y reinicia el historial
     open(items = {}) {
+      editingId = null; editBefore = null;
       all = {};
       for (const [i, boxes] of Object.entries(items)) all[i] = boxes.map(b => ({ id: nextId++, ...b, ar: b.w / b.h }));
       sel = null; undoStack = []; redoStack = []; page = -1;
@@ -425,6 +499,7 @@ function createPageEditor(stage, {
 
     // Muestra una página; url es la imagen rasterizada
     showPage(index, url) {
+      finishTextEdit();
       page = index;
       sel = null;
       empty.hidden = true;
@@ -439,6 +514,9 @@ function createPageEditor(stage, {
     // Vuelve a dibujar la página actual (p. ej. al cambiar la biblioteca de firmas)
     refresh() { render(); },
 
+    startTextEdit,
+    finishTextEdit,
+
     // Elemento seleccionado (copia) o null
     getSelected() {
       const b = sel !== null && find(sel);
@@ -448,6 +526,7 @@ function createPageEditor(stage, {
     // Cambia propiedades del elemento seleccionado. history = false agrupa una edición continua
     // (p. ej. escribir) en el paso de deshacer que se abrió con la primera.
     updateSelected(patch, { history = true } = {}) {
+      if (editingId !== null) finishTextEdit();
       const b = sel !== null && find(sel);
       if (!b) return;
       if (history) pushHistory(snapshot());
@@ -466,6 +545,7 @@ function createPageEditor(stage, {
     // Agrega un elemento a la página actual, centrado si no trae posición, y lo selecciona
     addItem(item) {
       if (page < 0) return;
+      finishTextEdit();
       pushHistory(snapshot());
       const b = { id: nextId++, ...item };
       if (b.x === undefined) b.x = clamp(0.5 - b.w / 2, 0, 1 - b.w);
@@ -479,6 +559,7 @@ function createPageEditor(stage, {
     },
 
     clear() {
+      editingId = null; editBefore = null;
       page = -1; all = {}; sel = null; undoStack = []; redoStack = [];
       scroll.hidden = true;
       empty.hidden = false;
@@ -496,18 +577,21 @@ function createPageEditor(stage, {
     canRedo: () => redoStack.length > 0,
 
     undo() {
+      finishTextEdit();
       if (!undoStack.length) return;
       redoStack.push(snapshot());
       restore(undoStack.pop());
     },
 
     redo() {
+      finishTextEdit();
       if (!redoStack.length) return;
       undoStack.push(snapshot());
       restore(redoStack.pop());
     },
 
     removeSelected() {
+      finishTextEdit();
       if (sel === null) return;
       pushHistory(snapshot());
       all[page] = list().filter(b => b.id !== sel);
@@ -519,6 +603,7 @@ function createPageEditor(stage, {
 
     // Quita todos los elementos de la página actual
     clearPage() {
+      finishTextEdit();
       if (page < 0 || !list().length) return;
       pushHistory(snapshot());
       all[page] = [];

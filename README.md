@@ -306,7 +306,7 @@ ImgPDF-Toolbox/
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.9.0)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.9.1)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -314,7 +314,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.9.0 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.9.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -341,7 +341,8 @@ flowchart LR
 | 3.8.3 | 📝 Extraer texto como Markdown o HTML; el recuadro de la firma gira con ella | ✅ Publicada |
 | 3.8.4 | 🔔 Al abrir, la app avisa en la cabecera si hay una versión nueva | ✅ Publicada |
 | 3.8.5 | 🩹 Extraer texto en Markdown y HTML más preciso (encabezados por posición, títulos que terminan en dos puntos) | ✅ Publicada |
-| **3.9.0** | ✏️ Editar PDF más fácil: propiedades junto a la página, colores de un clic y flechas que se giran desde sus extremos | ✅ Publicada |
+| 3.9.0 | ✏️ Editar PDF más fácil: propiedades junto a la página, colores de un clic y flechas que se giran desde sus extremos | ✅ Publicada |
+| **3.9.1** | 🩹 Editar PDF compacto: se escribe directo sobre la página, botones N y C, alineación con íconos (con justificado) y el corrector solo con sus opciones | ✅ Publicada |
 | 3.10.0 | 📋 Crear formularios propios | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
