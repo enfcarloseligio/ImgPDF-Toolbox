@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.8.4** (etiqueta `v3.8.4` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.8.4.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.8.5** (etiqueta `v3.8.5` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.8.5.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | ✏️ 3.9.0 (Editar PDF más completo), 📋 3.10.0 (crear formularios) y 🏁 4.0.0 (consolidación) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.8.4) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.8.5) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.8.5
+
+- 🩹 `renglonesRepetidos` (`src/text-structure.js`) cuenta cada renglón con su posición (`a0`…`a5` desde arriba, `z0`…`z3` desde abajo) y descarta los que aparecen en medio de las páginas más de un 10 %; los apartados numerados que terminan en «:» no son títulos. Encontrado con el PDF tipo norma de los recursos genéricos del contexto.
 
 ## ✅ Completado en 3.8.4
 
