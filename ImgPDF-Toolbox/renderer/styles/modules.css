@@ -1392,8 +1392,31 @@ textarea.text-input { resize: vertical; min-height: 4.5rem; }
 .ptool-item.is-item img { display: block; width: 100%; height: 100%; }
 .ptool-item.is-text:not(.is-selected) { outline: 1px dashed rgba(10, 102, 194, 0.35); }
 .ptool-item.is-line, .ptool-item.is-arrow { outline-offset: 3px; }
+/* Líneas y flechas seleccionadas: sin recuadro, solo sus dos extremos redondos */
+.ptool-item.is-line.is-selected, .ptool-item.is-arrow.is-selected { outline: none; }
+.ptool-handle.ptool-end { border-radius: 50%; cursor: grab; }
 
-.pe-props { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+/* Barra de propiedades debajo de las herramientas, junto a la página */
+.pe-props-bar {
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.pe-props-title { margin-bottom: 0.45rem; font-family: var(--font-body); font-size: var(--text-xs); font-weight: 700; color: var(--deep); }
+.pe-props { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.6rem 1rem; }
+.pe-props .pe-wide { grid-column: 1 / -1; }
+.pe-swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.pe-swatch.is-current { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
+.pe-swatch:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .pe-field { display: flex; flex-direction: column; gap: 0.25rem; }
 .option-group .pe-field > span:first-child, .option-group label.pe-field > span:first-child {
   font-family: var(--font-body); font-size: var(--text-xs); font-weight: 600; color: var(--text-muted);

@@ -92,7 +92,7 @@ El menú agrupa las herramientas en cuatro temas, de lo más usado a lo menos us
 | 🔄 Convertir | 🖼️ [**Extraer imágenes**](docs/guia/pdf/extraer-imagenes.md) | Guarda las fotos, logotipos y escaneos incrustados en el PDF, en su resolución original y cada uno una sola vez aunque se repita: las JPEG tal cual están dentro (sin recomprimir) y las demás como PNG, con su transparencia. El panel cuenta las imágenes de cada PDF antes de procesar; las de menos de 50 px se pueden omitir. |
 | 🔄 Convertir | ◐ [**Grises / B y N**](docs/guia/pdf/grises-y-blanco-y-negro.md) | Escala de grises que conserva el texto y los vectores, o blanco y negro puro (1 bit) a la resolución elegida, ideal para escaneos ligeros. |
 | 🔄 Convertir | 📑 [**Estándares**](docs/guia/pdf/estandares-pdf.md) | Convierte a PDF/A-1b, 2b, 3b y 4, PDF/X-1a y X-3, PDF/UA-1 y PDF/E-1. |
-| ✏️ Editar | ✏️ [**Editar PDF**](docs/guia/pdf/editar-pdf.md) | Agrega sobre las páginas **texto** (Helvetica, Times, Courier, las fuentes de tu equipo o de Google Fonts, con tamaño, color, negrita, cursiva y alineación), **correcciones** (tapa con el color del papel y escribe encima; con «borrado real», lo tapado desaparece del archivo), **imágenes**, rectángulos, elipses, líneas, flechas y **resaltado**. El texto agregado sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no se reprocesa. Deshacer, rehacer, copiar a todas las páginas y avance guardado solo. |
+| ✏️ Editar | ✏️ [**Editar PDF**](docs/guia/pdf/editar-pdf.md) | Agrega sobre las páginas **texto** (Helvetica, Times, Courier, las fuentes de tu equipo o de Google Fonts, con tamaño, color, negrita, cursiva y alineación), **correcciones** (tapa con blanco, negro, `#202020`, el color del papel o el que elijas y escribe encima; con «borrado real», lo tapado desaparece del archivo), **imágenes**, rectángulos, elipses, líneas, flechas y **resaltado**, con colores de un clic y las propiedades junto a la página; las flechas y líneas se giran arrastrando sus extremos. El texto agregado sigue siendo texto (se puede seleccionar y buscar) y el resto del PDF no se reprocesa. Deshacer, rehacer, copiar a todas las páginas y avance guardado solo. |
 | ✏️ Editar | 📝 [**Rellenar formulario**](docs/guia/pdf/rellenar-formulario.md) | Lista los campos de un PDF con formulario (texto, casillas, opciones y listas) por página, guarda lo escrito y, si quieres, lo aplana para que ya no se pueda editar. |
 | ✏️ Editar | 🔄 [**Rotar**](docs/guia/comunes/rotar.md) | Gira todas las páginas, solo pares o solo impares, sin recomprimir: el PDF conserva su contenido y el JPG sus datos intactos (cambia solo su orientación). |
 | ✏️ Editar | 🔢 [**Foliar**](docs/guia/pdf/foliar.md) | Numeración de páginas, folios consecutivos o con prefijo, sellos de recibido con fecha; tipografía, peso y cursiva a elegir. |
@@ -306,7 +306,7 @@ ImgPDF-Toolbox/
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.5)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.9.0)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -314,7 +314,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.5 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.9.0 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -340,8 +340,8 @@ flowchart LR
 | 3.8.2 | 🎯 Menú personalizado: las herramientas que más usas pasan a la izquierda de su tema | ✅ Publicada |
 | 3.8.3 | 📝 Extraer texto como Markdown o HTML; el recuadro de la firma gira con ella | ✅ Publicada |
 | 3.8.4 | 🔔 Al abrir, la app avisa en la cabecera si hay una versión nueva | ✅ Publicada |
-| **3.8.5** | 🩹 Extraer texto en Markdown y HTML más preciso (encabezados por posición, títulos que terminan en dos puntos) | ✅ Publicada |
-| 3.9.0 | ✏️ Editar PDF más completo: formas, flechas, resaltado y corrector configurables | 🔜 |
+| 3.8.5 | 🩹 Extraer texto en Markdown y HTML más preciso (encabezados por posición, títulos que terminan en dos puntos) | ✅ Publicada |
+| **3.9.0** | ✏️ Editar PDF más fácil: propiedades junto a la página, colores de un clic y flechas que se giran desde sus extremos | ✅ Publicada |
 | 3.10.0 | 📋 Crear formularios propios | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
