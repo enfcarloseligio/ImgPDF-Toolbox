@@ -86,16 +86,24 @@ async function renderPageTool(ctx, def) {
 
     ${def.fillColor ? `<div class="option-group wide">
       <label>Color de los cuadros</label>
-      <div class="ptool-fill-row">
-        <div id="${P}-fill"></div>
-        <button class="btn-secondary btn-sm" id="${P}-fill-reset" type="button" title="Vuelve al negro puro (#000000)">Negro (predeterminado)</button>
+      <div class="rd-color-summary">
+        <span class="rd-color-swatch" id="${P}-fill-swatch" aria-hidden="true"></span>
+        <span class="rd-color-code" id="${P}-fill-code">${fillColor.toUpperCase()}</span>
+        <span class="option-hint" id="${P}-fill-label">Negro puro (estándar para testado)</span>
       </div>
-      <p class="option-hint">Por defecto los cuadros son negro puro (#000000). Cambia el tono si lo necesitas; se aplica al visor y al archivo exportado.</p>
+      <details class="rd-color-more">
+        <summary>Cambiar color del relleno</summary>
+        <div class="ptool-fill-row">
+          <div id="${P}-fill"></div>
+          <button class="btn-secondary btn-sm" id="${P}-fill-reset" type="button" title="Vuelve al negro puro (#000000)">Negro (predeterminado)</button>
+        </div>
+        <p class="option-hint">Se aplica al visor y al archivo exportado.</p>
+      </details>
     </div>` : ''}
     ${isPdf && raster ? `<div class="option-group">
       <label>Resolución de trabajo</label>
       <div class="option-row" id="${P}-dpi"></div>
-      <p class="option-hint">Se aplica al abrir el archivo. Es la nitidez con la que se rasteriza cada página: más resolución conserva más detalle y pesa más. Con PNG no hay pérdida adicional; 300 DPI o más equivale a calidad de impresión.</p>
+      <p class="option-hint">Se aplica al abrir el PDF. Mayor resolución conserva más detalle y pesa más (300 DPI equivale a calidad de impresión).</p>
     </div>` : ''}
     ${raster ? `<div class="option-group">
       <label>Guardar como</label>
@@ -105,15 +113,16 @@ async function renderPageTool(ctx, def) {
     <div class="option-group">
       <label>Formato de la imagen</label>
       <div class="option-row" id="${P}-format"></div>
+      <p class="option-hint" id="${P}-format-hint"></p>
     </div>
     <div class="option-group" id="${P}-quality-group">
       <label>Calidad del JPG</label>
       <div class="option-row" id="${P}-quality"></div>
     </div>` : ''}
-    ${def.splitExport ? `<div class="option-group" id="${P}-split-group">
+    ${def.splitExport && isPdf ? `<div class="option-group" id="${P}-split-group">
       <label>Dividir el PDF</label>
       <div class="option-row" id="${P}-split"></div>
-      <div class="field-row" id="${P}-split-size-row"><input type="number" class="num-input" id="${P}-split-size" min="1" value="${splitSize}" aria-label="Páginas por bloque"> <span class="option-hint">páginas por archivo</span></div>
+      <div class="field-row" id="${P}-split-size-row"><input type="number" class="num-input" id="${P}-split-size" min="1" value="${splitSize}" aria-label="Páginas por archivo"> <span class="option-hint">páginas por archivo</span></div>
       <div class="field-row" id="${P}-split-ranges-row"><input type="text" class="num-input ptool-ranges" id="${P}-split-ranges" placeholder="Ej.: 1-3, 5, 8-10" aria-label="Rangos de páginas"></div>
       <p class="option-hint" id="${P}-split-hint"></p>
     </div>` : ''}
@@ -128,10 +137,10 @@ async function renderPageTool(ctx, def) {
       ${def.previewTopHtml || ''}
       <div class="ptool-toolbar">
         <div class="ptool-tools">
-          <button class="btn-toggle" id="rd-prev" type="button" title="Página anterior">${icon('back', 16)}</button>
-          <input type="number" class="num-input" id="rd-page" min="1" value="1" title="Ir a la página">
+          <button class="btn-toggle" id="rd-prev" type="button" title="Página anterior" aria-label="Página anterior">${icon('back', 16)}</button>
+          <input type="number" class="num-input" id="rd-page" min="1" value="1" title="Ir a la página" aria-label="Número de página">
           <span class="ptool-pages" id="rd-pages">/ 1</span>
-          <button class="btn-toggle" id="rd-next" type="button" title="Página siguiente">${icon('arrow-right', 16)}</button>
+          <button class="btn-toggle" id="rd-next" type="button" title="Página siguiente" aria-label="Página siguiente">${icon('arrow-right', 16)}</button>
         </div>
         <div class="ptool-tools">
           <button class="btn-toggle" id="rd-undo" type="button" title="Deshacer (Ctrl+Z)">Deshacer</button>
@@ -141,20 +150,22 @@ async function renderPageTool(ctx, def) {
           <button class="btn-toggle" id="rd-clearpage" type="button" title="Quita todo de esta página">Limpiar página</button>
         </div>
         <div class="ptool-tools">
-          <button class="btn-toggle" id="rd-zout" type="button" title="Alejar">−</button>
+          <button class="btn-toggle" id="rd-zout" type="button" title="Alejar" aria-label="Alejar">−</button>
           <span class="ptool-zoom" id="rd-zoom">100%</span>
-          <button class="btn-toggle" id="rd-zin" type="button" title="Acercar">+</button>
-          <button class="btn-toggle" id="rd-zfit" type="button" title="Restablecer zoom (ajustar al ancho)">Restablecer</button>
+          <button class="btn-toggle" id="rd-zin" type="button" title="Acercar" aria-label="Acercar">+</button>
+          <button class="btn-toggle" id="rd-zfit" type="button" title="Ajustar página al ancho del visor">Restablecer</button>
         </div>
       </div>
       <div class="ptool-stage" id="${P}-stage"></div>
       <p class="option-hint" id="${P}-info">${def.infoIdle}</p>
+      ${def.kbdHint ? `<p class="option-hint ptool-kbd-hint">${def.kbdHint}</p>` : ''}
     </div>
 
     <div class="btn-row">
-      <button class="btn-primary" id="run-${P}" disabled style="width:auto">${def.runLabel}</button>
-      <button class="btn-danger"  id="cancel-${P}" style="display:none;width:auto">Cancelar</button>
-      ${shortcut ? `<button class="btn-secondary" id="goto-${P}" style="width:auto">${iconLabel('arrow-right', shortcut.label)}</button>` : ''}
+      <button class="btn-primary" id="run-${P}" type="button" disabled style="width:auto">${def.runLabel}</button>
+      <button class="btn-danger"  id="cancel-${P}" type="button" style="display:none;width:auto">Cancelar</button>
+      ${shortcut ? `<button class="btn-secondary" id="goto-${P}" type="button" style="width:auto">${iconLabel('arrow-right', shortcut.label)}</button>` : ''}
+      <span class="action-hint" id="${P}-action-hint"></span>
     </div>
     <div class="progress-panel" id="${P}-progress"></div>
     <div id="${P}-result"></div>
@@ -165,7 +176,7 @@ async function renderPageTool(ctx, def) {
   const save = patch => saveModuleConfig(P, patch);
 
   // ── Editor ───────────────────────────────────────────────────────────────────
-  const ctrl = { $, syncUi: () => syncUi(), editor: null, getSession: () => session, getPage: () => currentPage };
+  const ctrl = { $, syncUi: () => syncUi(), editor: null, getSession: () => session, getPage: () => currentPage, getLastOutputs: () => lastOutputs };
   const extra = def.setup?.(ctrl) || {};
   const editor = ctrl.editor = createPageEditor($(`${P}-stage`), {
     mode: def.editorMode, emptyText: def.editorEmptyText,
@@ -197,6 +208,14 @@ async function renderPageTool(ctx, def) {
     $(`clear-${P}`).style.display = session ? 'inline-block' : 'none';
     $(`${P}-badge`).textContent   = fileCountText(session ? 1 : 0, kind);
     $(`run-${P}`).disabled = !(session && editor.countAll() > 0 && state.outputDir && !busy);
+    const actionHint = $(`${P}-action-hint`);
+    if (actionHint) {
+      actionHint.textContent = busy ? ''
+        : !session ? `Abre ${isPdf ? 'un PDF' : 'una imagen'} para empezar.`
+        : editor.countAll() === 0 ? (def.emptyActionHint || 'Agrega al menos un elemento antes de exportar.')
+        : !state.outputDir ? 'Elige una carpeta de salida.'
+        : '';
+    }
 
     $(`${P}-info`).textContent = open
       ? `${total > 1 ? `Página ${currentPage + 1} de ${total} · ` : ''}${editor.countPage()} ${def.itemNoun} en esta página · ${editor.countAll()} en total` +
@@ -255,6 +274,12 @@ async function renderPageTool(ctx, def) {
     paintSplit();   // se define más abajo; updateOptions solo se ejecuta después
     $(`${P}-quality-group`).style.display = imageFormat === 'jpg' ? '' : 'none';
     $(`${P}-mode-hint`).textContent = mode === 'pdf' ? def.pdfHint : 'Cada página se guarda como una imagen independiente.';
+    const fmtHint = $(`${P}-format-hint`);
+    if (fmtHint) {
+      fmtHint.textContent = imageFormat === 'png'
+        ? 'Conserva bordes y texto nítidos sin compresión con pérdida (recomendado).'
+        : 'Reduce el peso del archivo aplicando compresión JPG.';
+    }
   };
 
   if (isPdf && raster) {
@@ -277,17 +302,17 @@ async function renderPageTool(ctx, def) {
   // ── División del PDF exportado ───────────────────────────────────────────────
   const SPLIT_HINTS = {
     all:    'Un solo PDF con todas las páginas.',
-    blocks: 'Un PDF por cada bloque de páginas (por ejemplo, de 5 en 5).',
-    ranges: 'Un PDF por cada rango; las páginas que no estén en ningún rango no se exportan.',
+    blocks: 'Divide en varios PDFs de igual número de páginas (por ejemplo, de 5 en 5).',
+    ranges: 'Un PDF por cada rango (ej.: 1-3, 5, 8-10); las demás páginas no se exportan.',
   };
   const paintSplit = () => {
-    if (!def.splitExport) return;
+    if (!def.splitExport || !isPdf) return;
     $(`${P}-split-size-row`).style.display   = splitMode === 'blocks' ? '' : 'none';
     $(`${P}-split-ranges-row`).style.display = splitMode === 'ranges' ? '' : 'none';
     $(`${P}-split-hint`).textContent = SPLIT_HINTS[splitMode];
     $(`${P}-split-group`).style.display = mode === 'pdf' ? '' : 'none';
   };
-  if (def.splitExport) {
+  if (def.splitExport && isPdf) {
     optButtons($(`${P}-split`), [
       { label: 'Documento completo', value: 'all' },
       { label: 'Bloques fijos',      value: 'blocks' },
@@ -296,13 +321,19 @@ async function renderPageTool(ctx, def) {
     $(`${P}-split-size`).addEventListener('change', e => { splitSize = numInputValue(e.target, splitSize); save({ splitSize }); });
     paintSplit();
   }
-  const splitParams = () => (def.splitExport && mode === 'pdf'
+  const splitParams = () => (def.splitExport && isPdf && mode === 'pdf'
     ? { split: { mode: splitMode, size: splitSize, ranges: $(`${P}-split-ranges`).value } }
     : {});
 
   // ── Color de los cuadros ─────────────────────────────────────────────────────
   if (def.fillColor) {
-    const applyFill = () => $(`${P}-stage`).style.setProperty('--ptool-fill', fillColor);
+    const applyFill = () => {
+      $(`${P}-stage`).style.setProperty('--ptool-fill', fillColor);
+      const sw = $(`${P}-fill-swatch`), code = $(`${P}-fill-code`), lbl = $(`${P}-fill-label`);
+      if (sw) sw.style.background = fillColor;
+      if (code) code.textContent = fillColor.toUpperCase();
+      if (lbl) lbl.textContent = fillColor.toLowerCase() === '#000000' ? 'Negro puro (estándar para testado)' : 'Color personalizado';
+    };
     const fillField = createColorField($(`${P}-fill`), {
       value: fillColor,
       onChange: v => { fillColor = v; save({ fillColor }); applyFill(); },

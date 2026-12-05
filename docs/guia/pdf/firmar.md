@@ -31,6 +31,9 @@ Guarda una o varias firmas en una **bóveda cifrada** con contraseña y colócal
 |---|---|
 | **Dibujar firma** | Trazo en negro, azul tinta o azul marino; grosor fino, medio o grueso. |
 | **Cargar PNG** | Usa una firma escaneada con fondo transparente. |
+| **Dibujar una firma nueva** | El lienzo de dibujo se abre solo cuando lo necesitas, para que la página quede a la vista mientras colocas una firma ya guardada. |
+| **Colocar en página** | Inserta la firma activa sin usar el ratón; después se mueve con las flechas. |
+| **Mostrar la contraseña** | El botón del ojo junto a cada campo de contraseña la muestra un momento, para no gastar intentos por un error al escribir. |
 | **Girar** | Arrastra en círculo la bolita de arriba de la firma: con `Mayús` gira de 15° en 15° y, sin ella, se ajusta sola a 0°, 90° y 180° al acercarse. También puedes escribir los grados o usar ↺ 90°, −1°, +1°, ↻ 90° y Enderezar. |
 | **Tamaño y giro recordados** | La siguiente firma que coloques usa el último tamaño y giro que ajustaste. |
 | **Resolución de trabajo** | Nitidez con la que se convierte cada página; 300 DPI o más equivale a calidad de impresión. |

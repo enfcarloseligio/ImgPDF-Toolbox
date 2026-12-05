@@ -34,7 +34,8 @@ Testar es tapar información confidencial (nombres, CURP, domicilios, firmas) an
 
 | Opción | Qué hace |
 |---|---|
-| **Color de los cuadros** | Negro puro (#000000) por defecto; puedes cambiar el tono. |
+| **Color de los cuadros** | Negro puro (#000000), el estándar para testar; el tono se cambia en «Cambiar color del relleno». |
+| **Agregar cuadro** | Coloca un cuadro sin usar el ratón; después se mueve con las flechas. |
 | **Resolución de trabajo** | Nitidez con la que se convierte cada página al abrirla; 300 DPI o más equivale a calidad de impresión. |
 | **Guardar como** | PDF o imágenes sueltas. |
 | **Formato de la imagen** | PNG (sin pérdida) o JPG (más ligero, con calidad a elegir). |
@@ -45,6 +46,7 @@ Testar es tapar información confidencial (nombres, CURP, domicilios, firmas) an
 
 - Al terminar con un PDF, el botón **Ir a Testar en imágenes** (o **Ir a Testar en PDF**) te lleva a la otra versión de la herramienta con el archivo exportado, para revisarlo o testar más.
 - Revisa el resultado página por página antes de compartirlo: un dato sin tapar ya no se puede ocultar después de enviado.
+- Después de testar, limpia los datos ocultos del archivo (autor, programa, fechas) con [Metadatos del PDF](../pdf/metadatos-pdf.md); la herramienta tiene un botón para ir directo.
 
 ## ⚠️ Ten en cuenta
 
