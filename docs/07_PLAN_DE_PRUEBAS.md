@@ -21,6 +21,8 @@
 - [ ] La barra de estado de herramientas de la cabecera refleja el estado real.
 - [ ] El menú de cada categoría muestra cuatro temas (PDF: Organizar, Convertir, Editar y Seguridad; imágenes: Convertir, Editar, Crear y Seguridad) con todas sus herramientas (25 y 21) (3.8.1).
 - [ ] Al abrir varias veces una herramienta y volver a entrar a la categoría, pasa al principio de su tema; mientras el menú está a la vista no se mueve; el orden se conserva al reiniciar y «Restablecer el orden original» (Ayuda, F1) lo regresa (3.8.2).
+- [ ] Extraer texto en Markdown y en HTML de una ley o una NOM: títulos, artículos, incisos y notas de reforma reconocibles, sin el encabezado que se repite en cada página; el HTML abre en el navegador (3.8.3).
+- [ ] Al girar una firma, el recuadro punteado, las esquinas y la bolita giran con ella; al agrandarla desde una esquina, la opuesta no se mueve (3.8.3).
 - [ ] **Actualizar** muestra ImgPDF Toolbox con su versión; «Buscar actualizaciones» informa de la app, ImageMagick y Ghostscript, y si hay una versión nueva de la app ofrece «Descargar ImgPDF Toolbox» (3.8.0).
 
 ## 🧱 2. Estructura general (todas las herramientas)

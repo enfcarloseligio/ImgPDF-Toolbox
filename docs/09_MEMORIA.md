@@ -9,20 +9,25 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.8.2** (etiqueta `v3.8.2` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.8.2.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.8.3** (etiqueta `v3.8.3` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.8.3.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | ✏️ 3.9.0 (Editar PDF más completo), 📋 3.10.0 (crear formularios) y 🏁 4.0.0 (consolidación) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.8.2) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.8.3) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.8.3
+
+- 📝 **Extraer texto** en `.txt`, Markdown o HTML (`format` en `extract-pdf-text`; estructura en `src/text-structure.js`, ADR-025). En «un archivo por página», los encabezados repetidos se calculan sobre todo el documento (`repetidosDe`).
+- 🔄 **Firma girada:** el `.ptool-item` completo lleva el `transform` (antes solo la imagen); `unrotatePoint` lleva el puntero al marco sin girar y `keepRotatedAnchor` mantiene fija la esquina opuesta al redimensionar.
 
 ## ✅ Completado en 3.8.2
 

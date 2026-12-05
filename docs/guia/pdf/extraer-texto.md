@@ -2,7 +2,7 @@
 
 # 📝 Extraer texto
 
-**Guarda el texto de un PDF en un archivo .txt.**
+**Guarda el texto de un PDF como texto plano, Markdown o página web.**
 
 [📄 Herramientas PDF](../herramientas-pdf.md)
 
@@ -15,27 +15,38 @@
 
 ## 🎯 Para qué sirve
 
-Copia todo el texto de un PDF digital (o de un escaneo que ya pasó por OCR) a un archivo `.txt` que puedes abrir con el Bloc de notas, Word o cualquier editor.
+Copia todo el texto de un PDF digital (o de un escaneo que ya pasó por OCR) a un archivo de texto. En **Markdown** y **HTML** además reconstruye la estructura: títulos, párrafos, incisos, artículos y notas de reforma, sin los encabezados y pies que se repiten en cada página.
+
+**Úsala cuando…**
+
+- Quieres pasar una ley o una NOM a Markdown para leerla mejor o dársela a una IA.
+- Necesitas copiar el texto de un documento largo a Word o a un correo.
 
 ## 🪜 Paso a paso
 
 1. Agrega tus PDF con **Seleccionar** o arrastrándolos a la zona de archivos.
-2. Elige cómo quieres los archivos de texto.
-3. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-4. Pulsa **Extraer texto**.
+2. Elige el **formato**: texto, Markdown o página web.
+3. Elige si quieres un archivo por PDF o uno por página.
+4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
+5. Pulsa **Extraer texto**.
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Un archivo por PDF** | Todo el texto del documento en un solo `.txt`. |
-| **Un archivo por página** | Un `.txt` por cada página. |
-| **Rotular cada página** | Separa las páginas con una marca («===== Página 3 =====»). |
+| **Texto (.txt)** | El texto tal como está en el PDF; se abre con el Bloc de notas, Word o cualquier editor. |
+| **Markdown (.md)** | Títulos (`#`), párrafos unidos, incisos como lista, «**Artículo 5o.-**» en negritas y notas de reforma en cursiva, sin encabezados ni pies repetidos. Ideal para documentación y para IA. |
+| **Página web (.html)** | La misma estructura, como página que se abre en el navegador. |
+| **Un archivo por PDF** | Todo el texto del documento en un solo archivo. |
+| **Un archivo por página** | Un archivo por cada página, en una carpeta. |
+| **Rotular / marcar cada página** | En `.txt` separa las páginas con «===== Página 3 =====»; en Markdown y HTML marca dónde empieza cada una. |
 
 ## ⚠️ Ten en cuenta
 
 > [!IMPORTANT]
 > Si el PDF es un escaneo sin texto, el archivo saldrá casi vacío; la app te avisa. Pásalo antes por [OCR](../comunes/ocr.md).
+>
+> La estructura de Markdown y HTML es una **aproximación**: en documentos con varias columnas, tablas o diseño libre puede marcar mal algún título. Revisa el resultado antes de usarlo como fuente oficial.
 
 ---
 

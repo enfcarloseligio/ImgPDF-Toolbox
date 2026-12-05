@@ -51,7 +51,7 @@ _Cambiar de formato, aligerar, reconocer texto y extraer contenido._
 | 🗜️ [**Comprimir PDF**](pdf/comprimir-pdf.md) | Reduce el peso de tus PDF con seis perfiles de calidad. |
 | 🖼️ [**PDF → IMG**](pdf/pdf-a-imagenes.md) | Exporta cada página como imagen PNG o JPG. |
 | 🔎 [**OCR: texto buscable**](comunes/ocr.md) | Reconoce el texto de un escaneo para poder buscarlo, seleccionarlo y copiarlo. |
-| 📝 [**Extraer texto**](pdf/extraer-texto.md) | Guarda el texto de un PDF en un archivo .txt. |
+| 📝 [**Extraer texto**](pdf/extraer-texto.md) | Guarda el texto de un PDF como .txt, Markdown o página web. |
 | 🖼️ [**Extraer imágenes**](pdf/extraer-imagenes.md) | Guarda las fotos, logotipos y escaneos que contiene un PDF, en su resolución original. |
 | ◐ [**Grises / B y N**](pdf/grises-y-blanco-y-negro.md) | Quita el color: escala de grises o blanco y negro puro. |
 | 📑 [**Estándares PDF**](pdf/estandares-pdf.md) | Convierte a PDF/A, PDF/X, PDF/UA o PDF/E. |
