@@ -4,7 +4,9 @@
 //              de formularios (src/pdf-forms.js) y el editor «Editar PDF» (src/pdf-editor.js),
 //              que reutiliza las sesiones de las herramientas de páginas (src/page-tool.js)
 //              para mostrar y autoguardar, pero exporta dibujando con pdf-lib sobre el PDF
-//              original. Escribe siempre un archivo nuevo; el original no se modifica.
+//              original, y «Crear formulario» (src/pdf-form-builder.js), que agrega campos
+//              reales con el mismo visor. Escribe siempre un archivo nuevo; el original no se
+//              modifica.
 // ═════════════════════════════════════════════════════════════════════════════
 
 const { ipcMain } = require('electron');
@@ -15,6 +17,7 @@ const { getUniqueFilePath, runSpawn, findGhostscript, getIsCancelled } = require
 const { readFormFields, fillForm } = require('./pdf-forms');
 const { registerPageTool, sanitizePages, magick, pngSize } = require('./page-tool');
 const { cleanEditItem, applyEdits } = require('./pdf-editor');
+const { cleanFormItem, createFormFields } = require('./pdf-form-builder');
 
 const fail = e => ({ ok: false, error: String(e && e.message ? e.message : e) });
 const baseOf = file => path.basename(file, path.extname(file));
@@ -129,3 +132,33 @@ ipcMain.handle('pedit-add-image', async (_, { id, file }) => {
   }
 });
 
+// ── Crear formulario ─────────────────────────────────────────────────────────
+
+// Campos que cambiaron de nombre en la última exportación (ya existían en el PDF)
+let lastFormNotes = { created: 0, renamed: [] };
+
+registerPageTool({
+  channel:       'pform',
+  moduleId:      'create-form',
+  dirName:       'form-sessions',
+  suffix:        '-formulario',
+  emptyMessage:  'Agrega al menos un campo antes de guardar.',
+  sanitizeItems: (items, pageCount) => sanitizePages(items, pageCount, cleanFormItem),
+  composeArgs:   () => [],
+  exportPdf: async ({ session, items, outputDir, base, progress }) => {
+    const total = Object.keys(items).length;
+    let done = 0;
+    const res = await createFormFields(fs.readFileSync(session.source), items, {
+      onPage: index => {
+        if (getIsCancelled()) throw new Error('Cancelado');
+        progress.tick({ currentFile: 1, currentFileName: path.basename(session.source), currentPage: ++done, currentFilePages: total, currentOut: `página ${index + 1}` });
+      },
+    });
+    const out = getUniqueFilePath(path.join(outputDir, `${base}.pdf`));
+    fs.writeFileSync(out, res.bytes);
+    lastFormNotes = { created: res.created, renamed: res.renamed };
+    return [out];
+  },
+});
+
+ipcMain.handle('pform-export-notes', () => lastFormNotes);

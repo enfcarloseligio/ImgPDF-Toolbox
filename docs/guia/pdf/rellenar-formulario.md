@@ -36,7 +36,7 @@ Detecta los campos de un PDF con formulario (solicitudes, registros, constancias
 ## 💡 Consejos
 
 - Aplana si vas a **enviar** el formulario terminado; déjalo sin aplanar si lo vas a seguir corrigiendo.
-- Si el PDF no tiene campos (es un escaneo o un formato impreso), escribe encima con [Editar PDF](editar-pdf.md).
+- Si el PDF no tiene campos (es un escaneo o un formato impreso), escribe encima con [Editar PDF](editar-pdf.md) o agrégale campos con [Crear formulario](crear-formulario.md).
 
 ## ⚠️ Ten en cuenta
 
@@ -47,6 +47,6 @@ Detecta los campos de un PDF con formulario (solicitudes, registros, constancias
 
 <div align="center">
 
-[← Editar PDF](editar-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Rotar →](../comunes/rotar.md)
+[← Editar PDF](editar-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Crear formulario →](crear-formulario.md)
 
 </div>

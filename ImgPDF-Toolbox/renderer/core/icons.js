@@ -29,6 +29,7 @@ const ICON_LIST = [
   'form', 'edit-pdf', 'tool-select', 'tool-text', 'tool-whiteout', 'tool-highlight',
   'tool-rect', 'tool-ellipse', 'tool-line', 'tool-arrow',
   'align-left', 'align-center', 'align-right', 'align-justify',
+  'form-create', 'field-text', 'field-textarea', 'field-checkbox', 'field-radio', 'field-select',
   // Estado y avisos
   'check', 'check-circle', 'x-circle', 'alert', 'info', 'lightbulb', 'loader',
   // Opciones

@@ -31,6 +31,7 @@ const CATEGORIES = {
       { title: 'Editar', modules: [
         { id: 'edit-pdf',         label: 'Editar PDF',   desc: 'Texto, correcciones, imágenes y formas', icon: 'edit-pdf' },
         { id: 'fill-form',        label: 'Rellenar formulario', desc: 'Llena los campos de un PDF', icon: 'form' },
+        { id: 'create-form',      label: 'Crear formulario', desc: 'Campos para llenar en tu PDF', icon: 'form-create' },
         { id: 'rotate',           label: 'Rotar',        desc: 'Gira páginas de PDF',             icon: 'rotate' },
         { id: 'folio',            label: 'Foliar',       desc: 'Numeración y sellos',             icon: 'hash' },
         { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },

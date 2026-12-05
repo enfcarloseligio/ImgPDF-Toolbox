@@ -1574,3 +1574,23 @@ textarea.text-input { resize: vertical; min-height: 4.5rem; }
 .pe-gf[hidden] { display: none; }
 .pe-gf .text-input { flex: 1 1 10rem; min-width: 0; height: 28px; padding: 0.15rem 0.45rem; font-size: var(--text-xs); }
 .pe-gf .pe-gf-weight { flex: 0 0 5.5rem; }
+
+/* ── Crear formulario: campos en el visor ───────────────────────────────────── */
+.pf-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: #64748b;
+}
+.pf-field.pf-multi { align-items: flex-start; padding-top: 2px; }
+.pf-label { padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-body); line-height: 1.2; }
+.pf-req { position: absolute; top: 0; right: 3px; color: #dc2626; font-weight: 700; line-height: 1; }
+.pf-check, .pf-radio { justify-content: center; color: #111827; }
+.pf-radio { border-radius: 50%; }
+.pf-dot { width: 50%; height: 50%; border-radius: 50%; background: #111827; }
+.pf-select { justify-content: space-between; }
+.pf-caret { padding: 0 4px; color: #111827; }
+.pf-name { width: 11rem; }
+.pf-options { width: 14rem; min-height: 3.5rem; resize: vertical; font-family: var(--font-body); }
