@@ -27,6 +27,9 @@ flowchart LR
 > [!NOTE]
 > 🔒 **Todo se procesa en tu computadora** y el archivo original **nunca se modifica**: siempre se crea uno nuevo.
 
+> [!TIP]
+> 🎯 **El menú se acomoda a ti.** Los temas siempre están en el mismo lugar, pero dentro de cada uno las herramientas que más abres pasan a la izquierda (el cambio se ve al volver a entrar a la categoría). El orden de esta guía es el original; puedes volver a él en **Ayuda (`F1`) › Orden del menú**.
+
 ## 🗂️ Las herramientas
 
 ### 🗂️ Organizar

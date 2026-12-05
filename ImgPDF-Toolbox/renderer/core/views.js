@@ -89,6 +89,41 @@ const CATEGORIES = {
 
 Object.values(CATEGORIES).forEach(cat => { cat.modules = cat.groups.flatMap(g => g.modules); });
 
+// ── Orden personalizado del menú ─────────────────────────────────────────────
+// Los temas no se mueven. Dentro de cada tema, las herramientas se acomodan de izquierda a
+// derecha según cuántas veces las ha abierto la persona en esta categoría; sin uso o con
+// empate se respeta el orden de CATEGORIES. Solo se guarda el conteo, en settings.json.
+
+const TOOL_USAGE_KEY = 'toolUsage';
+let toolUsage = {};
+window.api.storeGet(TOOL_USAGE_KEY)
+  .then(v => { if (v && typeof v === 'object') toolUsage = v; })
+  .catch(() => { /* sin conteo guardado: orden por omisión */ });
+
+function toolUseCount(categoryKey, modId) {
+  return Number(toolUsage[categoryKey]?.[modId]) || 0;
+}
+
+// Herramientas de un tema, de la más usada a la menos usada (empate: orden por omisión)
+function modulesByUse(categoryKey, group) {
+  return group.modules
+    .map((m, i) => ({ m, i, n: toolUseCount(categoryKey, m.id) }))
+    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .map(x => x.m);
+}
+
+function recordToolUse(categoryKey, modId) {
+  const cat = toolUsage[categoryKey] || (toolUsage[categoryKey] = {});
+  cat[modId] = toolUseCount(categoryKey, modId) + 1;
+  window.api.storeSet(TOOL_USAGE_KEY, toolUsage).catch(() => { /* el conteo es opcional */ });
+}
+
+// Vuelve al orden por omisión (Ayuda › Orden del menú)
+function resetToolUsage() {
+  toolUsage = {};
+  return window.api.storeSet(TOOL_USAGE_KEY, {});
+}
+
 // ── Home ─────────────────────────────────────────────────────────────────────
 
 function renderHome() {
@@ -175,7 +210,7 @@ function renderCategoryView(categoryKey) {
           <section class="menu-group">
             <h3 class="menu-group-title">${g.title}</h3>
             <div class="menu-grid">
-              ${g.modules.map(m => `
+              ${modulesByUse(categoryKey, g).map(m => `
                 <button class="card-btn" data-module="${m.id}">
                   <span class="card-icon">${icon(m.icon, 28)}</span>
                   <span class="card-title">${m.label}</span>
@@ -220,6 +255,8 @@ function openModule(categoryKey, modId, ctx = {}) {
   container.querySelectorAll('.card-btn').forEach(b => b.classList.toggle('active', b.dataset.module === modId));
   container.querySelector('.category-view').classList.add('module-active');
   setActiveModule(modId);
+  // Se cuenta el uso, pero el menú no se reacomoda hasta volver a entrar a la categoría
+  recordToolUse(categoryKey, modId);
   loadModule(modId, { context: categoryKey === 'image-tools' ? 'image' : 'pdf', ...ctx });
 }
 

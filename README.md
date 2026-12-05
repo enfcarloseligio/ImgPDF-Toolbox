@@ -40,6 +40,7 @@ flowchart LR
 
 - 📊 **Progreso real:** cada operación muestra el archivo en curso y cuántas páginas lleva procesadas del total, con opción de cancelar.
 - 🗂️ **Menú por temas:** las herramientas de cada categoría se agrupan en cuatro temas (en PDF: Organizar, Convertir, Editar y Seguridad), de lo más usado a lo menos usado, y, con una herramienta abierta, el menú se compacta en una barra.
+- 🎯 **Menú a tu medida:** dentro de cada tema, las herramientas que más abres pasan a la izquierda; el orden se guarda solo en tu equipo y se restablece en Ayuda (F1).
 - 🪜 **Flujo uniforme:** todas las herramientas siguen el mismo orden (archivos → carpeta de salida → configuración → vista previa) y una barra de acción siempre visible.
 - 🖱️ **Arrastrar y soltar con posición:** suelta archivos donde quieras insertarlos en la lista; también puedes reordenarla con el asa o las flechas.
 - 🧩 **Opciones que aprovechan el ancho:** los grupos de opciones se acomodan en la misma fila y se reacomodan al achicar la ventana.
@@ -305,7 +306,7 @@ ImgPDF-Toolbox/
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.1)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.2)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -313,7 +314,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.2 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -335,7 +336,8 @@ flowchart LR
 | 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, buscador (Ctrl+K), ayuda (F1) y aviso de versiones | ✅ Publicada |
 | 3.7.1 | 🔤 Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, exportación por rangos y contraseña segura | ✅ Publicada |
 | 3.8.0 | 🔔 Actualizar avisa si hay una versión nueva de la app; Testar pasa a Privacidad en PDF e imágenes; comprobación de dependencias antes de empaquetar | ✅ Publicada |
-| **3.8.1** | 🧭 Menú en cuatro temas por categoría, de lo más usado a lo menos usado, y giro de la firma arrastrando una bolita | ✅ Publicada |
+| 3.8.1 | 🧭 Menú en cuatro temas por categoría, de lo más usado a lo menos usado, y giro de la firma arrastrando una bolita | ✅ Publicada |
+| **3.8.2** | 🎯 Menú personalizado: las herramientas que más usas pasan a la izquierda de su tema | ✅ Publicada |
 | 3.9.0 | ✏️ Editar PDF más completo: formas, flechas, resaltado y corrector configurables | 🔜 |
 | 3.10.0 | 📋 Crear formularios propios | 🔜 |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |

@@ -66,6 +66,14 @@ function buildHelpDialog() {
       </section>
 
       <section>
+        <h3>${iconLabel('pages', 'Orden del menú', 18)}</h3>
+        <p>Dentro de cada tema, las herramientas que más abres pasan a la izquierda; el orden se actualiza al volver a entrar a Herramientas PDF o Herramientas Imágenes. Solo se guarda en tu equipo cuántas veces abres cada una.</p>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary btn-sm" id="help-reset-order">${iconLabel('rotate', 'Restablecer el orden original', 14)}</button>
+        </div>
+      </section>
+
+      <section>
         <h3>${iconLabel('book', 'Documentación', 18)}</h3>
         <ul class="help-links">${HELP_LINKS.map(l => `<li><a href="#" data-url="${escapeAttr(l.url)}">${iconLabel(l.icon, escapeHtml(l.label), 14)}</a></li>`).join('')}</ul>
       </section>
@@ -84,6 +92,13 @@ function buildHelpDialog() {
     if (link) { ev.preventDefault(); window.api.openUrl(link.dataset.url); }
   });
   dlg.querySelector('#help-check').addEventListener('click', () => runUpdateCheck(dlg.querySelector('#help-update')));
+  dlg.querySelector('#help-reset-order').addEventListener('click', async () => {
+    await resetToolUsage();
+    // Si el menú de una categoría está a la vista y no hay herramienta abierta, se redibuja ya
+    const view = document.querySelector('.category-view');
+    if (view && !view.classList.contains('module-active')) showView(state.currentView);
+    notify.success('El menú volvió a su orden original.');
+  });
 
   const auto = dlg.querySelector('#help-auto');
   window.api.storeGet(HELP_AUTO_CHECK_KEY).then(v => { auto.checked = v === true; });
