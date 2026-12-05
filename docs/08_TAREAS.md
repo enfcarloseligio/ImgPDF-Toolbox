@@ -18,7 +18,7 @@ Numeración [Semantic Versioning](https://semver.org/lang/es/) `MAYOR.MENOR.PARC
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.1)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.2)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -26,7 +26,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.2 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -48,6 +48,7 @@ flowchart LR
 | 3.7.1 | 🔤 Fuentes en Editar PDF, Google Fonts corregido y mejoras de Firmar | pdf-lib + fontkit + ImageMagick | ✅ Publicada |
 | 3.8.0 | 🔔 Aviso de versión de la app en Actualizar, Testar en Privacidad y comprobación antes de empaquetar | — | ✅ Publicada |
 | 3.8.1 | 🧭 Menú en cuatro temas por categoría y giro de la firma arrastrando | — | ✅ Publicada |
+| 3.8.2 | 🎯 Menú personalizado según el uso de cada persona | — | ✅ Publicada |
 | 3.9.0 | ✏️ Editar PDF más completo (formas, flechas, resaltado y corrector configurables) | pdf-lib | 🔜 |
 | 3.10.0 | 📋 Crear formularios propios | pdf-lib | 🔜 |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
@@ -93,6 +94,7 @@ flowchart LR
 - ✅ **3.7.1** Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, tamaño recordado, exportación por bloques o rangos y contraseña segura
 - ✅ **3.8.0** La pantalla Actualizar avisa si hay una versión nueva de la app; Testar pasa a Privacidad (PDF e imágenes) y «Anotar y ocultar» se divide en Anotar y Privacidad; botones «Ir a … en PDF / en imágenes»; comprobación de dependencias antes de empaquetar
 - ✅ **3.8.1** Menú en cuatro temas por categoría (PDF: Organizar, Convertir, Editar y Seguridad; imágenes: Convertir, Editar, Crear y Seguridad), de lo más usado a lo menos usado, y giro de la firma arrastrando una bolita
+- ✅ **3.8.2** Menú personalizado: dentro de cada tema, las herramientas que más abre cada persona pasan a la izquierda; se puede restablecer el orden original en Ayuda (F1)
 
 ---
 
@@ -261,6 +263,11 @@ A partir de la retroalimentación de quienes usan la app: «hay tantas cosas que
 
 - [x] **T-381-1** 🗂️ **Menú en cuatro temas por categoría**, de lo más usado a lo menos usado (grupos y herramientas): PDF en **Organizar, Convertir, Editar y Seguridad**; imágenes en **Convertir, Editar, Crear y Seguridad**. Las herramientas compartidas quedan en grupos del mismo nombre (Rotar y las marcas de agua en Editar, OCR en Convertir, Testar en Seguridad). Propuesta de experiencia de usuario basada en los menús de iLovePDF, Smallpdf, Acrobat, PDF24 e iLoveIMG; solo cambia `CATEGORIES` en `core/views.js` `S`
 - [x] **T-381-2** 🔄 **Girar la firma arrastrando:** una bolita sobre un palito encima de la firma seleccionada; se arrastra en círculo, con `Mayús` de 15° en 15° y, sin ella, se ajusta sola a 0°, 90° y 180° al acercarse. Se puede deshacer y la siguiente firma recuerda el giro `S`
+
+## 🎯 Versión 3.8.2 — Menú según el uso
+
+- [x] **T-382-1** 🎯 **Orden personal dentro de cada tema:** las herramientas que más abre la persona pasan a la izquierda (conteo por categoría en `settings.json`, clave `toolUsage`; sin uso o con empate, el orden de `CATEGORIES`). Los temas no se mueven y el menú se reacomoda al volver a entrar a la categoría, nunca mientras se usa `S`
+- [x] **T-382-2** ↩️ **Restablecer el orden original** desde Ayuda (F1) › Orden del menú `S`
 
 ## ✏️ Versión 3.9.0 — Editar PDF más completo
 

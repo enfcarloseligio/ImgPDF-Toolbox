@@ -20,6 +20,7 @@
 - [ ] «Continuar sin instalar» permite entrar sin las herramientas y las funciones afectadas avisan.
 - [ ] La barra de estado de herramientas de la cabecera refleja el estado real.
 - [ ] El menú de cada categoría muestra cuatro temas (PDF: Organizar, Convertir, Editar y Seguridad; imágenes: Convertir, Editar, Crear y Seguridad) con todas sus herramientas (25 y 21) (3.8.1).
+- [ ] Al abrir varias veces una herramienta y volver a entrar a la categoría, pasa al principio de su tema; mientras el menú está a la vista no se mueve; el orden se conserva al reiniciar y «Restablecer el orden original» (Ayuda, F1) lo regresa (3.8.2).
 - [ ] **Actualizar** muestra ImgPDF Toolbox con su versión; «Buscar actualizaciones» informa de la app, ImageMagick y Ghostscript, y si hay una versión nueva de la app ofrece «Descargar ImgPDF Toolbox» (3.8.0).
 
 ## 🧱 2. Estructura general (todas las herramientas)
