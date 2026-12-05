@@ -7,7 +7,7 @@
 //              formulario» o en cualquier lector de PDF. No depende de Electron.
 // ═════════════════════════════════════════════════════════════════════════════
 
-const { PDFDocument, StandardFonts, rgb, degrees } = require('pdf-lib');
+const { PDFDocument, PDFName, PDFHexString, StandardFonts, rgb, degrees } = require('pdf-lib');
 const { displaySpace } = require('./pdf-editor');
 
 const FIELD_TYPES = ['ftext', 'fcheck', 'fradio', 'fselect'];
@@ -109,6 +109,8 @@ async function createFormFields(sourceBytes, itemsByPage, { onPage = () => {} } 
         entry = { type: it.type, field };
         made.set(name, entry);
         created++;
+        // Nombre alternativo (/TU) para lectores de pantalla y descripción emergente (ISO 32000 / WCAG PDF12)
+        if (PDFHexString?.fromText) field.acroField.dict.set(PDFName.of('TU'), PDFHexString.fromText(name));
         if (it.required) field.enableRequired();
         if (it.type === 'ftext') {
           if (it.multiline) field.enableMultiline();

@@ -30,7 +30,8 @@ Detecta los campos de un PDF con formulario (solicitudes, registros, constancias
 |---|---|
 | **Campos de texto** | Escribe el dato tal como debe aparecer. |
 | **Casillas y opciones** | Marca la que corresponda («Marcada» / «Ninguna»). |
-| **Listas** | Elige una opción de la lista del formulario. |
+| **Listas** | Elige una opción de la lista del formulario; si el formulario lo permite, también puedes escribir otra. |
+| **Buscar y filtrar** | En formularios largos, escribe parte del nombre del campo o elige la página para ver solo esos campos. |
 | **Aplanar al guardar** | Fija lo escrito como parte de la página: se ve igual, pero ya no se puede editar. |
 
 ## 💡 Consejos

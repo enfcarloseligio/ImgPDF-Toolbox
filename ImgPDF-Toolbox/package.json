@@ -1,6 +1,6 @@
 {
   "name": "imgpdf-toolbox",
-  "version": "3.10.1",
+  "version": "3.10.2",
   "description": "Suite ligera para manipular imágenes y PDFs con Ghostscript e ImageMagick",
   "main": "main.js",
   "scripts": {
