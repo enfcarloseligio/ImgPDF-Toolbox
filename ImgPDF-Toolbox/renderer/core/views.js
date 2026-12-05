@@ -43,7 +43,6 @@ const CATEGORIES = {
       { title: 'Firmar y proteger', modules: [
         { id: 'sign',             label: 'Firmar',       desc: 'Dibuja y coloca tu firma',        icon: 'sign' },
         { id: 'sign-flow',        label: 'Flujo de firma', desc: 'PDF → imágenes → PDF, por rangos', icon: 'convert' },
-        { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
         { id: 'protect',          label: 'Proteger',     desc: 'Contraseña y permisos',           icon: 'lock' },
         { id: 'unlock',           label: 'Desbloquear',  desc: 'Elimina restricciones PDF',       icon: 'unlock' },
       ] },
@@ -52,6 +51,7 @@ const CATEGORIES = {
         { id: 'extract-text',     label: 'Extraer texto',    desc: 'El texto del PDF en un .txt', icon: 'text-file' },
       ] },
       { title: 'Privacidad', modules: [
+        { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
         { id: 'pdf-metadata',     label: 'Metadatos',    desc: 'Autor, programa y fechas',        icon: 'file-info' },
         { id: 'flatten',          label: 'Aplanar',      desc: 'Fija formularios y comentarios',  icon: 'layers' },
       ] },
@@ -89,9 +89,11 @@ const CATEGORIES = {
         { id: 'compare-images',   label: 'Comparar',     desc: 'Marca lo que cambió entre dos', icon: 'compare' },
         { id: 'icon-set',         label: 'Juego de iconos', desc: 'Favicon, Windows, apps y redes', icon: 'app-icons' },
       ] },
-      { title: 'Anotar y ocultar', modules: [
+      { title: 'Anotar', modules: [
         { id: 'watermark',        label: 'Marca texto',  desc: 'Texto diagonal o posicionado',    icon: 'droplet' },
         { id: 'watermark-image',  label: 'Marca imagen', desc: 'Logo o firma sobre imágenes',     icon: 'tag' },
+      ] },
+      { title: 'Privacidad', modules: [
         { id: 'redact',           label: 'Testar',       desc: 'Oculta datos con cuadros negros', icon: 'redact' },
         { id: 'image-metadata',   label: 'Metadatos y GPS', desc: 'Ubicación, cámara y autor',    icon: 'map-pin' },
       ] },
@@ -124,10 +126,10 @@ function renderHome() {
     {
       category: 'update',
       title:    'Actualizar',
-      desc:     'Mantén las dependencias al día',
+      desc:     'Mantén al día la app y sus dependencias',
       icon:     'update',
-      count:    2,
-      unit:     ['dependencia', 'dependencias'],
+      count:    3,
+      unit:     ['programa', 'programas'],
     },
   ];
 
@@ -261,7 +263,7 @@ function renderUpdateView() {
           <div class="category-title-icon">${icon('update', 32)}</div>
           <div>
             <h2 class="category-title">Actualizar</h2>
-            <p class="category-desc">Verifica e instala actualizaciones de las dependencias</p>
+            <p class="category-desc">Busca versiones nuevas de ImgPDF Toolbox y de sus dependencias</p>
           </div>
         </div>
       </div>

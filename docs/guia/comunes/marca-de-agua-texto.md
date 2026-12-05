@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Anotar › Marca texto** · **Herramientas Imágenes › Anotar y ocultar › Marca texto**. También puedes pulsar `Ctrl+K` y escribir «marca texto».
+> 📍 **Dónde está:** **Herramientas PDF › Anotar › Marca texto** · **Herramientas Imágenes › Anotar › Marca texto**. También puedes pulsar `Ctrl+K` y escribir «marca texto».
 
 ![Marca de agua de texto en ImgPDF Toolbox](../img/marca-de-agua-texto.webp)
 

@@ -47,6 +47,6 @@ Agrega una contraseña de **permisos** (obligatoria) y, si quieres, otra para **
 
 <div align="center">
 
-[← Testar](../comunes/testar.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Desbloquear →](desbloquear.md)
+[← Flujo de firma](flujo-de-firma.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Desbloquear →](desbloquear.md)
 
 </div>

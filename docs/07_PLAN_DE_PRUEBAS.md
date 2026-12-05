@@ -19,6 +19,7 @@
 - [ ] Si la validación falla tras instalar, aparece el aviso con el botón «Reiniciar aplicación», que reinicia y las detecta.
 - [ ] «Continuar sin instalar» permite entrar sin las herramientas y las funciones afectadas avisan.
 - [ ] La barra de estado de herramientas de la cabecera refleja el estado real.
+- [ ] **Actualizar** muestra ImgPDF Toolbox con su versión; «Buscar actualizaciones» informa de la app, ImageMagick y Ghostscript, y si hay una versión nueva de la app ofrece «Descargar ImgPDF Toolbox» (3.8.0).
 
 ## 🧱 2. Estructura general (todas las herramientas)
 
@@ -120,6 +121,7 @@
 ## 📦 9. Empaquetado
 
 - [ ] `npm run build` termina sin errores.
+- [ ] Si falta una dependencia en `node_modules`, `npm run build` se detiene antes de empaquetar (`prebuild`, 3.8.0) y el instalador abre sin el error «Cannot find module».
 - [ ] El instalador instala, abre y la aplicación funciona sin Node ni el repositorio (incluye `src/` y `pdf-lib`).
 - [ ] Los instaladores de Ghostscript e ImageMagick incluidos se ejecutan desde la aplicación instalada.
 - [ ] El icono aparece correcto en el menú Inicio, en Aplicaciones y en la barra de tareas.

@@ -82,13 +82,12 @@ _Numerar, foliar y poner marcas de agua._
 
 ### 🔐 Firmar y proteger
 
-_Firmar, ocultar datos y controlar el acceso._
+_Firmar y controlar quién puede abrir o cambiar el PDF._
 
 | Herramienta | Qué hace |
 |---|---|
 | ✍️ [**Firmar**](pdf/firmar.md) | Dibuja o carga tu firma, guárdala protegida y colócala con un clic. |
 | 🔁 [**Flujo de firma**](pdf/flujo-de-firma.md) | Convierte el PDF a imágenes y lo vuelve a armar en PDF en un solo paso. |
-| ⬛ [**Testar**](comunes/testar.md) | Oculta datos sensibles con cuadros negros; lo tapado se elimina de verdad. |
 | 🔒 [**Proteger**](pdf/proteger.md) | Cifra con contraseña y decide si se puede imprimir, copiar, modificar o comentar. |
 | 🔓 [**Desbloquear**](pdf/desbloquear.md) | Quita restricciones o abre un PDF del que conoces la contraseña. |
 
@@ -103,10 +102,11 @@ _Sacar las imágenes o el texto de un PDF._
 
 ### 🕵️ Privacidad
 
-_Revisar y quitar lo que el archivo dice de ti._
+_Ocultar datos y quitar lo que el archivo dice de ti._
 
 | Herramienta | Qué hace |
 |---|---|
+| ⬛ [**Testar**](comunes/testar.md) | Oculta datos sensibles con cuadros negros; lo tapado se elimina de verdad. |
 | 🏷️ [**Metadatos del PDF**](pdf/metadatos-pdf.md) | Revisa y borra o corrige el autor, los programas y las fechas que guarda un PDF. |
 | 📎 [**Aplanar**](pdf/aplanar.md) | Fija formularios y comentarios como parte de la página para que ya no se editen. |
 

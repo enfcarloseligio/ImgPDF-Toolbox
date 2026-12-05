@@ -41,6 +41,6 @@ Copia todo el texto de un PDF digital (o de un escaneo que ya pasó por OCR) a u
 
 <div align="center">
 
-[← Extraer imágenes](extraer-imagenes.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Metadatos del PDF →](metadatos-pdf.md)
+[← Extraer imágenes](extraer-imagenes.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Testar →](../comunes/testar.md)
 
 </div>

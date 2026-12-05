@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas Imágenes › Anotar y ocultar › Metadatos y GPS**. También puedes pulsar `Ctrl+K` y escribir «metadatos».
+> 📍 **Dónde está:** **Herramientas Imágenes › Privacidad › Metadatos y GPS**. También puedes pulsar `Ctrl+K` y escribir «metadatos».
 
 ![Metadatos y GPS en ImgPDF Toolbox](../img/metadatos-y-gps.webp)
 

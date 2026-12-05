@@ -9,22 +9,27 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.7.1** (etiqueta `v3.7.1` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.7.1.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.8.0** (etiqueta `v3.8.0` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.8.0.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
-| ➡️ **Siguiente versión** | 🔔 3.8.0 (Actualizar, menú y pulido) y después 🏁 4.0.0 (consolidación) |
+| ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.7.1) y, a continuación:
-
-`3.8.0` 🔔 aviso de versión en Actualizar, menú simétrico entre PDF e imágenes, textos de los botones «Ir a…» y comprobación antes de empaquetar.
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.8.0) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.8.0
+
+- 🔔 **Actualizar** muestra también ImgPDF Toolbox (versión instalada y la más reciente en GitHub, con la consulta `check-app-update` de Ayuda) y ofrece «Descargar ImgPDF Toolbox» si hay una nueva. La tarjeta de inicio dice «Mantén al día la app y sus dependencias» (3 programas).
+- 🗂️ **Menú simétrico:** Testar pasa a **Privacidad** en PDF e imágenes; «Anotar y ocultar» (imágenes) se divide en **Anotar** y **Privacidad** (`CATEGORIES` en `core/views.js`).
+- 🔁 Botones a la herramienta de la otra categoría: «Ir a … en PDF» / «… en imágenes» (`counterpartButtonHtml` y el atajo de Testar).
+- 📦 `"prebuild": "npm ls --omit=dev"`: `npm run build` se detiene si falta una dependencia.
 
 ## ✅ Documentación (5 de diciembre de 2026)
 

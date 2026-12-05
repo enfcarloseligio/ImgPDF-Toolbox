@@ -45,6 +45,6 @@ Un PDF guarda datos que no se ven en las páginas: título, autor, programa con 
 
 <div align="center">
 
-[← Extraer texto](extraer-texto.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Aplanar →](aplanar.md)
+[← Testar](../comunes/testar.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Aplanar →](aplanar.md)
 
 </div>

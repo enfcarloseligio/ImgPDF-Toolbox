@@ -40,7 +40,7 @@ Baja el peso de tus fotos e imágenes con cuatro niveles de compresión. La vist
 ## 💡 Consejos
 
 - Para enviar fotos por correo, **Equilibrada** con lado mayor de **1920 px** reduce mucho el peso y se ven bien en cualquier pantalla.
-- El botón **Ir a Comprimir PDF** te lleva a la herramienta equivalente para PDF.
+- El botón **Ir a Comprimir en PDF** te lleva a la herramienta equivalente para PDF.
 
 ---
 

@@ -1,8 +1,8 @@
 // ═════════════════════════════════════════════════════════════════════════════
 // Archivo:     renderer/modules/update.js
-// Descripción: Módulo «Actualizar dependencias»: compara las versiones instaladas de
-//              ImageMagick y Ghostscript con las últimas releases oficiales y permite
-//              actualizarlas.
+// Descripción: Módulo «Actualizar»: compara la versión instalada de ImgPDF Toolbox con la
+//              más reciente en GitHub, y las de ImageMagick y Ghostscript con sus últimas
+//              releases oficiales, y permite actualizarlas.
 // ═════════════════════════════════════════════════════════════════════════════
 
 function renderUpdate() {
@@ -13,8 +13,16 @@ function renderUpdate() {
   const ws = document.getElementById('workspace');
 
   ws.innerHTML = `<div class="module">
-    <div class="module-title">${icon('update',22)} Actualizar dependencias</div>
-    <p class="module-desc">Compara las versiones instaladas de ImageMagick y Ghostscript con las últimas publicadas oficialmente.</p>
+    <div class="module-title">${icon('update',22)} Actualizar</div>
+    <p class="module-desc">Compara la versión instalada de ImgPDF Toolbox con la más reciente en GitHub, y las de ImageMagick y Ghostscript con las últimas publicadas oficialmente. Solo se consulta internet cuando pulsas «Buscar actualizaciones».</p>
+
+    <div class="update-card">
+      <div>
+        <div class="update-tool-name">ImgPDF Toolbox</div>
+        <div class="update-tool-ver" data-app-version></div>
+      </div>
+      <span class="update-badge ok">${iconLabel('check', 'Instalado', 14)}</span>
+    </div>
 
     <div class="update-card">
       <div>
@@ -34,13 +42,20 @@ function renderUpdate() {
 
     <div class="btn-row">
       <button class="btn-primary" id="run-update" style="width:auto">Buscar actualizaciones</button>
+      <button class="btn-accent"  id="open-app-site">ImgPDF Toolbox en GitHub</button>
       <button class="btn-accent"  id="open-im-site">Descargar ImageMagick web</button>
       <button class="btn-accent"  id="open-gs-site">Descargar Ghostscript web</button>
     </div>
     <div id="update-result"></div>
   </div>`;
 
+  showAppVersion().catch(() => {});
+
   // ── Enlaces a los sitios oficiales ───────────────────────────────────────────
+  document.getElementById('open-app-site').addEventListener('click', () => {
+    window.api.openUrl('https://github.com/enfcarloseligio/ImgPDF-Toolbox');
+  });
+
   document.getElementById('open-im-site').addEventListener('click', () => {
     window.api.openUrl('https://imagemagick.org/script/download.php');
   });
@@ -62,27 +77,39 @@ function renderUpdate() {
     }
   }
 
+  // Texto de estado de ImgPDF Toolbox según el resultado de check-app-update.
+  function appStatusLine(r) {
+    if (!r.ok) return iconLabel('info', 'No se pudo consultar GitHub (¿sin conexión?).', 14);
+    if (r.newer) return iconLabel('alert', `Nueva versión disponible: ${escapeHtml(r.latest)} (instalada: v${escapeHtml(r.current)})`, 14);
+    return iconLabel('check', `Al día (v${escapeHtml(r.current)})`, 14);
+  }
+
   document.getElementById('run-update').addEventListener('click', async () => {
     const btn = document.getElementById('run-update');
     const out = document.getElementById('update-result');
     btn.disabled = true; btn.textContent = 'Verificando...';
     out.innerHTML = progressBar(40);
 
-    const res = await window.api.checkUpdates();
+    const [res, appRes] = await Promise.all([
+      window.api.checkUpdates(),
+      window.api.checkAppUpdate().catch(e => ({ ok: false, error: errorText(e) })),
+    ]);
     window.api.playBeep();
 
     const keys = Object.keys(TOOL_LABELS);
     const pending = keys.filter(k => res[k].status === 'available');
-    const unknown = keys.some(k => res[k].status === 'unknown');
-    const type = pending.length ? 'warning' : unknown ? 'info' : 'success';
-    const title = pending.length ? 'Hay actualizaciones disponibles' : unknown ? 'Comprobación incompleta' : 'Todo está al día';
+    const appNewer = Boolean(appRes.ok && appRes.newer);
+    const unknown = keys.some(k => res[k].status === 'unknown') || !appRes.ok;
+    const type = pending.length || appNewer ? 'warning' : unknown ? 'info' : 'success';
+    const title = pending.length || appNewer ? 'Hay actualizaciones disponibles' : unknown ? 'Comprobación incompleta' : 'Todo está al día';
 
-    out.innerHTML = resultBox(type, title, keys.map(k => `${TOOL_LABELS[k]}: ${statusLine(res[k])}`)) +
-      (pending.length
-        ? `<div class="btn-row">${pending.map(k =>
+    out.innerHTML = resultBox(type, title, [`ImgPDF Toolbox: ${appStatusLine(appRes)}`, ...keys.map(k => `${TOOL_LABELS[k]}: ${statusLine(res[k])}`)]) +
+      (pending.length || appNewer
+        ? `<div class="btn-row">${appNewer ? '<button class="btn-accent" id="get-app-update">Descargar ImgPDF Toolbox</button>' : ''}${pending.map(k =>
             `<button class="btn-accent" data-upgrade="${k}">Actualizar ${TOOL_LABELS[k]}</button>`).join('')}</div>`
         : '');
 
+    out.querySelector('#get-app-update')?.addEventListener('click', () => window.api.openUrl(appRes.url));
     out.querySelectorAll('[data-upgrade]').forEach(b => b.addEventListener('click', () => upgrade(b, res)));
     notify.info('Comprobación finalizada.');
     btn.disabled = false; btn.textContent = 'Buscar actualizaciones';

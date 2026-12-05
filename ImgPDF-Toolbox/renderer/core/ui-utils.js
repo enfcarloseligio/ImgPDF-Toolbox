@@ -692,9 +692,9 @@ function buildFontPicker(opts) {
 
 // Botón de la barra de acción que lleva a la misma herramienta de la otra categoría.
 // P es el prefijo de ids del módulo; kind, el tipo del módulo actual ('pdf' | 'image');
-// label, el nombre de la herramienta (p. ej. «Rotar»).
+// label, el nombre de la herramienta (p. ej. «Rotar» → «Ir a Rotar en imágenes»).
 function counterpartButtonHtml(P, kind, label) {
-  const target = kind === 'image' ? 'PDF' : 'imagen';
+  const target = kind === 'image' ? 'en PDF' : 'en imágenes';
   return `<button class="btn-secondary" id="goto-${P}" style="width:auto">${iconLabel('arrow-right', `Ir a ${label} ${target}`)}</button>`;
 }
 

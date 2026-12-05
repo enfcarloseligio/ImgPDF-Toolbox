@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Anotar › Marca imagen** · **Herramientas Imágenes › Anotar y ocultar › Marca imagen**. También puedes pulsar `Ctrl+K` y escribir «marca imagen».
+> 📍 **Dónde está:** **Herramientas PDF › Anotar › Marca imagen** · **Herramientas Imágenes › Anotar › Marca imagen**. También puedes pulsar `Ctrl+K` y escribir «marca imagen».
 
 ![Marca de agua de imagen en ImgPDF Toolbox](../img/marca-de-agua-imagen.webp)
 

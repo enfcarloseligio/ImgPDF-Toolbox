@@ -18,7 +18,7 @@ Numeración [Semantic Versioning](https://semver.org/lang/es/) `MAYOR.MENOR.PARC
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.7.1)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.0)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -26,7 +26,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.7.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.0 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -46,7 +46,7 @@ flowchart LR
 | 3.6.1 | ♿ Pulido: accesibilidad, estabilidad y arranque | — | ✅ Publicada |
 | 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, ayuda y buscador | pdf-lib + Ghostscript | ✅ Publicada |
 | 3.7.1 | 🔤 Fuentes en Editar PDF, Google Fonts corregido y mejoras de Firmar | pdf-lib + fontkit + ImageMagick | ✅ Publicada |
-| 3.8.0 | 🔔 Aviso de versión en Actualizar, menú simétrico y comprobación antes de empaquetar | — | 🔜 |
+| 3.8.0 | 🔔 Aviso de versión de la app en Actualizar, Testar en Privacidad y comprobación antes de empaquetar | — | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
 ---
@@ -88,6 +88,7 @@ flowchart LR
 - ✅ **3.6.1** Pulido a partir de una auditoría de rendimiento, accesibilidad y buenas prácticas
 - ✅ **3.7.0** Editar PDF, Rellenar formulario, insertar páginas en Organizar, buscador (Ctrl+K), Ayuda (F1) y consulta de versiones
 - ✅ **3.7.1** Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, tamaño recordado, exportación por bloques o rangos y contraseña segura
+- ✅ **3.8.0** La pantalla Actualizar avisa si hay una versión nueva de la app; Testar pasa a Privacidad (PDF e imágenes) y «Anotar y ocultar» se divide en Anotar y Privacidad; botones «Ir a … en PDF / en imágenes»; comprobación de dependencias antes de empaquetar
 
 ---
 
@@ -236,14 +237,14 @@ Se arrastran de versiones anteriores; se hacen con mouse real y en otro equipo.
 ## 🔔 Versión 3.8.0 — Actualizar, menú y pulido
 
 **🔔 Actualizar**
-- [ ] **T-380-1** La pantalla **Actualizar** muestra también **ImgPDF Toolbox**: versión instalada, la más reciente en GitHub (la misma consulta de etiquetas de Ayuda, `check-app-update`) y el enlace para descargarla. Hoy solo revisa ImageMagick y Ghostscript `S`
+- [x] **T-380-1** La pantalla **Actualizar** muestra también **ImgPDF Toolbox**: versión instalada, la más reciente en GitHub (la misma consulta de etiquetas de Ayuda, `check-app-update`) y el enlace para descargarla. Hoy solo revisa ImageMagick y Ghostscript `S`
 
 **🗂️ Menú**
-- [ ] **T-380-2** Revisar los grupos para que PDF e imágenes sean simétricos: «Metadatos y GPS» está en «Anotar y ocultar» (imágenes) aunque en PDF existe el grupo «Privacidad»; «Testar» está en «Firmar y proteger» (PDF) y en «Anotar y ocultar» (imágenes); «PDF → IMG» y «Extraer imágenes» quedan en grupos distintos. Al cambiar un grupo, actualizar la [guía de usuario](guia/herramientas-pdf.md) `S`
-- [ ] **T-380-3** Textos de los botones que llevan a la misma herramienta de la otra categoría: hoy dicen, por ejemplo, «Ir a Marca texto imagen» (`counterpartButtonHtml` en `core/ui-utils.js`); deben decir «Ir a Marca texto en imágenes» o «… en PDF» `S`
+- [x] **T-380-2** Grupos simétricos entre PDF e imágenes: **Testar** pasa a **Privacidad** en las dos categorías (en PDF salía de «Firmar y proteger») y «Anotar y ocultar» de imágenes se divide en **Anotar** (marcas de agua) y **Privacidad** (Testar, Metadatos y GPS). «PDF → IMG» (páginas completas) y «Extraer imágenes» (las imágenes que el PDF trae dentro) se quedan en Convertir y en Extraer: hacen cosas distintas. La [guía de usuario](guia/herramientas-pdf.md) ya usa los grupos nuevos `S`
+- [x] **T-380-3** Textos de los botones que llevan a la misma herramienta de la otra categoría: hoy dicen, por ejemplo, «Ir a Marca texto imagen» (`counterpartButtonHtml` en `core/ui-utils.js`); deben decir «Ir a Marca texto en imágenes» o «… en PDF» `S`
 
 **📦 Publicación**
-- [ ] **T-380-4** Comprobación antes de empaquetar: `"prebuild": "npm ls --omit=dev"` en `package.json`, para que `npm run build` falle si falta una dependencia (el primer instalador 3.7.1 de un equipo sin `npm ci` salió sin `@pdf-lib/fontkit`) `S`
+- [x] **T-380-4** Comprobación antes de empaquetar: `"prebuild": "npm ls --omit=dev"` en `package.json`, para que `npm run build` falle si falta una dependencia (el primer instalador 3.7.1 de un equipo sin `npm ci` salió sin `@pdf-lib/fontkit`) `S`
 
 **📚 Documentación**
 - [x] **T-380-5** 📖 [Guía de usuario](guia/herramientas-pdf.md): índices de PDF e imágenes y una página por herramienta, enlazada desde el README `M`

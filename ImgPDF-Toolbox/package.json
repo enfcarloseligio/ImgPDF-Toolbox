@@ -1,10 +1,11 @@
 {
   "name": "imgpdf-toolbox",
-  "version": "3.7.1",
+  "version": "3.8.0",
   "description": "Suite ligera para manipular imágenes y PDFs con Ghostscript e ImageMagick",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
+    "prebuild": "npm ls --omit=dev",
     "build": "electron-builder"
   },
   "keywords": [

@@ -9,7 +9,7 @@
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Firmar y proteger › Testar** · **Herramientas Imágenes › Anotar y ocultar › Testar**. También puedes pulsar `Ctrl+K` y escribir «testar».
+> 📍 **Dónde está:** **Herramientas PDF › Privacidad › Testar** · **Herramientas Imágenes › Privacidad › Testar**. También puedes pulsar `Ctrl+K` y escribir «testar».
 
 ![Testar en ImgPDF Toolbox](../img/testar.webp)
 
@@ -43,7 +43,7 @@ Testar es tapar información confidencial (nombres, CURP, domicilios, firmas) an
 
 ## 💡 Consejos
 
-- Al terminar con un PDF, el botón **Ir a Testar imagen** (o **Ir a Testar PDF**) te lleva a la otra versión de la herramienta con el archivo exportado, para revisarlo o testar más.
+- Al terminar con un PDF, el botón **Ir a Testar en imágenes** (o **Ir a Testar en PDF**) te lleva a la otra versión de la herramienta con el archivo exportado, para revisarlo o testar más.
 - Revisa el resultado página por página antes de compartirlo: un dato sin tapar ya no se puede ocultar después de enviado.
 
 ## ⚠️ Ten en cuenta

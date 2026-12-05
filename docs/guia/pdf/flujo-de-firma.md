@@ -54,6 +54,6 @@ Hace en un paso lo que antes eran dos (PDF → imágenes → PDF): deja firmas, 
 
 <div align="center">
 
-[← Firmar](firmar.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Testar →](../comunes/testar.md)
+[← Firmar](firmar.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Proteger →](proteger.md)
 
 </div>

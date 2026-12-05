@@ -84,14 +84,21 @@ _Comparar imágenes y generar iconos._
 | 🔬 [**Comparar**](imagenes/comparar.md) | Marca en rojo lo que cambió entre dos imágenes. |
 | 🧿 [**Juego de iconos**](imagenes/juego-de-iconos.md) | Genera desde un logotipo los iconos para web, Windows, apps y redes. |
 
-### 🖋️ Anotar y ocultar
+### 🖋️ Anotar
 
-_Marcas de agua, testado y datos ocultos de las fotos._
+_Marcas de agua de texto o de imagen._
 
 | Herramienta | Qué hace |
 |---|---|
 | 💧 [**Marca texto**](comunes/marca-de-agua-texto.md) | La misma marca de agua de texto, aplicada a imágenes. |
 | 🏷️ [**Marca imagen**](comunes/marca-de-agua-imagen.md) | La misma marca de agua con logotipo, aplicada a imágenes. |
+
+### 🕵️ Privacidad
+
+_Ocultar datos y quitar lo que tus fotos dicen de ti._
+
+| Herramienta | Qué hace |
+|---|---|
 | ⬛ [**Testar**](comunes/testar.md) | El mismo testado, aplicado a una imagen; exporta como imagen o como PDF. |
 | 📍 [**Metadatos y GPS**](imagenes/metadatos-y-gps.md) | Revisa y quita la ubicación, la cámara y otros datos ocultos de tus fotos. |
 

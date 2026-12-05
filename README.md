@@ -66,7 +66,7 @@ flowchart LR
 - ✍️ **Firmar con firmas protegidas:** dibuja o carga tu firma, guárdala cifrada con contraseña y colócala con un clic sobre el PDF, con visor y avance guardado.
 - ⬛ **Testar con avance guardado:** oculta datos con cuadros (negro puro por defecto, con color a elegir) sobre un visor; el trabajo se guarda solo para retomarlo tras un cierre inesperado.
 - 🔤 **Tipografías propias:** fuentes del sistema o del catálogo de Google Fonts para marcas de texto y folios.
-- 🩺 **Dependencias asistidas:** detecta ImageMagick y Ghostscript, ofrece instalarlos y comprueba si hay versiones nuevas.
+- 🩺 **Dependencias asistidas:** detecta ImageMagick y Ghostscript y ofrece instalarlos. La pantalla **Actualizar** comprueba si hay versiones nuevas de ImageMagick, de Ghostscript y de la propia ImgPDF Toolbox.
 
 ---
 
@@ -99,17 +99,17 @@ El menú agrupa las herramientas por tema: **Organizar**, **Editar**, **Maquetar
 | ✏️ Anotar | 🏷️ [**Marca imagen**](docs/guia/comunes/marca-de-agua-imagen.md) | Marca de agua con logo o firma: tamaño, opacidad, ángulo, mosaico y márgenes. |
 | 🔐 Firmar y proteger | ✍️ [**Firmar**](docs/guia/pdf/firmar.md) | Dibuja tu firma a mano (color y grosor) o carga un PNG con transparencia, guárdala con un nombre y colócala con un clic sobre las páginas: se mueve, se gira, se redimensiona manteniendo su proporción y se copia a todas las páginas; la siguiente firma toma el último tamaño y giro. Las firmas se guardan cifradas con una contraseña segura (que puedes cambiar) y solo se ven por su nombre hasta que las colocas; con 5 contraseñas erróneas en 10 minutos se eliminan. El avance del documento se guarda solo. Exporta como PDF completo, por bloques o por rangos, o como imágenes. |
 | 🔐 Firmar y proteger | 🔁 [**Flujo de firma**](docs/guia/pdf/flujo-de-firma.md) | Convierte el PDF a imágenes (PNG o JPG, DPI y fondo a elegir) y lo vuelve a armar en PDF en un solo paso: un solo PDF, uno por página o uno por cada N páginas. Cada PDF lleva el número de su primera página (`pp-001`, `pp-003`…), de modo que una hoja fuera de orden se nota al instante. |
-| 🔐 Firmar y proteger | ⬛ [**Testar**](docs/guia/comunes/testar.md) | Oculta datos con cuadros sobre un visor de páginas (negro puro por defecto, con color a elegir y resoluciones de hasta 600 DPI), con deshacer, zoom y copia de un cuadro a todas las páginas. El avance se guarda solo y se puede retomar. Exporta cada página como imagen (PNG o JPG), suelta o dentro de un PDF, por lo que el contenido tapado no se puede recuperar. |
 | 🔐 Firmar y proteger | 🔒 [**Proteger**](docs/guia/pdf/proteger.md) | Cifra con una contraseña de permisos y, si quieres, otra para abrir; decide si se puede imprimir, copiar, modificar o comentar. |
 | 🔐 Firmar y proteger | 🔓 [**Desbloquear**](docs/guia/pdf/desbloquear.md) | Quita restricciones de propietario o abre PDFs con contraseña conocida. |
 | 📤 Extraer | 🖼️ [**Extraer imágenes**](docs/guia/pdf/extraer-imagenes.md) | Guarda las fotos, logotipos y escaneos incrustados en el PDF, en su resolución original y cada uno una sola vez aunque se repita: las JPEG tal cual están dentro (sin recomprimir) y las demás como PNG, con su transparencia. El panel cuenta las imágenes de cada PDF antes de procesar; las de menos de 50 px se pueden omitir. |
 | 📤 Extraer | 📝 [**Extraer texto**](docs/guia/pdf/extraer-texto.md) | Guarda el texto de un PDF digital o ya pasado por OCR en un `.txt` (UTF-8), con las páginas rotuladas, o en un archivo por página. Avisa si un PDF casi no tiene texto (un escaneo) y sugiere el OCR. |
+| 🕵️ Privacidad | ⬛ [**Testar**](docs/guia/comunes/testar.md) | Oculta datos con cuadros sobre un visor de páginas (negro puro por defecto, con color a elegir y resoluciones de hasta 600 DPI), con deshacer, zoom y copia de un cuadro a todas las páginas. El avance se guarda solo y se puede retomar. Exporta cada página como imagen (PNG o JPG), suelta o dentro de un PDF, por lo que el contenido tapado no se puede recuperar. |
 | 🕵️ Privacidad | 🏷️ [**Metadatos**](docs/guia/pdf/metadatos-pdf.md) | Muestra lo que guarda cada PDF (título, autor, programas, fechas, bloque XMP) y lo borra todo o edita solo los campos que cambies, sin reprocesar las páginas. Al guardar se descartan las copias antiguas que quedaban dentro del archivo. Avisa si un PDF/A dejaría de cumplir el estándar. |
 | 🕵️ Privacidad | 📎 [**Aplanar**](docs/guia/pdf/aplanar.md) | Fija los formularios rellenados y, si quieres, las anotaciones (notas, resaltados, sellos, trazos) como parte de la página: se ven igual, pero ya no se pueden editar. Los enlaces se conservan. Antes muestra cuántos campos y anotaciones tiene cada PDF. |
 
 ### 🖼️ Herramientas de imágenes
 
-El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Ajustar**, **Componer**, **Utilidades** y **Anotar y ocultar**.
+El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Ajustar**, **Componer**, **Utilidades**, **Anotar** y **Privacidad**.
 
 | Grupo | Herramienta | Qué hace |
 |---|---|---|
@@ -130,9 +130,9 @@ El menú agrupa las herramientas en **Convertir y optimizar**, **Editar**, **Aju
 | 🧩 Componer | 🔲 [**Marco y esquinas**](docs/guia/imagenes/marco-y-esquinas.md) | Borde del color que elijas, esquinas redondeadas y sombra suave, en lote, con comparación «Antes / Después». |
 | 🧰 Utilidades | 🔬 [**Comparar**](docs/guia/imagenes/comparar.md) | Compara la primera imagen con cada una de las demás y marca en rojo lo que cambió, con el porcentaje de píxeles distintos; sensibilidad exacta, normal (ignora el ruido de volver a guardar un JPG) o tolerante; solo las diferencias o las dos imágenes y las diferencias juntas. Si los tamaños no coinciden, escala la segunda. |
 | 🧰 Utilidades | 🧿 [**Juego de iconos**](docs/guia/imagenes/juego-de-iconos.md) | Desde un logotipo genera en una carpeta los iconos de un sitio web (`favicon.ico`, PNG, Apple, Android, `site.webmanifest` y las etiquetas del `<head>`), de Windows (`.ico` de 16 a 256 px), de las tiendas de apps y las fotos de perfil de redes; ajusta o recorta imágenes no cuadradas, con fondo y margen. Vista previa en círculo y a 48, 32 y 16 px. |
-| ✏️ Anotar y ocultar | 💧 💧 [**Marca texto**](docs/guia/comunes/marca-de-agua-texto.md) / [**Marca imagen**](docs/guia/comunes/marca-de-agua-imagen.md) | Las mismas marcas de agua, aplicadas a imágenes. |
-| ✏️ Anotar y ocultar | ⬛ [**Testar**](docs/guia/comunes/testar.md) | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
-| ✏️ Anotar y ocultar | 📍 [**Metadatos y GPS**](docs/guia/imagenes/metadatos-y-gps.md) | Muestra lo que guarda cada foto (ubicación, fecha de toma, cámara, número de serie, autor) y la guarda sin todos sus metadatos o solo sin la ubicación. Los JPG y WebP no se recomprimen y conservan su orientación y perfil de color; las fotos HEIC se guardan como JPG. |
+| ✏️ Anotar | 💧 [**Marca texto**](docs/guia/comunes/marca-de-agua-texto.md) / [**Marca imagen**](docs/guia/comunes/marca-de-agua-imagen.md) | Las mismas marcas de agua, aplicadas a imágenes. |
+| 🕵️ Privacidad | ⬛ [**Testar**](docs/guia/comunes/testar.md) | El mismo testado con cuadros negros, aplicado a una imagen; exporta como imagen o como PDF. |
+| 🕵️ Privacidad | 📍 [**Metadatos y GPS**](docs/guia/imagenes/metadatos-y-gps.md) | Muestra lo que guarda cada foto (ubicación, fecha de toma, cámara, número de serie, autor) y la guarda sin todos sus metadatos o solo sin la ubicación. Los JPG y WebP no se recomprimen y conservan su orientación y perfil de color; las fotos HEIC se guardan como JPG. |
 
 ---
 
@@ -250,6 +250,9 @@ npm run build
 
 El instalador (`ImgPDF Toolbox Setup X.Y.Z.exe`) se crea en la carpeta `dist/`.
 
+> [!IMPORTANT]
+> Antes de empaquetar, `npm run build` comprueba que estén instaladas todas las dependencias (`npm ls --omit=dev`) y se detiene si falta alguna. En un equipo recién sincronizado, ejecuta primero `npm ci`.
+
 ### 🧩 Instaladores incluidos (opcional)
 
 Para que el instalador de la aplicación lleve consigo los de ImageMagick y Ghostscript, coloca los `.exe` en `ImgPDF-Toolbox/extraResources/` antes de compilar (la carpeta está excluida de Git por su tamaño). Los nombres son genéricos (definidos en `src/ipc-system.js`): para actualizar un instalador basta con reemplazar el archivo por la versión nueva, con el mismo nombre.
@@ -302,7 +305,7 @@ ImgPDF-Toolbox/
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.7.1)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.8.0)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -310,7 +313,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.7.1 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.8.0 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -330,8 +333,8 @@ flowchart LR
 | 3.6.0 | 🧰 Extracción y utilidades: imágenes y texto de un PDF, comparar imágenes, juego de iconos | ✅ Publicada |
 | 3.6.1 | ♿ Pulido: arranque más rápido, accesibilidad (contraste, foco, lectores de pantalla), la app nunca queda trabada si una operación falla, ventana protegida y una sola copia abierta | ✅ Publicada |
 | 3.7.0 | ✏️ Editar PDF, rellenar formularios, insertar páginas, buscador (Ctrl+K), ayuda (F1) y aviso de versiones | ✅ Publicada |
-| **3.7.1** | 🔤 Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, exportación por rangos y contraseña segura | ✅ Publicada |
-| 3.8.0 | 🔔 Aviso de versión nueva en Actualizar, menú más simétrico entre PDF e imágenes y comprobación antes de empaquetar | 🔜 |
+| 3.7.1 | 🔤 Fuentes del equipo y de Google Fonts en Editar PDF, descarga de Google Fonts corregida y Firmar con giro, exportación por rangos y contraseña segura | ✅ Publicada |
+| **3.8.0** | 🔔 Actualizar avisa si hay una versión nueva de la app; Testar pasa a Privacidad en PDF e imágenes; comprobación de dependencias antes de empaquetar | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 El plan detallado, tarea por tarea, está en [`docs/08_TAREAS.md`](docs/08_TAREAS.md).

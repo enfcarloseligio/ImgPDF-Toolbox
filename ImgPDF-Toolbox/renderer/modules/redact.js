@@ -30,7 +30,7 @@ async function renderRedact(ctx = {}) {
     // Lleva el archivo recién exportado si es del tipo que abre el destino (p. ej. el PDF
     // testado, para revisarlo o testarlo más); si no, abre el módulo vacío.
     shortcut: isPdf => ({
-      label: isPdf ? 'Ir a Testar imagen' : 'Ir a Testar PDF',
+      label: isPdf ? 'Ir a Testar en imágenes' : 'Ir a Testar en PDF',
       go: outputs => {
         const target = isPdf ? 'imageAny' : 'pdf';
         const files = outputs.filter(f => FILE_KINDS[target].extensions.includes(f.split('.').pop().toLowerCase()));

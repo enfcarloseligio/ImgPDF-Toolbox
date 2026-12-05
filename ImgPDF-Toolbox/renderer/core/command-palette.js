@@ -19,7 +19,7 @@ function paletteEntries() {
     { kind: 'view', id: 'home',        label: 'Inicio',                desc: 'Pantalla principal',                    icon: 'image-tools' },
     { kind: 'view', id: 'pdf-tools',   label: 'Herramientas PDF',      desc: 'Todas las herramientas de PDF',         icon: 'pdf-tools' },
     { kind: 'view', id: 'image-tools', label: 'Herramientas Imágenes', desc: 'Todas las herramientas de imagen',      icon: 'image-tools' },
-    { kind: 'view', id: 'update',      label: 'Actualizar',            desc: 'ImageMagick y Ghostscript',             icon: 'update' },
+    { kind: 'view', id: 'update',      label: 'Actualizar',            desc: 'ImgPDF Toolbox, ImageMagick y Ghostscript', icon: 'update' },
     { kind: 'help', id: 'help',        label: 'Ayuda',                 desc: 'Atajos de teclado, versión y documentación', icon: 'help' },
   ];
   Object.entries(CATEGORIES).forEach(([catKey, cat]) => {
