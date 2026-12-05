@@ -101,6 +101,32 @@ function createPageEditor(stage, {
     if (items && !drag) render();
   }
 
+  // ── Líneas y flechas: se editan desde sus dos extremos ─────────────────────
+  // Un segmento se guarda como recuadro (x, y, w, h) más dir ('down': de arriba-izquierda a
+  // abajo-derecha; 'up': de abajo-izquierda a arriba-derecha) y flip (la punta va en el extremo
+  // izquierdo). p1 es el inicio y p2 el final (donde va la punta de una flecha).
+  const isSegment = b => items && (b.type === 'line' || b.type === 'arrow');
+
+  function segmentPoints(b) {
+    const izq = { x: b.x, y: b.dir === 'up' ? b.y + b.h : b.y };
+    const der = { x: b.x + b.w, y: b.dir === 'up' ? b.y : b.y + b.h };
+    return b.flip ? { p1: der, p2: izq } : { p1: izq, p2: der };
+  }
+
+  function setSegment(b, p1, p2) {
+    const flip = p1.x > p2.x;
+    const izq = flip ? p2 : p1, der = flip ? p1 : p2;
+    Object.assign(b, { x: Math.min(p1.x, p2.x), y: Math.min(p1.y, p2.y), w: Math.abs(p2.x - p1.x), h: Math.abs(p2.y - p1.y), dir: izq.y <= der.y ? 'down' : 'up', flip });
+  }
+
+  // Tiradores en los extremos, en la esquina del recuadro donde cae cada uno
+  function segmentHandles(b) {
+    const { p1, p2 } = segmentPoints(b);
+    const esquina = p => `${p.y > b.y + b.h / 2 ? 's' : 'n'}${p.x > b.x + b.w / 2 ? 'e' : 'w'}`;
+    return [['p1', p1], ['p2', p2]].map(([h, p]) =>
+      `<span class="ptool-handle ptool-end ptool-h-${esquina(p)}" data-handle="${h}" title="Arrastra para mover este extremo"></span>`).join('');
+  }
+
   function render() {
     if (page < 0) { layer.innerHTML = ''; return; }
     const pageSize = { width: img.clientWidth, height: img.clientHeight };
@@ -117,7 +143,7 @@ function createPageEditor(stage, {
       return `<div class="ptool-item${kind}${selected ? ' is-selected' : ''}" data-id="${b.id}"
         style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%${turn}">
         ${content}
-        ${selected ? handles.map(h => `<span class="ptool-handle ptool-h-${h}" data-handle="${h}"></span>`).join('') : ''}
+        ${selected ? (isSegment(b) ? segmentHandles(b) : handles.map(h => `<span class="ptool-handle ptool-h-${h}" data-handle="${h}"></span>`).join('')) : ''}
         ${selected && stamps && src ? '<span class="ptool-rotate" data-rotate title="Arrastra en círculo para girar la firma (con Mayús, de 15° en 15°)"></span>' : ''}
       </div>`;
     }).join('');
@@ -190,10 +216,18 @@ function createPageEditor(stage, {
     if (turned) p = unrotatePoint(p, s, b.rot);
 
     if (drag.mode === 'draw') {
-      b.x = Math.min(drag.ax, p.x); b.y = Math.min(drag.ay, p.y);
-      b.w = Math.abs(p.x - drag.ax); b.h = Math.abs(p.y - drag.ay);
-      // Líneas y flechas: hacia dónde se trazaron (arriba-derecha o abajo-derecha)
-      if (items) b.dir = (p.x - drag.ax) * (p.y - drag.ay) < 0 ? 'up' : 'down';
+      if (isSegment(b)) {
+        // Líneas y flechas: del punto donde empezó el trazo (inicio) al puntero (final)
+        setSegment(b, { x: drag.ax, y: drag.ay }, p);
+      } else {
+        b.x = Math.min(drag.ax, p.x); b.y = Math.min(drag.ay, p.y);
+        b.w = Math.abs(p.x - drag.ax); b.h = Math.abs(p.y - drag.ay);
+      }
+    } else if (drag.mode === 'p1' || drag.mode === 'p2') {
+      // Un extremo sigue al puntero y el otro se queda donde estaba
+      const { p1, p2 } = segmentPoints(s);
+      if (drag.mode === 'p1') setSegment(b, p, p2);
+      else setSegment(b, p1, p);
     } else if (drag.mode === 'move') {
       b.x = clamp(s.x + (p.x - drag.ax), 0, 1 - s.w);
       b.y = clamp(s.y + (p.y - drag.ay), 0, 1 - s.h);
@@ -209,6 +243,8 @@ function createPageEditor(stage, {
       if (drag.mode.includes('s')) bt = clamp(p.y, t + PAGE_MIN_SIZE, 1);
       b.x = l; b.y = t; b.w = r - l; b.h = bt - t;
     }
+    // Al mover un extremo cambian la dirección y el lugar de los tiradores: se redibuja todo
+    if (drag.mode === 'p1' || drag.mode === 'p2') { render(); return; }
     // Se actualiza solo el elemento en curso para que el gesto sea fluido
     const el = layer.querySelector(`[data-id="${b.id}"]`);
     if (el) Object.assign(el.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` });

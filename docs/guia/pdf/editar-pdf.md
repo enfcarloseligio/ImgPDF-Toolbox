@@ -28,7 +28,7 @@ Abre el PDF en un visor y te deja poner encima texto, correcciones, imágenes, r
 1. Abre un PDF. Se muestra en el visor.
 2. Elige una herramienta en la barra de arriba de la página: **Texto**, **Corrector**, **Resaltar**, **Rectángulo**, **Elipse**, **Línea**, **Flecha** o **Imagen**.
 3. Haz clic o arrastra sobre la página para colocar el elemento.
-4. Con **Seleccionar** eliges un elemento para moverlo o cambiar su color, tamaño o texto en el panel **Propiedades**. Doble clic sobre un texto para editarlo.
+4. Con **Seleccionar** eliges un elemento para moverlo; sus opciones (color, grosor, relleno, texto) aparecen en **Propiedades**, justo debajo de las herramientas. Doble clic sobre un texto para editarlo.
 5. Al terminar, pulsa **Guardar PDF**.
 
 ## ⚙️ Opciones
@@ -36,9 +36,11 @@ Abre el PDF en un visor y te deja poner encima texto, correcciones, imágenes, r
 | Opción | Qué hace |
 |---|---|
 | **Texto** | Fuente estándar (Sans/Helvetica, Serif/Times o Monoespaciada/Courier), una fuente instalada en tu equipo o una de Google Fonts; tamaño en puntos, color, negrita, cursiva y alineación. |
-| **Corrector** | Tapa con el color del papel para escribir encima. Con **«Borrar de verdad lo que tapa»**, lo tapado desaparece del archivo. |
-| **Resaltar** | Marca un fragmento como con marcatextos, con la opacidad que elijas. |
-| **Rectángulo, Elipse, Línea, Flecha** | Formas con grosor (pt), color, relleno y opacidad. |
+| **Corrector** | Tapa para escribir encima: blanco, negro puro, oscuro (#202020), el color de la página («Tomar el color de la página») o el que elijas. Con **«Borrar de verdad lo que tapa»**, lo tapado desaparece del archivo. |
+| **Resaltar** | Marca un fragmento como con marcatextos: amarillo, verde, rosa, azul u otro color, con la opacidad que elijas. |
+| **Rectángulo y Elipse** | Color de la línea, grosor (pt), relleno y opacidad; elegir un color de relleno lo activa. |
+| **Línea y Flecha** | Color, grosor y opacidad. Se trazan del inicio a la punta y, ya colocadas, se giran o se alargan **arrastrando cualquiera de sus dos extremos** (la flecha puede apuntar a cualquier lado). |
+| **Colores de un clic** | Cada color tiene sus muestras (por ejemplo rojo, negro, azul y verde para las líneas); el selector y el código hexadecimal siguen disponibles. |
 | **Imagen** | Coloca un logotipo, sello o foto sobre la página. |
 | **Deshacer, rehacer, copiar a todas las páginas** | Para corregir errores o repetir un elemento en cada hoja. |
 

@@ -42,6 +42,15 @@ const EDIT_FONTS = {
   mono:  { label: 'Monoespaciada (Courier)', css: "'Courier New', Courier, 'Liberation Mono', monospace" },
 };
 
+// Colores de un clic de cada campo (el selector libre sigue disponible)
+const EDIT_SWATCHES = {
+  text:      [['#000000', 'Negro'], ['#1E3A8A', 'Azul tinta'], ['#DC2626', 'Rojo'], ['#374151', 'Gris oscuro']],
+  stroke:    [['#DC2626', 'Rojo'], ['#000000', 'Negro'], ['#2563EB', 'Azul'], ['#16A34A', 'Verde']],
+  shapeFill: [['#FEE2E2', 'Rojo claro'], ['#FEF9C3', 'Amarillo claro'], ['#DBEAFE', 'Azul claro'], ['#FFFFFF', 'Blanco']],
+  highlight: [['#FDE047', 'Amarillo'], ['#86EFAC', 'Verde'], ['#F9A8D4', 'Rosa'], ['#93C5FD', 'Azul']],
+  whiteout:  [['#FFFFFF', 'Blanco'], ['#000000', 'Negro puro'], ['#202020', 'Oscuro (#202020)']],
+};
+
 const EDIT_TEXT_PADDING = 2;   // margen interior del texto, en puntos (igual que src/pdf-editor.js)
 const EDIT_GF_WEIGHTS = [300, 400, 500, 600, 700, 800];
 
@@ -94,13 +103,14 @@ async function renderEditPdf(ctx = {}) {
     editorMode: 'items', editorEmptyText: 'Selecciona un PDF para empezar a editar',
 
     // ── Barra de herramientas y panel de propiedades ───────────────────────────
+    // Las propiedades van debajo de las herramientas, junto a la página donde se trabaja
     previewTopHtml: `<div class="pe-tools" role="toolbar" aria-label="Herramientas de edición">
       ${EDIT_TOOLS.map(t => `<button type="button" class="pe-tool" data-tool="${t.id}" aria-pressed="${t.id === 'select'}" title="${t.label}">${icon(t.icon, 18)}<span>${t.label}</span></button>`).join('')}
-    </div>`,
-    configHtml: `<div class="option-group wide" id="pe-props-group">
-      <label id="pe-props-title">Propiedades</label>
+    </div>
+    <section class="pe-props-bar" id="pe-props-group" aria-labelledby="pe-props-title">
+      <div class="pe-props-title" id="pe-props-title">Propiedades</div>
       <div id="pe-props"></div>
-    </div>`,
+    </section>`,
 
     setup(c) {
       ctrl = c;
@@ -216,7 +226,9 @@ async function renderEditPdf(ctx = {}) {
       case 'line':
       case 'arrow': {
         const sw = it.strokeWidth * k;
-        const [x1, y1, x2, y2] = it.dir === 'up' ? [0, H, W, 0] : [0, 0, W, H];
+        // dir: diagonal del recuadro; flip: la punta va en el extremo izquierdo
+        let [x1, y1, x2, y2] = it.dir === 'up' ? [0, H, W, 0] : [0, 0, W, H];
+        if (it.flip) [x1, y1, x2, y2] = [x2, y2, x1, y1];
         let head = '';
         if (it.type === 'arrow') {
           const a = Math.atan2(y2 - y1, x2 - x1), len = Math.max(6, it.strokeWidth * 4) * k;
@@ -236,9 +248,12 @@ async function renderEditPdf(ctx = {}) {
   // Edita el elemento seleccionado o, si no hay ninguno, los valores con los que la herramienta
   // activa creará los siguientes (se recuerdan entre sesiones).
 
-  function colorField(id, value, label) {
-    return `<label class="pe-field"><span>${label}</span>
-    <span class="pe-color"><input type="color" id="${id}" value="${value}"><input type="text" class="num-input pe-hex" data-for="${id}" value="${value}" maxlength="7" spellcheck="false"></span></label>`;
+  // Campo de color: muestras de un clic, selector libre y código hexadecimal
+  function colorField(id, value, label, presets = []) {
+    const swatches = presets.map(([hexValue, name]) =>
+      `<button type="button" class="pe-swatch${hexValue.toLowerCase() === String(value).toLowerCase() ? ' is-current' : ''}" data-for="${id}" data-color="${hexValue}" title="${name}" aria-label="${name}" style="background:${hexValue}"></button>`).join('');
+    return `<div class="pe-field"><span>${label}</span>
+    <span class="pe-color">${swatches}<input type="color" id="${id}" value="${value}" title="Otro color" aria-label="${label}: otro color"><input type="text" class="num-input pe-hex" data-for="${id}" value="${value}" maxlength="7" spellcheck="false" aria-label="${label} en hexadecimal"></span></div>`;
   }
 
   function propsHtml(type, v) {
@@ -252,7 +267,7 @@ async function renderEditPdf(ctx = {}) {
         <select class="text-input pe-gf-weight" id="pe-gf-weight" aria-label="Peso">${EDIT_GF_WEIGHTS.map(w => `<option value="${w}"${w === 400 ? ' selected' : ''}>${w}</option>`).join('')}</select>
         <button type="button" class="btn-secondary btn-sm" id="pe-gf-load">Descargar</button></span></div>`);
       parts.push(`<label class="pe-field"><span>Tamaño (pt)</span><input type="number" class="num-input" id="pe-size" min="4" max="144" step="0.5" value="${v.size}"></label>`);
-      parts.push(colorField('pe-color', v.color, 'Color del texto'));
+      parts.push(colorField('pe-color', v.color, 'Color del texto', EDIT_SWATCHES.text));
       parts.push(v.font === 'file'
         ? `<div class="pe-field"><span>Estilo</span><span class="option-hint">Lo da el archivo de la fuente (elige otra variante para negrita o cursiva).</span></div>`
         : `<div class="pe-field"><span>Estilo</span><span class="pe-inline">
@@ -261,18 +276,18 @@ async function renderEditPdf(ctx = {}) {
       parts.push(`<div class="pe-field"><span>Alineación</span><div class="option-row" id="pe-align"></div></div>`);
     }
     if (type === 'whiteout') {
-      parts.push(colorField('pe-fill', v.fill, 'Color del fondo'));
+      parts.push(colorField('pe-fill', v.fill, 'Color del fondo', EDIT_SWATCHES.whiteout));
       parts.push(`<div class="pe-field pe-wide"><button type="button" class="btn-secondary btn-sm" id="pe-sample">${iconLabel('droplet', 'Tomar el color de la página', 14)}</button></div>`);
       parts.push(`<label class="check-row pe-wide"><input type="checkbox" id="pe-erase" ${v.erase ? 'checked' : ''}> Borrar de verdad lo que tapa (esa página se guardará como imagen y su texto ya no se podrá seleccionar)</label>`);
     }
-    if (type === 'highlight') parts.push(colorField('pe-fill', v.fill, 'Color'));
+    if (type === 'highlight') parts.push(colorField('pe-fill', v.fill, 'Color', EDIT_SWATCHES.highlight));
     if (['rect', 'ellipse', 'line', 'arrow'].includes(type)) {
-      parts.push(colorField('pe-stroke', v.stroke, 'Color de la línea'));
+      parts.push(colorField('pe-stroke', v.stroke, 'Color de la línea', EDIT_SWATCHES.stroke));
       parts.push(`<label class="pe-field"><span>Grosor (pt)</span><input type="number" class="num-input" id="pe-strokew" min="${type === 'line' || type === 'arrow' ? 0.5 : 0}" max="20" step="0.5" value="${v.strokeWidth}"></label>`);
     }
     if (type === 'rect' || type === 'ellipse') {
       parts.push(`<label class="check-row"><input type="checkbox" id="pe-hasfill" ${v.fill !== 'none' ? 'checked' : ''}> Relleno</label>`);
-      parts.push(colorField('pe-fill', v.fill !== 'none' ? v.fill : '#fee2e2', 'Color del relleno'));
+      parts.push(colorField('pe-fill', v.fill !== 'none' ? v.fill : '#fee2e2', 'Color del relleno', EDIT_SWATCHES.shapeFill));
     }
     if (['image', 'highlight', 'rect', 'ellipse', 'line', 'arrow'].includes(type)) {
       const min = type === 'highlight' ? 0.1 : 0.05, max = type === 'highlight' ? 0.8 : 1;
@@ -381,12 +396,21 @@ async function renderEditPdf(ctx = {}) {
         if (prop === 'fill' && $('pe-hasfill') && !$('pe-hasfill').checked) return;
         apply({ [prop]: value });
       };
-      input.addEventListener('change', () => { hexBox.value = input.value; set(input.value); });
+      const marca = value => document.querySelectorAll(`.pe-swatch[data-for="${id}"]`)
+        .forEach(sw => sw.classList.toggle('is-current', sw.dataset.color.toLowerCase() === String(value).toLowerCase()));
+      input.addEventListener('change', () => { hexBox.value = input.value; marca(input.value); set(input.value); });
       hexBox.addEventListener('change', () => {
         const value = normalizeHex(hexBox.value);
         if (!value) { hexBox.value = input.value; return; }
-        input.value = value; hexBox.value = value; set(value);
+        input.value = value; hexBox.value = value; marca(value); set(value);
       });
+      // Muestra de un clic; en las formas, elegir un relleno también lo activa
+      document.querySelectorAll(`.pe-swatch[data-for="${id}"]`).forEach(sw => sw.addEventListener('click', () => {
+        const value = sw.dataset.color.toLowerCase();
+        input.value = value; hexBox.value = value; marca(value);
+        if (prop === 'fill' && $('pe-hasfill') && !$('pe-hasfill').checked) $('pe-hasfill').checked = true;
+        apply({ [prop]: value });
+      }));
     });
 
     on('pe-sample', 'click', () => {

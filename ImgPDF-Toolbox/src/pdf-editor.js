@@ -59,7 +59,7 @@ function cleanEditItem(it) {
     case 'rect':
     case 'ellipse':   return { ...base, stroke: color(it.stroke, '#dc2626'), strokeWidth: clamp(it.strokeWidth, 0, 20, 2), fill: it.fill === 'none' ? 'none' : color(it.fill, 'none') || 'none', opacity: clamp(it.opacity, 0.05, 1, 1) };
     case 'line':
-    case 'arrow':     return { ...base, stroke: color(it.stroke, '#dc2626'), strokeWidth: clamp(it.strokeWidth, 0.5, 20, 2), dir: it.dir === 'up' ? 'up' : 'down', opacity: clamp(it.opacity, 0.05, 1, 1) };
+    case 'arrow':     return { ...base, stroke: color(it.stroke, '#dc2626'), strokeWidth: clamp(it.strokeWidth, 0.5, 20, 2), dir: it.dir === 'up' ? 'up' : 'down', flip: it.flip === true, opacity: clamp(it.opacity, 0.05, 1, 1) };
     default:          return null;
   }
 }
@@ -241,9 +241,11 @@ function drawShape(page, it, box) {
 }
 
 function drawLineItem(page, it, box) {
-  // dir 'down': de arriba-izquierda a abajo-derecha; 'up': de abajo-izquierda a arriba-derecha
-  const start = it.dir === 'up' ? { x: box.left, y: box.bottom } : { x: box.left, y: box.top };
-  const end   = it.dir === 'up' ? { x: box.left + box.width, y: box.top } : { x: box.left + box.width, y: box.bottom };
+  // dir 'down': de arriba-izquierda a abajo-derecha; 'up': de abajo-izquierda a arriba-derecha.
+  // flip: la flecha apunta al extremo izquierdo (se invierten inicio y final)
+  let start = it.dir === 'up' ? { x: box.left, y: box.bottom } : { x: box.left, y: box.top };
+  let end   = it.dir === 'up' ? { x: box.left + box.width, y: box.top } : { x: box.left + box.width, y: box.bottom };
+  if (it.flip) [start, end] = [end, start];
   const style = { thickness: it.strokeWidth, color: hex(it.stroke), opacity: it.opacity, lineCap: 1 };
   page.drawLine({ start, end, ...style });
   if (it.type === 'arrow') {
