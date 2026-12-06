@@ -23,12 +23,12 @@ function foldText(text) {
 function createLanguagePicker(container, { onPick }) {
   container.innerHTML = `
     <div class="lang-picker">
-      <input type="text" class="num-input lang-picker-input" autocomplete="off" spellcheck="false"
+      <input type="text" class="lang-picker-input" autocomplete="off" spellcheck="false"
         placeholder="Buscar idioma para descargar..." role="combobox" aria-expanded="false"
         aria-autocomplete="list" aria-label="Buscar idioma para descargar">
       <div class="lang-picker-list" role="listbox" hidden></div>
     </div>
-    <span class="option-hint lang-picker-status"></span>`;
+    <span class="option-hint lang-picker-status" aria-live="polite"></span>`;
 
   const input  = container.querySelector('.lang-picker-input');
   const list   = container.querySelector('.lang-picker-list');

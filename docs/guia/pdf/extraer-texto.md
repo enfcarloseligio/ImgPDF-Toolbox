@@ -25,17 +25,17 @@ Copia todo el texto de un PDF digital (o de un escaneo que ya pasó por OCR) a u
 ## 🪜 Paso a paso
 
 1. Agrega tus PDF con **Seleccionar** o arrastrándolos a la zona de archivos.
-2. Elige el **formato**: texto, Markdown o página web.
-3. Elige si quieres un archivo por PDF o uno por página.
+2. Elige el **formato**: texto plano, Markdown o página web.
+3. Elige si quieres un archivo por PDF o uno por página. Abajo ves cuántos PDF y páginas se van a extraer.
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Extraer texto**.
+5. Pulsa el botón, que dice cuántos PDF y en qué formato (**Extraer texto de 2 PDFs (.md)**, por ejemplo).
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Texto (.txt)** | El texto tal como está en el PDF; se abre con el Bloc de notas, Word o cualquier editor. |
-| **Markdown (.md)** | Títulos (`#`), párrafos unidos, incisos como lista, «**Artículo 5o.-**» en negritas y notas de reforma en cursiva, sin encabezados ni pies repetidos. Ideal para documentación y para IA. |
+| **Texto plano (.txt)** | El texto tal como está en el PDF; se abre con el Bloc de notas, Word o cualquier editor. |
+| **Markdown (.md)** | Títulos (`#`), párrafos unidos, incisos como lista, «**Artículo 5o.-**» en negritas y notas de reforma en cursiva, sin encabezados ni pies repetidos. Ideal para dárselo a una IA o para Obsidian. |
 | **Página web (.html)** | La misma estructura, como página que se abre en el navegador. |
 | **Un archivo por PDF** | Todo el texto del documento en un solo archivo. |
 | **Un archivo por página** | Un archivo por cada página, en una carpeta. |
@@ -44,7 +44,7 @@ Copia todo el texto de un PDF digital (o de un escaneo que ya pasó por OCR) a u
 ## ⚠️ Ten en cuenta
 
 > [!IMPORTANT]
-> Si el PDF es un escaneo sin texto, el archivo saldrá casi vacío; la app te avisa. Pásalo antes por [OCR](../comunes/ocr.md).
+> Si el PDF es un escaneo sin texto, el archivo saldrá casi vacío: la app te avisa y el botón **Abrir en OCR** lo lleva a [OCR](../comunes/ocr.md). Después de reconocerlo, **Abrir en Extraer texto** lo regresa aquí.
 >
 > La estructura de Markdown y HTML es una **aproximación**: en documentos con varias columnas, tablas o diseño libre puede marcar mal algún título. Revisa el resultado antes de usarlo como fuente oficial.
 

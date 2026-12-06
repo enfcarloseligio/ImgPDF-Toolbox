@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.7** (etiqueta `v3.10.7` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.7.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.8** (etiqueta `v3.10.8` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.8.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.7) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.8) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.8
+
+- 🎨 **OCR y Extraer texto:** OCR nombra el resultado por su uso («PDF buscable» recomendado), pliega modelo, resolución, color y compresión en «Calidad y PDF resultante» con resumen (se abre solo si falta descargar el modelo Preciso), muestra páginas y peso por PDF (solo en la categoría PDF), marca los protegidos con atajo a Desbloquear, avisa sin conexión y en lotes largos, recibe `ctx.files` y al terminar ofrece abrir los PDF buscables en Extraer texto. `language-picker.js` deja de recortar su buscador. Extraer texto explica sus formatos por uso (Markdown para IA u Obsidian), resume qué se extraerá, marca los protegidos y, si un PDF sale casi sin texto, ofrece abrirlo en OCR. Configuración guardada, `src/` y nombres de salida sin cambios. Probado con Playwright a 1366×768 el camino escaneo → OCR → Extraer texto (Markdown).
 
 ## ✅ Completado en 3.10.7
 
