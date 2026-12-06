@@ -8,39 +8,89 @@
 
 async function renderOrganize() {
   // ── Estado y configuración del módulo ────────────────────────────────────────
-  const cfg = await loadModuleConfig('organize', { mode: 'all' });
-  let file = null, thumbs = [], mode = cfg.mode;   // mode: all | selected
+  const cfg = await loadModuleConfig('organize', { mode: 'all', thumbSize: 'md' });
+  let file = null, thumbs = [], mode = cfg.mode === 'selected' ? 'selected' : 'all';
+  let thumbSize = ['sm', 'md', 'lg'].includes(cfg.thumbSize) ? cfg.thumbSize : 'md';
   let sources = [];   // Archivos de origen: [0] es el PDF principal; los demás, los insertados
 
   // ── Plantilla de la interfaz ─────────────────────────────────────────────────
   const ws = document.getElementById('workspace');
   ws.innerHTML = `<div class="module">
     <div class="module-title">${icon('pages',22)} Organizar páginas</div>
-    <p class="module-desc">Reordena, gira, quita o extrae páginas de un PDF viendo sus miniaturas, e inserta páginas en blanco o de otro PDF. Las páginas se copian tal cual, sin perder calidad; el archivo original no se modifica.</p>
+    <p class="module-desc">Reordena, gira, quita o extrae páginas viendo sus miniaturas, e inserta páginas en blanco o de otro PDF. Las páginas se copian sin perder calidad y el original no se modifica.</p>
 
     ${fileZoneHtml({ zone: 'zone-org', pick: 'pick-org', clear: 'clear-org', list: 'org-file', kind: 'pdf', multiple: false })}
+    <div class="org-warn" id="org-warn" role="alert" hidden></div>
 
     <div class="option-group wide">
-      <label>Resultado</label>
-      <div class="option-row" id="org-mode-row"></div>
-      <p class="option-hint" id="org-mode-hint"></p>
+      <div class="org-mode-bar">
+        <div class="org-mode-left">
+          <span class="org-inline-label">Resultado</span>
+          <div class="option-row" id="org-mode-row"></div>
+        </div>
+        <p class="option-hint org-mode-hint" id="org-mode-hint"></p>
+      </div>
     </div>
 
     <div class="option-group wide">
-      <label>Páginas</label>
-      <div class="pgrid-toolbar">
-        <button class="btn-secondary btn-sm" id="org-select-all" type="button">${iconLabel('check', 'Seleccionar todas', 14)}</button>
-        <button class="btn-secondary btn-sm" id="org-select-none" type="button">Quitar selección</button>
-        <button class="btn-secondary btn-sm" id="org-rotate-sel" type="button">${iconLabel('rotate', 'Girar seleccionadas', 14)}</button>
-        <button class="btn-secondary btn-sm" id="org-remove-sel" type="button">${iconLabel('trash', 'Quitar seleccionadas', 14)}</button>
-        <button class="btn-secondary btn-sm" id="org-reverse" type="button">Invertir orden</button>
-        <button class="btn-secondary btn-sm" id="org-reset" type="button">Restablecer</button>
-        <button class="btn-secondary btn-sm" id="org-insert-blank" type="button">${iconLabel('file', 'Insertar página en blanco', 14)}</button>
-        <button class="btn-secondary btn-sm" id="org-insert-pdf" type="button">${iconLabel('pdf-file', 'Insertar de otro PDF', 14)}</button>
-        <span class="pgrid-status" id="org-status"></span>
+      <div class="pgrid-toolbar org-toolbar" role="toolbar" aria-label="Acciones sobre páginas">
+        <div class="org-group" role="group" aria-label="Selección">
+          <div class="pe-btn-group">
+            <button class="pe-icon-btn org-tb-btn" id="org-select-all" type="button" title="Seleccionar todas (Ctrl+A)">${iconLabel('check', 'Todas', 14)}</button>
+            <button class="pe-icon-btn org-tb-btn" id="org-select-none" type="button" title="Quitar selección (Escape)">Ninguna</button>
+          </div>
+        </div>
+
+        <div class="org-group" role="group" aria-label="Edición de páginas seleccionadas">
+          <div class="pe-btn-group">
+            <button class="pe-icon-btn org-tb-btn" id="org-rotate-sel" type="button" title="Girar seleccionadas 90° (R)">${iconLabel('rotate', 'Girar', 14)}</button>
+            <button class="pe-icon-btn org-tb-btn" id="org-remove-sel" type="button" title="Quitar seleccionadas (Supr)">${iconLabel('trash', 'Quitar', 14)}</button>
+          </div>
+        </div>
+
+        <div class="org-group" role="group" aria-label="Insertar páginas">
+          <div class="pe-btn-group">
+            <button class="pe-icon-btn org-tb-btn" id="org-insert-blank" type="button" title="Insertar página en blanco después de la última seleccionada">${iconLabel('file', 'En blanco', 14)}</button>
+            <button class="pe-icon-btn org-tb-btn" id="org-insert-pdf" type="button" title="Insertar páginas de otro PDF">${iconLabel('pdf-file', 'Otro PDF', 14)}</button>
+          </div>
+        </div>
+
+        <div class="org-group" role="group" aria-label="Historial y orden">
+          <div class="pe-btn-group">
+            <button class="pe-icon-btn org-tb-icon" id="org-undo" type="button" title="Deshacer último cambio (Ctrl+Z)" aria-label="Deshacer último cambio">${icon('undo', 15)}</button>
+          </div>
+          <details class="org-more" id="org-more">
+            <summary class="org-more-btn">Más</summary>
+            <div class="org-more-menu">
+              <button class="org-menu-item" id="org-reverse" type="button">Invertir orden</button>
+              <button class="org-menu-item" id="org-reset" type="button">Restablecer original</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="org-group org-zoom-group" role="group" aria-label="Tamaño de miniaturas">
+          <div class="pe-btn-group">
+            <button class="pe-icon-btn org-tb-btn" id="org-size-sm" type="button" aria-pressed="${thumbSize === 'sm'}">Chicas</button>
+            <button class="pe-icon-btn org-tb-btn" id="org-size-md" type="button" aria-pressed="${thumbSize === 'md'}">Medianas</button>
+            <button class="pe-icon-btn org-tb-btn" id="org-size-lg" type="button" aria-pressed="${thumbSize === 'lg'}">Grandes</button>
+          </div>
+        </div>
+
+        <span class="pgrid-status" id="org-status" aria-live="polite"></span>
       </div>
+
+      <div class="org-notice" id="org-long-notice" hidden></div>
       <div id="org-grid"></div>
-      <p class="option-hint">Clic para seleccionar (Mayús+clic, un rango). Arrastra para mover. Con el teclado: Espacio selecciona, R gira, Supr quita y Ctrl+← / Ctrl+→ mueven. Las páginas insertadas van después de la última seleccionada, o al final; una página en blanco toma el tamaño de la página anterior.</p>
+
+      <details class="org-help">
+        <summary>${iconLabel('keyboard', 'Atajos de teclado y consejos de uso', 14)}</summary>
+        <ul class="org-help-list">
+          <li><strong>Seleccionar:</strong> clic en una página, <kbd>Mayús</kbd> + clic para un rango, <kbd>Ctrl+A</kbd> todas, <kbd>Esc</kbd> ninguna.</li>
+          <li><strong>Mover:</strong> arrastra la miniatura a su nueva posición o usa <kbd>Ctrl+←</kbd> / <kbd>Ctrl+→</kbd>.</li>
+          <li><strong>Editar:</strong> <kbd>Espacio</kbd> selecciona, <kbd>R</kbd> gira 90° (<kbd>Mayús+R</kbd> al revés), <kbd>Supr</kbd> quita y <kbd>Ctrl+Z</kbd> deshace.</li>
+          <li><strong>Insertar:</strong> las páginas en blanco o de otro PDF se insertan después de la última seleccionada, o al final.</li>
+        </ul>
+      </details>
     </div>
 
     ${outputDirRow('org')}
@@ -55,27 +105,70 @@ async function renderOrganize() {
 
   // ── Rejilla de páginas ───────────────────────────────────────────────────────
   const grid = createPageGrid(document.getElementById('org-grid'), { onChange: updateRun });
+  grid.setSize(thumbSize);
+
+  const saveCfg = () => saveModuleConfig('organize', { mode, thumbSize });
 
   // ── Opciones de configuración ────────────────────────────────────────────────
   const MODE_HINTS = {
-    all:      'Guarda todas las páginas de la rejilla, en el orden y con el giro que ves.',
-    selected: 'Guarda solo las páginas seleccionadas, en el orden en que aparecen. Útil para extraer unas cuantas.',
+    all:      'Guarda todas las páginas en el orden y giro que ves (sufijo «organizado»).',
+    selected: 'Extrae únicamente las páginas marcadas en el orden mostrado (sufijo «extracto»).',
   };
   optButtons(document.getElementById('org-mode-row'), [
     { icon: 'pages', label: 'Todas, en este orden', value: 'all' },
     { icon: 'check', label: 'Solo las seleccionadas', value: 'selected' },
-  ], mode, v => { mode = v; updateRun(); }, v => saveModuleConfig('organize', { mode: v }));
+  ], mode, v => { mode = v; updateRun(); }, () => saveCfg());
 
   // ── Barra de acciones ────────────────────────────────────────────────────────
+  const closeMore = () => { document.getElementById('org-more').open = false; };
   const onClick = (id, fn) => document.getElementById(id).addEventListener('click', fn);
+
   onClick('org-select-all',  () => grid.selectAll(true));
   onClick('org-select-none', () => grid.selectAll(false));
   onClick('org-rotate-sel',  () => grid.rotateSelected(90));
   onClick('org-remove-sel',  () => grid.removeSelected());
-  onClick('org-reverse',     () => grid.reverse());
-  onClick('org-reset',       () => { sources = file ? [file] : []; grid.load(thumbs); });
+  onClick('org-undo',        () => grid.undo());
+  onClick('org-reverse',     () => { grid.reverse(); closeMore(); });
+  onClick('org-reset',       () => { sources = file ? [file] : []; grid.load(thumbs, { recordHistory: true }); closeMore(); });
   onClick('org-insert-blank', () => { if (file) grid.insertBlank(); });
   onClick('org-insert-pdf',  insertFromPdf);
+
+  // Cierra el menú «Más» al hacer clic fuera; el escucha se retira solo al salir de la herramienta
+  const closeMoreOutside = e => {
+    const more = document.getElementById('org-more');
+    if (!more) { document.removeEventListener('click', closeMoreOutside); return; }
+    if (more.open && !more.contains(e.target)) more.open = false;
+  };
+  document.addEventListener('click', closeMoreOutside);
+
+  // Control de tamaño de miniaturas
+  function setThumbSize(size) {
+    thumbSize = size;
+    grid.setSize(size);
+    ['sm', 'md', 'lg'].forEach(s => {
+      document.getElementById(`org-size-${s}`).setAttribute('aria-pressed', String(s === size));
+    });
+    saveCfg();
+  }
+  onClick('org-size-sm', () => setThumbSize('sm'));
+  onClick('org-size-md', () => setThumbSize('md'));
+  onClick('org-size-lg', () => setThumbSize('lg'));
+
+  // Clasifica errores de lectura de PDF (protegido o dañado) para mostrar un aviso claro.
+  function formatPdfError(rawError) {
+    const msg = String(rawError || '');
+    if (/password|contraseñ|cifrad|protegid|encrypt/i.test(msg)) {
+      return 'Este PDF está protegido con contraseña. Desbloquéalo primero en Seguridad › Desbloquear PDF y vuelve a cargarlo.';
+    }
+    return msg || 'No se pudo leer este PDF; puede estar dañado o incompleto.';
+  }
+
+  function showWarn(text) {
+    const el = document.getElementById('org-warn');
+    if (!text) { el.hidden = true; el.innerHTML = ''; return; }
+    el.innerHTML = `<span class="org-warn-text">${icon('alert', 16)} ${escapeHtml(text)}</span>`;
+    el.hidden = false;
+  }
 
   // Inserta todas las páginas de otro PDF; después se pueden quitar las que sobren.
   async function insertFromPdf() {
@@ -86,13 +179,19 @@ async function renderOrganize() {
     btn.disabled = true;
     try {
       const res = await window.api.pdfPageThumbnails(other);
-      if (!res.ok) { notify.error(res.error || 'No se pudieron leer las páginas de ese PDF.'); return; }
+      if (!res.ok) {
+        const err = formatPdfError(res.error);
+        notify.error(err);
+        return;
+      }
       let source = sources.indexOf(other);
       if (source < 0) { sources.push(other); source = sources.length - 1; }
       grid.insertPages(source, res.thumbs, basename(other));
-      notify.success(`${res.pages} página(s) de «${escapeHtml(basename(other))}» insertada(s).`);
+      const label = res.pages === 1 ? '1 página' : `${res.pages} páginas`;
+      notify.success(`${label} de «${escapeHtml(basename(other))}» insertada${res.pages === 1 ? '' : 's'}.`);
     } finally {
       btn.disabled = false;
+      updateRun();
     }
   }
 
@@ -102,12 +201,16 @@ async function renderOrganize() {
     document.getElementById('org-file').innerHTML = fileEmptyHtml('pdf');
     document.getElementById('clear-org').style.display = 'none';
     document.getElementById('org-result').innerHTML = '';
+    document.getElementById('org-long-notice').hidden = true;
+    showWarn('');
     grid.clear();
   }
 
   async function loadFile(path) {
     file = path;
     sources = [path];
+    showWarn('');
+    document.getElementById('org-long-notice').hidden = true;
     await checkDefaultOutputDir(file, 'org-path');
     document.getElementById('clear-org').style.display = 'inline-block';
     document.getElementById('org-result').innerHTML = '';
@@ -124,14 +227,23 @@ async function renderOrganize() {
     if (file !== path) return;   // Se eligió otro archivo mientras se generaban
     const pagesEl = document.getElementById('org-pages');
     if (!res.ok) {
+      const err = formatPdfError(res.error);
       pagesEl.innerHTML = iconLabel('x-circle', 'Error al leer el PDF', 14);
       pagesEl.style.color = 'var(--error-text)';
-      notify.error(res.error || 'No se pudieron generar las miniaturas del PDF.');
+      showWarn(err);
+      notify.error(err);
       return;
     }
     thumbs = res.thumbs;
     pagesEl.innerHTML = iconLabel('check-circle', res.pages === 1 ? '1 página' : `${res.pages} páginas`, 14);
     pagesEl.style.color = 'var(--success-text)';
+
+    const longEl = document.getElementById('org-long-notice');
+    if (res.pages >= 100) {
+      longEl.innerHTML = `${icon('info', 14)} Documento largo (${res.pages} páginas). Usa el tamaño «Chicas» para ver más miniaturas a la vez y arrastra hacia los bordes para desplazarte.`;
+      longEl.hidden = false;
+    }
+
     grid.load(thumbs);
   }
 
@@ -149,12 +261,42 @@ async function renderOrganize() {
   }
 
   function updateRun() {
-    document.getElementById('org-mode-hint').textContent = MODE_HINTS[mode];
     const total = grid.count(), selected = grid.selectedCount(), saving = pagesToSave().length;
-    document.getElementById('org-status').textContent = total
-      ? `${total} página(s) · ${selected} seleccionada(s) · se guardarán ${saving}`
-      : '';
-    document.getElementById('run-org').disabled = !(file && saving && state.outputDir && !state.isProcessing);
+    const hasFile = Boolean(file);
+
+    // Habilita solo los botones que aplican al estado actual
+    document.getElementById('org-select-all').disabled   = total === 0 || selected === total;
+    document.getElementById('org-select-none').disabled  = selected === 0;
+    document.getElementById('org-rotate-sel').disabled   = selected === 0;
+    document.getElementById('org-remove-sel').disabled   = selected === 0;
+    document.getElementById('org-insert-blank').disabled = !hasFile;
+    document.getElementById('org-insert-pdf').disabled   = !hasFile;
+    document.getElementById('org-undo').disabled         = !grid.canUndo();
+    document.getElementById('org-reverse').disabled      = total < 2;
+    document.getElementById('org-reset').disabled        = !hasFile || !grid.canUndo();
+
+    const hintEl = document.getElementById('org-mode-hint');
+    if (mode === 'selected' && total > 0 && selected === 0) {
+      hintEl.textContent = 'Selecciona al menos una página en la rejilla para extraerla.';
+    } else {
+      hintEl.textContent = MODE_HINTS[mode];
+    }
+
+    const totalTxt = total === 1 ? '1 página' : `${total} páginas`;
+    const selTxt = selected === 1 ? '1 seleccionada' : `${selected} seleccionadas`;
+    document.getElementById('org-status').textContent = total ? `${totalTxt} · ${selTxt}` : '';
+
+    const runBtn = document.getElementById('run-org');
+    if (!hasFile || !total) {
+      runBtn.textContent = 'Guardar PDF';
+    } else if (mode === 'selected') {
+      runBtn.textContent = saving
+        ? `Extraer ${saving} ${saving === 1 ? 'página' : 'páginas'}`
+        : 'Extraer seleccionadas';
+    } else {
+      runBtn.textContent = `Guardar PDF (${saving} ${saving === 1 ? 'página' : 'páginas'})`;
+    }
+    runBtn.disabled = !(hasFile && saving && state.outputDir && !state.isProcessing);
   }
   updateRun();
 
@@ -164,20 +306,20 @@ async function renderOrganize() {
     if (!pages.length) return;
     setProcessing(true);
     const btn = document.getElementById('run-org');
-    btn.disabled = true; btn.textContent = 'Guardando...';
+    btn.disabled = true; btn.textContent = mode === 'selected' ? 'Extrayendo...' : 'Guardando...';
 
     const res = await window.api.organizePdf({
       file, sources, pages, outputDir: state.outputDir, suffix: mode === 'selected' ? 'extracto' : 'organizado',
     });
     window.api.playBeep();
 
+    const countLabel = res.pages === 1 ? '1 página' : `${res.pages} páginas`;
     document.getElementById('org-result').innerHTML = res.ok
-      ? resultBox('success', `PDF guardado con ${res.pages} página(s)`, [`${icon('file',14)} ${basename(res.out)}`], true)
+      ? resultBox('success', `PDF guardado con ${countLabel}`, [`${icon('file',14)} ${basename(res.out)}`], true)
       : resultBox('error', 'No se pudo guardar el PDF', [escapeHtml(res.error)]);
     if (res.ok) notify.success('PDF guardado correctamente.'); else notify.error(res.error);
 
     setProcessing(false);
-    btn.textContent = 'Guardar PDF';
     updateRun();
   });
 }

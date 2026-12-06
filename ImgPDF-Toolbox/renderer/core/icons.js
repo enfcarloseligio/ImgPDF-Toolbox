@@ -13,7 +13,7 @@ const ICON_CACHE = {};
 
 const ICON_LIST = [
   // Navegación / categorías
-  'pdf-tools', 'image-tools', 'update', 'back',
+  'pdf-tools', 'image-tools', 'update', 'back', 'undo',
   'arrow-up', 'arrow-down', 'arrow-right', 'drag-handle', 'close',
   // Archivos y carpetas
   'folder', 'folder-open', 'trash', 'file', 'pdf-file', 'image-file', 'download',
