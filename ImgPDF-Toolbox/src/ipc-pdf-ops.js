@@ -69,7 +69,8 @@ ipcMain.handle('merge-pdfs', async (event, { files, outputDir }) => {
 ipcMain.handle('get-pdf-info', async (_, file) => {
   try {
     const pages = await countPdfPages(findGhostscript(), file);
-    return { ok: true, pages };
+    const bytes = fs.existsSync(file) ? fs.statSync(file).size : 0;
+    return { ok: true, pages, bytes };
   } catch (e) {
     return { ok: false, error: e.toString() };
   }

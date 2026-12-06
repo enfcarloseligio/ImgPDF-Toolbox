@@ -48,7 +48,7 @@ _Cambiar de formato, aligerar, reconocer texto y extraer contenido._
 
 | Herramienta | Qué hace |
 |---|---|
-| 🗜️ [**Comprimir PDF**](pdf/comprimir-pdf.md) | Reduce el peso de tus PDF con seis perfiles de calidad. |
+| 🗜️ [**Comprimir PDF**](pdf/comprimir-pdf.md) | Reduce el peso de tus PDF con seis niveles, del más ligero al de más detalle. |
 | 🖼️ [**PDF → IMG**](pdf/pdf-a-imagenes.md) | Exporta cada página como imagen PNG o JPG. |
 | 🔎 [**OCR: texto buscable**](comunes/ocr.md) | Reconoce el texto de un escaneo para poder buscarlo, seleccionarlo y copiarlo. |
 | 📝 [**Extraer texto**](pdf/extraer-texto.md) | Guarda el texto de un PDF como .txt, Markdown o página web. |

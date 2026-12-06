@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.5** (etiqueta `v3.10.5` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.5.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.6** (etiqueta `v3.10.6` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.6.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.5) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.6) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.6
+
+- 🎨 **Comprimir PDF e imágenes:** los dos módulos definen sus niveles en lenguaje de uso (`COMPRESS_PROFILES` en `compress.js` y `LEVELS` en `compress-images.js`) con las mismas claves de antes, así que la configuración guardada y `src/` no cambian; `DPI_PROFILES` e `IMAGE_LEVELS` de `ui-utils.js` siguen igual para las demás herramientas. Comprimir PDF pone los archivos antes del nivel, toma «Digital» (`ebook`) como valor por omisión, muestra páginas y peso por archivo (`get-pdf-info` devuelve ahora también `bytes`), marca los PDF protegidos o dañados, y en el resultado da el ahorro por archivo y total, avisa si un archivo crece y separa la cancelación. Comprimir imágenes pliega formato, límite y metadatos en «Opciones avanzadas» con un resumen en la cabecera. Los botones dicen cuántos archivos se procesarán. Probado con Playwright a 1366×768 (lote de PDF con uno protegido; JPG y PNG a WebP).
 
 ## ✅ Completado en 3.10.5
 
