@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.8** (etiqueta `v3.10.8` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.8.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.9** (etiqueta `v3.10.9` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.9.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.8) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.9) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.9
+
+- 🎨 **Extraer imágenes, Grises / B y N y Estándares:** las tres muestran páginas y peso por PDF (`get-pdf-info`), marcan los protegidos o dañados con atajo a Desbloquear, resumen lo que saldrá y su botón dice qué va a hacer. Extraer imágenes cuenta antes cuántas imágenes saldrán y cuántas se omiten, y ofrece pasar a PDF → IMG. Grises / B y N explica cada modo por su uso, define su resolución en lenguaje de uso en el módulo (sin tocar `DPI_PROFILES`), anuncia la terminación (`-grises.pdf` / `-byn.pdf`) y tras blanco y negro ofrece OCR. Estándares deja a la vista PDF/A-2b (recomendado), 1b y 3b y pliega PDF/A-4, PDF/X, PDF/UA y PDF/E, con «cuándo usarlo» y «qué puede cambiar» (se quitó una mención a lineamientos del AGN sin fuente verificada). Configuración guardada, `src/` y nombres de salida sin cambios. Probado con Playwright a 1366×768.
 
 ## ✅ Completado en 3.10.8
 

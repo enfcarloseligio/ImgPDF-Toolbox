@@ -20,22 +20,24 @@ Convierte el documento a escala de grises (conserva el texto y los vectores) o a
 ## 🪜 Paso a paso
 
 1. Agrega tus PDF con **Seleccionar** o arrastrándolos a la zona de archivos.
-2. Elige el **resultado** y la resolución.
+2. Elige el **resultado** y, en blanco y negro, la calidad. Abajo ves cuántos PDF y páginas se convertirán y con qué terminación.
 3. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-4. Pulsa **Convertir PDFs**.
+4. Pulsa el botón (**Convertir 2 PDFs a grises**, por ejemplo). Al terminar en blanco y negro, **Abrir en OCR** lleva los PDF a OCR por si necesitas volver a buscar texto.
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Escala de grises** | Quita el color y conserva los tonos. El texto sigue siendo texto (archivo «grises»). |
-| **Blanco y negro** | Solo blanco o negro, sin tonos intermedios. Pesa muy poco; ideal para escaneos de texto (archivo «byn»). |
-| **Resolución (DPI)** | Para blanco y negro: la nitidez con la que se convierte cada página. |
+| **Escala de grises** (recomendado) | Para documentos con fotos, gráficas o sellos que vas a imprimir sin color. Conserva los tonos, los vectores y el texto seleccionable (archivo `-grises.pdf`). |
+| **Blanco y negro puro** | Para escaneos de texto que deben pesar muy poco. Solo blanco o negro, sin tonos intermedios (archivo `-byn.pdf`). |
+| **Calidad del blanco y negro** | **Pantalla** (72 DPI), **Digital** (150), **Uso diario** (200), **Imprimir** (300, recomendado), **Alta definición** (400) o **Detalle extremo** (600). |
 
 ## ⚠️ Ten en cuenta
 
 > [!IMPORTANT]
-> El **blanco y negro** convierte cada página en imagen: las fotos y los sellos de color pueden perder detalle. Revisa el resultado antes de borrar el original.
+> El **blanco y negro** convierte cada página en imagen: el texto deja de ser seleccionable y las fotos y los sellos de color pueden perder detalle. Revisa el resultado antes de borrar el original.
+>
+> Un PDF protegido con contraseña para abrir aparece marcado como **«Protegido o dañado»** y no se procesa: el botón **Ir a Desbloquear** te lleva a [Desbloquear](desbloquear.md).
 
 ---
 

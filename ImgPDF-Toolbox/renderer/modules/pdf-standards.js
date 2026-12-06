@@ -1,226 +1,389 @@
 // ═════════════════════════════════════════════════════════════════════════════
 // Archivo:     renderer/modules/pdf-standards.js
 // Descripción: Módulo «Estándares»: convierte PDFs a formatos normalizados (PDF/A, PDF/X,
-//              PDF/UA y PDF/E) y muestra el catálogo de soporte de cada estándar.
+//              PDF/UA y PDF/E), explica qué cambia en el documento y muestra el soporte
+//              de cada estándar.
 // ═════════════════════════════════════════════════════════════════════════════
 
-async function renderPdfStandards() {
+async function renderPdfStandards(ctx) {
   // ── Estado y configuración del módulo ────────────────────────────────────────
   const cfg = await loadModuleConfig('pdf-standards', { standard: 'PDFA-2b' });
-  let files = [], standard = cfg.standard;
+  let files = [];
+  const pdfInfoCache = new Map();
 
   // ── Catálogo de estándares ────────────────────────────────────────────────
-  // Cada entrada define su descripción, nivel de soporte en Ghostscript,
-  // sugerencia de uso y advertencia de limitaciones.
+  // group: 'main' (archivo y trámites, siempre visibles) o 'more' (especializados, plegados).
   const STANDARDS = [
     {
-      id:      'PDFA-2b',
-      label:   'PDF/A-2b',
-      badge:   'Recomendado',
+      id:         'PDFA-2b',
+      group:      'main',
+      label:      'PDF/A-2b',
+      badge:      'Recomendado',
       badgeClass: 'badge-ok',
-      norm:    'ISO 19005-2 (2011)',
-      gs:      'Soporte completo', gsOk: true,
-      desc:    'La evolución del PDF/A-1b. Añade soporte para capas, fuentes OpenType, transparencias y archivos adjuntos. Compatible con la mayoría de sistemas de gestión documental modernos.',
-      uso:     'Expedientes digitales, documentos institucionales, archivos de largo plazo. Primera opción para cualquier organización que requiera conformidad con normas de archivo.',
-      gsFlag:  'PDFA2',
-      level:   'b',
+      norm:       'ISO 19005-2 (2011)',
+      shortUse:   'Archivo y trámites (el más pedido)',
+      gs:         'Soporte completo', gsOk: true,
+      desc:       'Estándar moderno de conservación a largo plazo. Admite capas, fuentes OpenType y transparencias sin aplanarlas.',
+      uso:        'Si un trámite o un archivo institucional solo pide «PDF/A», sin decir cuál, elige este: es el más aceptado.',
+      changes:    'Incrusta todas las fuentes (puede subir un poco el peso) y elimina contraseñas, cifrado y scripts. Los PDF protegidos deben desbloquearse antes.',
+      gsFlag:     'PDFA2',
+      level:      'b',
     },
     {
-      id:      'PDFA-1b',
-      label:   'PDF/A-1b',
-      badge:   'Alta compatibilidad',
+      id:         'PDFA-1b',
+      group:      'main',
+      label:      'PDF/A-1b',
+      badge:      'Máxima compatibilidad',
       badgeClass: 'badge-ok',
-      norm:    'ISO 19005-1 (2005)',
-      gs:      'Soporte completo', gsOk: true,
-      desc:    'El estándar original de archivo PDF. Garantiza que el documento se verá igual en cualquier sistema dentro de 100 años. Sin cifrado, sin JavaScript, sin dependencias externas.',
-      uso:     'Archivos históricos, documentos legales, expedientes que deben conservarse sin modificación. Ideal cuando la compatibilidad máxima es prioritaria.',
-      gsFlag:  'PDFA',
-      level:   'b',
+      norm:       'ISO 19005-1 (2005)',
+      shortUse:   'Portales antiguos o archivo histórico',
+      gs:         'Soporte completo', gsOk: true,
+      desc:       'La primera versión del estándar de archivo (basada en PDF 1.4). Garantiza que el documento se abra igual en sistemas antiguos o futuros.',
+      uso:        'Úsalo cuando una plataforma institucional pida expresamente PDF/A-1b o rechace versiones más recientes.',
+      changes:    'Incrusta fuentes, elimina cifrado y JavaScript, y aplana cualquier transparencia (lo que puede cambiar ligeramente sombras o sellos semitransparentes).',
+      gsFlag:     'PDFA',
+      level:      'b',
     },
     {
-      id:      'PDFA-3b',
-      label:   'PDF/A-3b',
-      badge:   'Con adjuntos',
+      id:         'PDFA-3b',
+      group:      'main',
+      label:      'PDF/A-3b',
+      badge:      'Con adjuntos',
       badgeClass: 'badge-ok',
-      norm:    'ISO 19005-3 (2012)',
-      gs:      'Soporte completo', gsOk: true,
-      desc:    'Igual que PDF/A-2b pero permite incrustar archivos adjuntos de cualquier formato dentro del PDF. Útil para incluir el XML de origen junto con la representación visual.',
-      uso:     'Factura electrónica (ZUGFeRD, Factur-X), documentos que deben llevar su dato estructurado adjunto. Requiere validación posterior.',
-      gsFlag:  'PDFA3',
-      level:   'b',
+      norm:       'ISO 19005-3 (2012)',
+      shortUse:   'Archivo con XML u otros adjuntos',
+      gs:         'Soporte completo', gsOk: true,
+      desc:       'Igual que PDF/A-2b, pero permite incrustar archivos adjuntos de cualquier formato (como XML o CSV) dentro del mismo PDF.',
+      uso:        'Factura electrónica híbrida (ZUGFeRD, Factur-X) y documentos que deben llevar datos estructurados adjuntos.',
+      changes:    'Incrusta fuentes y elimina cifrado y scripts; conserva capas, transparencias y archivos adjuntos.',
+      gsFlag:     'PDFA3',
+      level:      'b',
     },
     {
-      id:      'PDFA-4',
-      label:   'PDF/A-4',
-      badge:   'Soporte parcial',
+      id:         'PDFA-4',
+      group:      'more',
+      label:      'PDF/A-4',
+      badge:      'Soporte parcial',
       badgeClass: 'badge-warn',
-      norm:    'ISO 19005-4 (2020)',
-      gs:      'Soporte experimental', gsOk: false,
-      desc:    'La versión más reciente del estándar. Elimina la distinción entre niveles (a/b/u) y agrega soporte mejorado para firmas digitales y metadatos XMP extendidos.',
-      uso:     'Proyectos que requieren el estándar más moderno. Validar el resultado con VeraPDF u otra herramienta externa antes de uso oficial.',
-      gsFlag:  'PDFA',
-      level:   'b',
-      warn:    'Ghostscript tiene soporte experimental para PDF/A-4. Se recomienda validar el resultado con VeraPDF.',
+      norm:       'ISO 19005-4 (2020)',
+      shortUse:   'Versión más reciente de PDF/A',
+      gs:         'Soporte experimental', gsOk: false,
+      desc:       'Versión reciente basada en PDF 2.0. Elimina los niveles a/b/u y mejora el soporte para firmas digitales y metadatos XMP.',
+      uso:        'Solo cuando el destinatario pida específicamente PDF/A-4. Valida el resultado con veraPDF antes de entregarlo.',
+      changes:    'Incrusta fuentes y elimina cifrado y scripts. El soporte de Ghostscript aún es experimental.',
+      warn:       'Ghostscript tiene soporte experimental para PDF/A-4. Valida el archivo resultante con veraPDF antes de uso oficial.',
+      gsFlag:     'PDFA',
+      level:      'b',
     },
     {
-      id:      'PDFX-1a',
-      label:   'PDF/X-1a',
-      badge:   'Impresión',
+      id:         'PDFX-1a',
+      group:      'more',
+      label:      'PDF/X-1a',
+      badge:      'Imprenta CMYK',
       badgeClass: 'badge-info',
-      norm:    'ISO 15930-1 (2001)',
-      gs:      'Soporte completo', gsOk: true,
-      desc:    'Estándar para intercambio de archivos en la industria gráfica. Garantiza que todos los elementos (fuentes, imágenes, colores) están incrustados y son reproducibles en imprenta.',
-      uso:     'Envío a imprenta comercial, artes finales, diseño editorial. Requiere que el documento tenga espacio de color CMYK o Gris.',
-      gsFlag:  'PDFX',
+      norm:       'ISO 15930-1 (2001)',
+      shortUse:   'Envío a imprenta comercial',
+      gs:         'Soporte completo', gsOk: true,
+      desc:       'Estándar para la industria gráfica. Garantiza que fuentes, imágenes y colores estén incrustados y listos para prensa.',
+      uso:        'Artes finales, libros, folletos y diseño editorial que se enviarán a una imprenta comercial.',
+      changes:    'Incrusta fuentes, aplana transparencias y convierte los colores a espacio CMYK o grises (los colores vibrantes de pantalla pueden verse más sobrios).',
+      gsFlag:     'PDFX',
       pdfxVersion: 'PDF/X-1a:2001',
     },
     {
-      id:      'PDFX-3',
-      label:   'PDF/X-3',
-      badge:   'Impresión color',
+      id:         'PDFX-3',
+      group:      'more',
+      label:      'PDF/X-3',
+      badge:      'Imprenta con color ICC',
       badgeClass: 'badge-info',
-      norm:    'ISO 15930-3 (2002)',
-      gs:      'Soporte completo', gsOk: true,
-      desc:    'Versión de PDF/X que permite gestión de color ICC. Soporta espacios RGB además de CMYK, con perfiles de color incrustados para reproducción fiel.',
-      uso:     'Impresión con gestión de color avanzada, flujos de trabajo con perfiles ICC, agencias de publicidad con entornos calibrados.',
-      gsFlag:  'PDFX',
+      norm:       'ISO 15930-3 (2002)',
+      shortUse:   'Imprenta con perfiles de color',
+      gs:         'Soporte completo', gsOk: true,
+      desc:       'Variante de PDF/X que permite gestión de color mediante perfiles ICC, admitiendo RGB además de CMYK.',
+      uso:        'Impresión profesional con flujo de trabajo calibrado que conserva perfiles de color ICC.',
+      changes:    'Incrusta fuentes y perfiles de color; elimina elementos interactivos y cifrado.',
+      gsFlag:     'PDFX',
       pdfxVersion: 'PDF/X-3:2002',
     },
     {
-      id:      'PDFUA-1',
-      label:   'PDF/UA-1',
-      badge:   'Accesibilidad',
+      id:         'PDFUA-1',
+      group:      'more',
+      label:      'PDF/UA-1',
+      badge:      'Accesibilidad',
       badgeClass: 'badge-warn',
-      norm:    'ISO 14289-1 (2014)',
-      gs:      'Conversión básica', gsOk: false,
-      desc:    'Estándar de accesibilidad universal. Requiere que el PDF tenga estructura de etiquetas (tags) correcta para que lectores de pantalla y tecnologías asistivas puedan interpretarlo.',
-      uso:     'Documentos para personas con discapacidad visual, sitios de gobierno con obligación de accesibilidad, formularios interactivos accesibles.',
-      warn:    'Ghostscript genera la estructura base pero NO valida que las etiquetas sean semánticamente correctas. Para conformidad real se requiere herramienta especializada (Adobe Acrobat Pro, Axes4).',
-      gsFlag:  'PDFUA',
+      norm:       'ISO 14289-1 (2014)',
+      shortUse:   'Lectores de pantalla',
+      gs:         'Conversión básica', gsOk: false,
+      desc:       'Estándar de accesibilidad universal para que lectores de pantalla y tecnologías asistivas interpreten el orden y la estructura del documento.',
+      uso:        'Documentos públicos con requisito de accesibilidad digital y formularios accesibles.',
+      changes:    'Agrega estructura básica de etiquetas, pero no redacta textos alternativos ni corrige el orden de lectura.',
+      warn:       'Ghostscript genera solo la estructura base y no valida que las etiquetas sean correctas. Para conformidad real usa una herramienta especializada (Adobe Acrobat Pro, PAC o veraPDF).',
+      gsFlag:     'PDFUA',
     },
     {
-      id:      'PDFE-1',
-      label:   'PDF/E-1',
-      badge:   'Ingeniería',
+      id:         'PDFE-1',
+      group:      'more',
+      label:      'PDF/E-1',
+      badge:      'Ingeniería',
       badgeClass: 'badge-warn',
-      norm:    'ISO 24517-1 (2008)',
-      gs:      'Soporte básico', gsOk: false,
-      desc:    'Estándar para documentos de ingeniería y planos técnicos. Soporta contenido 3D (U3D, PRC), medidas, anotaciones de ingeniería y metadatos específicos del sector.',
-      uso:     'Planos CAD, manuales técnicos, documentación de ingeniería que debe intercambiarse entre organizaciones sin pérdida de información técnica.',
-      warn:    'Ghostscript no soporta contenido 3D nativo. La conversión genera un PDF/E básico sin elementos 3D interactivos.',
-      gsFlag:  'PDFA',
-      level:   'b',
+      norm:       'ISO 24517-1 (2008)',
+      shortUse:   'Planos y documentación técnica',
+      gs:         'Soporte básico', gsOk: false,
+      desc:       'Estándar orientado a ingeniería, planos CAD y manuales técnicos con medidas y anotaciones especializadas.',
+      uso:        'Intercambio de planos y documentación técnica entre equipos de ingeniería.',
+      changes:    'Incrusta fuentes y elimina cifrado; no conserva objetos 3D interactivos.',
+      warn:       'Ghostscript no soporta contenido 3D nativo (U3D/PRC). La conversión genera un PDF/E básico sin elementos 3D interactivos.',
+      gsFlag:     'PDFA',
+      level:      'b',
     },
   ];
+
+  let standard = STANDARDS.some(x => x.id === cfg.standard) ? cfg.standard : 'PDFA-2b';
+  const mainStandards = STANDARDS.filter(s => s.group === 'main');
+  const moreStandards = STANDARDS.filter(s => s.group === 'more');
 
   // ── Plantilla de la interfaz ─────────────────────────────────────────────────
   const ws = document.getElementById('workspace');
   ws.innerHTML = `<div class="module">
-    <div class="module-title">${icon('clipboard-check',22)} Estándares PDF</div>
-    <p class="module-desc">Convierte PDFs a formatos normalizados según estándares ISO. Cada estándar garantiza conformidad para un uso específico.</p>
+    <div class="module-title">${icon('clipboard-check', 22)} Estándares PDF</div>
+    <p class="module-desc">Convierte tus PDFs a formatos normalizados ISO (como PDF/A para trámites y archivo). El archivo original no se modifica.</p>
 
-    <!-- Selector de estándar -->
-    <div class="option-group wide">
-      <label>Selecciona el estándar de destino</label>
-      <div class="standards-grid" id="standards-grid" role="radiogroup" aria-label="Estándar PDF"></div>
+    <div class="std-files-wrap">
+      ${fileZoneHtml({ zone: 'zone-pdfstd', pick: 'pick-pdfstd', clear: 'clear-pdfstd', badge: 'pdfstd-badge', list: 'pdfstd-list', kind: 'pdf', multiple: true })}
+      <div class="std-warn" id="pdfstd-warn" role="alert" hidden></div>
     </div>
-
-    <!-- Panel de información del estándar seleccionado -->
-    <div id="standard-info-panel"></div>
-
-    <!-- Archivos -->
-    ${fileZoneHtml({ zone: 'zone-pdfstd', pick: 'pick-pdfstd', clear: 'clear-pdfstd', badge: 'pdfstd-badge', list: 'pdfstd-list', kind: 'pdf', multiple: true })}
 
     ${outputDirRow('pdfstd')}
 
-    <div class="btn-row">
-      <button class="btn-primary" id="run-pdfstd" disabled style="width:auto">Convertir al estándar</button>
-      <button class="btn-danger"  id="cancel-pdfstd" style="display:none;width:auto">Cancelar</button>
+    <div class="option-group wide">
+      <label>Estándar de archivo (trámites y conservación)</label>
+      <div class="standards-grid" id="standards-grid-main" role="radiogroup" aria-label="Estándares PDF/A principales"></div>
+
+      <details class="std-more" id="std-more" ${moreStandards.some(s => s.id === standard) ? 'open' : ''}>
+        <summary class="std-more-summary">
+          <span>Otros estándares (imprenta, accesibilidad, ingeniería y PDF/A-4)</span>
+          <span class="std-more-value" id="std-more-value"></span>
+        </summary>
+        <div class="std-more-body">
+          <div class="standards-grid" id="standards-grid-more" role="radiogroup" aria-label="Otros estándares PDF"></div>
+        </div>
+      </details>
     </div>
-    <div class="progress-panel" id="pdfstd-progress"></div>
-    <div id="pdfstd-result"></div>
+
+    <div id="standard-info-panel" aria-live="polite"></div>
+
+    <div class="summary-box std-summary" id="pdfstd-summary" aria-live="polite"></div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="run-pdfstd" type="button" disabled style="width:auto">Convertir al estándar</button>
+      <button class="btn-danger"  id="cancel-pdfstd" type="button" style="display:none;width:auto">Cancelar</button>
+      <span class="action-hint" id="pdfstd-hint" aria-live="polite"></span>
+    </div>
+    <div class="progress-panel" id="pdfstd-progress" role="status" aria-live="polite"></div>
+    <div id="pdfstd-result" aria-live="polite"></div>
   </div>`;
   organizeModule(ws);
 
-  // ── Renderizar grid de estándares ───────────────────────────────────────────
-  // Cada tarjeta es una opción de un grupo de radio: se alcanza con Tab y se elige con
-  // Enter o Espacio; las flechas recorren las opciones. Tras elegir con el teclado el foco
-  // vuelve a la tarjeta elegida (el grid se vuelve a dibujar).
-  function renderStandardsGrid(focusSelected = false) {
-    const grid = document.getElementById('standards-grid');
+  // ── Renderizar rejillas de estándares ────────────────────────────────────────
+  function selectStandard(id, focus) {
+    standard = id;
+    saveModuleConfig('pdf-standards', { standard });
+    renderStandardsGrids(focus);
+    renderInfoPanel();
+    renderSummary();
+    updateRun();
+  }
+
+  function paintGrid(containerId, list) {
+    const grid = document.getElementById(containerId);
+    if (!grid) return;
     grid.innerHTML = '';
 
-    const select = (id, focus) => {
-      standard = id;
-      saveModuleConfig('pdf-standards', { standard });
-      renderStandardsGrid(focus);
-      renderInfoPanel();
-    };
-
-    STANDARDS.forEach((s, i) => {
+    list.forEach((s, i) => {
       const row = document.createElement('div');
       const selected = standard === s.id;
       row.className = `standard-row ${selected ? 'active' : ''}`;
       row.setAttribute('role', 'radio');
       row.setAttribute('aria-checked', String(selected));
-      row.tabIndex = selected || (!STANDARDS.some(x => x.id === standard) && i === 0) ? 0 : -1;
+      row.tabIndex = selected || (!list.some(x => x.id === standard) && i === 0) ? 0 : -1;
       row.innerHTML = `
         <div class="standard-row-left">
-          <div style="display:flex;align-items:center;gap:0.5rem">
+          <div class="std-row-title">
             <span class="standard-label">${s.label}</span>
-            <span class="standard-badge ${s.badgeClass}">${icon(s.badgeClass === 'badge-warn' ? 'alert' : 'check-circle', 14)} ${s.badge}</span>
+            <span class="standard-badge ${s.badgeClass}">${icon(s.badgeClass === 'badge-warn' ? 'alert' : 'check-circle', 13)} ${s.badge}</span>
           </div>
-          <div class="standard-norm">${s.norm}</div>
-        </div>
-        <div class="standard-gs">${icon(s.gsOk ? 'check-circle' : 'alert', 14)} ${s.gs}</div>`;
+          <div class="standard-norm">${s.shortUse} · ${s.norm}</div>
+        </div>`;
 
-      row.addEventListener('click', () => select(s.id, false));
+      row.addEventListener('click', () => selectStandard(s.id, false));
       row.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(s.id, true); return; }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectStandard(s.id, true); return; }
         const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (step) { e.preventDefault(); select(STANDARDS[(i + step + STANDARDS.length) % STANDARDS.length].id, true); }
+        if (step) {
+          e.preventDefault();
+          const next = list[(i + step + list.length) % list.length];
+          selectStandard(next.id, true);
+        }
       });
       grid.appendChild(row);
     });
+  }
 
-    if (focusSelected) grid.querySelector('[aria-checked="true"]')?.focus();
+  function renderStandardsGrids(focusSelected = false) {
+    paintGrid('standards-grid-main', mainStandards);
+    paintGrid('standards-grid-more', moreStandards);
+
+    const moreVal = document.getElementById('std-more-value');
+    if (moreVal) {
+      const activeMore = moreStandards.find(s => s.id === standard);
+      moreVal.textContent = activeMore ? `Seleccionado: ${activeMore.label}` : 'PDF/A-4, PDF/X, PDF/UA, PDF/E';
+    }
+
+    if (focusSelected) {
+      ws.querySelector('.standard-row[aria-checked="true"]')?.focus();
+    }
   }
 
   // ── Panel de información del estándar seleccionado ──────────────────────────
   function renderInfoPanel() {
-    const s   = STANDARDS.find(x => x.id === standard);
-    const el  = document.getElementById('standard-info-panel');
-    if (!s) { el.innerHTML = ''; return; }
+    const s = STANDARDS.find(x => x.id === standard);
+    const el = document.getElementById('standard-info-panel');
+    if (!s || !el) return;
 
     el.innerHTML = `
       <div class="standard-info-card">
-        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem">
-          <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:700;color:var(--deep)">${s.label}</span>
-          <span class="standard-badge ${s.badgeClass}" style="font-size:0.78rem">${icon(s.badgeClass === 'badge-warn' ? 'alert' : 'check-circle', 14)} ${s.badge}</span>
-          <span style="font-size:0.76rem;color:var(--text-muted)">${s.norm}</span>
+        <div class="std-info-head">
+          <span class="std-info-title">${s.label}</span>
+          <span class="standard-badge ${s.badgeClass}">${icon(s.badgeClass === 'badge-warn' ? 'alert' : 'check-circle', 13)} ${s.badge}</span>
+          <span class="std-info-norm">${s.norm}</span>
+          <span class="std-info-gs">${icon(s.gsOk ? 'check-circle' : 'alert', 13)} ${s.gs}</span>
         </div>
-        <p style="font-size:0.84rem;color:var(--text);line-height:1.6;margin-bottom:0.6rem">${s.desc}</p>
-        <div style="background:var(--primary-soft);border-radius:6px;padding:0.6rem 0.85rem;margin-bottom:${s.warn?'0.6rem':'0'}">
-          <span style="font-size:0.76rem;font-weight:600;color:var(--primary)">${iconLabel('lightbulb', 'Sugerencia de uso:', 14)} </span>
-          <span style="font-size:0.76rem;color:var(--primary-dark)">${s.uso}</span>
+        <p class="std-info-desc">${s.desc}</p>
+        <div class="std-info-grid">
+          <div class="std-info-box std-info-use">
+            <strong>${iconLabel('lightbulb', 'Cuándo usarlo:', 14)}</strong> ${s.uso}
+          </div>
+          <div class="std-info-box std-info-changes">
+            <strong>${iconLabel('info', 'Qué puede cambiar:', 14)}</strong> ${s.changes}
+          </div>
         </div>
-        ${s.warn ? `<div class="result-box warning" style="margin:0">
-          <div class="result-title">${iconLabel('alert','Limitación importante')}</div>
+        ${s.warn ? `<div class="result-box warning std-info-warn">
+          <div class="result-title">${iconLabel('alert', 'Limitación importante', 14)}</div>
           <div class="result-item">${s.warn}</div>
         </div>` : ''}
-        <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-muted)">
-          Soporte Ghostscript: ${icon(s.gsOk ? 'check-circle' : 'alert', 14)} ${s.gs}
-        </div>
       </div>`;
   }
 
-  renderStandardsGrid();
-  renderInfoPanel();
+  // ── Lista de archivos con páginas, peso y aviso de protegidos/dañados ────────
+  function renderStdList() {
+    const list = document.getElementById('pdfstd-list');
+    const warn = document.getElementById('pdfstd-warn');
+    if (!list) return;
+    list.classList.remove('igal', 'is-sortable');
+
+    if (!files.length) {
+      list.innerHTML = fileEmptyHtml('pdf');
+      if (warn) { warn.hidden = true; warn.innerHTML = ''; }
+      return;
+    }
+
+    const unreadableFiles = files.filter(f => {
+      const info = pdfInfoCache.get(f);
+      return info && (!info.ok || !info.pages);
+    });
+
+    if (warn) {
+      if (unreadableFiles.length) {
+        const msg = unreadableFiles.length === 1
+          ? '1 PDF está protegido con contraseña o dañado: los PDF protegidos no se pueden convertir a un estándar.'
+          : `${unreadableFiles.length} PDFs están protegidos con contraseña o dañados: los PDF protegidos no se pueden convertir a un estándar.`;
+        warn.hidden = false;
+        warn.innerHTML = `<span class="std-warn-text">${icon('alert', 14)} ${msg}</span>
+          <button class="btn-secondary btn-sm" type="button" id="pdfstd-goto-unlock">${iconLabel('unlock', 'Ir a Desbloquear', 14)}</button>`;
+        warn.querySelector('#pdfstd-goto-unlock')?.addEventListener('click', () => {
+          goToModule('pdf-tools', 'unlock', { files: unreadableFiles });
+        });
+      } else {
+        warn.hidden = true;
+        warn.innerHTML = '';
+      }
+    }
+
+    list.innerHTML = files.map((f, i) => {
+      const info = pdfInfoCache.get(f);
+      let metaHtml = '<span class="std-meta std-meta-loading">Leyendo…</span>';
+      if (info) {
+        if (!info.ok || !info.pages) {
+          metaHtml = `<span class="std-meta std-meta-err">${icon('alert', 12)} Protegido o dañado</span>`;
+        } else {
+          const pagesText = `${info.pages} ${info.pages === 1 ? 'pág.' : 'págs.'}`;
+          const sizeText  = info.bytes ? ` · ${formatBytes(info.bytes)}` : '';
+          metaHtml = `<span class="std-meta std-meta-ok">${pagesText}${sizeText}</span>`;
+        }
+      }
+      const name = basename(f);
+      return `<div class="file-item">
+        <span class="file-name" title="${escapeAttr(f)}">${icon('file', 14)} ${escapeHtml(name)}</span>
+        ${metaHtml}
+        <button class="file-remove" type="button" data-idx="${i}" title="Quitar" aria-label="Quitar ${escapeAttr(name)}">${icon('close', 14)}</button>
+      </div>`;
+    }).join('');
+
+    list.querySelectorAll('.file-remove').forEach(btn => {
+      btn.addEventListener('click', () => onRemove(files[parseInt(btn.dataset.idx, 10)]));
+    });
+  }
+
+  // ── Resumen previo ───────────────────────────────────────────────────────────
+  function renderSummary() {
+    const box = document.getElementById('pdfstd-summary');
+    if (!box) return;
+    const s = STANDARDS.find(x => x.id === standard);
+    if (!files.length) {
+      box.innerHTML = `${iconLabel('info', `Agrega uno o más PDFs para convertirlos a ${s ? s.label : 'un estándar ISO'}.`, 14)}`;
+      return;
+    }
+
+    let okCount = 0, pending = 0, totalPages = 0;
+    files.forEach(f => {
+      const info = pdfInfoCache.get(f);
+      if (!info) pending++;
+      else if (info.ok && info.pages) { okCount++; totalPages += info.pages; }
+    });
+
+    if (pending > 0) {
+      box.innerHTML = `<span class="std-pending-msg">${iconLabel('info', `Leyendo ${pending} PDF(s)…`, 14)}</span>`;
+      return;
+    }
+    if (okCount === 0) {
+      box.innerHTML = `<span class="std-err-msg">${iconLabel('alert', 'Ningún PDF de la lista pudo leerse. Desbloquéalos antes de convertir.', 14)}</span>`;
+      return;
+    }
+
+    box.innerHTML = `<div>${icon('info', 14)} Se convertirán <strong>${okCount}</strong> ${okCount === 1 ? 'PDF' : 'PDFs'} (${totalPages} ${totalPages === 1 ? 'página' : 'páginas'}) a <strong>${s.label}</strong> (${s.norm}). Se guardará una copia nueva sin modificar el original.</div>`;
+  }
+
+  async function inspectFiles(paths) {
+    const pending = paths.filter(f => !pdfInfoCache.has(f));
+    if (!pending.length) return;
+    await Promise.all(pending.map(async f => {
+      try {
+        const res = await window.api.getPdfInfo(f);
+        pdfInfoCache.set(f, res && res.ok ? { ok: true, pages: res.pages || 0, bytes: res.bytes || 0 } : { ok: false, pages: 0, bytes: 0 });
+      } catch (_) {
+        pdfInfoCache.set(f, { ok: false, pages: 0, bytes: 0 });
+      }
+    }));
+    renderStdList();
+    renderSummary();
+    updateRun();
+  }
 
   // ── Archivos ────────────────────────────────────────────────────────────────
   const onRemove = f => {
     files = files.filter(x => x !== f);
-    renderFileList('pdfstd-list', files, onRemove);
+    renderStdList();
+    renderSummary();
     updateRun();
   };
 
@@ -228,20 +391,23 @@ async function renderPdfStandards() {
     if (!picked.length) return;
     await checkDefaultOutputDir(picked[0], 'pdfstd-path');
     const dups = picked.filter(f =>  files.includes(f));
-    files = insertAt(files, picked.filter(f => !files.includes(f)), index);
-    renderFileList('pdfstd-list', files, onRemove);
+    const added = picked.filter(f => !files.includes(f));
+    files = insertAt(files, added, index);
+    renderStdList();
+    renderSummary();
     updateRun();
     if (dups.length) notify.warning(`${dups.length} archivo(s) ya estaban en la lista.`);
+    inspectFiles(added);
   };
 
   // ── Selección de archivos y carpeta de salida ────────────────────────────────
   document.getElementById('pick-pdfstd').addEventListener('click', async () => {
-    const picked = await pickFiles('pdf');
-    addFiles(picked);
+    addFiles(await pickFiles('pdf'));
   });
   document.getElementById('clear-pdfstd').addEventListener('click', () => {
     files = [];
-    renderFileList('pdfstd-list', files, onRemove);
+    renderStdList();
+    renderSummary();
     document.getElementById('pdfstd-result').innerHTML = '';
     updateRun();
   });
@@ -250,10 +416,27 @@ async function renderPdfStandards() {
   bindDragDrop('zone-pdfstd', FILE_KINDS['pdf'].extensions, addFiles);
 
   // ── Estado del botón de ejecución ────────────────────────────────────────────
+  function actionLabel() {
+    const s = STANDARDS.find(x => x.id === standard);
+    const lbl = s ? s.label : 'estándar';
+    if (!files.length) return `Convertir a ${lbl}`;
+    return files.length === 1 ? `Convertir 1 PDF a ${lbl}` : `Convertir ${files.length} PDFs a ${lbl}`;
+  }
+
   function updateRun() {
-    document.getElementById('run-pdfstd').disabled = !(files.length && state.outputDir && !state.isProcessing);
+    const btn = document.getElementById('run-pdfstd');
+    const hint = document.getElementById('pdfstd-hint');
+    btn.disabled = !(files.length && state.outputDir && !state.isProcessing);
+    if (!state.isProcessing) btn.textContent = actionLabel();
     document.getElementById('clear-pdfstd').style.display = files.length ? 'inline-block' : 'none';
     document.getElementById('pdfstd-badge').textContent   = fileCountText(files.length, 'pdf');
+
+    if (hint) {
+      if (state.isProcessing) hint.textContent = '';
+      else if (!files.length) hint.textContent = 'Agrega al menos un PDF para continuar.';
+      else if (!state.outputDir) hint.textContent = 'Selecciona una carpeta de salida para continuar.';
+      else hint.textContent = '';
+    }
   }
 
   // ── Cancelación y ejecución ──────────────────────────────────────────────────
@@ -272,25 +455,39 @@ async function renderPdfStandards() {
     document.getElementById('pdfstd-result').innerHTML = '';
 
     const res = await runWithProgress('pdf-standards', 'pdfstd-progress', () => window.api.convertPdfStandard({
-      files, standard, outputDir: state.outputDir
+      files, standard, outputDir: state.outputDir,
     }));
     window.api.playBeep();
 
-    const ok = res.filter(r => r.ok), err = res.filter(r => !r.ok);
-    let html = ok.length  ? resultBox('success', `${ok.length} PDF(s) convertido(s) a ${s.label}`, ok.map(r => `${icon('file',14)} ${basename(r.out)}`), true) : '';
-    if (err.length) html += resultBox('error', `${err.length} error(es)`, err.map(r => `${basename(r.file)}: ${r.error}`));
+    const ok        = res.filter(r => r.ok);
+    const cancelled = res.filter(r => !r.ok && /cancelado/i.test(String(r.error || '')));
+    const err       = res.filter(r => !r.ok && !/cancelado/i.test(String(r.error || '')));
+
+    let html = ok.length ? resultBox('success', `${ok.length} ${ok.length === 1 ? 'PDF convertido' : 'PDFs convertidos'} a ${s.label}`, ok.map(r => `${icon('file', 14)} ${escapeHtml(basename(r.out))}`), true) : '';
+    if (cancelled.length) html += resultBox('warning', 'Conversión cancelada', ['Se detuvo el proceso antes de terminar el lote.']);
+    if (err.length) html += resultBox('error', `${err.length} ${err.length === 1 ? 'error' : 'errores'}`, err.map(r => `${r.file ? `${escapeHtml(basename(r.file))}: ` : ''}${escapeHtml(r.error)}`));
     if (s.warn && ok.length) html += resultBox('warning', 'Recuerda validar el resultado', [
       'Esta conversión puede no ser 100% conforme al estándar sin validación externa.',
-      'Herramientas de validación: VeraPDF (gratuita) · Adobe Acrobat Pro · PDF Tools AG'
+      'Herramientas de validación recomendadas: veraPDF (gratuita y de código abierto) · Adobe Acrobat Pro',
     ]);
     document.getElementById('pdfstd-result').innerHTML = html;
 
-    if (ok.length)  notify.success(`${ok.length} PDF(s) convertido(s) a ${s.label}.`);
-    if (err.length) notify.error(`${err.length} archivo(s) fallaron.`);
+    if (ok.length)        notify.success(`${ok.length} PDF(s) convertido(s) a ${s.label}.`);
+    if (cancelled.length) notify.warning('Conversión cancelada.');
+    if (err.length)       notify.error(`${err.length} archivo(s) fallaron.`);
 
     setProcessing(false);
-    btn.disabled = false; btn.textContent = 'Convertir al estándar';
     cancel.style.display = 'none';
     updateRun();
   });
+
+  renderStandardsGrids();
+  renderInfoPanel();
+  renderStdList();
+  renderSummary();
+  updateRun();
+
+  if (ctx && Array.isArray(ctx.files) && ctx.files.length) {
+    addFiles(ctx.files);
+  }
 }

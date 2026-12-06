@@ -20,22 +20,27 @@ Saca las imágenes que están **dentro** del PDF tal como fueron insertadas, cad
 ## 🪜 Paso a paso
 
 1. Agrega tus PDF con **Seleccionar** o arrastrándolos a la zona de archivos.
-2. Revisa el conteo de imágenes de cada PDF.
+2. Revisa en **Imágenes encontradas** cuántas tiene cada PDF y cuántas se extraerán.
 3. Elige el **formato** y si omites las imágenes pequeñas.
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Extraer imágenes**.
+5. Pulsa el botón, que dice cuántas imágenes saldrán (**Extraer 3 imágenes**, por ejemplo).
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Original** | Las fotos JPEG salen tal como están dentro del PDF, sin recomprimir; las demás como PNG, con su transparencia. |
+| **Original** (recomendado) | Las fotos JPEG salen tal como están dentro del PDF, sin recomprimir; las demás como PNG, con su transparencia. |
 | **Todo en PNG** | Todas las imágenes en PNG. |
 | **Omitir imágenes pequeñas** | Descarta las de menos de 50 px: líneas, viñetas y adornos. |
 
 ## 💡 Consejos
 
-- Si lo que quieres es la **página completa** como imagen, usa [PDF → IMG](pdf-a-imagenes.md).
+- Si lo que quieres es la **página completa** como imagen, usa [PDF → IMG](pdf-a-imagenes.md): el botón **Abrir en PDF → IMG** lleva los mismos archivos.
+
+## ⚠️ Ten en cuenta
+
+> [!IMPORTANT]
+> Un PDF protegido con contraseña para abrir aparece marcado como **«Protegido o dañado»** y no se procesa: el botón **Ir a Desbloquear** te lleva a [Desbloquear](desbloquear.md).
 
 ---
 
