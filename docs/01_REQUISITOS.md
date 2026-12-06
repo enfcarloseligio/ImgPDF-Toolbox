@@ -75,7 +75,7 @@ Resumida aquí y detallada en [08_TAREAS](08_TAREAS.md). Cada número mayor es u
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.10.6 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.10.7 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 Versiones desde la 2.3.0:
@@ -109,6 +109,7 @@ Versiones desde la 2.3.0:
 | 3.10.4 | 🎨 Unir y Separar más claros: páginas de cada archivo y total, PDF protegidos marcados, reordenar con el teclado, y antes de separar cuántos archivos saldrán, con sus nombres y rangos revisados al escribir | ✅ Publicada |
 | 3.10.5 | 🎨 Organizar páginas más clara: barra agrupada que activa solo lo que aplica, Deshacer, tamaño de miniaturas, casilla, giro y página original visibles en cada miniatura, botón que dice cuántas páginas saldrán y aviso de PDF protegidos | ✅ Publicada |
 | 3.10.6 | 🎨 Comprimir PDF e imágenes más claros: niveles con nombres de uso y uno recomendado, archivos primero, páginas y peso de cada PDF, PDF protegidos marcados, ahorro por archivo y total (y aviso si crece), opciones avanzadas de imágenes plegadas y botón que dice cuántos archivos | ✅ Publicada |
+| 3.10.7 | 🎨 PDF → IMG e IMG → PDF más claros: resolución con nombres de uso, PNG o JPG explicados, cuántas imágenes o PDF saldrán y con qué nombres, PDF protegidos marcados con atajo a Desbloquear, aviso de lotes pesados, grupos de N con botones rápidos y paso directo entre las dos | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 ## 🏆 Criterios de éxito
