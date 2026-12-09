@@ -44,6 +44,6 @@ Enfoca imágenes un poco borrosas, suaviza detalles o reduce el grano de fotos t
 
 <div align="center">
 
-[← Marca imagen](../comunes/marca-de-agua-imagen.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Collage →](collage.md)
+[← Marca de imagen](../comunes/marca-de-agua-imagen.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md) · [Collage →](collage.md)
 
 </div>

@@ -52,6 +52,6 @@ Copia todo el texto de un PDF digital (o de un escaneo que ya pasó por OCR) a u
 
 <div align="center">
 
-[← OCR: texto buscable](../comunes/ocr.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Extraer imágenes →](extraer-imagenes.md)
+[← Extraer imágenes](extraer-imagenes.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [OCR: texto buscable →](../comunes/ocr.md)
 
 </div>

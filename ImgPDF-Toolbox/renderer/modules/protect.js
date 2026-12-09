@@ -32,7 +32,7 @@ async function renderProtect() {
   // ── Plantilla de la interfaz ─────────────────────────────────────────────────
   const ws = document.getElementById('workspace');
   ws.innerHTML = `<div class="module">
-    <div class="module-title">${icon('lock',22)} Proteger PDF</div>
+    <div class="module-title">${icon('lock',22)} Bloquear PDF</div>
     <p class="module-desc">Cifra tus PDFs con contraseña y decide qué se puede hacer con ellos. El archivo original no se modifica.</p>
 
     <div class="option-group">
@@ -63,7 +63,7 @@ async function renderProtect() {
     ${outputDirRow('protect')}
 
     <div class="btn-row">
-      <button class="btn-primary" id="run-protect" disabled style="width:auto">Proteger PDFs</button>
+      <button class="btn-primary" id="run-protect" disabled style="width:auto">Bloquear PDFs</button>
       <button class="btn-danger"  id="cancel-protect" style="display:none;width:auto">Cancelar</button>
     </div>
     <div class="progress-panel" id="protect-progress"></div>
@@ -139,14 +139,14 @@ async function renderProtect() {
   // ── Cancelación y ejecución ──────────────────────────────────────────────────
   document.getElementById('cancel-protect').addEventListener('click', async () => {
     await window.api.cancelOperation();
-    notify.warning('Cancelando protección...');
+    notify.warning('Cancelando bloqueo...');
   });
 
   document.getElementById('run-protect').addEventListener('click', async () => {
     if (passwordProblem()) return;
     setProcessing(true);
     const btn = document.getElementById('run-protect'), cancel = document.getElementById('cancel-protect');
-    btn.disabled = true; btn.textContent = 'Protegiendo...';
+    btn.disabled = true; btn.textContent = 'Bloqueando...';
     cancel.style.display = 'inline-block';
     document.getElementById('protect-result').innerHTML = '';
 
@@ -157,14 +157,14 @@ async function renderProtect() {
 
     const ok = res.filter(r => r.ok), err = res.filter(r => !r.ok);
     document.getElementById('protect-result').innerHTML =
-      (ok.length  ? resultBox('success', `${ok.length} PDF(s) protegido(s)`, ok.map(r => `${icon('lock',14)} ${basename(r.out)}`), true) : '') +
+      (ok.length  ? resultBox('success', `${ok.length} PDF(s) bloqueado(s)`, ok.map(r => `${icon('lock',14)} ${basename(r.out)}`), true) : '') +
       (err.length ? resultBox('error',   `${err.length} error(es)`, err.map(r => `${basename(r.file)}: ${r.error}`)) : '');
 
-    if (ok.length)  notify.success(`${ok.length} PDF(s) protegido(s) correctamente.`);
-    if (err.length) notify.error(`${err.length} archivo(s) no se pudieron proteger.`);
+    if (ok.length)  notify.success(`${ok.length} PDF(s) bloqueado(s) correctamente.`);
+    if (err.length) notify.error(`${err.length} archivo(s) no se pudieron bloquear.`);
 
     setProcessing(false);
-    btn.disabled = false; btn.textContent = 'Proteger PDFs';
+    btn.disabled = false; btn.textContent = 'Bloquear PDFs';
     cancel.style.display = 'none';
     updateRun();
   });

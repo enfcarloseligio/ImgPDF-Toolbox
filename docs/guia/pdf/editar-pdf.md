@@ -59,6 +59,6 @@ Abre el PDF en un visor y te deja poner encima texto, correcciones, imágenes, r
 
 <div align="center">
 
-[← Estándares PDF](estandares-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Rellenar formulario →](rellenar-formulario.md)
+[← Estándares PDF](estandares-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Marca de texto →](../comunes/marca-de-agua-texto.md)
 
 </div>

@@ -54,6 +54,6 @@ Hace en un paso lo que antes eran dos (PDF → imágenes → PDF): deja firmas, 
 
 <div align="center">
 
-[← Aplanar](aplanar.md) · [📄 Herramientas PDF](../herramientas-pdf.md)
+[← Metadatos del PDF](metadatos-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md)
 
 </div>

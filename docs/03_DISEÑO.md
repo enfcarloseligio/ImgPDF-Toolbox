@@ -80,7 +80,7 @@ Se distinguen dos tipos, con la misma apariencia base:
 
 | Tipo | Qué es | Título del paso | Ejemplos |
 |---|---|---|---|
-| **De salida** | Muestra cómo quedará el resultado | «Vista previa del resultado» | Marca texto, Marca imagen, Foliar, Convertir, Redimensionar, Comprimir imágenes, Rotar, Quitar fondo |
+| **De salida** | Muestra cómo quedará el resultado | «Vista previa del resultado» | Marca de texto, Marca de imagen, Foliar, Convertir, Redimensionar, Comprimir imágenes, Rotar, Quitar fondo |
 | **De trabajo** | Se edita directamente sobre ella | «Área de trabajo» | Testar, Firmar, Recortar |
 
 Valores comunes (variables en `global.css`):

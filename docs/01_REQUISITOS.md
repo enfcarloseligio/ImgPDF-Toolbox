@@ -35,10 +35,10 @@ Ofrecer una caja de herramientas **ligera, privada, uniforme y fácil de usar**,
 ## 🧰 Funciones principales (estado actual)
 
 ### 📄 Herramientas PDF
-PDF → IMG · Unir · Separar · Comprimir · Foliar · Marca texto · Marca imagen · Rotar · Desbloquear · Estándares (PDF/A, PDF/X, PDF/UA, PDF/E) · Testar · Flujo de firma · Firmar
+PDF → IMG · Unir · Separar · Comprimir · Foliar · Marca de texto · Marca de imagen · Rotar · Desbloquear · Bloquear · Estándares (PDF/A, PDF/X, PDF/UA, PDF/E) · Testar · Flujo de firma · Firmar
 
 ### 🖼️ Herramientas de imagen
-IMG → PDF · Convertir · Recortar · Redimensionar · Comprimir · Quitar fondo (varios colores y pincel de retoque) · Rotar · Testar · Marca texto · Marca imagen
+IMG → PDF · Convertir · Recortar · Redimensionar · Comprimir · Quitar fondo (varios colores y pincel de retoque) · Rotar · Testar · Marca de texto · Marca de imagen
 
 ### ⚙️ Transversales
 - Progreso real con cancelación en todas las operaciones.
@@ -75,7 +75,7 @@ Resumida aquí y detallada en [08_TAREAS](08_TAREAS.md). Cada número mayor es u
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.10.10 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.10.11 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 Versiones desde la 2.3.0:
@@ -113,6 +113,7 @@ Versiones desde la 2.3.0:
 | 3.10.8 | 🎨 OCR y Extraer texto más claros: resultado y formatos explicados por su uso, opciones de calidad del OCR plegadas con su resumen, páginas y peso de cada PDF, protegidos con atajo a Desbloquear, prueba de la primera página recomendada y paso directo escaneo → OCR → Extraer texto | ✅ Publicada |
 | 3.10.9 | 🎨 Extraer imágenes, Grises / B y N y Estándares más claros: cuántas imágenes saldrán antes de extraer, grises o blanco y negro explicados por su uso (con paso a OCR), los tres PDF/A más usados a la vista con cuándo usarlos y qué cambia, páginas y peso de cada PDF y protegidos con atajo a Desbloquear | ✅ Publicada |
 | 3.10.10 | 🎨 Marca texto, Marca imagen y Foliar más claros: cuadrícula de posición con teclado igual en las tres, sugerencias de texto y colores de un clic, tamaños de logotipo con nombre y aviso de JPG sin transparencia, formatos de folio con ejemplo (folio arriba a la derecha por omisión), tipografía y márgenes plegados, páginas y peso de cada PDF y protegidos con atajo a Desbloquear | ✅ Publicada |
+| 3.10.11 | 🎨 Menú de PDF reordenado por uso (Convertir empieza por PDF → IMG; Editar, por Editar PDF y las marcas de agua; Seguridad, por Desbloquear y Bloquear), nombres más claros («Marca de texto», «Marca de imagen» y «Bloquear», antes «Proteger»), confirmación antes de restablecer el orden del menú (F1) y Rotar, Márgenes y tamaño y Páginas por hoja más claros: páginas y peso de cada PDF con atajo a Desbloquear, resumen con la terminación de salida, botón que dice qué va a hacer, Carta como tamaño por omisión y opciones poco usadas de Páginas por hoja plegadas | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 ## 🏆 Criterios de éxito

@@ -1,17 +1,17 @@
 <div align="center">
 
-# 💧 Marca de agua de texto
+# 💧 Marca de texto
 
-**Estampa un texto personalizado, orientado y posicionado sobre tus PDF o imágenes.**
+**Marca de agua de texto: estampa un texto personalizado, orientado y posicionado sobre tus PDF o imágenes.**
 
 [📄 Herramientas PDF](../herramientas-pdf.md) · [🖼️ Herramientas de imágenes](../herramientas-imagenes.md)
 
 </div>
 
 > [!TIP]
-> 📍 **Dónde está:** **Herramientas PDF › Editar › Marca texto** · **Herramientas Imágenes › Editar › Marca texto**. También puedes pulsar `Ctrl+K` y escribir «marca texto».
+> 📍 **Dónde está:** **Herramientas PDF › Editar › Marca de texto** · **Herramientas Imágenes › Editar › Marca de texto**. También puedes pulsar `Ctrl+K` y escribir «marca de texto».
 
-![Marca de agua de texto en ImgPDF Toolbox](../img/marca-de-agua-texto.webp)
+![Marca de texto en ImgPDF Toolbox](../img/marca-de-agua-texto.webp)
 
 ## 🎯 Para qué sirve
 
@@ -39,7 +39,7 @@ Agrega un texto como «COPIA», «CONFIDENCIAL» o «USO INTERNO» sobre cada p�
 ## 💡 Consejos
 
 - Una opacidad de 15 a 25 % deja leer el documento y la marca se nota.
-- Para un logotipo o sello en lugar de texto, usa [Marca de agua de imagen](marca-de-agua-imagen.md).
+- Para un logotipo o sello en lugar de texto, usa [Marca de imagen](marca-de-agua-imagen.md).
 
 ## ⚠️ Ten en cuenta
 

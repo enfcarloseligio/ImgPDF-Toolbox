@@ -43,6 +43,6 @@ Convierte el documento a escala de grises (conserva el texto y los vectores) o a
 
 <div align="center">
 
-[← Extraer imágenes](extraer-imagenes.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Estándares PDF →](estandares-pdf.md)
+[← Comprimir PDF](comprimir-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Estándares PDF →](estandares-pdf.md)
 
 </div>

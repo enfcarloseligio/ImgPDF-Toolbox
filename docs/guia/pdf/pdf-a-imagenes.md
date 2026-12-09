@@ -52,6 +52,6 @@ Convierte las páginas de tus PDF en imágenes, con la resolución, la calidad y
 
 <div align="center">
 
-[← Comprimir PDF](comprimir-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [OCR: texto buscable →](../comunes/ocr.md)
+[← Organizar páginas](organizar-paginas.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Extraer imágenes →](extraer-imagenes.md)
 
 </div>

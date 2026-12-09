@@ -92,13 +92,8 @@ function buildHelpDialog() {
     if (link) { ev.preventDefault(); window.api.openUrl(link.dataset.url); }
   });
   dlg.querySelector('#help-check').addEventListener('click', () => runUpdateCheck(dlg.querySelector('#help-update')));
-  dlg.querySelector('#help-reset-order').addEventListener('click', async () => {
-    await resetToolUsage();
-    // Si el menú de una categoría está a la vista y no hay herramienta abierta, se redibuja ya
-    const view = document.querySelector('.category-view');
-    if (view && !view.classList.contains('module-active')) showView(state.currentView);
-    notify.success('El menú volvió a su orden original.');
-  });
+  const resetBtn = dlg.querySelector('#help-reset-order');
+  resetBtn.addEventListener('click', () => openResetOrderConfirm(resetBtn));
 
   const auto = dlg.querySelector('#help-auto');
   // Activada por omisión desde la 3.8.4: solo un «false» guardado la apaga
@@ -113,6 +108,45 @@ function openHelp() {
   showAppVersion().catch(() => {});
   helpDialog.showModal();
   helpDialog.querySelector('.help-close').focus();
+}
+
+let resetConfirmDialog = null;
+
+function openResetOrderConfirm(triggerBtn) {
+  if (!resetConfirmDialog) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'app-dialog confirm-dialog';
+    dlg.setAttribute('aria-labelledby', 'confirm-reset-title');
+    dlg.setAttribute('aria-describedby', 'confirm-reset-desc');
+    dlg.innerHTML = `
+      <div class="confirm-body">
+        <h2 id="confirm-reset-title">${iconLabel('rotate', 'Restablecer orden del menú', 20)}</h2>
+        <p id="confirm-reset-desc">Esto restablecerá el orden del menú a sus valores originales. ¿Estás seguro?</p>
+      </div>
+      <div class="confirm-actions">
+        <button type="button" class="btn-secondary btn-sm" id="confirm-reset-cancel">Cancelar</button>
+        <button type="button" class="btn-primary btn-sm" id="confirm-reset-ok">Restablecer</button>
+      </div>`;
+    document.body.appendChild(dlg);
+
+    dlg.querySelector('#confirm-reset-cancel').addEventListener('click', () => dlg.close('cancel'));
+    dlg.querySelector('#confirm-reset-ok').addEventListener('click', () => dlg.close('confirm'));
+    dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close('cancel'); });
+    dlg.addEventListener('close', async () => {
+      if (dlg.returnValue === 'confirm') {
+        await resetToolUsage();
+        const view = document.querySelector('.category-view');
+        if (view && !view.classList.contains('module-active')) showView(state.currentView);
+        notify.success('El menú volvió a su orden original.');
+      }
+      if (dlg._trigger && typeof dlg._trigger.focus === 'function') dlg._trigger.focus();
+    });
+    resetConfirmDialog = dlg;
+  }
+  resetConfirmDialog._trigger = triggerBtn;
+  resetConfirmDialog.returnValue = 'cancel';
+  resetConfirmDialog.showModal();
+  resetConfirmDialog.querySelector('#confirm-reset-cancel').focus();
 }
 
 // ── Versiones nuevas ─────────────────────────────────────────────────────────

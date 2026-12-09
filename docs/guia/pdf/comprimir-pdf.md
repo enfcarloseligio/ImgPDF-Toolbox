@@ -57,6 +57,6 @@ Baja el peso del documento reduciendo la resolución de sus imágenes según el 
 
 <div align="center">
 
-[← Organizar páginas](organizar-paginas.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [PDF → IMG →](pdf-a-imagenes.md)
+[← OCR: texto buscable](../comunes/ocr.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Grises / B y N →](grises-y-blanco-y-negro.md)
 
 </div>

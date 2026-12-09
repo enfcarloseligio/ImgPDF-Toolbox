@@ -154,7 +154,7 @@ async function renderWatermarkImage(ctx = {}) {
     <div class="btn-row">
       <button class="btn-primary" id="run-wmi" type="button" disabled style="width:auto">Aplicar marca de imagen</button>
       <button class="btn-danger"  id="cancel-wmi" type="button" style="display:none;width:auto">Cancelar</button>
-      ${counterpartButtonHtml('wmi', kind, 'Marca imagen')}
+      ${counterpartButtonHtml('wmi', kind, 'Marca de imagen')}
       <span class="action-hint" id="wmi-hint" aria-live="polite"></span>
     </div>
     <div class="progress-panel" id="wmi-progress" role="status" aria-live="polite"></div>

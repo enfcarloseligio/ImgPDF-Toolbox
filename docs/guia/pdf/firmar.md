@@ -58,6 +58,6 @@ Guarda una o varias firmas en una **bóveda cifrada** con contraseña y colócal
 
 <div align="center">
 
-[← Páginas por hoja](paginas-por-hoja.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Proteger →](proteger.md)
+[← Bloquear](bloquear.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Testar →](../comunes/testar.md)
 
 </div>

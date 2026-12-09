@@ -46,6 +46,6 @@ Saca las imágenes que están **dentro** del PDF tal como fueron insertadas, cad
 
 <div align="center">
 
-[← Extraer texto](extraer-texto.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Grises / B y N →](grises-y-blanco-y-negro.md)
+[← PDF → IMG](pdf-a-imagenes.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Extraer texto →](extraer-texto.md)
 
 </div>

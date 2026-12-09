@@ -38,7 +38,7 @@
 - [ ] Progreso real (archivo en curso y páginas) y botón **Cancelar** que detiene sin dejar archivos a medias.
 - [ ] El resultado muestra éxito y errores por archivo, con «Abrir carpeta de salida».
 - [ ] La configuración de cada herramienta se recuerda al volver a abrirla.
-- [ ] Los atajos «Ir a … PDF/imagen» abren la herramienta homóloga de la otra categoría (Rotar, Marca texto, Marca imagen, Comprimir, PDF ↔ IMG, Testar).
+- [ ] Los atajos «Ir a … PDF/imagen» abren la herramienta homóloga de la otra categoría (Rotar, Marca de texto, Marca de imagen, Comprimir, PDF ↔ IMG, Testar).
 
 ## 💎 3. Resolución y calidad
 
@@ -58,10 +58,10 @@
 | **Organizar páginas** | Miniaturas de todas las páginas; seleccionar (clic y Mayús+clic), mover con flechas, arrastre y Ctrl+← / Ctrl+→, girar (botón y R), quitar (botón y Supr); «Todas, en este orden» y «Solo las seleccionadas»; el resultado conserva texto seleccionable y peso; un PDF protegido muestra aviso |
 | **Comprimir** | Los 6 perfiles; el resultado pesa menos y se abre; un PDF con imágenes de baja resolución no se amplía |
 | **Foliar** | Vista previa fiel; prefijo, consecutivo y sello de recibido con fecha; fuente y peso |
-| **Marca texto / imagen** | Vista previa fiel; mosaico, ángulo, opacidad, posición; navegar entre páginas |
+| **Marca de texto / de imagen** | Vista previa fiel; mosaico, ángulo, opacidad, posición; navegar entre páginas |
 | **Rotar** | Todas / pares / impares; el PDF conserva texto seleccionable y peso; vista previa coincide con el resultado |
 | **Desbloquear** | Quita restricciones; abre con contraseña conocida |
-| **Proteger** | Sin contraseña de permisos o con las dos iguales no deja ejecutar; con contraseña de apertura el PDF la pide; los permisos desmarcados se respetan en el lector |
+| **Bloquear** (antes Proteger) | Sin contraseña de permisos o con las dos iguales no deja ejecutar; con contraseña de apertura el PDF la pide; los permisos desmarcados se respetan en el lector |
 | **OCR** | Prueba con la primera página; PDF con texto buscable que se ve igual al original; `.txt`; «PDF y texto»; varios idiomas; el buscador de idiomas muestra la lista completa al hacer clic, filtra al escribir sin distinguir acentos («nahuatl» lleva a la escritura latina) y descarga con clic o con Enter; un idioma ya instalado no aparece en la lista; una escritura completa (`script/…`) se descarga y funciona; descargar el modelo preciso; imagen escaneada desde la categoría de imágenes; un PDF protegido avisa; un Ghostscript sin OCR muestra el aviso y no deja ejecutar |
 | **Metadatos (PDF)** | El panel muestra título, autor, programas, fechas y XMP de cada PDF y resume el lote; «Borrar todo» deja el PDF sin Info ni XMP y sin restos en el archivo; «Editar» sin cambios no deja ejecutar, aplica solo los campos marcados y un campo vaciado quita el dato; con varios PDFs solo se rellenan los valores comunes; aviso de PDF/A; un PDF protegido da el aviso |
 | **Aplanar** | El panel cuenta campos y anotaciones por tipo; «Formularios y anotaciones» deja solo los enlaces; «Solo formularios» conserva las demás anotaciones; lo rellenado (texto y casillas) se ve igual tras aplanar; un PDF sin nada que aplanar lo indica |

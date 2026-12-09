@@ -68,6 +68,6 @@ Cada miniatura muestra su posición en el resultado, una casilla de selección, 
 
 <div align="center">
 
-[← Separar PDF](separar-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Comprimir PDF →](comprimir-pdf.md)
+[← Separar PDF](separar-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [PDF → IMG →](pdf-a-imagenes.md)
 
 </div>

@@ -48,6 +48,6 @@ Detecta los campos de un PDF con formulario (solicitudes, registros, constancias
 
 <div align="center">
 
-[← Editar PDF](editar-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Crear formulario →](crear-formulario.md)
+[← Foliar](foliar.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Crear formulario →](crear-formulario.md)
 
 </div>

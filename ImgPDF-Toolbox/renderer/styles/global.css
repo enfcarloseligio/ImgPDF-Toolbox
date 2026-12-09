@@ -772,3 +772,22 @@ kbd {
 .help-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.4rem; }
 .help-links a, .help-body p a, .help-update a { color: var(--primary); }
 .help-update:empty { display: none; }
+
+.app-dialog.confirm-dialog { width: min(440px, calc(100vw - 2rem)); }
+.confirm-body { padding: 1.15rem 1.25rem 0.85rem; }
+.confirm-body h2 {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-h5);
+  color: var(--deep);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.confirm-body p { margin: 0; font-size: var(--text-sm); color: var(--text); line-height: 1.5; }
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem 1.1rem;
+  border-top: 1px solid var(--border);
+}

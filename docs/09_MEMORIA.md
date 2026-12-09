@@ -3,26 +3,32 @@
 > [!NOTE]
 > Foto del momento: qué está hecho, qué falta y qué sigue. Se **actualiza al cerrar cada sesión de trabajo importante**. El plan completo está en [08_TAREAS](08_TAREAS.md) y las decisiones permanentes en [05_DECISIONES](05_DECISIONES.md).
 
-**📅 Última actualización:** 5 de diciembre de 2026
+**📅 Última actualización:** 9 de diciembre de 2026
 
 ## 📍 Estado actual
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.10** (etiqueta `v3.10.10` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.10.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.11** (etiqueta `v3.10.11` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.11.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.10) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.11) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.11
+
+- 🧭 **Menú de PDF por uso y nombres claros** (pedido del usuario, contrastado con iLovePDF, Smallpdf, PDF24 y Acrobat): Convertir empieza por PDF → IMG, Extraer imágenes y Extraer texto; Editar, por Editar PDF, Marca de texto y Marca de imagen, y Rotar va antes que Foliar; Seguridad, por Desbloquear y Bloquear. «Marca texto» → «Marca de texto», «Marca imagen» → «Marca de imagen» y «Proteger» → «Bloquear» (con descripciones de «marca de agua»). Los `id` no cambian, así que el orden personal y las configuraciones guardadas se conservan. La página de la guía `pdf/proteger.md` pasa a `pdf/bloquear.md`.
+- ❓ **F1 › Restablecer orden** pide confirmación en un diálogo nativo (`.confirm-dialog`, foco en Cancelar; Esc o clic fuera cancelan).
+- 🎨 **Rotar, Márgenes y tamaño y Páginas por hoja:** páginas y peso de cada PDF con aviso de protegidos y atajo a Desbloquear, resumen con la terminación de salida (`-rot90`, `-recortado`, `-tamano`, `-margenes`, `-por-hoja`, `-cuadernillo`) y botón que dice qué va a hacer; Márgenes y tamaño y Páginas por hoja ponen Carta antes que A4 (Márgenes abre en Carta: los guardados se respetan); Páginas por hoja pliega márgenes, orden y marco y calcula hojas y caras del cuadernillo. `src/` y nombres de salida sin cambios. Probado con Playwright a 1366×768 (las cinco salidas y la confirmación de F1). Las capturas de la guía ocultan ahora cualquier ruta de disco, no solo las de `C:\Users`.
 
 ## ✅ Completado en 3.10.10
 
@@ -185,7 +191,7 @@ El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es u
 
 - 🗂️ **Menú por temas** en las dos categorías; con una herramienta abierta, barra compacta por grupos.
 - 🧩 **Organizar páginas** con miniaturas (`core/page-thumbs.js`, reutilizable): reordenar, girar, quitar y extraer, sin reprocesar (`pdf-lib`).
-- 🔒 **Proteger PDF:** contraseña de permisos y de apertura, permisos de imprimir, copiar, modificar y comentar (RC4 de 128 bits).
+- 🔒 **Bloquear PDF** (antes Proteger): contraseña de permisos y de apertura, permisos de imprimir, copiar, modificar y comentar (RC4 de 128 bits).
 - ◐ **Grises / B y N:** escala de grises que conserva el texto, o blanco y negro de 1 bit para escaneos.
 - 🛡️ Un PDF protegido o dañado ya no se «convierte» en una página en blanco: las herramientas lo descartan con aviso.
 - 🧪 Probado en la app real con Playwright y verificando los PDF resultantes (orden, giro, cifrado y color).

@@ -40,6 +40,6 @@ Genera una copia del PDF sin protección, para poder imprimirlo, editarlo, unirl
 
 <div align="center">
 
-[← Proteger](proteger.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Testar →](../comunes/testar.md)
+[← Márgenes y tamaño](margenes-y-tamano.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Bloquear →](bloquear.md)
 
 </div>

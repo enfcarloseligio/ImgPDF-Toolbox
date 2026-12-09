@@ -58,8 +58,8 @@ _Recortar, cambiar el tamaño, quitar el fondo, girar, ajustar y poner marcas de
 | 🔄 [**Rotar**](comunes/rotar.md) | Gira imágenes en lote sin recomprimirlas. |
 | 🎚️ [**Ajustes de color**](imagenes/ajustes-de-color.md) | Brillo, contraste y saturación, o escala de grises y sepia. |
 | 🪞 [**Voltear**](imagenes/voltear.md) | Espeja de izquierda a derecha o voltea de arriba abajo, en lote. |
-| 💧 [**Marca texto**](comunes/marca-de-agua-texto.md) | La misma marca de agua de texto, aplicada a imágenes. |
-| 🏷️ [**Marca imagen**](comunes/marca-de-agua-imagen.md) | La misma marca de agua con logotipo, aplicada a imágenes. |
+| 💧 [**Marca de texto**](comunes/marca-de-agua-texto.md) | La misma marca de agua de texto, aplicada a imágenes. |
+| 🏷️ [**Marca de imagen**](comunes/marca-de-agua-imagen.md) | La misma marca de agua con logotipo, aplicada a imágenes. |
 | 🔍 [**Nitidez y ruido**](imagenes/nitidez-y-ruido.md) | Enfoca, suaviza o quita el grano de una foto. |
 
 ### 🧩 Crear

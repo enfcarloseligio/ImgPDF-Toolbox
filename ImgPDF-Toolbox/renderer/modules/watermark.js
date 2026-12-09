@@ -180,7 +180,7 @@ async function renderWatermark(ctx = {}) {
     <div class="btn-row">
       <button class="btn-primary" id="run-wm" type="button" disabled style="width:auto">Aplicar marca de texto</button>
       <button class="btn-danger"  id="cancel-wm" type="button" style="display:none;width:auto">Cancelar</button>
-      ${counterpartButtonHtml('wm', kind, 'Marca texto')}
+      ${counterpartButtonHtml('wm', kind, 'Marca de texto')}
       <span class="action-hint" id="wm-hint" aria-live="polite"></span>
     </div>
     <div class="progress-panel" id="wm-progress" role="status" aria-live="polite"></div>

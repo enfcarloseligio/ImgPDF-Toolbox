@@ -40,6 +40,6 @@ Convierte los campos de formulario y las anotaciones (notas, resaltados, sellos,
 
 <div align="center">
 
-[← Metadatos del PDF](metadatos-pdf.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Flujo de firma →](flujo-de-firma.md)
+[← Testar](../comunes/testar.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Metadatos del PDF →](metadatos-pdf.md)
 
 </div>

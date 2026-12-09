@@ -52,6 +52,6 @@ Coloca sobre las páginas de un PDF campos para llenar y los guarda como **campo
 
 <div align="center">
 
-[← Rellenar formulario](rellenar-formulario.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Rotar →](../comunes/rotar.md)
+[← Rellenar formulario](rellenar-formulario.md) · [📄 Herramientas PDF](../herramientas-pdf.md) · [Páginas por hoja →](paginas-por-hoja.md)
 
 </div>
