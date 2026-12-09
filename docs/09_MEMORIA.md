@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.12** (etiqueta `v3.10.12` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.12.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.13** (etiqueta `v3.10.13` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.13.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.12) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.13) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.13
+
+- 🖼️ **Recortar, Redimensionar y Voltear:** la lista muestra dimensiones, peso y formato de cada imagen (`getImageInfo`), resumen previo con el nombre de salida y botón que dice qué va a hacer; reciben `ctx.files`. Recortar: proporciones por uso (Libre recomendado, Original, Perfil 1:1, Instagram 4:5, Historia 9:16, Portada 16:9, Foto 4:3, Cámara 3:2, Pasaporte MX 3.5×4.5 —medida de los consulados, documento del consulado en Frankfurt— y Personalizada), posición exacta y calidad plegadas, y el recuadro (`core/crop-editor.js`) se mueve con flechas y cambia de tamaño con Alt o Ctrl + flechas (Mayús: 10 px); Se agregó `stopPropagation` porque Alt+← es también el atajo global para volver y sacaba de la herramienta. Redimensionar: tamaños por uso (1080, 1200, 1920 recomendado y 3000 px de lado mayor) y «No ampliar» activado por omisión (lo guardado se respeta). Voltear: «Espejar (horizontal, recomendado)» y recuadro «Voltear o rotar». Se corrigieron los nombres que anunciaban los resúmenes (`-recortada`, `-redimensionada`) por los reales (`-recorte`, `-redim`). `src/` y nombres de salida sin cambios. Probado con Playwright a 1366×768: recorte 1:1 a 1280×1280, 1920×1280 → 1200×800, 1080 sin ampliar, espejo de JPG sin recomprimir.
 
 ## ✅ Completado en 3.10.12
 

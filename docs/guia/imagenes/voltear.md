@@ -24,16 +24,16 @@ Crea el reflejo de tus imágenes, en lote. Los **JPG** conservan sus datos intac
 ## 🪜 Paso a paso
 
 1. Agrega tus imágenes con **Seleccionar** o arrastrándolas. La lista muestra miniaturas con su tamaño y peso.
-2. Elige el **reflejo**.
+2. Elige el **reflejo**; el recuadro **Voltear o rotar** explica la diferencia.
 3. Revisa la **vista previa del resultado**.
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Reflejar imágenes**.
+5. Pulsa el botón, que dice qué se va a hacer y a cuántas imágenes (**Espejar 2 imágenes**, por ejemplo).
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Espejar (horizontal)** | Invierte de izquierda a derecha. |
+| **Espejar (horizontal, recomendado)** | Invierte de izquierda a derecha. |
 | **Voltear (vertical)** | Invierte de arriba abajo. |
 
 ## 💡 Consejos

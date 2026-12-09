@@ -20,7 +20,7 @@ function createCropEditor(stage, onChange = () => {}) {
     <div class="crop-empty">Selecciona una imagen para empezar a recortar</div>
     <div class="crop-canvas" hidden>
       <img class="crop-img" alt="" draggable="false">
-      <div class="crop-box" tabindex="0" title="Arrastra para mover · usa las asas para cambiar el tamaño">
+      <div class="crop-box" tabindex="0" role="application" aria-label="Área de recorte: flechas para mover, Alt más flechas para cambiar tamaño, Mayús para pasos de 10 píxeles" title="Arrastra o usa flechas para mover · Alt+flechas para cambiar tamaño · Mayús: 10 px">
         <span class="crop-grid"></span>
         ${['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map(h => `<span class="crop-handle crop-h-${h}" data-handle="${h}"></span>`).join('')}
         <span class="crop-size"></span>
@@ -172,13 +172,30 @@ function createCropEditor(stage, onChange = () => {}) {
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
 
-  // Teclado: flechas mueven 1 px (10 con Mayús)
+  // Teclado: flechas mueven 1 px (10 con Mayús); Alt+flechas redimensionan (respetando proporción)
   box.addEventListener('keydown', e => {
     const step = e.shiftKey ? 10 : 1;
-    const move = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
-    if (!move) return;
+    const dir = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (!dir) return;
+    // La tecla se queda en el recuadro: Alt+← es también el atajo global para volver (app.js)
     e.preventDefault();
-    commit({ ...rect, x: rect.x + move[0], y: rect.y + move[1] });
+    e.stopPropagation();
+    if (e.altKey || e.ctrlKey) {
+      let nw = clampNum(rect.w + dir[0], CROP_MIN, W - rect.x);
+      let nh = clampNum(rect.h + dir[1], CROP_MIN, H - rect.y);
+      if (ratio) {
+        if (dir[0] !== 0) {
+          nh = nw / ratio;
+          if (rect.y + nh > H) { nh = H - rect.y; nw = nh * ratio; }
+        } else {
+          nw = nh * ratio;
+          if (rect.x + nw > W) { nw = W - rect.x; nh = nw / ratio; }
+        }
+      }
+      commit({ ...rect, w: Math.max(nw, CROP_MIN), h: Math.max(nh, CROP_MIN) });
+      return;
+    }
+    commit({ ...rect, x: rect.x + dir[0], y: rect.y + dir[1] });
   });
 
   new ResizeObserver(render).observe(img);
