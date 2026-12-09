@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.14** (etiqueta `v3.10.14` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.14.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.15** (etiqueta `v3.10.15` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.15.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.14) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.15) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.15
+
+- 🔀 **Convertir imágenes y Metadatos y GPS:** dimensiones, peso y formato por imagen (`getImageInfo` + `formatBytes`), resumen con la salida real (Convertir conserva el nombre con la nueva extensión; Metadatos `-sin-metadatos` / `-sin-ubicacion`), `ctx.files` y Restablecer en Convertir. Convertir: formatos por uso con «Para web: WebP (recomendado)» como siempre, avisos de pérdida de transparencia (JPG, BMP) y de animación (GIF) y nota HEIC; opciones de salida plegadas. Metadatos y GPS: aviso «Esta foto dice dónde se tomó», «Todos los metadatos (recomendado para compartir)» y nota de lo que se conserva (orientación, perfil de color; JPG y WebP sin recomprimir). Sin correcciones: se aplicaron las tres lecciones (sufijos reales, atajos, funciones globales). La escena de captura de Convertir ya no pulsa «Alta» (quedó plegado). Valores por omisión, `src/` y nombres de salida sin cambios. Probado con Playwright: JPG → WebP y una foto con GPS, marca y autor (puestos con ExifTool) queda sin los tres y con el mismo peso.
 
 ## ✅ Completado en 3.10.14
 

@@ -19,12 +19,12 @@ Convierte imágenes de un formato a otro, en lote. Lee también HEIC (fotos de i
 
 ## 🪜 Paso a paso
 
-1. Agrega tus imágenes con **Seleccionar** o arrastrándolas. La lista muestra miniaturas con su tamaño y peso.
-2. Elige el **formato de salida** (cada uno te dice para qué conviene).
-3. Ajusta calidad, fondo y metadatos.
+1. Agrega tus imágenes con **Seleccionar** o arrastrándolas. La lista muestra miniaturas con su tamaño y peso. La lista muestra las dimensiones, el peso y el formato de cada una.
+2. Elige el **formato de salida por uso**: Para web: WebP (recomendado), Compatible con todo: JPG, Con transparencia: PNG, Máxima compresión: AVIF, Icono: ICO, Animación: GIF, Impresión y archivo: TIFF, Experimental: JPEG XL o Sin compresión: BMP. Si el formato elegido pierde la transparencia o la animación, la app te avisa antes.
+3. Si hace falta, ajusta calidad, modo, fondo y metadatos en **Opciones de salida** (plegado; su cabecera resume lo elegido). **Restablecer** vuelve a los valores iniciales.
 4. Revisa la **vista previa del resultado**: formato, tamaño y peso antes y después.
 5. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-6. Pulsa **Convertir imágenes**.
+6. Pulsa **Convertir imágenes**. Cada archivo conserva su nombre con la nueva extensión.
 
 ## ⚙️ Opciones
 

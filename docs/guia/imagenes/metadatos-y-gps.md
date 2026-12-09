@@ -25,17 +25,17 @@ Las fotos guardan datos que no se ven: **dónde** se tomaron (coordenadas GPS), 
 ## 🪜 Paso a paso
 
 1. Agrega tus imágenes con **Seleccionar** o arrastrándolas. La lista muestra miniaturas con su tamaño y peso.
-2. Revisa lo que guarda cada foto.
+2. Revisa lo que guarda cada foto. Si alguna trae ubicación, verás primero el aviso **«Esta foto dice dónde se tomó»**.
 3. Elige **qué quitar**.
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Quitar metadatos**.
+5. Pulsa **Quitar metadatos**. Salen con la terminación `-sin-metadatos` (o `-sin-ubicacion` si solo quitas la ubicación).
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Todos los metadatos** | Quita ubicación, fecha, cámara, autor, comentarios y demás datos técnicos. |
-| **Solo la ubicación** | Quita las coordenadas GPS y conserva lo demás. |
+| **Todos los metadatos** (recomendado para compartir) | Quita ubicación, fecha, cámara, autor, comentarios y demás datos técnicos. |
+| **Solo la ubicación GPS** | Quita las coordenadas GPS y conserva lo demás. |
 | **Calidad de salida** | Solo aplica a AVIF y JPEG XL (que se vuelven a comprimir) y a las fotos HEIC. |
 
 ## 💡 Consejos
