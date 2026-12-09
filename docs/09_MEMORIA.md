@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.11** (etiqueta `v3.10.11` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.11.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.12** (etiqueta `v3.10.12` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.12.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.11) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.12) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.12
+
+- 🔐 **Bloquear, Desbloquear, Metadatos, Aplanar y Flujo de firma:** las cinco muestran páginas y peso por PDF, resumen lo que saldrá y su botón dice qué va a hacer. Bloquear: etiquetas para las dos contraseñas, Mostrar, indicador de fortaleza calculado en el momento (las contraseñas no se guardan: solo los permisos), atajos «Solo lectura», «Permitir imprimir» (recomendado), «Imprimir y comentar» y «Todo excepto modificar» y bloque «Qué protege y qué no». Desbloquear recibe `ctx.files` (el PDF llega con «Ir a Desbloquear»), muestra si cada PDF abre sin contraseña y ofrece «Usar contraseña conocida». Metadatos, Aplanar y Flujo de firma también reciben `ctx.files`; Metadatos cuenta cuántos PDF exponen autor, programa o fechas; Aplanar explica qué cambia; Flujo de firma pone primero «Cómo entregar el resultado» con rangos de 2 a 5 páginas, pliega «Calidad e imagen» y ofrece «Pasar por OCR» al terminar. Valores por omisión, `src/` y nombres de salida sin cambios. Probado con Playwright a 1366×768 y revisado por dentro con pypdf: el bloqueado no abre sin contraseña y sí con la de apertura, el desbloqueado sale sin cifrar, no quedan metadatos ni XMP, el formulario aplanado pasa de 8 campos a 0 y el flujo de firma queda sin texto seleccionable; ninguna contraseña en `settings.json`.
 
 ## ✅ Completado en 3.10.11
 

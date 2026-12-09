@@ -6,7 +6,7 @@
 //              vaciado quita ese dato.
 // ═════════════════════════════════════════════════════════════════════════════
 
-async function renderPdfMetadata() {
+async function renderPdfMetadata(ctx = {}) {
   // ── Estado y configuración del módulo ────────────────────────────────────────
   const cfg = await loadModuleConfig('pdf-metadata', { mode: 'clear' });
   let mode = ['clear', 'edit'].includes(cfg.mode) ? cfg.mode : 'clear';
@@ -14,21 +14,25 @@ async function renderPdfMetadata() {
 
   const FIELDS = [
     { key: 'title',        label: 'Título' },
-    { key: 'author',       label: 'Autor' },
+    { key: 'author',       label: 'Autor',                personal: true },
     { key: 'subject',      label: 'Asunto' },
     { key: 'keywords',     label: 'Palabras clave' },
-    { key: 'creator',      label: 'Programa de origen' },
-    { key: 'producer',     label: 'Productor del PDF' },
-    { key: 'creationDate', label: 'Fecha de creación',    date: true },
-    { key: 'modDate',      label: 'Fecha de modificación', date: true },
+    { key: 'creator',      label: 'Programa de origen',   personal: true },
+    { key: 'producer',     label: 'Productor del PDF',    personal: true },
+    { key: 'creationDate', label: 'Fecha de creación',    date: true, personal: true },
+    { key: 'modDate',      label: 'Fecha de modificación', date: true, personal: true },
   ];
 
   // ── Plantilla de la interfaz ─────────────────────────────────────────────────
   const ws = document.getElementById('workspace');
   ws.innerHTML = `<div class="module">
-    <div class="module-title">${icon('file-info',22)} Metadatos del PDF</div>
-    <p class="module-desc">Revisa qué datos guarda un PDF sobre quién lo hizo y con qué programa, y bórralos o corrígelos sin tocar las páginas. El archivo original no se modifica.</p>
-    ${batchFilesHtml('pmeta', 'pdf')}
+    <div class="module-title">${icon('file-info', 22)} Metadatos del PDF</div>
+    <p class="module-desc">Revisa qué datos ocultos guarda un PDF (autor, programa usado, fechas y bloque XMP) y bórralos antes de compartir o corrígelos sin tocar las páginas. El archivo original no se modifica.</p>
+
+    <div class="pmd-files-wrap">
+      ${batchFilesHtml('pmeta', 'pdf')}
+      <div class="pmd-warn" id="pmd-warn" role="alert" hidden></div>
+    </div>
 
     <div class="option-group wide" data-step="preview" data-step-title="Lo que guarda cada PDF" id="pmeta-inspect-group">
       <div id="pmeta-inspect"></div>
@@ -54,24 +58,53 @@ async function renderPdfMetadata() {
       <button class="btn-secondary btn-sm" id="pmeta-reset" type="button" style="width:auto;align-self:flex-start">Descartar cambios</button>
     </div>
 
+    <div class="summary-box pmd-summary" id="pmd-summary" aria-live="polite"></div>
+
     ${batchActionsHtml('pmeta', 'Borrar metadatos')}
   </div>`;
   organizeModule(ws);
 
   // ── Opciones de configuración ────────────────────────────────────────────────
   const HINTS = {
-    clear: 'Quita el título, el autor, el asunto, las palabras clave, los programas usados, las fechas y el bloque XMP. Las páginas no cambian.',
+    clear: 'Quita título, autor, asunto, palabras clave, programas usados, fechas y bloque XMP. Las páginas no cambian. Recomendado antes de compartir un documento.',
     edit:  'Cambia solo los datos que edites abajo y conserva los demás.',
   };
   const runBtn = document.getElementById('run-pmeta');
-  const runLabel = () => (mode === 'clear' ? 'Borrar metadatos' : 'Guardar metadatos');
+  const runLabel = () => {
+    const n = batch ? batch.getFiles().length : 0;
+    if (!n) return mode === 'clear' ? 'Borrar metadatos' : 'Guardar metadatos';
+    const suf = n === 1 ? '1 PDF' : `${n} PDFs`;
+    return mode === 'clear' ? `Borrar metadatos de ${suf}` : `Guardar metadatos en ${suf}`;
+  };
+
+  function paintSummary() {
+    const el = document.getElementById('pmd-summary');
+    const files = batch ? batch.getFiles() : [];
+    if (!files.length) {
+      el.innerHTML = `<span class="pmd-pending-msg">${iconLabel('info', 'Agrega uno o varios PDFs para revisar sus metadatos antes de procesarlos.', 14)}</span>`;
+      return;
+    }
+    const list = inspector.all();
+    const ok = list.filter(x => x.details.ok !== false);
+    if (mode === 'clear') {
+      const withPersonal = ok.filter(x => x.details.hasXmp || FIELDS.some(f => f.personal && x.details.metadata[f.key])).length;
+      el.innerHTML = iconLabel('check-circle',
+        `Se guardará una copia limpia de ${files.length === 1 ? '1 PDF' : `${files.length} PDFs`} sin metadatos ni bloque XMP${withPersonal ? ` (${withPersonal} exponen autor, programa o fechas)` : ''}.`, 14);
+    } else {
+      const editedCount = Object.keys(changes).length;
+      el.innerHTML = editedCount
+        ? iconLabel('check-circle', `Se aplicará${editedCount === 1 ? ' 1 campo modificado' : `n ${editedCount} campos modificados`} en ${files.length === 1 ? '1 PDF' : `${files.length} PDFs`}.`, 14)
+        : `<span class="pmd-pending-msg">${iconLabel('info', 'Modifica al menos un campo arriba para habilitar el guardado.', 14)}</span>`;
+    }
+  }
 
   function paintMode() {
     document.getElementById('pmeta-hint').textContent = HINTS[mode];
     document.getElementById('pmeta-edit').style.display = mode === 'edit' ? '' : 'none';
     if (!state.isProcessing) runBtn.textContent = runLabel();
     paintPdfaWarning();
-    batch.sync();
+    paintSummary();
+    if (batch) batch.sync();
   }
 
   // ── Revisión de cada PDF ─────────────────────────────────────────────────────
@@ -80,25 +113,49 @@ async function renderPdfMetadata() {
   function renderDetails(d) {
     const rows = FIELDS
       .filter(f => d.metadata[f.key])
-      .map(f => ({ label: f.label, value: f.date ? formatDate(d.metadata[f.key]) : d.metadata[f.key], warn: f.key === 'author' }));
-    if (d.hasXmp) rows.push({ label: 'Bloque XMP', value: d.pdfa ? `Sí (declara PDF/A-${d.pdfa})` : 'Sí (puede repetir estos datos)' });
+      .map(f => ({
+        label: f.label,
+        value: f.date ? formatDate(d.metadata[f.key]) : d.metadata[f.key],
+        warn: f.key === 'author',
+      }));
+    if (d.hasXmp) rows.push({ label: 'Bloque XMP', value: d.pdfa ? `Sí (declara PDF/A-${d.pdfa})` : 'Sí (puede repetir autor, programa y fechas)' });
+    const header = d.pages ? `<p class="option-hint">${d.pages} ${d.pages === 1 ? 'página' : 'páginas'}</p>` : '';
     return rows.length
-      ? inspectorTable(rows)
-      : `<p class="inspector-clean">${iconLabel('check-circle', 'Este PDF no guarda metadatos.', 14)}</p>`;
+      ? `${header}${inspectorTable(rows)}`
+      : `${header}<p class="inspector-clean">${iconLabel('check-circle', 'Este PDF no guarda metadatos.', 14)}</p>`;
   }
 
   function renderSummary(list) {
     const ok = list.filter(x => x.details.ok !== false);
     const withAuthor = ok.filter(x => x.details.metadata.author).length;
+    const withApp = ok.filter(x => x.details.metadata.creator || x.details.metadata.producer).length;
     const withAny = ok.filter(x => x.details.hasXmp || FIELDS.some(f => x.details.metadata[f.key])).length;
-    return `<div class="summary-box">${iconLabel('info', `${withAny} de ${list.length} PDF(s) revisados tienen metadatos${withAuthor ? `; ${withAuthor} indican un autor` : ''}.`, 14)}</div>`;
+    const extras = [];
+    if (withAuthor) extras.push(`${withAuthor} con autor`);
+    if (withApp) extras.push(`${withApp} con programa usado`);
+    return `<div class="summary-box">${iconLabel('info', `${withAny} de ${list.length} PDF(s) revisados tienen metadatos${extras.length ? ` (${extras.join(', ')})` : ''}.`, 14)}</div>`;
   }
 
   function paintPdfaWarning() {
     const pdfa = inspector.all().filter(x => x.details.pdfa);
     document.getElementById('pmeta-pdfa').innerHTML = pdfa.length
-      ? `<div class="summary-box warn-box">${iconLabel('alert', `${pdfa.length === 1 ? basename(pdfa[0].file) + ' es' : pdfa.length + ' PDFs son'} PDF/A: al cambiar o borrar sus metadatos deja${pdfa.length === 1 ? '' : 'n'} de cumplir el estándar. Si lo necesitas, vuelve a convertirlo en Estándares.`, 14)}</div>`
+      ? `<div class="summary-box warn-box">${iconLabel('alert', `${pdfa.length === 1 ? escapeHtml(basename(pdfa[0].file)) + ' es' : pdfa.length + ' PDFs son'} PDF/A: al cambiar o borrar sus metadatos deja${pdfa.length === 1 ? '' : 'n'} de cumplir el estándar. Si lo necesitas, vuelve a convertirlo en Estándares.`, 14)}</div>`
       : '';
+  }
+
+  function paintBlockedWarning() {
+    const warn = document.getElementById('pmd-warn');
+    const failed = inspector.all().filter(x => x.details.ok === false).map(x => x.file);
+    if (!failed.length) {
+      warn.hidden = true;
+      warn.innerHTML = '';
+      return;
+    }
+    warn.hidden = false;
+    warn.innerHTML = `<span>${icon('alert', 14)} ${failed.length === 1 ? '1 PDF está protegido o dañado' : `${failed.length} PDFs están protegidos o dañados`} y no se pudieron leer sus metadatos.</span>
+      <button type="button" class="btn-secondary btn-sm" id="pmd-goto-unlock">${iconLabel('unlock', 'Ir a Desbloquear', 13)}</button>`;
+    document.getElementById('pmd-goto-unlock')?.addEventListener('click', () =>
+      goToModule('pdf-tools', 'unlock', { files: failed }));
   }
 
   // Rellena el formulario con los valores comunes a todos los PDFs, sin pisar lo editado
@@ -119,7 +176,7 @@ async function renderPdfMetadata() {
     load: file => window.api.pdfDetails(file),
     render: renderDetails,
     summary: renderSummary,
-    onLoaded: () => { fillForm(); paintPdfaWarning(); },
+    onLoaded: () => { fillForm(); paintPdfaWarning(); paintBlockedWarning(); paintSummary(); },
   });
 
   // ── Edición ──────────────────────────────────────────────────────────────────
@@ -137,6 +194,7 @@ async function renderPdfMetadata() {
     // Las fechas locales se envían como ISO para que el proceso principal no dependa de la zona
     changes[key] = input.type === 'datetime-local' && input.value ? new Date(input.value).toISOString() : input.value.trim();
     input.closest('.meta-field').classList.add('is-dirty');
+    paintSummary();
     batch.sync();
   }));
 
@@ -144,6 +202,7 @@ async function renderPdfMetadata() {
     Object.keys(changes).forEach(k => delete changes[k]);
     ws.querySelectorAll('.meta-field.is-dirty').forEach(el => el.classList.remove('is-dirty'));
     fillForm();
+    paintSummary();
     batch.sync();
   });
 
@@ -151,9 +210,13 @@ async function renderPdfMetadata() {
   const syncInspector = files => {
     setBlockVisible('pmeta-inspect-group', files.length > 0);
     inspector.setFiles(files);
+    if (!state.isProcessing) runBtn.textContent = runLabel();
+    paintBlockedWarning();
+    paintSummary();
   };
 
-  const batch = setupBatchTool('pmeta', {
+  let batch = null;
+  batch = setupBatchTool('pmeta', {
     moduleId: 'pdf-metadata',
     kind: 'pdf',
     noun: 'PDF(s)',
@@ -166,10 +229,12 @@ async function renderPdfMetadata() {
   });
 
   optButtons(document.getElementById('pmeta-mode'), [
-    { icon: 'trash',  label: 'Borrar todo',   value: 'clear' },
-    { icon: 'sliders', label: 'Editar campos', value: 'edit' },
+    { icon: 'trash',   label: 'Borrar todo (recomendado para compartir)', value: 'clear' },
+    { icon: 'sliders', label: 'Editar campos',                            value: 'edit'  },
   ], mode, v => { mode = v; paintMode(); }, v => saveModuleConfig('pdf-metadata', { mode: v }));
 
   syncInspector([]);
   paintMode();
+
+  if (ctx.files?.length) batch.addFiles(ctx.files);
 }

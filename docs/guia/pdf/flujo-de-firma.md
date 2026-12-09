@@ -25,21 +25,22 @@ Hace en un paso lo que antes eran dos (PDF → imágenes → PDF): deja firmas, 
 ## 🪜 Paso a paso
 
 1. Agrega tus PDF con **Seleccionar** o arrastrándolos a la zona de archivos.
-2. Elige el formato de las imágenes, la resolución y el fondo.
-3. Elige el **resultado**: un solo PDF, uno por página o por rangos.
-4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Procesar**.
+2. Elige **cómo entregar el resultado**: un solo PDF (recomendado), uno por página o por rangos (botones rápidos de 2, 3, 4 o 5 páginas).
+3. Si hace falta, cambia el formato, la resolución o el fondo en **Calidad e imagen** (plegado; su cabecera resume lo elegido).
+4. Revisa el resumen, que dice cuántos PDF saldrán.
+5. Elige la **carpeta de salida** (la app recuerda la última que usaste).
+6. Pulsa el botón, que dice cuántos PDF se van a generar (**Generar 1 PDF**, por ejemplo). Al terminar puedes **pasar el resultado por OCR**.
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Formato de las imágenes** | PNG (se incrusta sin pérdida) o JPG (más ligero, con calidad a elegir). |
-| **Resolución (DPI)** | Más DPI da más nitidez y un PDF más pesado. |
-| **Fondo** | Blanco, original (transparente) u oscuro. |
-| **Un solo PDF** | Todas las páginas juntas. |
+| **Un solo PDF** (recomendado) | Todas las páginas juntas. |
 | **Un PDF por página** | Cada página en su propio archivo. |
 | **Por rangos** | Un PDF por cada N páginas. |
+| **Formato de las imágenes** | PNG (recomendado, se incrusta sin pérdida) o JPG (más ligero, con calidad a elegir). |
+| **Resolución (DPI)** | Más DPI da más nitidez y un PDF más pesado. Por omisión, 300. |
+| **Fondo** | Blanco, original (transparente) u oscuro. |
 
 ## 💡 Consejos
 

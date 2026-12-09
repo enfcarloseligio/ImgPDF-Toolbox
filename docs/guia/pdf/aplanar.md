@@ -20,21 +20,28 @@ Convierte los campos de formulario y las anotaciones (notas, resaltados, sellos,
 ## 🪜 Paso a paso
 
 1. Agrega tus PDF con **Seleccionar** o arrastrándolos a la zona de archivos.
-2. Revisa el conteo de formularios, anotaciones y enlaces.
+2. Revisa el conteo de formularios, anotaciones y enlaces, y el recuadro **Qué cambia**.
 3. Elige **qué aplanar**.
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Aplanar PDFs**.
+5. Pulsa el botón, que dice cuántos PDF se van a aplanar (**Aplanar 1 PDF**, por ejemplo). Salen con la terminación `-aplanado.pdf`.
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Formularios y anotaciones** | Fija todo lo editable. |
+| **Formularios y anotaciones** (recomendado) | Fija todo lo editable. |
 | **Solo formularios** | Fija los campos y deja las anotaciones como están. |
 
 ## 💡 Consejos
 
 - Úsala antes de enviar un formulario terminado o un documento revisado con comentarios.
+
+## ⚠️ Ten en cuenta
+
+> [!IMPORTANT]
+> El aplanado no se deshace en la copia: guarda el original si vas a necesitar editarlo.
+>
+> Un PDF protegido con contraseña para abrir aparece marcado como **«Protegido o dañado»**: el botón **Ir a Desbloquear** te lleva a [Desbloquear](desbloquear.md) con el archivo ya cargado.
 
 ---
 

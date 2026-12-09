@@ -20,16 +20,16 @@ Un PDF guarda datos que no se ven en las páginas: título, autor, programa con 
 ## 🪜 Paso a paso
 
 1. Agrega tus PDF con **Seleccionar** o arrastrándolos a la zona de archivos.
-2. Revisa lo que guarda cada archivo.
-3. Elige **Borrar todo** o **Editar campos**.
+2. Revisa lo que guarda cada archivo; el resumen avisa cuántos exponen autor, programa o fechas.
+3. Elige **Borrar todo** (recomendado para compartir) o **Editar campos**.
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Borrar metadatos** o **Guardar metadatos**, según el caso.
+5. Pulsa el botón, que dice qué va a hacer (**Borrar metadatos de 1 PDF**, por ejemplo).
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Borrar todo** | Quita todos los metadatos. |
+| **Borrar todo** (recomendado para compartir) | Quita todos los metadatos y el bloque XMP. |
 | **Editar campos** | Cambia título, autor, asunto, palabras clave, programa de origen, productor o fechas. Solo se aplican los campos que cambies; si vacías uno, ese dato se quita. |
 
 ## 💡 Consejos
@@ -40,6 +40,8 @@ Un PDF guarda datos que no se ven en las páginas: título, autor, programa con 
 
 > [!IMPORTANT]
 > Si el PDF cumple PDF/A, borrar sus metadatos puede hacer que deje de cumplir el estándar; la app te avisa.
+>
+> Un PDF protegido con contraseña para abrir aparece marcado como **«Protegido o dañado»**: el botón **Ir a Desbloquear** te lleva a [Desbloquear](desbloquear.md) con el archivo ya cargado.
 
 ---
 
