@@ -3686,3 +3686,95 @@ textarea.text-input { resize: vertical; min-height: 4rem; }
   font-size: var(--text-xs);
   color: var(--text-muted);
 }
+
+/* ── Collage y GIF animado (3.10.16) ──────────────────────────────────────── */
+.col-header-row,
+.gif-header-row,
+.gif-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.65rem;
+  margin-bottom: 0.35rem;
+}
+.col-header-row label,
+.gif-header-row label,
+.gif-preview-head label { margin-bottom: 0; }
+
+.col-more,
+.gif-more {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 0.45rem 0.65rem;
+}
+.col-more-summary,
+.gif-more-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 28px;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--deep);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  list-style: none;
+}
+.col-more-summary::-webkit-details-marker,
+.gif-more-summary::-webkit-details-marker { display: none; }
+.col-more-summary:focus-visible,
+.gif-more-summary:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 4px; }
+.col-more-value,
+.gif-more-value {
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+.col-more-body,
+.gif-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+.col-summary code,
+.gif-summary code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.col-warn,
+.gif-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+.col-warn[hidden],
+.gif-warn[hidden] { display: none; }
+.col-warn svg,
+.gif-warn svg { flex-shrink: 0; margin-top: 1px; }
+
+.gif-freeze-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.15** (etiqueta `v3.10.15` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.15.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.16** (etiqueta `v3.10.16` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.16.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.15) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.16) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.16
+
+- 🖼️ **Collage y GIF animado:** formatos rápidos de collage por uso (Rejilla automática, Publicación cuadrada 2×2, Historia vertical de 1 columna —opción nueva de columnas—, Hoja de contactos), opciones secundarias plegadas con resumen y aviso de transparente + JPG; duraciones de animación por uso (0.2, 0.5 recomendado, 1 y 2 s), GIF (recomendado) frente a WebP animado, aviso de peso, pausa de la vista previa sin tocar `core/compose-preview.js` y Restablecer. Las dos reordenan la lista con Ctrl + flechas (`stopPropagation`), resumen con columnas, filas, tamaño estimado y nombre real (`-collage`, `-animado`), botón con el número de imágenes y `ctx.files`. Sin correcciones. Valores por omisión, `src/` y nombres de salida sin cambios. Probado con Playwright con cuatro imágenes: collage 2×2 de 1040×1040, GIF de 4 cuadros a 480×320, y Ctrl+→ reordena sin salir de la herramienta.
 
 ## ✅ Completado en 3.10.15
 

@@ -75,7 +75,7 @@ Resumida aquí y detallada en [08_TAREAS](08_TAREAS.md). Cada número mayor es u
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.10.15 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.10.16 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 Versiones desde la 2.3.0:
@@ -118,6 +118,7 @@ Versiones desde la 2.3.0:
 | 3.10.13 | 🎨 Recortar, Redimensionar y Voltear más claros: dimensiones, peso y formato de cada imagen, proporciones de recorte por uso (perfil, Instagram, historia, portada, pasaporte) y recuadro que se mueve y cambia de tamaño con el teclado, tamaños por uso al redimensionar (redes, correo, web, impresión) con «no ampliar» activado por omisión y explicación de voltear frente a rotar | ✅ Publicada |
 | 3.10.14 | 🎨 Ajustes de color, Nitidez y ruido y Quitar fondo más claros: ajustes rápidos por uso (foto oscura, documento escaneado, foto deslavada; foto borrosa, poca luz, texto), aviso de halos al enfocar en alto, Quitar fondo en tres pasos (gotero, tolerancia con atajos, pincel) avisando que es para fondos lisos y guarda en PNG, dimensiones, peso y formato de cada imagen y botón Restablecer | ✅ Publicada |
 | 3.10.15 | 🎨 Convertir imágenes y Metadatos y GPS más claros: formatos por uso (web, compatible con todo, transparencia, icono, animación, impresión) con aviso previo si se pierde la transparencia o la animación y nota para HEIC de iPhone, aviso destacado cuando una foto dice dónde se tomó, quitar todo como lo recomendado para compartir y dimensiones, peso y formato de cada imagen | ✅ Publicada |
+| 3.10.16 | 🎨 Collage y GIF animado más claros: formatos de collage por uso (publicación cuadrada, historia vertical, hoja de contactos), «Completa» frente a «Rellenar la celda» explicado, duraciones de animación por uso, GIF frente a WebP animado, aviso de peso, vista previa que se pausa, lista que se reordena con Ctrl + flechas y resumen con el tamaño final y el nombre real de salida | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación: seguridad, pruebas automáticas, accesibilidad y rendimiento | 🔜 |
 
 ## 🏆 Criterios de éxito
