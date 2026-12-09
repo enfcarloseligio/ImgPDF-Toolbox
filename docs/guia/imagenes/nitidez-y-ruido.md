@@ -20,19 +20,19 @@ Enfoca imágenes un poco borrosas, suaviza detalles o reduce el grano de fotos t
 ## 🪜 Paso a paso
 
 1. Agrega tus imágenes con **Seleccionar** o arrastrándolas. La lista muestra miniaturas con su tamaño y peso.
-2. Elige el **efecto** y la **intensidad**.
+2. Elige un **ajuste rápido por uso** (Foto algo borrosa —recomendado—, Foto con poca luz, Documento o texto o Suavizar textura o fondo) o el **efecto** y la **intensidad**.
 3. Compara con el original en la vista previa.
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Aplicar efecto**.
+5. Pulsa el botón, que dice qué se va a hacer (**Enfocar 2 imágenes**, por ejemplo). Salen como `-enfocada`, `-suavizada` o `-sin-ruido`.
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Enfocar** | Da más definición a una foto ligeramente borrosa. |
+| **Enfocar** (recomendado) | Da más definición a una foto ligeramente borrosa. |
 | **Suavizar** | Difumina detalles finos. |
 | **Reducir ruido** | Quita el grano de las fotos con poca luz. |
-| **Intensidad** | Baja, media o alta. |
+| **Intensidad** | Baja, media (recomendada) o alta. Con **Enfocar** en alta, la app avisa que pueden aparecer halos y grano. |
 | **Calidad de salida** | Máxima (100 %), alta (75 %), media (50 %) o baja (25 %). Solo afecta a JPG, WebP y AVIF; PNG, TIFF y BMP no pierden calidad. |
 
 ## ⚠️ Ten en cuenta

@@ -18,7 +18,7 @@ Numeración [Semantic Versioning](https://semver.org/lang/es/) `MAYOR.MENOR.PARC
 ```mermaid
 flowchart LR
   E1["✅ 1.x<br/>Imagen ↔ PDF"] --> E2["✅ 2.x<br/>Imagen y firma"]
-  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.10.13)"]
+  E2 --> E3["✅ 3.x<br/>Suite PDF<br/>(actual: 3.10.14)"]
   E3 --> E4["🏁 4.0.0<br/>Consolidación"]
 ```
 
@@ -26,7 +26,7 @@ flowchart LR
 |---|---|---|---|
 | 1️⃣ **Imagen ↔ PDF** | 1.0.0 – 1.4.1 (sep–oct 2026) | El objetivo inicial: convertir imágenes a PDF y PDF a imágenes para preparar documentos para firmar; unir y separar PDF, marcas de agua, fuentes, interfaz por categorías y rediseño por pasos | ✅ |
 | 2️⃣ **Herramientas de imagen y firma** | 2.0.0 – 2.3.2 (oct–dic 2026) | Convertir, recortar, redimensionar y comprimir imágenes, quitar fondo (también avanzado), Testar, Firmar y flujo de firma con bóveda protegida, miniaturas y modo Canvas | ✅ |
-| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.10.13 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
+| 3️⃣ **Suite PDF completa** | 3.0.0 – 3.10.14 (dic 2026) | Organizar y proteger, OCR, ajustes de imagen, privacidad y metadatos, maquetación, composición, extracción, Editar PDF y formularios, buscador y ayuda | ✅ Actual |
 | 4️⃣ **Consolidación y madurez** | 4.0.0 | Seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador | 🔜 |
 
 ### Versiones desde la 2.3.0
@@ -68,6 +68,7 @@ flowchart LR
 | 3.10.11 | 🎨 Menú de PDF reordenado por uso (Convertir empieza por PDF → IMG; Editar, por Editar PDF y las marcas de agua; Seguridad, por Desbloquear y Bloquear), nombres más claros («Marca de texto», «Marca de imagen» y «Bloquear», antes «Proteger»), confirmación antes de restablecer el orden del menú (F1) y Rotar, Márgenes y tamaño y Páginas por hoja más claros: páginas y peso de cada PDF con atajo a Desbloquear, resumen con la terminación de salida, botón que dice qué va a hacer, Carta como tamaño por omisión y opciones poco usadas de Páginas por hoja plegadas | — | ✅ Publicada |
 | 3.10.12 | 🎨 Bloquear, Desbloquear, Metadatos, Aplanar y Flujo de firma más claros: qué protege cada una y qué no, atajos de permisos y fortaleza de contraseña en Bloquear (las contraseñas no se guardan), Desbloquear recibe el PDF desde «Ir a Desbloquear» y distingue restricciones de contraseña para abrir, Metadatos avisa qué datos se exponen, Aplanar explica qué cambia, Flujo de firma pone primero cómo entregar el resultado y ofrece OCR al terminar | — | ✅ Publicada |
 | 3.10.13 | 🎨 Recortar, Redimensionar y Voltear más claros: dimensiones, peso y formato de cada imagen, proporciones de recorte por uso (perfil, Instagram, historia, portada, pasaporte) y recuadro que se mueve y cambia de tamaño con el teclado, tamaños por uso al redimensionar (redes, correo, web, impresión) con «no ampliar» activado por omisión y explicación de voltear frente a rotar | — | ✅ Publicada |
+| 3.10.14 | 🎨 Ajustes de color, Nitidez y ruido y Quitar fondo más claros: ajustes rápidos por uso (foto oscura, documento escaneado, foto deslavada; foto borrosa, poca luz, texto), aviso de halos al enfocar en alto, Quitar fondo en tres pasos (gotero, tolerancia con atajos, pincel) avisando que es para fondos lisos y guarda en PNG, dimensiones, peso y formato de cada imagen y botón Restablecer | — | ✅ Publicada |
 | 4.0.0 | 🏁 Consolidación y madurez | — | 🔜 |
 
 ---
@@ -131,6 +132,7 @@ flowchart LR
 - ✅ **3.10.11** Menú de PDF reordenado por uso (Convertir empieza por PDF → IMG; Editar, por Editar PDF y las marcas de agua; Seguridad, por Desbloquear y Bloquear), nombres más claros («Marca de texto», «Marca de imagen» y «Bloquear», antes «Proteger»), confirmación antes de restablecer el orden del menú (F1) y Rotar, Márgenes y tamaño y Páginas por hoja más claros: páginas y peso de cada PDF con atajo a Desbloquear, resumen con la terminación de salida, botón que dice qué va a hacer, Carta como tamaño por omisión y opciones poco usadas de Páginas por hoja plegadas
 - ✅ **3.10.12** Bloquear, Desbloquear, Metadatos, Aplanar y Flujo de firma más claros: qué protege cada una y qué no, atajos de permisos y fortaleza de contraseña en Bloquear (las contraseñas no se guardan), Desbloquear recibe el PDF desde «Ir a Desbloquear» y distingue restricciones de contraseña para abrir, Metadatos avisa qué datos se exponen, Aplanar explica qué cambia, Flujo de firma pone primero cómo entregar el resultado y ofrece OCR al terminar
 - ✅ **3.10.13** Recortar, Redimensionar y Voltear más claros: dimensiones, peso y formato de cada imagen, proporciones de recorte por uso (perfil, Instagram, historia, portada, pasaporte) y recuadro que se mueve y cambia de tamaño con el teclado, tamaños por uso al redimensionar (redes, correo, web, impresión) con «no ampliar» activado por omisión y explicación de voltear frente a rotar
+- ✅ **3.10.14** Ajustes de color, Nitidez y ruido y Quitar fondo más claros: ajustes rápidos por uso (foto oscura, documento escaneado, foto deslavada; foto borrosa, poca luz, texto), aviso de halos al enfocar en alto, Quitar fondo en tres pasos (gotero, tolerancia con atajos, pincel) avisando que es para fondos lisos y guarda en PNG, dimensiones, peso y formato de cada imagen y botón Restablecer
 
 ---
 
@@ -370,7 +372,7 @@ Cada parte revisa una a tres herramientas con el mismo criterio que la barra de 
 - [x] **3.10.11** Rotar, Márgenes y tamaño y Páginas por hoja, más el orden y los nombres del menú y la confirmación de F1
 - [x] **3.10.12** Bloquear (antes Proteger), Desbloquear, Metadatos, Aplanar y Flujo de firma
 - [x] **3.10.13** Recortar, Redimensionar y Voltear
-- [ ] **3.10.14** Ajustes de color, Nitidez y ruido y Quitar fondo
+- [x] **3.10.14** Ajustes de color, Nitidez y ruido y Quitar fondo
 - [ ] **3.10.15** Convertir imágenes y Metadatos y GPS
 - [ ] **3.10.16** Collage y GIF animado
 - [ ] **3.10.17** Marco y esquinas, Mosaicos, Juego de iconos y Comparar

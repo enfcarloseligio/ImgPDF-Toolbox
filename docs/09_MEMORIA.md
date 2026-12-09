@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.13** (etiqueta `v3.10.13` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.13.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.14** (etiqueta `v3.10.14` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.14.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.13) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.14) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.14
+
+- 🎚️ **Ajustes de color, Nitidez y ruido y Quitar fondo:** dimensiones, peso y formato por imagen (`getImageInfo`), resumen con el nombre real de salida (`-ajustada`, `-enfocada`/`-suavizada`/`-sin-ruido`, `-sinfondo.png`), botón que dice qué va a hacer y `ctx.files`. Ajustes de color: cinco ajustes rápidos por uso y «Color (recomendado)». Nitidez y ruido: cuatro ajustes rápidos, aviso al enfocar en alto y Restablecer. Quitar fondo: aviso «solo fondos lisos» y PNG, pasos numerados, atajos de tolerancia 8/12/24 % y Restablecer. Se corrigió `fmtSize` (no existe) por `formatBytes` en los tres módulos: rompía la pantalla al cargar una imagen. Valores por omisión, `src/` y nombres de salida sin cambios. Probado con Playwright: Foto oscura aclara (media 0.60 → 0.79), `-enfocada`, logotipo con transparencia.
 
 ## ✅ Completado en 3.10.13
 

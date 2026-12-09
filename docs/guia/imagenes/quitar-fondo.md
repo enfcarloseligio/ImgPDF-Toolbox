@@ -24,21 +24,21 @@ Elimina un fondo de color uniforme (blanco, de estudio o pantalla verde) y lo de
 
 ## 🪜 Paso a paso
 
-1. Abre una imagen.
-2. Elige el **método** y el **color de fondo** (con el gotero sobre la vista previa o escribiendo su valor).
-3. Ajusta la **tolerancia** hasta que el fondo desaparezca sin comerse el dibujo.
-4. Retoca a mano con el **pincel** para restaurar o borrar zonas.
+1. Abre una imagen. La lista muestra sus dimensiones, su peso y su formato.
+2. Elige el **método** y, en **1. Colores de fondo**, el color con el gotero sobre la vista previa (el valor HEX, RGB o HSL está en **Elegir color manualmente**, plegado).
+3. En **2. Tolerancia**, elige un atajo (Fondo liso 8 %, Foto de producto 12 % —recomendado— o Sombras suaves 24 %) o mueve el deslizador hasta que el fondo desaparezca sin comerse el dibujo.
+4. En **3. Vista previa y retoque**, corrige a mano con el **pincel** para restaurar o borrar zonas. **Restablecer** vuelve a los valores iniciales.
 5. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-6. Pulsa **Quitar fondo**.
+6. Pulsa el botón (**Quitar fondo a 1 imagen**, por ejemplo). Sale como `-sinfondo.png`.
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Desde los bordes** | Quita solo el fondo conectado con los bordes; respeta el mismo color dentro de la figura. |
+| **Desde los bordes** (recomendado) | Quita solo el fondo conectado con los bordes; respeta el mismo color dentro de la figura. |
 | **Todo el color** | Quita ese color en toda la imagen, también dentro de la figura. |
-| **Colores de fondo** | Uno o varios, con selector, gotero o valor HEX, RGB o HSL. |
-| **Tolerancia** | Cuanto mayor, más tonos parecidos al fondo se eliminan. |
+| **Colores de fondo** | Uno o varios, con gotero o valor HEX, RGB o HSL. |
+| **Tolerancia** | Cuanto mayor, más tonos parecidos al fondo se eliminan. Atajos: 8 %, 12 % (recomendado) y 24 %. |
 | **Suavizar el borde** | Evita un contorno dentado alrededor de la figura. |
 | **Pincel: restaurar / borrar** | Corrige a mano, con el tamaño de pincel que elijas. |
 

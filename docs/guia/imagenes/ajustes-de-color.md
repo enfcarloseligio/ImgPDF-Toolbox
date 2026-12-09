@@ -20,16 +20,17 @@ Mejora fotos oscuras, deslavadas o con colores apagados, en lote. La vista previ
 ## 🪜 Paso a paso
 
 1. Agrega tus imágenes con **Seleccionar** o arrastrándolas. La lista muestra miniaturas con su tamaño y peso.
-2. Elige el **tono** y mueve los deslizadores.
+2. Elige un **ajuste rápido por uso** (Foto oscura, Documento escaneado, Foto deslavada, Blanco y negro o Tono sepia) o el **tono** y los **ajustes manuales**.
 3. Compara **Después / Antes** en la vista previa.
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Aplicar ajustes**.
+5. Pulsa el botón, que dice cuántas imágenes se van a ajustar (**Ajustar 2 imágenes**, por ejemplo). Salen como `-ajustada`.
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
-| **Tono** | Color, escala de grises o sepia. |
+| **Ajustes rápidos por uso** | Valores ya calculados para los casos más comunes; después puedes afinarlos a mano. |
+| **Tono** | Color (recomendado), escala de grises o sepia. |
 | **Brillo, contraste y saturación** | Deslizadores para aclarar u oscurecer, dar más o menos contraste y avivar o apagar los colores. |
 | **Calidad de salida** | Máxima (100 %), alta (75 %), media (50 %) o baja (25 %). Solo afecta a JPG, WebP y AVIF; PNG, TIFF y BMP no pierden calidad. |
 
