@@ -9,20 +9,24 @@
 
 | | |
 |---|---|
-| 🏷️ **Versión publicada** | **3.10.16** (etiqueta `v3.10.16` en `main`) |
-| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.16.exe` (sin firmar) |
+| 🏷️ **Versión publicada** | **3.10.17** (etiqueta `v3.10.17` en `main`) |
+| 📦 **Instalador** | `ImgPDF-Toolbox/dist/ImgPDF Toolbox Setup 3.10.17.exe` (sin firmar) |
 | 🚢 **Release de GitHub** | ⏳ aún no publicado |
 | 🌿 **Ramas** | solo `main` |
 | ➡️ **Siguiente versión** | 🏁 4.0.0 (consolidación); en investigación, editar lo que ya trae el PDF (T-390-5) |
 
 ## 🗺️ Hoja de ruta
 
-El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.16) y, a continuación:
+El detalle por tarea está en [08_TAREAS](08_TAREAS.md). Cada número mayor es una etapa: `1.x` imagen ↔ PDF (el objetivo inicial), `2.x` herramientas de imagen y firma, `3.x` suite PDF completa (actual: 3.10.17) y, a continuación:
 
 `4.0.0` 🏁 consolidación (seguridad, pruebas automáticas, accesibilidad, rendimiento y firma del instalador).
 
 > [!IMPORTANT]
 > Toda la ruta se hace con **Ghostscript** e **ImageMagick** (más `pdf-lib` para editar la estructura sin reprocesar, ADR-019, y `@pdf-lib/fontkit` para incrustar archivos de fuente, ADR-024). El OCR usa el Tesseract que ya trae Ghostscript (probado con 10.08, en español).
+
+## ✅ Completado en 3.10.17
+
+- 🏁 **Marco y esquinas, Mosaicos, Juego de iconos y Comparar** (última parte del plan 3.10.x): estilos de marco por uso (Captura para presentación recomendado) con aviso de JPG que pasa a PNG; atajos de mosaicos por uso (Carrusel de 3 recomendado) con aviso de piezas menores a 320 px y conteo de archivos; Juego de iconos recomienda 1024×1024 o SVG con tamaños oficiales (web.dev, Microsoft, Apple, Android) y avisa si la imagen no es cuadrada o es menor; Comparar explica el umbral y avisa si las medidas difieren. Restablecer, opciones plegadas, resumen con nombres reales y `ctx.files` en las cuatro. Se corrigió `info.size` → `info.bytes` (el peso salía «0 B») en las cuatro y en Recortar (publicada así desde la 3.10.13). Valores por omisión, `src/` y nombres de salida sin cambios. Probado con Playwright: marco 1120×760, 3 piezas de 360×720, 8 archivos de iconos (favicon a 512, manifiesto y etiquetas), imagen de diferencias.
 
 ## ✅ Completado en 3.10.16
 

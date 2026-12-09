@@ -20,19 +20,19 @@ Compara la **primera imagen de la lista** (la referencia) con cada una de las de
 ## 🪜 Paso a paso
 
 1. Agrega primero la imagen de **referencia** y después las versiones a comparar.
-2. Elige la **sensibilidad** y el **resultado**.
+2. Elige la **sensibilidad** y el **resultado**; si las imágenes miden distinto, la app avisa. **Restablecer** vuelve a los valores iniciales.
 3. Revisa la vista previa (primera contra segunda).
 4. Elige la **carpeta de salida** (la app recuerda la última que usaste).
-5. Pulsa **Comparar imágenes**.
+5. Pulsa el botón (**Comparar 2 imágenes**, por ejemplo). Sale como `referencia-vs-otra-diferencias.png`.
 
 ## ⚙️ Opciones
 
 | Opción | Qué hace |
 |---|---|
 | **Exacta** | Marca cualquier diferencia, por mínima que sea. |
-| **Normal** | Ignora el ruido que aparece al volver a guardar un JPG. |
+| **Normal** (recomendado) | Ignora el ruido que aparece al volver a guardar un JPG. |
 | **Tolerante** | Solo marca cambios evidentes. |
-| **Diferencias en rojo** | Una imagen con las diferencias marcadas. |
+| **Diferencias en rojo** (recomendado) | Una imagen con las diferencias marcadas. |
 | **Las dos y diferencias** | Las dos imágenes junto con las diferencias, en un solo archivo. |
 
 ## ⚠️ Ten en cuenta

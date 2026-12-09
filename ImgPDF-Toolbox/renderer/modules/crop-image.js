@@ -266,7 +266,7 @@ async function renderCropImage(ctx = {}) {
     await checkDefaultOutputDir(path, 'crop-path');
 
     const metaParts = [`${preview.width} × ${preview.height} px`];
-    if (fileInfo?.size) metaParts.push(formatBytes(fileInfo.size));
+    if (fileInfo?.bytes) metaParts.push(formatBytes(fileInfo.bytes));
     if (fileInfo?.format) metaParts.push(String(fileInfo.format).toUpperCase());
 
     $('crop-list').innerHTML = `<div class="file-item">
